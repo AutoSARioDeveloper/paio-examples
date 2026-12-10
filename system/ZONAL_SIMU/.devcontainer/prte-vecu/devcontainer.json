@@ -1,0 +1,13 @@
+{
+  "name": "PRTE vECU",
+  "image": "pars.popcornsar.com/prte/vecu:PRTE_vECU_26.12.07_x64",
+  "containerUser": "prte",
+  "remoteUser": "prte",
+  "workspaceMount": "source=paio-workspace-ZONAL_SIMU-068cdfc9,target=/workspace,type=volume",
+  "workspaceFolder": "/workspace",
+  // vcan/can_raw (network examples) need a LINUX host kernel with those modules; Docker Desktop on Windows/macOS runs a VM kernel and cannot provide them (PRTE RELEASE.md §8/§10).
+  "runArgs": [
+    "--cap-add=NET_ADMIN",
+    "--device=/dev/net/tun"
+  ]
+}
