@@ -1,0 +1,196 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "WestZoneHood",
+  "type": "application",
+  "description": "BodyHood of the WestZone (left side of the vehicle (driver side)): hood latch and actuator.",
+  "ports": [
+    {
+      "name": "BodyHoodStatus",
+      "direction": "provided",
+      "port-interface": "BodyHood_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BodyHood_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BodyHoodCommand",
+      "direction": "provided",
+      "port-interface": "BodyHood_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BodyHood_CS/SetIsOpen",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyHood_CS/SetPosition",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyHood_CS/SetSwitch",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "WestZoneHood_Init",
+        "symbol": "WestZoneHood_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneHood_Main",
+        "symbol": "WestZoneHood_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BodyHoodStatus_Status",
+            "data-element": "Status",
+            "p-port-prototype": "BodyHoodStatus"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneHood_BodyHood_SetIsOpen",
+        "symbol": "WestZoneHood_BodyHood_SetIsOpen",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneHood_BodyHood_SetPosition",
+        "symbol": "WestZoneHood_BodyHood_SetPosition",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneHood_BodyHood_SetSwitch",
+        "symbol": "WestZoneHood_BodyHood_SetSwitch",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "WestZoneHoodInitEvent",
+        "start-on-event": "WestZoneHood_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "WestZoneHoodMainTiming",
+        "start-on-event": "WestZoneHood_Main",
+        "period": 0.01,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneHood_BodyHood_SetIsOpen",
+        "start-on-event": "WestZoneHood_BodyHood_SetIsOpen",
+        "p-port-prototype": "BodyHoodCommand",
+        "data-element": "SetIsOpen"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneHood_BodyHood_SetPosition",
+        "start-on-event": "WestZoneHood_BodyHood_SetPosition",
+        "p-port-prototype": "BodyHoodCommand",
+        "data-element": "SetPosition"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneHood_BodyHood_SetSwitch",
+        "start-on-event": "WestZoneHood_BodyHood_SetSwitch",
+        "p-port-prototype": "BodyHoodCommand",
+        "data-element": "SetSwitch"
+      }
+    ]
+  }
+}

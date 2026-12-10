@@ -1,0 +1,1089 @@
+{
+  "$schema": "https://autosar.io/schemas/pmodel.schema.json",
+  "version": "0.2.12",
+  "metadata": {
+    "name": "ZonalChassisEnergy",
+    "created": "2026-11-30T18:00:00+09:00",
+    "modified": "2026-11-30T18:00:00+09:00"
+  },
+  "kind": "model",
+  "elements": [
+    {
+      "key": "e-eb0a1b95ad99",
+      "kind": "enum-def",
+      "name": "HighVoltageState",
+      "doc": "The high voltage state of the traction battery (CAAM EMS_HvStatus)."
+    },
+    {
+      "key": "e-0b2287ceb5ec",
+      "kind": "enum",
+      "name": "init",
+      "owner": "e-eb0a1b95ad99"
+    },
+    {
+      "key": "e-a5ee5722d17b",
+      "kind": "enum",
+      "name": "off",
+      "owner": "e-eb0a1b95ad99"
+    },
+    {
+      "key": "e-d39daf1bb5b8",
+      "kind": "enum",
+      "name": "preOn",
+      "owner": "e-eb0a1b95ad99"
+    },
+    {
+      "key": "e-1285902972cf",
+      "kind": "enum",
+      "name": "on",
+      "owner": "e-eb0a1b95ad99"
+    },
+    {
+      "key": "e-c72dda21fefd",
+      "kind": "enum",
+      "name": "preOff",
+      "owner": "e-eb0a1b95ad99"
+    },
+    {
+      "key": "e-391aaeef2756",
+      "kind": "port-def",
+      "name": "CanFdPort",
+      "doc": "A CAN FD controller of an ECU (500 kbit/s arbitration, 2 Mbit/s data)."
+    },
+    {
+      "key": "e-10a00a7228e2",
+      "kind": "port-def",
+      "name": "EthernetPort",
+      "doc": "The 100BASE-T1 port of a node on the Ethernet backbone."
+    },
+    {
+      "key": "e-0a2a8cf0d911",
+      "kind": "interface-def",
+      "name": "CanFdBus",
+      "doc": "One CAN FD bus of a zone: the zone controller and the edge ECUs of its area."
+    },
+    {
+      "key": "e-e7d22b7ed4cf",
+      "kind": "port",
+      "name": "zone",
+      "type": "e-391aaeef2756",
+      "end": true,
+      "owner": "e-0a2a8cf0d911"
+    },
+    {
+      "key": "e-be50d7cf7665",
+      "kind": "port",
+      "name": "edge",
+      "type": "e-391aaeef2756",
+      "end": true,
+      "owner": "e-0a2a8cf0d911"
+    },
+    {
+      "key": "e-54d1560f1291",
+      "kind": "part-def",
+      "name": "Ecu"
+    },
+    {
+      "key": "e-9be38679d74b",
+      "kind": "part-def",
+      "name": "ZoneController",
+      "doc": "A zone controller: translates between the CAN FD signals of its edge ECUs and the SOME/IP services of the Vehicle Computer.",
+      "specializes": [
+        "e-54d1560f1291"
+      ]
+    },
+    {
+      "key": "e-949f325b7040",
+      "kind": "port",
+      "name": "can",
+      "type": "e-391aaeef2756",
+      "owner": "e-9be38679d74b",
+      "conjugated": true
+    },
+    {
+      "key": "e-2cf3d9b99a18",
+      "kind": "port",
+      "name": "eth",
+      "type": "e-10a00a7228e2",
+      "owner": "e-9be38679d74b"
+    },
+    {
+      "key": "e-e53c332f4af1",
+      "kind": "part-def",
+      "name": "EdgeEcu",
+      "doc": "An AUTOSAR Classic Platform ECU on the CAN FD bus of its zone.",
+      "specializes": [
+        "e-54d1560f1291"
+      ]
+    },
+    {
+      "key": "e-38e920ebba89",
+      "kind": "part-def",
+      "name": "VehicleComputer",
+      "doc": "The AUTOSAR Adaptive Platform node: VehicleMotionController and EnergyManager decide the drive and the energy.",
+      "specializes": [
+        "e-54d1560f1291"
+      ]
+    },
+    {
+      "key": "e-67aae9a0ed6c",
+      "kind": "port",
+      "name": "eth",
+      "type": "e-10a00a7228e2",
+      "owner": "e-38e920ebba89",
+      "conjugated": true
+    },
+    {
+      "key": "e-c897f6335951",
+      "kind": "part-def",
+      "name": "FrontDriveUnit",
+      "doc": "Front drive unit: the traction inverter and the motor of the front axle. front axle.",
+      "specializes": [
+        "e-e53c332f4af1"
+      ]
+    },
+    {
+      "key": "e-12b520bd4a40",
+      "kind": "port",
+      "name": "can",
+      "type": "e-391aaeef2756",
+      "owner": "e-c897f6335951"
+    },
+    {
+      "key": "e-8aa289e141d8",
+      "kind": "part-def",
+      "name": "PowerSteering",
+      "doc": "Electric power steering: the steering angle and torque sensors and the assist motor. front axle, steering column.",
+      "specializes": [
+        "e-e53c332f4af1"
+      ]
+    },
+    {
+      "key": "e-997f51b48fdd",
+      "kind": "port",
+      "name": "can",
+      "type": "e-391aaeef2756",
+      "owner": "e-8aa289e141d8"
+    },
+    {
+      "key": "e-f82d01921723",
+      "kind": "part-def",
+      "name": "BrakeControl",
+      "doc": "Integrated brake system: the brake pedal, the brake booster, ABS, ESC, TCS and the four wheel speed sensors. front of the vehicle, brake booster.",
+      "specializes": [
+        "e-e53c332f4af1"
+      ]
+    },
+    {
+      "key": "e-b718d444c70a",
+      "kind": "port",
+      "name": "can",
+      "type": "e-391aaeef2756",
+      "owner": "e-f82d01921723"
+    },
+    {
+      "key": "e-6430073ca9f0",
+      "kind": "part-def",
+      "name": "BatteryManagement",
+      "doc": "Battery management: the cell monitoring, the state estimation and the contactors of the traction battery. traction battery under the floor.",
+      "specializes": [
+        "e-e53c332f4af1"
+      ]
+    },
+    {
+      "key": "e-a8aa282f7400",
+      "kind": "port",
+      "name": "can",
+      "type": "e-391aaeef2756",
+      "owner": "e-6430073ca9f0"
+    },
+    {
+      "key": "e-91560600ec35",
+      "kind": "part-def",
+      "name": "ChargeControl",
+      "doc": "Charge control: the rear right charging port (flap, cable lock) and the DC charging session. rear right charging port.",
+      "specializes": [
+        "e-e53c332f4af1"
+      ]
+    },
+    {
+      "key": "e-b36ec5165f08",
+      "kind": "port",
+      "name": "can",
+      "type": "e-391aaeef2756",
+      "owner": "e-91560600ec35"
+    },
+    {
+      "key": "e-7e1929f7de2d",
+      "kind": "part-def",
+      "name": "RearDriveUnit",
+      "doc": "Rear drive unit: the traction inverter and the motor of the rear axle. rear axle.",
+      "specializes": [
+        "e-e53c332f4af1"
+      ]
+    },
+    {
+      "key": "e-0743de531cfe",
+      "kind": "port",
+      "name": "can",
+      "type": "e-391aaeef2756",
+      "owner": "e-7e1929f7de2d"
+    },
+    {
+      "key": "e-70445b3e78c0",
+      "kind": "part-def",
+      "name": "ParkingBrake",
+      "doc": "Electric parking brake: the actuators of the rear brake calipers. rear axle, brake calipers.",
+      "specializes": [
+        "e-e53c332f4af1"
+      ]
+    },
+    {
+      "key": "e-d1a90e9b145d",
+      "kind": "port",
+      "name": "can",
+      "type": "e-391aaeef2756",
+      "owner": "e-70445b3e78c0"
+    },
+    {
+      "key": "e-6b0418cfba64",
+      "kind": "part-def",
+      "name": "HighVoltageStates"
+    },
+    {
+      "key": "e-082a62f9c472",
+      "kind": "attribute",
+      "name": "request",
+      "owner": "e-6b0418cfba64",
+      "value-type": "ScalarValues::Boolean"
+    },
+    {
+      "key": "e-431139f2018b",
+      "kind": "attribute",
+      "name": "prechargeDone",
+      "owner": "e-6b0418cfba64",
+      "value-type": "ScalarValues::Boolean"
+    },
+    {
+      "key": "e-91b230f1d1cc",
+      "kind": "attribute",
+      "name": "discharged",
+      "owner": "e-6b0418cfba64",
+      "value-type": "ScalarValues::Boolean"
+    },
+    {
+      "key": "e-571005b294bd",
+      "kind": "state",
+      "name": "hvStates",
+      "type": "e-0ad063df6d26",
+      "subject": "e-6b0418cfba64",
+      "initial": "e-8dea382aece4"
+    },
+    {
+      "key": "e-8dea382aece4",
+      "kind": "state",
+      "name": "off",
+      "owner": "e-571005b294bd"
+    },
+    {
+      "key": "e-e7f2447e4312",
+      "kind": "state",
+      "name": "preOn",
+      "owner": "e-571005b294bd",
+      "entry": "e-ccaa5ccd1c99"
+    },
+    {
+      "key": "e-ccaa5ccd1c99",
+      "kind": "action",
+      "name": "closeNegativeAndPrecharge",
+      "owner": "e-e7f2447e4312"
+    },
+    {
+      "key": "e-90c9ad9c196a",
+      "kind": "state",
+      "name": "on",
+      "owner": "e-571005b294bd",
+      "entry": "e-f3942fc03625"
+    },
+    {
+      "key": "e-f3942fc03625",
+      "kind": "action",
+      "name": "closePositive",
+      "owner": "e-90c9ad9c196a"
+    },
+    {
+      "key": "e-fd9a74fb6020",
+      "kind": "state",
+      "name": "preOff",
+      "owner": "e-571005b294bd",
+      "entry": "e-d4f5357f9abb"
+    },
+    {
+      "key": "e-d4f5357f9abb",
+      "kind": "action",
+      "name": "activeDischarge",
+      "owner": "e-fd9a74fb6020"
+    },
+    {
+      "key": "e-459de204dd61",
+      "kind": "transition",
+      "owner": "e-571005b294bd",
+      "source": "e-8dea382aece4",
+      "target": "e-e7f2447e4312",
+      "trigger": "request"
+    },
+    {
+      "key": "e-6c666701797b",
+      "kind": "transition",
+      "owner": "e-571005b294bd",
+      "source": "e-e7f2447e4312",
+      "target": "e-90c9ad9c196a",
+      "trigger": "prechargeDone"
+    },
+    {
+      "key": "e-12e03a689d27",
+      "kind": "transition",
+      "owner": "e-571005b294bd",
+      "source": "e-e7f2447e4312",
+      "target": "e-fd9a74fb6020",
+      "trigger": "not request"
+    },
+    {
+      "key": "e-c99ebd3944ba",
+      "kind": "transition",
+      "owner": "e-571005b294bd",
+      "source": "e-90c9ad9c196a",
+      "target": "e-fd9a74fb6020",
+      "trigger": "not request"
+    },
+    {
+      "key": "e-9cb228f0bc5f",
+      "kind": "transition",
+      "owner": "e-571005b294bd",
+      "source": "e-fd9a74fb6020",
+      "target": "e-8dea382aece4",
+      "trigger": "discharged"
+    },
+    {
+      "key": "e-56378ee0a01f",
+      "kind": "part-def",
+      "name": "ChargingSession"
+    },
+    {
+      "key": "e-fafbde2c0deb",
+      "kind": "attribute",
+      "name": "flapOpen",
+      "owner": "e-56378ee0a01f",
+      "value-type": "ScalarValues::Boolean"
+    },
+    {
+      "key": "e-26776ad938ef",
+      "kind": "attribute",
+      "name": "cablePlugged",
+      "owner": "e-56378ee0a01f",
+      "value-type": "ScalarValues::Boolean"
+    },
+    {
+      "key": "e-546c272e9a48",
+      "kind": "attribute",
+      "name": "cableLocked",
+      "owner": "e-56378ee0a01f",
+      "value-type": "ScalarValues::Boolean"
+    },
+    {
+      "key": "e-5593d1de4c17",
+      "kind": "attribute",
+      "name": "startRequest",
+      "owner": "e-56378ee0a01f",
+      "value-type": "ScalarValues::Boolean"
+    },
+    {
+      "key": "e-804bed8bdbdf",
+      "kind": "attribute",
+      "name": "highVoltageOn",
+      "owner": "e-56378ee0a01f",
+      "value-type": "ScalarValues::Boolean"
+    },
+    {
+      "key": "e-d8108d854e68",
+      "kind": "attribute",
+      "name": "limitReached",
+      "owner": "e-56378ee0a01f",
+      "value-type": "ScalarValues::Boolean"
+    },
+    {
+      "key": "e-d11ce965778f",
+      "kind": "state",
+      "name": "chargeStates",
+      "type": "e-a49eaac08e97",
+      "subject": "e-56378ee0a01f",
+      "initial": "e-bd91a66ddb88"
+    },
+    {
+      "key": "e-bd91a66ddb88",
+      "kind": "state",
+      "name": "noConnect",
+      "owner": "e-d11ce965778f"
+    },
+    {
+      "key": "e-3b2d7ffeadfd",
+      "kind": "state",
+      "name": "fullConnect",
+      "owner": "e-d11ce965778f"
+    },
+    {
+      "key": "e-fbc2393bf94e",
+      "kind": "state",
+      "name": "prepare",
+      "owner": "e-d11ce965778f"
+    },
+    {
+      "key": "e-8d53b8f744c4",
+      "kind": "state",
+      "name": "fastCharging",
+      "owner": "e-d11ce965778f",
+      "do": "e-294346c7e00d"
+    },
+    {
+      "key": "e-294346c7e00d",
+      "kind": "action",
+      "name": "chargeDc",
+      "owner": "e-8d53b8f744c4"
+    },
+    {
+      "key": "e-ea52a5060f4d",
+      "kind": "state",
+      "name": "chargeEnd",
+      "owner": "e-d11ce965778f"
+    },
+    {
+      "key": "e-770b9baea723",
+      "kind": "transition",
+      "owner": "e-d11ce965778f",
+      "source": "e-bd91a66ddb88",
+      "target": "e-3b2d7ffeadfd",
+      "trigger": "cablePlugged"
+    },
+    {
+      "key": "e-fffe16e61b94",
+      "kind": "transition",
+      "owner": "e-d11ce965778f",
+      "source": "e-3b2d7ffeadfd",
+      "target": "e-fbc2393bf94e",
+      "trigger": "startRequest"
+    },
+    {
+      "key": "e-7e9ec4170bae",
+      "kind": "transition",
+      "owner": "e-d11ce965778f",
+      "source": "e-fbc2393bf94e",
+      "target": "e-8d53b8f744c4",
+      "trigger": "highVoltageOn"
+    },
+    {
+      "key": "e-a16f22fdab6b",
+      "kind": "transition",
+      "owner": "e-d11ce965778f",
+      "source": "e-8d53b8f744c4",
+      "target": "e-ea52a5060f4d",
+      "trigger": "limitReached"
+    },
+    {
+      "key": "e-6c98643b7a6a",
+      "kind": "transition",
+      "owner": "e-d11ce965778f",
+      "source": "e-8d53b8f744c4",
+      "target": "e-ea52a5060f4d",
+      "trigger": "not startRequest"
+    },
+    {
+      "key": "e-ca6b0248cc4a",
+      "kind": "transition",
+      "owner": "e-d11ce965778f",
+      "source": "e-ea52a5060f4d",
+      "target": "e-bd91a66ddb88",
+      "trigger": "not cablePlugged"
+    },
+    {
+      "key": "e-256e89ec6bd2",
+      "kind": "part-def",
+      "name": "ParkingBrakeStates"
+    },
+    {
+      "key": "e-0157fc3c3acf",
+      "kind": "attribute",
+      "name": "applyRequest",
+      "owner": "e-256e89ec6bd2",
+      "value-type": "ScalarValues::Boolean"
+    },
+    {
+      "key": "e-1c8cd84c18be",
+      "kind": "attribute",
+      "name": "releaseRequest",
+      "owner": "e-256e89ec6bd2",
+      "value-type": "ScalarValues::Boolean"
+    },
+    {
+      "key": "e-f2f7cf14f7ac",
+      "kind": "attribute",
+      "name": "actuationDone",
+      "owner": "e-256e89ec6bd2",
+      "value-type": "ScalarValues::Boolean"
+    },
+    {
+      "key": "e-d7bf087412b6",
+      "kind": "state",
+      "name": "epbStates",
+      "type": "e-006c4a421c96",
+      "subject": "e-256e89ec6bd2",
+      "initial": "e-8f5cec7e6bd7"
+    },
+    {
+      "key": "e-8f5cec7e6bd7",
+      "kind": "state",
+      "name": "closed",
+      "owner": "e-d7bf087412b6"
+    },
+    {
+      "key": "e-ffc63226a6ae",
+      "kind": "state",
+      "name": "releasing",
+      "owner": "e-d7bf087412b6",
+      "do": "e-be9271c06d67"
+    },
+    {
+      "key": "e-be9271c06d67",
+      "kind": "action",
+      "name": "driveCaliperOpen",
+      "owner": "e-ffc63226a6ae"
+    },
+    {
+      "key": "e-781d39c41765",
+      "kind": "state",
+      "name": "released",
+      "owner": "e-d7bf087412b6"
+    },
+    {
+      "key": "e-825701f81226",
+      "kind": "state",
+      "name": "closing",
+      "owner": "e-d7bf087412b6",
+      "do": "e-3ce6181ee8f4"
+    },
+    {
+      "key": "e-3ce6181ee8f4",
+      "kind": "action",
+      "name": "driveCaliperClosed",
+      "owner": "e-825701f81226"
+    },
+    {
+      "key": "e-598a35d4cc88",
+      "kind": "transition",
+      "owner": "e-d7bf087412b6",
+      "source": "e-8f5cec7e6bd7",
+      "target": "e-ffc63226a6ae",
+      "trigger": "releaseRequest"
+    },
+    {
+      "key": "e-15500146e5df",
+      "kind": "transition",
+      "owner": "e-d7bf087412b6",
+      "source": "e-ffc63226a6ae",
+      "target": "e-781d39c41765",
+      "trigger": "actuationDone"
+    },
+    {
+      "key": "e-2607c2502d1d",
+      "kind": "transition",
+      "owner": "e-d7bf087412b6",
+      "source": "e-781d39c41765",
+      "target": "e-825701f81226",
+      "trigger": "applyRequest"
+    },
+    {
+      "key": "e-e5e4cba68479",
+      "kind": "transition",
+      "owner": "e-d7bf087412b6",
+      "source": "e-825701f81226",
+      "target": "e-8f5cec7e6bd7",
+      "trigger": "actuationDone"
+    },
+    {
+      "key": "e-686f9a9d3a61",
+      "kind": "part-def",
+      "name": "DriveUnitModes"
+    },
+    {
+      "key": "e-3442e9aaafb4",
+      "kind": "attribute",
+      "name": "highVoltageOn",
+      "owner": "e-686f9a9d3a61",
+      "value-type": "ScalarValues::Boolean"
+    },
+    {
+      "key": "e-73da7762108a",
+      "kind": "attribute",
+      "name": "torqueRequest",
+      "owner": "e-686f9a9d3a61",
+      "value-type": "ScalarValues::Boolean"
+    },
+    {
+      "key": "e-9b38365a31e0",
+      "kind": "attribute",
+      "name": "standbyRequest",
+      "owner": "e-686f9a9d3a61",
+      "value-type": "ScalarValues::Boolean"
+    },
+    {
+      "key": "e-a8905b187edc",
+      "kind": "state",
+      "name": "motorModes",
+      "type": "e-04af99380313",
+      "subject": "e-686f9a9d3a61",
+      "initial": "e-0e53a60ed840"
+    },
+    {
+      "key": "e-0e53a60ed840",
+      "kind": "state",
+      "name": "standby",
+      "owner": "e-a8905b187edc"
+    },
+    {
+      "key": "e-5f1ed2e6b4f4",
+      "kind": "state",
+      "name": "hvStandby",
+      "owner": "e-a8905b187edc"
+    },
+    {
+      "key": "e-589ad898602d",
+      "kind": "state",
+      "name": "torqueControl",
+      "owner": "e-a8905b187edc",
+      "do": "e-3bcfb6c1437f"
+    },
+    {
+      "key": "e-3bcfb6c1437f",
+      "kind": "action",
+      "name": "followTorqueRequest",
+      "owner": "e-589ad898602d"
+    },
+    {
+      "key": "e-390ceaab6ad3",
+      "kind": "transition",
+      "owner": "e-a8905b187edc",
+      "source": "e-0e53a60ed840",
+      "target": "e-5f1ed2e6b4f4",
+      "trigger": "highVoltageOn"
+    },
+    {
+      "key": "e-5b0359c149d4",
+      "kind": "transition",
+      "owner": "e-a8905b187edc",
+      "source": "e-5f1ed2e6b4f4",
+      "target": "e-589ad898602d",
+      "trigger": "torqueRequest"
+    },
+    {
+      "key": "e-caf6e378efa0",
+      "kind": "transition",
+      "owner": "e-a8905b187edc",
+      "source": "e-589ad898602d",
+      "target": "e-5f1ed2e6b4f4",
+      "trigger": "standbyRequest"
+    },
+    {
+      "key": "e-6431f05eae27",
+      "kind": "transition",
+      "owner": "e-a8905b187edc",
+      "source": "e-5f1ed2e6b4f4",
+      "target": "e-0e53a60ed840",
+      "trigger": "not highVoltageOn"
+    },
+    {
+      "key": "e-17a04269309f",
+      "kind": "part-def",
+      "name": "ChassisEnergyNetwork",
+      "doc": "The edge ECUs on the CAN FD bus of their zone and the zone controllers on the Ethernet backbone."
+    },
+    {
+      "key": "e-740a63843e54",
+      "kind": "part",
+      "name": "vehicleComputer",
+      "type": "e-38e920ebba89",
+      "owner": "e-17a04269309f"
+    },
+    {
+      "key": "e-e059fc46b71d",
+      "kind": "part",
+      "name": "westZone",
+      "type": "e-9be38679d74b",
+      "owner": "e-17a04269309f"
+    },
+    {
+      "key": "e-98d4dd971cb7",
+      "kind": "part",
+      "name": "frontDriveUnit",
+      "type": "e-c897f6335951",
+      "owner": "e-17a04269309f"
+    },
+    {
+      "key": "e-c883aaaf0e7f",
+      "kind": "part",
+      "name": "powerSteering",
+      "type": "e-8aa289e141d8",
+      "owner": "e-17a04269309f"
+    },
+    {
+      "key": "e-8d45467feaa1",
+      "kind": "part",
+      "name": "brakeControl",
+      "type": "e-f82d01921723",
+      "owner": "e-17a04269309f"
+    },
+    {
+      "key": "e-6c74612fdedc",
+      "kind": "part",
+      "name": "eastZone",
+      "type": "e-9be38679d74b",
+      "owner": "e-17a04269309f"
+    },
+    {
+      "key": "e-0042642bd0f5",
+      "kind": "part",
+      "name": "batteryManagement",
+      "type": "e-6430073ca9f0",
+      "owner": "e-17a04269309f"
+    },
+    {
+      "key": "e-cc3131447b34",
+      "kind": "part",
+      "name": "chargeControl",
+      "type": "e-91560600ec35",
+      "owner": "e-17a04269309f"
+    },
+    {
+      "key": "e-20bfa50067c6",
+      "kind": "part",
+      "name": "southZone",
+      "type": "e-9be38679d74b",
+      "owner": "e-17a04269309f"
+    },
+    {
+      "key": "e-2170fce7d573",
+      "kind": "part",
+      "name": "rearDriveUnit",
+      "type": "e-7e1929f7de2d",
+      "owner": "e-17a04269309f"
+    },
+    {
+      "key": "e-1f6c3c8404f9",
+      "kind": "part",
+      "name": "parkingBrake",
+      "type": "e-70445b3e78c0",
+      "owner": "e-17a04269309f"
+    },
+    {
+      "key": "e-500ea1f00d0a",
+      "kind": "connection",
+      "owner": "e-17a04269309f",
+      "source": [
+        "e-e059fc46b71d",
+        "e-2cf3d9b99a18"
+      ],
+      "target": [
+        "e-740a63843e54",
+        "e-67aae9a0ed6c"
+      ]
+    },
+    {
+      "key": "e-77014f14dd1c",
+      "kind": "interface",
+      "type": "e-0a2a8cf0d911",
+      "owner": "e-17a04269309f",
+      "source": [
+        "e-e059fc46b71d",
+        "e-949f325b7040"
+      ],
+      "target": [
+        "e-98d4dd971cb7",
+        "e-12b520bd4a40"
+      ]
+    },
+    {
+      "key": "e-385ca8988f70",
+      "kind": "interface",
+      "type": "e-0a2a8cf0d911",
+      "owner": "e-17a04269309f",
+      "source": [
+        "e-e059fc46b71d",
+        "e-949f325b7040"
+      ],
+      "target": [
+        "e-c883aaaf0e7f",
+        "e-997f51b48fdd"
+      ]
+    },
+    {
+      "key": "e-0118cc15a5ec",
+      "kind": "interface",
+      "type": "e-0a2a8cf0d911",
+      "owner": "e-17a04269309f",
+      "source": [
+        "e-e059fc46b71d",
+        "e-949f325b7040"
+      ],
+      "target": [
+        "e-8d45467feaa1",
+        "e-b718d444c70a"
+      ]
+    },
+    {
+      "key": "e-1868ac7dc5e9",
+      "kind": "connection",
+      "owner": "e-17a04269309f",
+      "source": [
+        "e-6c74612fdedc",
+        "e-2cf3d9b99a18"
+      ],
+      "target": [
+        "e-740a63843e54",
+        "e-67aae9a0ed6c"
+      ]
+    },
+    {
+      "key": "e-1262b3a08525",
+      "kind": "interface",
+      "type": "e-0a2a8cf0d911",
+      "owner": "e-17a04269309f",
+      "source": [
+        "e-6c74612fdedc",
+        "e-949f325b7040"
+      ],
+      "target": [
+        "e-0042642bd0f5",
+        "e-a8aa282f7400"
+      ]
+    },
+    {
+      "key": "e-b9ff43064b96",
+      "kind": "interface",
+      "type": "e-0a2a8cf0d911",
+      "owner": "e-17a04269309f",
+      "source": [
+        "e-6c74612fdedc",
+        "e-949f325b7040"
+      ],
+      "target": [
+        "e-cc3131447b34",
+        "e-b36ec5165f08"
+      ]
+    },
+    {
+      "key": "e-1b8b77bf7564",
+      "kind": "connection",
+      "owner": "e-17a04269309f",
+      "source": [
+        "e-20bfa50067c6",
+        "e-2cf3d9b99a18"
+      ],
+      "target": [
+        "e-740a63843e54",
+        "e-67aae9a0ed6c"
+      ]
+    },
+    {
+      "key": "e-744451d84e65",
+      "kind": "interface",
+      "type": "e-0a2a8cf0d911",
+      "owner": "e-17a04269309f",
+      "source": [
+        "e-20bfa50067c6",
+        "e-949f325b7040"
+      ],
+      "target": [
+        "e-2170fce7d573",
+        "e-0743de531cfe"
+      ]
+    },
+    {
+      "key": "e-0f3021efb544",
+      "kind": "interface",
+      "type": "e-0a2a8cf0d911",
+      "owner": "e-17a04269309f",
+      "source": [
+        "e-20bfa50067c6",
+        "e-949f325b7040"
+      ],
+      "target": [
+        "e-1f6c3c8404f9",
+        "e-d1a90e9b145d"
+      ]
+    },
+    {
+      "key": "e-b103b8eb9100",
+      "kind": "message",
+      "name": "cablePlugged",
+      "owner": "e-17a04269309f",
+      "source": "e-cc3131447b34",
+      "target": "e-6c74612fdedc"
+    },
+    {
+      "key": "e-b9e400d37429",
+      "kind": "message",
+      "name": "cablePresent",
+      "owner": "e-17a04269309f",
+      "source": "e-6c74612fdedc",
+      "target": "e-740a63843e54",
+      "after": "e-b103b8eb9100"
+    },
+    {
+      "key": "e-9e574941cf58",
+      "kind": "message",
+      "name": "lockCable",
+      "owner": "e-17a04269309f",
+      "source": "e-740a63843e54",
+      "target": "e-6c74612fdedc",
+      "after": "e-b9e400d37429"
+    },
+    {
+      "key": "e-97c48b45ccbd",
+      "kind": "message",
+      "name": "lockCableCan",
+      "owner": "e-17a04269309f",
+      "source": "e-6c74612fdedc",
+      "target": "e-cc3131447b34",
+      "after": "e-9e574941cf58"
+    },
+    {
+      "key": "e-1b14734ed82c",
+      "kind": "message",
+      "name": "setChargeLimit",
+      "owner": "e-17a04269309f",
+      "source": "e-740a63843e54",
+      "target": "e-6c74612fdedc",
+      "after": "e-97c48b45ccbd"
+    },
+    {
+      "key": "e-be8beac9c077",
+      "kind": "message",
+      "name": "highVoltageOn",
+      "owner": "e-17a04269309f",
+      "source": "e-740a63843e54",
+      "target": "e-6c74612fdedc",
+      "after": "e-1b14734ed82c"
+    },
+    {
+      "key": "e-de2d3914c208",
+      "kind": "message",
+      "name": "closeContactors",
+      "owner": "e-17a04269309f",
+      "source": "e-6c74612fdedc",
+      "target": "e-0042642bd0f5",
+      "after": "e-be8beac9c077"
+    },
+    {
+      "key": "e-92475ef75b75",
+      "kind": "message",
+      "name": "highVoltageIsOn",
+      "owner": "e-17a04269309f",
+      "source": "e-0042642bd0f5",
+      "target": "e-6c74612fdedc",
+      "after": "e-de2d3914c208"
+    },
+    {
+      "key": "e-09b3f515bc8b",
+      "kind": "message",
+      "name": "startCharging",
+      "owner": "e-17a04269309f",
+      "source": "e-740a63843e54",
+      "target": "e-6c74612fdedc",
+      "after": "e-92475ef75b75"
+    },
+    {
+      "key": "e-467ded8869b6",
+      "kind": "message",
+      "name": "startChargingCan",
+      "owner": "e-17a04269309f",
+      "source": "e-6c74612fdedc",
+      "target": "e-cc3131447b34",
+      "after": "e-09b3f515bc8b"
+    },
+    {
+      "key": "e-0ad063df6d26",
+      "kind": "state-def",
+      "name": "HighVoltageModes"
+    },
+    {
+      "key": "e-a49eaac08e97",
+      "kind": "state-def",
+      "name": "ChargingModes"
+    },
+    {
+      "key": "e-006c4a421c96",
+      "kind": "state-def",
+      "name": "ParkingBrakeModes"
+    },
+    {
+      "key": "e-04af99380313",
+      "kind": "state-def",
+      "name": "MotorModes"
+    },
+    {
+      "key": "e-ca35395e110a",
+      "kind": "view",
+      "name": "Chassis and energy network",
+      "view-kind": "interconnection",
+      "exposes": [
+        "e-17a04269309f"
+      ]
+    },
+    {
+      "key": "e-00f9fa97caf6",
+      "kind": "view",
+      "name": "High voltage states",
+      "view-kind": "state-transition",
+      "exposes": [
+        "e-571005b294bd"
+      ]
+    },
+    {
+      "key": "e-f31bcc5c2f23",
+      "kind": "view",
+      "name": "Charging session states",
+      "view-kind": "state-transition",
+      "exposes": [
+        "e-d11ce965778f"
+      ]
+    },
+    {
+      "key": "e-7e8cc5d17318",
+      "kind": "view",
+      "name": "Parking brake states",
+      "view-kind": "state-transition",
+      "exposes": [
+        "e-d7bf087412b6"
+      ]
+    },
+    {
+      "key": "e-90a773811181",
+      "kind": "view",
+      "name": "Drive unit modes",
+      "view-kind": "state-transition",
+      "exposes": [
+        "e-a8905b187edc"
+      ]
+    },
+    {
+      "key": "e-a10f08e0ca88",
+      "kind": "view",
+      "name": "Charging start",
+      "view-kind": "sequence",
+      "exposes": [
+        "e-cc3131447b34",
+        "e-6c74612fdedc",
+        "e-740a63843e54",
+        "e-0042642bd0f5"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "ComM",
+    "definition": "ComM",
+    "ecu": "PROVIDER",
+    "containers": [
+      {
+        "definition": "ComMGeneral",
+        "name": "ComMGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "ComMGeneral/ComMDevErrorDetect",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "ComMGeneral/ComMDynamicPncToChannelMappingSupport",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "ComMGeneral/ComMEcuGroupClassification",
+            "value": 0
+          },
+          {
+            "type": "boolean",
+            "definition": "ComMGeneral/ComMModeLimitationEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "ComMGeneral/ComMPncSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "ComMGeneral/ComMResetAfterForcingNoComm",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "ComMGeneral/ComMSynchronousWakeUp",
+            "value": false
+          },
+          {
+            "type": "float",
+            "definition": "ComMGeneral/ComMTMinFullComModeDuration",
+            "value": 0.02
+          },
+          {
+            "type": "boolean",
+            "definition": "ComMGeneral/ComMVersionInfoApi",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "ComMGeneral/ComMWakeupInhibitionEnabled",
+            "value": false
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": []
+      },
+      {
+        "definition": "ComMConfigSet",
+        "name": "ComMConfigSet",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "ComMConfigSet/ComMEcuGroupClassificationNvMStorage",
+            "value": false
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "ComMConfigSet/ComMChannel",
+            "name": "ChEth",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "ComMConfigSet/ComMChannel/ComMBusType",
+                "value": "COMM_BUS_TYPE_ETH"
+              },
+              {
+                "type": "boolean",
+                "definition": "ComMConfigSet/ComMChannel/ComMNoWakeUpInhibitionNvmStorage",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "ComMConfigSet/ComMChannel/ComMWakeupSleepRequestEnabled",
+                "value": false
+              },
+              {
+                "type": "integer",
+                "definition": "ComMConfigSet/ComMChannel/ComMChannelId",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "ComMConfigSet/ComMChannel/ComMFullCommRequestNotificationEnabled",
+                "value": false
+              },
+              {
+                "type": "float",
+                "definition": "ComMConfigSet/ComMChannel/ComMMainFunctionPeriod",
+                "value": 0.01
+              },
+              {
+                "type": "boolean",
+                "definition": "ComMConfigSet/ComMChannel/ComMNoCom",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "ComMConfigSet/ComMChannel/ComMNoWakeup",
+                "value": false
+              }
+            ],
+            "containers": [
+              {
+                "definition": "ComMConfigSet/ComMChannel/ComMUserPerChannel",
+                "name": "ChEthUserBswM",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "definition": "ComMConfigSet/ComMChannel/ComMUserPerChannel/ComMUserChannel",
+                    "value": "ComM/ComMConfigSet/UsrBswM",
+                    "type": "reference"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "ComMConfigSet/ComMChannel/ComMUserPerChannel",
+                "name": "ChEthUserNode",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "definition": "ComMConfigSet/ComMChannel/ComMUserPerChannel/ComMUserChannel",
+                    "value": "ComM/ComMConfigSet/UsrNode",
+                    "type": "reference"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "ComMConfigSet/ComMChannel/ComMNetworkManagement",
+                "name": "ChEthNm",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "ComMConfigSet/ComMChannel/ComMNetworkManagement/ComMNmVariant",
+                    "value": "NONE"
+                  },
+                  {
+                    "type": "boolean",
+                    "definition": "ComMConfigSet/ComMChannel/ComMNetworkManagement/ComMPncNmRequest",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "ComMConfigSet/ComMUser",
+            "name": "UsrBswM",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComMConfigSet/ComMUser/ComMUserIdentifier",
+                "value": 0
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          },
+          {
+            "definition": "ComMConfigSet/ComMUser",
+            "name": "UsrNode",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComMConfigSet/ComMUser/ComMUserIdentifier",
+                "value": 1
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          }
+        ]
+      }
+    ]
+  }
+}

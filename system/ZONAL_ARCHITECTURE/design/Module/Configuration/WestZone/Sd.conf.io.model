@@ -1,0 +1,1355 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "Sd",
+    "definition": "Sd",
+    "ecu": "WestZone",
+    "containers": [
+      {
+        "definition": "SdConfig",
+        "name": "SdConfig",
+        "containers": [
+          {
+            "definition": "SdConfig/SdInstance",
+            "name": "ZonalBackbone",
+            "containers": [
+              {
+                "definition": "SdConfig/SdInstance/SdInstanceTxPdu",
+                "name": "SdInstanceTxPdu",
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdInstanceTxPdu/SdTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/WestZone_SD_Tx_PDU"
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdInstanceUnicastRxPdu",
+                "name": "SdInstanceUnicastRxPdu",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdInstanceUnicastRxPdu/SdRxPduId",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdInstanceUnicastRxPdu/SdRxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/WestZone_SD_Rx_PDU"
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdInstanceMulticastRxPdu",
+                "name": "SdInstanceMulticastRxPdu",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdInstanceMulticastRxPdu/SdRxPduId",
+                    "value": 1
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdInstanceMulticastRxPdu/SdRxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/WestZone_SD_Rx_PDU_Multicast"
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdServerTimer",
+                "name": "CabinDoor_WestZone_SdServerConfig",
+                "conf-param-values": [
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerInitialOfferDelayMax",
+                    "value": 0.1
+                  },
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerInitialOfferDelayMin",
+                    "value": 0.01
+                  },
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerInitialOfferRepetitionBaseDelay",
+                    "value": 0.2
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerInitialOfferRepetitionsMax",
+                    "value": 3
+                  },
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerOfferCyclicDelay",
+                    "value": 0.5
+                  },
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerRequestResponseMaxDelay",
+                    "value": 0
+                  },
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerRequestResponseMinDelay",
+                    "value": 0
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerTTL",
+                    "value": 16777215
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdServerService",
+                "name": "BodyHood_WestZone",
+                "conf-param-values": [
+                  {
+                    "type": "boolean",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceAutoAvailable",
+                    "value": false
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceHandleId",
+                    "value": 0
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceId",
+                    "value": 16390
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceInstanceId",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMajorVersion",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMinorVersion",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceTimerRef",
+                    "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_SdServerConfig"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceUdpRef",
+                    "value": "SoAd/SoAdConfig/BodyHood_WestZone_UDP"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler",
+                    "name": "BodyHood_WestZone_StatusGroup",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerEventGroupId",
+                        "value": 1
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerHandleId",
+                        "value": 0
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerMulticastThreshold",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerTimerRef",
+                        "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_StatusGroup_SdServerEgTiming"
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp",
+                        "name": "SdEventHandlerUdp",
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp/SdEventActivationRef",
+                            "value": "SoAd/SoAdConfig/BodyHood_WestZone_StatusGroup_RG"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods",
+                    "name": "SdProvidedMethods",
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods/SdServerServiceActivationRef",
+                        "value": "SoAd/SoAdConfig/BodyHood_WestZone_MethodRG"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdServerService",
+                "name": "BodyHorn_WestZone",
+                "conf-param-values": [
+                  {
+                    "type": "boolean",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceAutoAvailable",
+                    "value": false
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceHandleId",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceId",
+                    "value": 16391
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceInstanceId",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMajorVersion",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMinorVersion",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceTimerRef",
+                    "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_SdServerConfig"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceUdpRef",
+                    "value": "SoAd/SoAdConfig/BodyHorn_WestZone_UDP"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler",
+                    "name": "BodyHorn_WestZone_StatusGroup",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerEventGroupId",
+                        "value": 1
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerHandleId",
+                        "value": 1
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerMulticastThreshold",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerTimerRef",
+                        "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_StatusGroup_SdServerEgTiming"
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp",
+                        "name": "SdEventHandlerUdp",
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp/SdEventActivationRef",
+                            "value": "SoAd/SoAdConfig/BodyHorn_WestZone_StatusGroup_RG"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods",
+                    "name": "SdProvidedMethods",
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods/SdServerServiceActivationRef",
+                        "value": "SoAd/SoAdConfig/BodyHorn_WestZone_MethodRG"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdServerService",
+                "name": "BodyLights_WestZone",
+                "conf-param-values": [
+                  {
+                    "type": "boolean",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceAutoAvailable",
+                    "value": false
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceHandleId",
+                    "value": 2
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceId",
+                    "value": 16387
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceInstanceId",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMajorVersion",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMinorVersion",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceTimerRef",
+                    "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_SdServerConfig"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceUdpRef",
+                    "value": "SoAd/SoAdConfig/BodyLights_WestZone_UDP"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler",
+                    "name": "BodyLights_WestZone_StatusGroup",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerEventGroupId",
+                        "value": 1
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerHandleId",
+                        "value": 2
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerMulticastThreshold",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerTimerRef",
+                        "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_StatusGroup_SdServerEgTiming"
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp",
+                        "name": "SdEventHandlerUdp",
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp/SdEventActivationRef",
+                            "value": "SoAd/SoAdConfig/BodyLights_WestZone_StatusGroup_RG"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods",
+                    "name": "SdProvidedMethods",
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods/SdServerServiceActivationRef",
+                        "value": "SoAd/SoAdConfig/BodyLights_WestZone_MethodRG"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdServerService",
+                "name": "BodyMirror_WestZone",
+                "conf-param-values": [
+                  {
+                    "type": "boolean",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceAutoAvailable",
+                    "value": false
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceHandleId",
+                    "value": 3
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceId",
+                    "value": 16386
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceInstanceId",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMajorVersion",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMinorVersion",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceTimerRef",
+                    "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_SdServerConfig"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceUdpRef",
+                    "value": "SoAd/SoAdConfig/BodyMirror_WestZone_UDP"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler",
+                    "name": "BodyMirror_WestZone_StatusGroup",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerEventGroupId",
+                        "value": 1
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerHandleId",
+                        "value": 3
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerMulticastThreshold",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerTimerRef",
+                        "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_StatusGroup_SdServerEgTiming"
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp",
+                        "name": "SdEventHandlerUdp",
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp/SdEventActivationRef",
+                            "value": "SoAd/SoAdConfig/BodyMirror_WestZone_StatusGroup_RG"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods",
+                    "name": "SdProvidedMethods",
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods/SdServerServiceActivationRef",
+                        "value": "SoAd/SoAdConfig/BodyMirror_WestZone_MethodRG"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdServerService",
+                "name": "BrakeSystem_WestZone",
+                "conf-param-values": [
+                  {
+                    "type": "boolean",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceAutoAvailable",
+                    "value": false
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceHandleId",
+                    "value": 4
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceId",
+                    "value": 16406
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceInstanceId",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMajorVersion",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMinorVersion",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceTimerRef",
+                    "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_SdServerConfig"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceUdpRef",
+                    "value": "SoAd/SoAdConfig/BrakeSystem_WestZone_UDP"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler",
+                    "name": "BrakeSystem_WestZone_StatusGroup",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerEventGroupId",
+                        "value": 1
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerHandleId",
+                        "value": 4
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerMulticastThreshold",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerTimerRef",
+                        "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_StatusGroup_SdServerEgTiming"
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp",
+                        "name": "SdEventHandlerUdp",
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp/SdEventActivationRef",
+                            "value": "SoAd/SoAdConfig/BrakeSystem_WestZone_StatusGroup_RG"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods",
+                    "name": "SdProvidedMethods",
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods/SdServerServiceActivationRef",
+                        "value": "SoAd/SoAdConfig/BrakeSystem_WestZone_MethodRG"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdServerService",
+                "name": "CabinDoor_WestZone",
+                "conf-param-values": [
+                  {
+                    "type": "boolean",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceAutoAvailable",
+                    "value": false
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceHandleId",
+                    "value": 5
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceId",
+                    "value": 16385
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceInstanceId",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMajorVersion",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMinorVersion",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceTimerRef",
+                    "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_SdServerConfig"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceUdpRef",
+                    "value": "SoAd/SoAdConfig/CabinDoor_WestZone_UDP"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler",
+                    "name": "CabinDoor_WestZone_StatusGroup",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerEventGroupId",
+                        "value": 1
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerHandleId",
+                        "value": 5
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerMulticastThreshold",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerTimerRef",
+                        "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_StatusGroup_SdServerEgTiming"
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp",
+                        "name": "SdEventHandlerUdp",
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp/SdEventActivationRef",
+                            "value": "SoAd/SoAdConfig/CabinDoor_WestZone_StatusGroup_RG"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods",
+                    "name": "SdProvidedMethods",
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods/SdServerServiceActivationRef",
+                        "value": "SoAd/SoAdConfig/CabinDoor_WestZone_MethodRG"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdServerService",
+                "name": "CabinLight_WestZone",
+                "conf-param-values": [
+                  {
+                    "type": "boolean",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceAutoAvailable",
+                    "value": false
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceHandleId",
+                    "value": 6
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceId",
+                    "value": 16394
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceInstanceId",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMajorVersion",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMinorVersion",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceTimerRef",
+                    "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_SdServerConfig"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceUdpRef",
+                    "value": "SoAd/SoAdConfig/CabinLight_WestZone_UDP"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler",
+                    "name": "CabinLight_WestZone_StatusGroup",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerEventGroupId",
+                        "value": 1
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerHandleId",
+                        "value": 6
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerMulticastThreshold",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerTimerRef",
+                        "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_StatusGroup_SdServerEgTiming"
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp",
+                        "name": "SdEventHandlerUdp",
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp/SdEventActivationRef",
+                            "value": "SoAd/SoAdConfig/CabinLight_WestZone_StatusGroup_RG"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods",
+                    "name": "SdProvidedMethods",
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods/SdServerServiceActivationRef",
+                        "value": "SoAd/SoAdConfig/CabinLight_WestZone_MethodRG"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdServerService",
+                "name": "CabinWindowChildLock_WestZone",
+                "conf-param-values": [
+                  {
+                    "type": "boolean",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceAutoAvailable",
+                    "value": false
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceHandleId",
+                    "value": 7
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceId",
+                    "value": 16399
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceInstanceId",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMajorVersion",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMinorVersion",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceTimerRef",
+                    "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_SdServerConfig"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceUdpRef",
+                    "value": "SoAd/SoAdConfig/CabinWindowChildLock_WestZone_UDP"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler",
+                    "name": "CabinWindowChildLock_WestZone_StatusGroup",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerEventGroupId",
+                        "value": 1
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerHandleId",
+                        "value": 7
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerMulticastThreshold",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerTimerRef",
+                        "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_StatusGroup_SdServerEgTiming"
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp",
+                        "name": "SdEventHandlerUdp",
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp/SdEventActivationRef",
+                            "value": "SoAd/SoAdConfig/CabinWindowChildLock_WestZone_StatusGroup_RG"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods",
+                    "name": "SdProvidedMethods",
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods/SdServerServiceActivationRef",
+                        "value": "SoAd/SoAdConfig/CabinWindowChildLock_WestZone_MethodRG"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdServerService",
+                "name": "DriveMotor_WestZone",
+                "conf-param-values": [
+                  {
+                    "type": "boolean",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceAutoAvailable",
+                    "value": false
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceHandleId",
+                    "value": 8
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceId",
+                    "value": 16402
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceInstanceId",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMajorVersion",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMinorVersion",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceTimerRef",
+                    "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_SdServerConfig"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceUdpRef",
+                    "value": "SoAd/SoAdConfig/DriveMotor_WestZone_UDP"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler",
+                    "name": "DriveMotor_WestZone_StatusGroup",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerEventGroupId",
+                        "value": 1
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerHandleId",
+                        "value": 8
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerMulticastThreshold",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerTimerRef",
+                        "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_StatusGroup_SdServerEgTiming"
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp",
+                        "name": "SdEventHandlerUdp",
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp/SdEventActivationRef",
+                            "value": "SoAd/SoAdConfig/DriveMotor_WestZone_StatusGroup_RG"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods",
+                    "name": "SdProvidedMethods",
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods/SdServerServiceActivationRef",
+                        "value": "SoAd/SoAdConfig/DriveMotor_WestZone_MethodRG"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdServerService",
+                "name": "SteeringSystem_WestZone",
+                "conf-param-values": [
+                  {
+                    "type": "boolean",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceAutoAvailable",
+                    "value": false
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceHandleId",
+                    "value": 9
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceId",
+                    "value": 16405
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceInstanceId",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMajorVersion",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMinorVersion",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceTimerRef",
+                    "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_SdServerConfig"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceUdpRef",
+                    "value": "SoAd/SoAdConfig/SteeringSystem_WestZone_UDP"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler",
+                    "name": "SteeringSystem_WestZone_StatusGroup",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerEventGroupId",
+                        "value": 1
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerHandleId",
+                        "value": 9
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerMulticastThreshold",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerTimerRef",
+                        "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_StatusGroup_SdServerEgTiming"
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp",
+                        "name": "SdEventHandlerUdp",
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp/SdEventActivationRef",
+                            "value": "SoAd/SoAdConfig/SteeringSystem_WestZone_StatusGroup_RG"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods",
+                    "name": "SdProvidedMethods",
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods/SdServerServiceActivationRef",
+                        "value": "SoAd/SoAdConfig/SteeringSystem_WestZone_MethodRG"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdServerService",
+                "name": "VehicleBodyConfiguration_WestZone",
+                "conf-param-values": [
+                  {
+                    "type": "boolean",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceAutoAvailable",
+                    "value": false
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceHandleId",
+                    "value": 10
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceId",
+                    "value": 16400
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceInstanceId",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMajorVersion",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMinorVersion",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceTimerRef",
+                    "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_SdServerConfig"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceUdpRef",
+                    "value": "SoAd/SoAdConfig/VehicleBodyConfiguration_WestZone_UDP"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods",
+                    "name": "SdProvidedMethods",
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods/SdServerServiceActivationRef",
+                        "value": "SoAd/SoAdConfig/VehicleBodyConfiguration_WestZone_MethodRG"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdServerService",
+                "name": "ZonePowerOptimize_WestZone",
+                "conf-param-values": [
+                  {
+                    "type": "boolean",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceAutoAvailable",
+                    "value": false
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceHandleId",
+                    "value": 11
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceId",
+                    "value": 16401
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceInstanceId",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMajorVersion",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMinorVersion",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceTimerRef",
+                    "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_SdServerConfig"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceUdpRef",
+                    "value": "SoAd/SoAdConfig/ZonePowerOptimize_WestZone_UDP"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler",
+                    "name": "ZonePowerOptimize_WestZone_StatusGroup",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerEventGroupId",
+                        "value": 1
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerHandleId",
+                        "value": 10
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerMulticastThreshold",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerTimerRef",
+                        "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone_StatusGroup_SdServerEgTiming"
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp",
+                        "name": "SdEventHandlerUdp",
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp/SdEventActivationRef",
+                            "value": "SoAd/SoAdConfig/ZonePowerOptimize_WestZone_StatusGroup_RG"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods",
+                    "name": "SdProvidedMethods",
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods/SdServerServiceActivationRef",
+                        "value": "SoAd/SoAdConfig/ZonePowerOptimize_WestZone_MethodRG"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdServerTimer",
+                "name": "CabinDoor_WestZone_StatusGroup_SdServerEgTiming",
+                "conf-param-values": [
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerRequestResponseMaxDelay",
+                    "value": 0
+                  },
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerRequestResponseMinDelay",
+                    "value": 0
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerTTL",
+                    "value": 16777215
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "SdGeneral",
+        "name": "SdGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "SdGeneral/SdDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "SdGeneral/SdEnableAclPolicyCheck",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "SdGeneral/SdSetRemAddrOfClientRxMulticastSoCon",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "SdGeneral/SdSubscribeEventgroupRetryEnable",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "SdGeneral/SdVersionInfoApi",
+            "value": false
+          },
+          {
+            "type": "float",
+            "definition": "SdGeneral/SdMainFunctionCycleTime",
+            "value": 0.02
+          }
+        ]
+      }
+    ]
+  }
+}

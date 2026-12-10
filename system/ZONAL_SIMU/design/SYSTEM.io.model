@@ -1,0 +1,146 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "name": "SystemModel",
+    "created": "2026-12-09T03:43:42.941Z",
+    "modified": "2026-12-09T03:43:42.941Z"
+  },
+  "system": {
+    "name": "System",
+    "version": "1.0.0",
+    "description": "",
+    "root-sw-composition": "System",
+    "ecus": [
+      {
+        "name": "VehicleComputer",
+        "type": "hpc"
+      },
+      {
+        "name": "WEST_ZONE",
+        "type": "ecu"
+      },
+      {
+        "name": "EAST_ZONE",
+        "type": "ecu"
+      }
+    ],
+    "system-mapping": {
+      "swc-ecu-mappings": [
+        {
+          "swc": "VehicleComputer",
+          "ecu": "VehicleComputer"
+        },
+        {
+          "swc": "WEST_ZONE",
+          "ecu": "WEST_ZONE"
+        },
+        {
+          "swc": "EAST_ZONE",
+          "ecu": "EAST_ZONE"
+        }
+      ],
+      "data-mappings": [
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WEST_ZONE",
+          "port-name": "DoorStatus",
+          "data-element-name": "LockStatus",
+          "signal-name": "Door_LockStatus_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WEST_ZONE",
+          "data-type": "DoorStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WEST_ZONE",
+          "port-name": "DoorOperation",
+          "data-element-name": "Open",
+          "signal-name": "Door_Open_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WEST_ZONE",
+          "call-signal-name": "Door_Open_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WEST_ZONE",
+          "port-name": "DoorOperation",
+          "data-element-name": "Close",
+          "signal-name": "Door_Close_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WEST_ZONE",
+          "call-signal-name": "Door_Close_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EAST_ZONE",
+          "port-name": "DoorStatus",
+          "data-element-name": "LockStatus",
+          "signal-name": "Door_LockStatus_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EAST_ZONE",
+          "data-type": "DoorStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EAST_ZONE",
+          "port-name": "DoorOperation",
+          "data-element-name": "Open",
+          "signal-name": "Door_Open_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EAST_ZONE",
+          "call-signal-name": "Door_Open_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EAST_ZONE",
+          "port-name": "DoorOperation",
+          "data-element-name": "Close",
+          "signal-name": "Door_Close_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EAST_ZONE",
+          "call-signal-name": "Door_Close_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WEST_ZONE",
+          "port-name": "EpsCan",
+          "data-element-name": "SteeringAngle",
+          "signal-name": "EPS_SteeringAngle",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WEST_ZONE",
+          "data-type": "sint16"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WEST_ZONE",
+          "port-name": "EpsCan",
+          "data-element-name": "EpsStatus",
+          "signal-name": "EPS_Status",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WEST_ZONE",
+          "data-type": "uint8"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WEST_ZONE",
+          "port-name": "SteeringStatus",
+          "data-element-name": "SteeringAngle",
+          "signal-name": "Steering_SteeringAngle_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WEST_ZONE",
+          "data-type": "sint16"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WEST_ZONE",
+          "port-name": "SteeringStatus",
+          "data-element-name": "EpsStatus",
+          "signal-name": "Steering_EpsStatus_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WEST_ZONE",
+          "data-type": "uint8"
+        }
+      ]
+    }
+  }
+}

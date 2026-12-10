@@ -1,0 +1,1574 @@
+{
+  "module": {
+    "name": "EcuM",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "EcuMConfiguration",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the configuration (parameters) of the ECU State Manager.",
+        "origin": "AUTOSAR_ECUC",
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "EcuMCommonConfiguration",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This container contains the common configuration (parameters) of the ECU State Manager.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "EcuMConfigConsistencyHash",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "In the pre-compile and link-time configuration phase a hash value is generated across all pre-compile and link-time parameters of all BSW modules.\n\nIn the post-build phase a hash value is generated across all pre-compile and link-time parameters, except for parameters located in EcucParamConfContainerDef instances or subContainers which have been introduced at post-build configuration time. This hash value is compared against each other and allows checking the consistency of the entire configuration. Note: In systems which do not make use of post-build configurations this parameter can be omitted.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": "18446744073709551615"
+              },
+              {
+                "type": "boolean",
+                "name": "EcuMIgnoreWakeupEvValOffPreOS",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Defines the wakeup events that must be considered in OffPreOS\n\ntrue: only wakeup events which do not need validation shall be considered false: wakeup events which do not need validation and pending wakeup events that need validation.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "EcuMDefaultAppMode",
+                "destination": "Os/OsAppMode",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The default application mode loaded when the ECU comes out of reset.",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "EcuMOSResource",
+                "destination": "Os/OsResource",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 255,
+                "description": "This parameter is a reference to a OS resource which is used to bring the ECU into sleep mode.\n\nIn case of multi core each core shall have an own OsResource.",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "EcuMDefaultShutdownTarget",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This container describes the default shutdown target to be selected by EcuM. The actual shutdown target may be overridden by the EcuM_SelectShutdownTarget service.",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "enum",
+                    "name": "EcuMDefaultShutdownTarget",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "This parameter describes the state part of the default shutdown target selected when the ECU comes out of reset. If EcuMShutdownTargetSleep is selected, the parameter EcuMDefaultSleepModeRef selects the specific sleep mode.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "EcuMShutdownTargetOff",
+                      "EcuMShutdownTargetReset",
+                      "EcuMShutdownTargetSleep"
+                    ],
+                    "literals": [
+                      {
+                        "name": "EcuMShutdownTargetOff",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "EcuMShutdownTargetReset",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "EcuMShutdownTargetSleep",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "EcuMDefaultResetModeRef",
+                    "destination": "EcuM/EcuMConfiguration/EcuMFlexConfiguration/EcuMResetMode",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "If EcuMDefaultShutdownTarget is EcuMShutdownTargetReset, this parameter selects the default reset mode. Otherwise this parameter may be ignored.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "EcuMDefaultSleepModeRef",
+                    "destination": "EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMSleepMode",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "If EcuMDefaultShutdownTarget is EcuMShutdownTargetSleep, this parameter selects the default sleep mode. Otherwise this parameter may be ignored.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "EcuMDriverInitListOne",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Container for Init Block I.\n\nThis container holds a list of modules to be initialized. Each module in the list will be called for initialization in the list order. All modules in this list are initialized before the OS is started and so these modules require no OS support.",
+                "origin": "AUTOSAR_ECUC",
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "EcuMDriverInitItem",
+                    "mult-min": 1,
+                    "mult-max": 255,
+                    "description": "These containers describe the entries in a driver init list.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-index": true,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "enum",
+                        "name": "EcuMModuleParameter",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Definition of the function prototype and the parameter passed to the function.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "literal": [
+                          "NULL_PTR",
+                          "POSTBUILD_PTR",
+                          "VOID"
+                        ],
+                        "literals": [
+                          {
+                            "name": "NULL_PTR",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "POSTBUILD_PTR",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "VOID",
+                            "origin": "AUTOSAR_ECUC"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "name": "EcuMModuleService",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "The service to be called to initialize that module, e.g. Init, PreInit, Start etc. If nothing is defined \"Init\" is taken by default.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "EcuMEcucCoreDefinitionRef",
+                        "destination": "EcuC/EcucHardware/EcucCoreDefinition",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Reference denotes the core the EcuM AUTOSAR services shall be offered on.",
+                        "origin": "AUTOSAR_ECUC",
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "foreign-reference",
+                        "name": "EcuMModuleRef",
+                        "destination": "ECUC-MODULE-CONFIGURATION-VALUES",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Foreign reference to the configuration of a module instance which shall be initialized by EcuM",
+                        "origin": "AUTOSAR_ECUC",
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "destination-type": "ECUC-MODULE-CONFIGURATION-VALUES"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "EcuMDriverInitListZero",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Container for Init Block 0.\n\nThis container holds a list of modules to be initialized. Each module in the list will be called for initialization in the list order. All modules in this list are initialized before the post-build configuration has been loaded and the OS is initialized. Therefore, these modules may not use post-build configuration.",
+                "origin": "AUTOSAR_ECUC",
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "EcuMDriverInitItem",
+                    "mult-min": 1,
+                    "mult-max": 255,
+                    "description": "These containers describe the entries in a driver init list.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-index": true,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "enum",
+                        "name": "EcuMModuleParameter",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Definition of the function prototype and the parameter passed to the function.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "literal": [
+                          "NULL_PTR",
+                          "POSTBUILD_PTR",
+                          "VOID"
+                        ],
+                        "literals": [
+                          {
+                            "name": "NULL_PTR",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "POSTBUILD_PTR",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "VOID",
+                            "origin": "AUTOSAR_ECUC"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "name": "EcuMModuleService",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "The service to be called to initialize that module, e.g. Init, PreInit, Start etc. If nothing is defined \"Init\" is taken by default.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "EcuMEcucCoreDefinitionRef",
+                        "destination": "EcuC/EcucHardware/EcucCoreDefinition",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Reference denotes the core the EcuM AUTOSAR services shall be offered on.",
+                        "origin": "AUTOSAR_ECUC",
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "foreign-reference",
+                        "name": "EcuMModuleRef",
+                        "destination": "ECUC-MODULE-CONFIGURATION-VALUES",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Foreign reference to the configuration of a module instance which shall be initialized by EcuM",
+                        "origin": "AUTOSAR_ECUC",
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "destination-type": "ECUC-MODULE-CONFIGURATION-VALUES"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "EcuMDriverRestartList",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "List of modules to be initialized.",
+                "origin": "AUTOSAR_ECUC",
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "EcuMDriverInitItem",
+                    "mult-min": 1,
+                    "mult-max": 255,
+                    "description": "These containers describe the entries in a driver init list.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-index": true,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "enum",
+                        "name": "EcuMModuleParameter",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Definition of the function prototype and the parameter passed to the function.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "literal": [
+                          "NULL_PTR",
+                          "POSTBUILD_PTR",
+                          "VOID"
+                        ],
+                        "literals": [
+                          {
+                            "name": "NULL_PTR",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "POSTBUILD_PTR",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "VOID",
+                            "origin": "AUTOSAR_ECUC"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "name": "EcuMModuleService",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "The service to be called to initialize that module, e.g. Init, PreInit, Start etc. If nothing is defined \"Init\" is taken by default.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "EcuMEcucCoreDefinitionRef",
+                        "destination": "EcuC/EcucHardware/EcucCoreDefinition",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Reference denotes the core the EcuM AUTOSAR services shall be offered on.",
+                        "origin": "AUTOSAR_ECUC",
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "foreign-reference",
+                        "name": "EcuMModuleRef",
+                        "destination": "ECUC-MODULE-CONFIGURATION-VALUES",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Foreign reference to the configuration of a module instance which shall be initialized by EcuM",
+                        "origin": "AUTOSAR_ECUC",
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "destination-type": "ECUC-MODULE-CONFIGURATION-VALUES"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "EcuMPredefinedWakeupSource",
+                "mult-min": 0,
+                "mult-max": 5,
+                "description": "One of the five predefined wakeup sources of EcuM_WakeupSourceType (SWS_EcuM_04040, bit 0..4) as the target of a reset reason mapping. The StartPreOS activity \"Get reset reason\" (table of SWS_EcuM_02411) derives the reset reason from Mcu_GetResetReason and a mapping defined through wakeup source containers, and SWS_EcuM_02623 remembers the resulting source, but the standard EcuMWakeupSource container cannot stand for a predefined source: its mandatory EcuMWakeupSourceId (ECUC_EcuM_00151) has the range 5..31 and SWS_EcuM_02165 assigns only the additional sources to those positions. The Mcu reset types beyond MCU_POWER_ON_RESET and MCU_RESET_UNDEFINED depend on the microcontroller (SWS_Mcu_00134), so which of them means a hardware reset, an internal reset or a watchdog reset is a statement of the integrator and not derivable. One container per predefined source that takes part in the mapping or that another module references as its wakeup source; the wakeup mask is the reserved bit of the selected kind.",
+                "origin": "POPCORNSAR",
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "enum",
+                    "name": "EcuMPredefinedWakeupSource",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The predefined wakeup source this container stands for: one literal per reserved position of EcuM_WakeupSourceType (SWS_EcuM_04040, bit 0..4). No standard parameter can name these positions, because EcuMWakeupSourceId (ECUC_EcuM_00151) starts at 5.",
+                    "origin": "POPCORNSAR",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "POWER",
+                      "RESET",
+                      "INTERNAL_RESET",
+                      "INTERNAL_WDG",
+                      "EXTERNAL_WDG"
+                    ],
+                    "literals": [
+                      {
+                        "name": "POWER",
+                        "origin": "POPCORNSAR",
+                        "description": "ECUM_WKSOURCE_POWER, bit 0 (0x01): power cycle (SWS_EcuM_04040)."
+                      },
+                      {
+                        "name": "RESET",
+                        "origin": "POPCORNSAR",
+                        "description": "ECUM_WKSOURCE_RESET, bit 1 (0x02): hardware reset; the default source when the reset reason cannot be determined (SWS_EcuM_04040, SWS_EcuM_02601)."
+                      },
+                      {
+                        "name": "INTERNAL_RESET",
+                        "origin": "POPCORNSAR",
+                        "description": "ECUM_WKSOURCE_INTERNAL_RESET, bit 2 (0x04): internal reset of the microcontroller, which may also indicate an unhandled exception (SWS_EcuM_04040)."
+                      },
+                      {
+                        "name": "INTERNAL_WDG",
+                        "origin": "POPCORNSAR",
+                        "description": "ECUM_WKSOURCE_INTERNAL_WDG, bit 3 (0x08): reset by the internal watchdog (SWS_EcuM_04040)."
+                      },
+                      {
+                        "name": "EXTERNAL_WDG",
+                        "origin": "POPCORNSAR",
+                        "description": "ECUM_WKSOURCE_EXTERNAL_WDG, bit 4 (0x10): reset by the external watchdog, where the hardware supports its detection (SWS_EcuM_04040)."
+                      }
+                    ]
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "EcuMResetReasonRef",
+                    "destination": "Mcu/McuPublishedInformation/McuResetReasonConf",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 255,
+                    "description": "The reset reasons detected by the MCU driver that are translated into this predefined wakeup source (SWS_EcuM_02623). It has the meaning of the standard EcuMResetReasonRef (ECUC_EcuM_00128), which exists only inside EcuMWakeupSource and therefore cannot map a reset reason onto a predefined source.",
+                    "origin": "POPCORNSAR",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "EcuMSleepMode",
+                "mult-min": 1,
+                "mult-max": 256,
+                "description": "These containers describe the configured sleep modes.\n\nThe names of these containers specify the symbolic names of the different sleep modes.",
+                "origin": "AUTOSAR_ECUC",
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "EcuMSleepModeId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "This ID identifies this sleep mode in services like EcuM_SelectShutdownTarget.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "EcuMSleepModeSuspend",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Flag, which is set true, if the CPU is suspended, halted, or powered off in the sleep mode. If the CPU keeps running in this sleep mode, then this flag must be set to false.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "EcuMSleepModeMcuModeRef",
+                    "destination": "Mcu/McuModuleConfiguration/McuModeSettingConf",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "This parameter is a reference to the corresponding MCU mode for this sleep mode.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "EcuMWakeupSourceMask",
+                    "destination": "EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 32,
+                    "description": "These parameters are references to the wakeup sources that shall be enabled for this sleep mode.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "EcuMWakeupSource",
+                "mult-min": 1,
+                "mult-max": 32,
+                "description": "These containers describe the configured wakeup sources.",
+                "origin": "AUTOSAR_ECUC",
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "float",
+                    "name": "EcuMCheckWakeupTimeout",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "This Parameter is the initial Value for the Time of the EcuM to delay shut down of the ECU if the check of the Wakeup Source is done asynchronously (CheckWakeupTimer).\n\nThe unit is in seconds.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 10,
+                    "default": 0
+                  },
+                  {
+                    "type": "float",
+                    "name": "EcuMValidationTimeout",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "The validation timeout (period for which the ECU State Manager will wait for the validation of a wakeup event) can be defined for each wakeup source independently. The timeout is specified in seconds.\n\nWhen the timeout is not instantiated, there is no validation routine and the ECU Manager shall not validate the wakeup source.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 10
+                  },
+                  {
+                    "type": "integer",
+                    "name": "EcuMWakeupSourceId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "This parameter defines the identifier of this wakeup source.\n\nThe first five bits are reserved values from the EcuM_WakeupSourceType.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 5,
+                    "max": 31
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "EcuMWakeupSourcePolling",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "This parameter describes if the wakeup source needs polling.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "EcuMComMChannelRef",
+                    "destination": "ComM/ComMConfigSet/ComMChannel",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 255,
+                    "description": "This parameter could reference multiple Networks (channels) defined in the Communication Manager. No reference indicates that the wakeup source is not a communication channel.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "EcuMComMPNCRef",
+                    "destination": "ComM/ComMConfigSet/ComMPnc",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 512,
+                    "description": "This is a reference to a one or more PNC's defined in the Communication Manager.\n\nNo reference indicates that the wakeup source is not assigned to a partial network.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "EcuMResetReasonRef",
+                    "destination": "Mcu/McuPublishedInformation/McuResetReasonConf",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 255,
+                    "description": "This parameter describes the mapping of reset reasons detected by the MCU driver into wakeup sources.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "EcuMFlexConfiguration",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This container contains the configuration (parameters) of the EcuMFlex. This module implements EcuMFlex, and its generated configuration carries the normal MCU mode restored after a sleep from this container (EcuMNormalMcuModeRef, ECUC_EcuM_00204), so the container is configured in every configuration. Lower multiplicity 1 (the standard definition allows 0).\n\nOnly applicable if EcuMFlex is implemented.",
+            "origin": "AUTOSAR_ECUC",
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "EcuMNormalMcuModeRef",
+                "destination": "Mcu/McuModuleConfiguration/McuModeSettingConf",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter is a reference to the normal MCU mode to be restored after a sleep.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "EcuMPartitionRef",
+                "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "Reference denotes the partition a EcuM shall run inside.\n\nPlease note that in case of a multicore ECU this reference is mandatory.",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "EcuMAlarmClock",
+                "mult-min": 0,
+                "mult-max": 256,
+                "description": "These containers describe the configured alarm clocks.\n\nThe name of these conatiners allows giving a symbolic name to one alarm clock.",
+                "origin": "AUTOSAR_ECUC",
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "EcuMAlarmClockId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "This ID identifies this alarmclock.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  },
+                  {
+                    "type": "float",
+                    "name": "EcuMAlarmClockTimeOut",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "This parameter allows to define a timeout for this alarm clock.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 3600
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "EcuMAlarmClockUser",
+                    "destination": "EcuM/EcuMConfiguration/EcuMFlexConfiguration/EcuMFlexUserConfig",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "This parameter allows an alarm to be assigned to a user.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "EcuMDriverInitListBswM",
+                "mult-min": 0,
+                "mult-max": 255,
+                "description": "This container holds a list of modules to be initialized by the BswM.",
+                "origin": "AUTOSAR_ECUC",
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "EcuMDriverInitItem",
+                    "mult-min": 1,
+                    "mult-max": 255,
+                    "description": "These containers describe the entries in a driver init list.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-index": true,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "enum",
+                        "name": "EcuMModuleParameter",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Definition of the function prototype and the parameter passed to the function.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "literal": [
+                          "NULL_PTR",
+                          "POSTBUILD_PTR",
+                          "VOID"
+                        ],
+                        "literals": [
+                          {
+                            "name": "NULL_PTR",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "POSTBUILD_PTR",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "VOID",
+                            "origin": "AUTOSAR_ECUC"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "name": "EcuMModuleService",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "The service to be called to initialize that module, e.g. Init, PreInit, Start etc. If nothing is defined \"Init\" is taken by default.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "EcuMEcucCoreDefinitionRef",
+                        "destination": "EcuC/EcucHardware/EcucCoreDefinition",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Reference denotes the core the EcuM AUTOSAR services shall be offered on.",
+                        "origin": "AUTOSAR_ECUC",
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "foreign-reference",
+                        "name": "EcuMModuleRef",
+                        "destination": "ECUC-MODULE-CONFIGURATION-VALUES",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Foreign reference to the configuration of a module instance which shall be initialized by EcuM",
+                        "origin": "AUTOSAR_ECUC",
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "destination-type": "ECUC-MODULE-CONFIGURATION-VALUES"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "EcuMFlexUserConfig",
+                "mult-min": 1,
+                "mult-max": 256,
+                "description": "These containers describe the identifiers that are needed to refer to a software component or another appropriate entity in the system which uses the EcuMFlex Interfaces.",
+                "origin": "AUTOSAR_ECUC",
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "EcuMFlexUser",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Parameter used to identify one user.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "EcuMFlexEcucPartitionRef",
+                    "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 0,
+                    "description": "Denotes in which \"EcucPartition\" the user of the EcuM is executed.",
+                    "origin": "AUTOSAR_ECUC",
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "EcuMGoDownAllowedUsers",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This container describes the collection of allowed users which are allowed to call the EcuM_GoDownHaltPoll API (only applies in the case that the previously set shutdown target is TARGET_RESET or TARGET_OFF).",
+                "origin": "AUTOSAR_ECUC",
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "EcuMGoDownAllowedUserRef",
+                    "destination": "EcuM/EcuMConfiguration/EcuMFlexConfiguration/EcuMFlexUserConfig",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 256,
+                    "description": "This references an allowed user.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "EcuMResetMode",
+                "mult-min": 1,
+                "mult-max": 256,
+                "description": "These containers describe the configured reset modes.\n\nThe name of these containers allows one of the following symbolic names to be given to the different reset modes: * ECUM_RESET_MCU * ECUM_RESET_WDG * ECUM_RESET_IO.",
+                "origin": "AUTOSAR_ECUC",
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "EcuMResetModeId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "This ID identifies this reset mode in services like EcuM_SelectShutdownTarget.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "EcuMSetClockAllowedUsers",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This container describes the collection of allowed users which are allowed to call the EcuM_SetClock API.",
+                "origin": "AUTOSAR_ECUC",
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "EcuMSetClockAllowedUserRef",
+                    "destination": "EcuM/EcuMConfiguration/EcuMFlexConfiguration/EcuMFlexUserConfig",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 256,
+                    "description": "These parameters describe the references to the users which are allowed to call the EcuM_SetClock API.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "EcuMShutdownCause",
+                "mult-min": 1,
+                "mult-max": 256,
+                "description": "These containers describe the configured shut down or reset causes.\n\nThe name of these containers allows to give one of the following symbolic names to the different shut down causes: * ECUM_CAUSE_ECU_STATE - ECU state machine entered a state for shutdown, * ECUM_CAUSE_WDGM - WdgM detected failure, * ECUM_CAUSE_DCM - Dcm requests shutdown (split into UDS services?), * and values from configuration.",
+                "origin": "AUTOSAR_ECUC",
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "EcuMShutdownCauseId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "This ID identifies this shut down cause.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "EcuMFlexGeneral",
+        "mult-min": 0,
+        "mult-max": 1,
+        "description": "This container holds the general, pre-compile configuration parameters for the EcuMFlex.\n\nOnly applicable if EcuMFlex is implemented.",
+        "origin": "AUTOSAR_ECUC",
+        "multiplicity-config-classes": [
+          {
+            "class": "PRE-COMPILE",
+            "variant": "VARIANT-PRE-COMPILE"
+          }
+        ],
+        "params": [
+          {
+            "type": "boolean",
+            "name": "EcuMAlarmClockPresent",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This flag indicates whether the optional AlarmClock feature is present.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "EcuMModeHandling",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "If false, Run Request Protocol is not performed.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "EcuMResetLoopDetection",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "If false, no reset loop detection is performed. If this configuration parameter exists and is set to true, the callout \"EcuM_LoopDetection\" is called during startup of EcuM (during StartPreOS).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "EcuMSetProgrammableInterrupts",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "If this configuration parameter exists and is to true, the callout \"EcuM_AL_SetProgrammableInterrupts\" is called during startup of EcuM (during StartPreOS).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "EcuMAlarmWakeupSource",
+            "destination": "EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter describes the reference to the EcuMWakeupSource being used for the EcuM AlarmClock.",
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "EcuMGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container holds the general, pre-compile configuration parameters.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "EcuMDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.\n\n* true: detection and notification is enabled. * false: detection and notification is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "float",
+            "name": "EcuMMainFunctionPeriod",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This parameter defines the schedule period of EcuM_MainFunction.\n\nUnit: [s]",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 3600
+          },
+          {
+            "type": "boolean",
+            "name": "EcuMVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the version info API on or off",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the EcuM (ECU State Manager) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

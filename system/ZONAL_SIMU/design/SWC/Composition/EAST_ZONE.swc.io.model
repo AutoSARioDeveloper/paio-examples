@@ -1,0 +1,62 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "EAST_ZONE",
+  "type": "composition",
+  "ports": [
+    {
+      "name": "DoorStatus",
+      "direction": "provided",
+      "port-interface": "Door_SR",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "DoorOperation",
+      "direction": "provided",
+      "port-interface": "Door_CS",
+      "port-interface-category": "client-server"
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "PRTE",
+      "swc-ref": "Composition/PRTE_EAST_ZONE"
+    },
+    {
+      "name": "EastDoorCtrl",
+      "swc-ref": "Application/EastDoorCtrl"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Delegation_DoorStatus_EastDoorCtrl",
+      "category": "delegation",
+      "outer-port": "DoorStatus",
+      "inner": {
+        "prototype": "EastDoorCtrl",
+        "port": "DoorStatus"
+      }
+    },
+    {
+      "name": "Delegation_DoorOperation_EastDoorCtrl",
+      "category": "delegation",
+      "outer-port": "DoorOperation",
+      "inner": {
+        "prototype": "EastDoorCtrl",
+        "port": "DoorOperation"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_UR_EastZone_EastDoorCtrl_UR_EastZone",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "UR_EastZone"
+      },
+      "requester": {
+        "prototype": "EastDoorCtrl",
+        "port": "UR_EastZone"
+      }
+    }
+  ]
+}

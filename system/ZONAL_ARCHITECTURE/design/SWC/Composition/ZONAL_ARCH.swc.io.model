@@ -1,0 +1,439 @@
+{
+  "version": "1.0.0",
+  "name": "ZONAL_ARCH",
+  "type": "composition",
+  "description": "Root SW Composition",
+  "ports": [],
+  "prototypes": [
+    {
+      "name": "VehicleComputer",
+      "swc-ref": "Composition/VehicleComputer"
+    },
+    {
+      "name": "WestZone",
+      "swc-ref": "Composition/WestZone"
+    },
+    {
+      "name": "EastZone",
+      "swc-ref": "Composition/EastZone"
+    },
+    {
+      "name": "SouthZone",
+      "swc-ref": "Composition/SouthZone"
+    },
+    {
+      "name": "FrontDriveUnit",
+      "swc-ref": "Composition/FrontDriveUnit"
+    },
+    {
+      "name": "PowerSteering",
+      "swc-ref": "Composition/PowerSteering"
+    },
+    {
+      "name": "BrakeControl",
+      "swc-ref": "Composition/BrakeControl"
+    },
+    {
+      "name": "BatteryManagement",
+      "swc-ref": "Composition/BatteryManagement"
+    },
+    {
+      "name": "ChargeControl",
+      "swc-ref": "Composition/ChargeControl"
+    },
+    {
+      "name": "RearDriveUnit",
+      "swc-ref": "Composition/RearDriveUnit"
+    },
+    {
+      "name": "ParkingBrake",
+      "swc-ref": "Composition/ParkingBrake"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Assembly_WestZone_WzVehicleState_FrontDriveUnit_WzVehicleState",
+      "category": "assembly",
+      "provider": {
+        "prototype": "WestZone",
+        "port": "WzVehicleState"
+      },
+      "requester": {
+        "prototype": "FrontDriveUnit",
+        "port": "WzVehicleState"
+      }
+    },
+    {
+      "name": "Assembly_WestZone_WzVehicleState_PowerSteering_WzVehicleState",
+      "category": "assembly",
+      "provider": {
+        "prototype": "WestZone",
+        "port": "WzVehicleState"
+      },
+      "requester": {
+        "prototype": "PowerSteering",
+        "port": "WzVehicleState"
+      }
+    },
+    {
+      "name": "Assembly_WestZone_WzVehicleState_BrakeControl_WzVehicleState",
+      "category": "assembly",
+      "provider": {
+        "prototype": "WestZone",
+        "port": "WzVehicleState"
+      },
+      "requester": {
+        "prototype": "BrakeControl",
+        "port": "WzVehicleState"
+      }
+    },
+    {
+      "name": "Assembly_WestZone_FduCommand_FrontDriveUnit_FduCommand",
+      "category": "assembly",
+      "provider": {
+        "prototype": "WestZone",
+        "port": "FduCommand"
+      },
+      "requester": {
+        "prototype": "FrontDriveUnit",
+        "port": "FduCommand"
+      }
+    },
+    {
+      "name": "Assembly_FrontDriveUnit_FduStatus_WestZone_FduStatus",
+      "category": "assembly",
+      "provider": {
+        "prototype": "FrontDriveUnit",
+        "port": "FduStatus"
+      },
+      "requester": {
+        "prototype": "WestZone",
+        "port": "FduStatus"
+      }
+    },
+    {
+      "name": "Assembly_FrontDriveUnit_FduThermal_WestZone_FduThermal",
+      "category": "assembly",
+      "provider": {
+        "prototype": "FrontDriveUnit",
+        "port": "FduThermal"
+      },
+      "requester": {
+        "prototype": "WestZone",
+        "port": "FduThermal"
+      }
+    },
+    {
+      "name": "Assembly_WestZone_EpsCommand_PowerSteering_EpsCommand",
+      "category": "assembly",
+      "provider": {
+        "prototype": "WestZone",
+        "port": "EpsCommand"
+      },
+      "requester": {
+        "prototype": "PowerSteering",
+        "port": "EpsCommand"
+      }
+    },
+    {
+      "name": "Assembly_PowerSteering_EpsAngle_WestZone_EpsAngle",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PowerSteering",
+        "port": "EpsAngle"
+      },
+      "requester": {
+        "prototype": "WestZone",
+        "port": "EpsAngle"
+      }
+    },
+    {
+      "name": "Assembly_PowerSteering_EpsStatus_WestZone_EpsStatus",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PowerSteering",
+        "port": "EpsStatus"
+      },
+      "requester": {
+        "prototype": "WestZone",
+        "port": "EpsStatus"
+      }
+    },
+    {
+      "name": "Assembly_WestZone_BrkCommand_BrakeControl_BrkCommand",
+      "category": "assembly",
+      "provider": {
+        "prototype": "WestZone",
+        "port": "BrkCommand"
+      },
+      "requester": {
+        "prototype": "BrakeControl",
+        "port": "BrkCommand"
+      }
+    },
+    {
+      "name": "Assembly_BrakeControl_BrkWheelSpeed_WestZone_BrkWheelSpeed",
+      "category": "assembly",
+      "provider": {
+        "prototype": "BrakeControl",
+        "port": "BrkWheelSpeed"
+      },
+      "requester": {
+        "prototype": "WestZone",
+        "port": "BrkWheelSpeed"
+      }
+    },
+    {
+      "name": "Assembly_BrakeControl_BrkWheelSpeed_PowerSteering_BrkWheelSpeed",
+      "category": "assembly",
+      "provider": {
+        "prototype": "BrakeControl",
+        "port": "BrkWheelSpeed"
+      },
+      "requester": {
+        "prototype": "PowerSteering",
+        "port": "BrkWheelSpeed"
+      }
+    },
+    {
+      "name": "Assembly_BrakeControl_BrkPedal_WestZone_BrkPedal",
+      "category": "assembly",
+      "provider": {
+        "prototype": "BrakeControl",
+        "port": "BrkPedal"
+      },
+      "requester": {
+        "prototype": "WestZone",
+        "port": "BrkPedal"
+      }
+    },
+    {
+      "name": "Assembly_BrakeControl_BrkStability_WestZone_BrkStability",
+      "category": "assembly",
+      "provider": {
+        "prototype": "BrakeControl",
+        "port": "BrkStability"
+      },
+      "requester": {
+        "prototype": "WestZone",
+        "port": "BrkStability"
+      }
+    },
+    {
+      "name": "Assembly_EastZone_EzVehicleState_BatteryManagement_EzVehicleState",
+      "category": "assembly",
+      "provider": {
+        "prototype": "EastZone",
+        "port": "EzVehicleState"
+      },
+      "requester": {
+        "prototype": "BatteryManagement",
+        "port": "EzVehicleState"
+      }
+    },
+    {
+      "name": "Assembly_EastZone_EzVehicleState_ChargeControl_EzVehicleState",
+      "category": "assembly",
+      "provider": {
+        "prototype": "EastZone",
+        "port": "EzVehicleState"
+      },
+      "requester": {
+        "prototype": "ChargeControl",
+        "port": "EzVehicleState"
+      }
+    },
+    {
+      "name": "Assembly_EastZone_BmsCommand_BatteryManagement_BmsCommand",
+      "category": "assembly",
+      "provider": {
+        "prototype": "EastZone",
+        "port": "BmsCommand"
+      },
+      "requester": {
+        "prototype": "BatteryManagement",
+        "port": "BmsCommand"
+      }
+    },
+    {
+      "name": "Assembly_BatteryManagement_BmsHv_EastZone_BmsHv",
+      "category": "assembly",
+      "provider": {
+        "prototype": "BatteryManagement",
+        "port": "BmsHv"
+      },
+      "requester": {
+        "prototype": "EastZone",
+        "port": "BmsHv"
+      }
+    },
+    {
+      "name": "Assembly_BatteryManagement_BmsPack_EastZone_BmsPack",
+      "category": "assembly",
+      "provider": {
+        "prototype": "BatteryManagement",
+        "port": "BmsPack"
+      },
+      "requester": {
+        "prototype": "EastZone",
+        "port": "BmsPack"
+      }
+    },
+    {
+      "name": "Assembly_BatteryManagement_BmsPack_ChargeControl_BmsPack",
+      "category": "assembly",
+      "provider": {
+        "prototype": "BatteryManagement",
+        "port": "BmsPack"
+      },
+      "requester": {
+        "prototype": "ChargeControl",
+        "port": "BmsPack"
+      }
+    },
+    {
+      "name": "Assembly_BatteryManagement_BmsCell_EastZone_BmsCell",
+      "category": "assembly",
+      "provider": {
+        "prototype": "BatteryManagement",
+        "port": "BmsCell"
+      },
+      "requester": {
+        "prototype": "EastZone",
+        "port": "BmsCell"
+      }
+    },
+    {
+      "name": "Assembly_EastZone_ChgPortCommand_ChargeControl_ChgPortCommand",
+      "category": "assembly",
+      "provider": {
+        "prototype": "EastZone",
+        "port": "ChgPortCommand"
+      },
+      "requester": {
+        "prototype": "ChargeControl",
+        "port": "ChgPortCommand"
+      }
+    },
+    {
+      "name": "Assembly_EastZone_ChgSessionCommand_ChargeControl_ChgSessionCommand",
+      "category": "assembly",
+      "provider": {
+        "prototype": "EastZone",
+        "port": "ChgSessionCommand"
+      },
+      "requester": {
+        "prototype": "ChargeControl",
+        "port": "ChgSessionCommand"
+      }
+    },
+    {
+      "name": "Assembly_ChargeControl_ChgPort_EastZone_ChgPort",
+      "category": "assembly",
+      "provider": {
+        "prototype": "ChargeControl",
+        "port": "ChgPort"
+      },
+      "requester": {
+        "prototype": "EastZone",
+        "port": "ChgPort"
+      }
+    },
+    {
+      "name": "Assembly_ChargeControl_ChgSession_EastZone_ChgSession",
+      "category": "assembly",
+      "provider": {
+        "prototype": "ChargeControl",
+        "port": "ChgSession"
+      },
+      "requester": {
+        "prototype": "EastZone",
+        "port": "ChgSession"
+      }
+    },
+    {
+      "name": "Assembly_ChargeControl_ChgSession_BatteryManagement_ChgSession",
+      "category": "assembly",
+      "provider": {
+        "prototype": "ChargeControl",
+        "port": "ChgSession"
+      },
+      "requester": {
+        "prototype": "BatteryManagement",
+        "port": "ChgSession"
+      }
+    },
+    {
+      "name": "Assembly_SouthZone_SzVehicleState_RearDriveUnit_SzVehicleState",
+      "category": "assembly",
+      "provider": {
+        "prototype": "SouthZone",
+        "port": "SzVehicleState"
+      },
+      "requester": {
+        "prototype": "RearDriveUnit",
+        "port": "SzVehicleState"
+      }
+    },
+    {
+      "name": "Assembly_SouthZone_RduCommand_RearDriveUnit_RduCommand",
+      "category": "assembly",
+      "provider": {
+        "prototype": "SouthZone",
+        "port": "RduCommand"
+      },
+      "requester": {
+        "prototype": "RearDriveUnit",
+        "port": "RduCommand"
+      }
+    },
+    {
+      "name": "Assembly_RearDriveUnit_RduStatus_SouthZone_RduStatus",
+      "category": "assembly",
+      "provider": {
+        "prototype": "RearDriveUnit",
+        "port": "RduStatus"
+      },
+      "requester": {
+        "prototype": "SouthZone",
+        "port": "RduStatus"
+      }
+    },
+    {
+      "name": "Assembly_RearDriveUnit_RduThermal_SouthZone_RduThermal",
+      "category": "assembly",
+      "provider": {
+        "prototype": "RearDriveUnit",
+        "port": "RduThermal"
+      },
+      "requester": {
+        "prototype": "SouthZone",
+        "port": "RduThermal"
+      }
+    },
+    {
+      "name": "Assembly_SouthZone_EpbCommand_ParkingBrake_EpbCommand",
+      "category": "assembly",
+      "provider": {
+        "prototype": "SouthZone",
+        "port": "EpbCommand"
+      },
+      "requester": {
+        "prototype": "ParkingBrake",
+        "port": "EpbCommand"
+      }
+    },
+    {
+      "name": "Assembly_ParkingBrake_EpbStatus_SouthZone_EpbStatus",
+      "category": "assembly",
+      "provider": {
+        "prototype": "ParkingBrake",
+        "port": "EpbStatus"
+      },
+      "requester": {
+        "prototype": "SouthZone",
+        "port": "EpbStatus"
+      }
+    }
+  ]
+}

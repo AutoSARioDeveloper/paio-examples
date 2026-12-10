@@ -1,0 +1,80 @@
+{
+  "module": {
+    "name": "MemIf",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "MemIfGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "Configuration of the memory abstraction interface (MemIf) module.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "MemIfDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "integer",
+            "name": "MemIfNumberOfDevices",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Concrete number of underlying memory abstraction modules.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 1,
+            "max": 2
+          },
+          {
+            "type": "boolean",
+            "name": "MemIfVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Pre-processor switch to enable / disable the API to read out the modules version information.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the MemIf (Memory Abstraction Interface) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

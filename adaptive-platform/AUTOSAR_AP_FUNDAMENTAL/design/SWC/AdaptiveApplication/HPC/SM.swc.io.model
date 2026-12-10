@@ -1,0 +1,183 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "SM",
+  "type": "adaptive-application",
+  "owner-node": "HPC",
+  "description": "PARA, State Management Daemon (for ara::sm)",
+  "ports": [
+    {
+      "name": "UpdateRequest",
+      "direction": "provided",
+      "port-interface": "UpdateRequest",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "UpdateAllowedService",
+      "direction": "provided",
+      "port-interface": "UpdateAllowedService",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "MachineFG_StateClient",
+      "direction": "required",
+      "port-interface": "StateClient_HPC_MachineFG",
+      "port-interface-category": "sm-state-client"
+    },
+    {
+      "name": "UserFG_StateClient",
+      "direction": "required",
+      "port-interface": "StateClient_UserFG",
+      "port-interface-category": "sm-state-client"
+    },
+    {
+      "name": "Controller_Notification_StateNotify",
+      "direction": "provided",
+      "port-interface": "StateMachineNotification",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "Controller_Notification_StateReq",
+      "direction": "provided",
+      "port-interface": "StateMachineService",
+      "port-interface-category": "service"
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [],
+    "rte-events": [],
+    "canvas-size": {
+      "width": 438.6432675320678,
+      "height": 346.7439955179697
+    },
+    "port-positions": {
+      "UpdateRequest": {
+        "x": 438.6432675320678,
+        "y": 285.6199962649748
+      },
+      "UpdateAllowedService": {
+        "x": 0,
+        "y": 285.6199962649748
+      },
+      "MachineFG_StateClient": {
+        "x": 0,
+        "y": 187.37199775898486
+      },
+      "UserFG_StateClient": {
+        "x": 438.6432675320678,
+        "y": 187.37199775898486
+      },
+      "Controller_Notification_StateNotify": {
+        "x": 0,
+        "y": 89.12399925299496
+      },
+      "Controller_Notification_StateReq": {
+        "x": 438.6432675320678,
+        "y": 89.12399925299496
+      }
+    }
+  },
+  "executable": {
+    "name": "SM",
+    "root-swc-prototype": "PARA",
+    "version": "1.0.0",
+    "category": "PLATFORM_LEVEL",
+    "reporting-behavior": "REPORTS-EXECUTION-STATE"
+  },
+  "process": {
+    "name": "SM",
+    "startup-configs": [
+      {
+        "function-group-states": [
+          {
+            "function-group": "MachineFG",
+            "state": "Startup"
+          }
+        ],
+        "resource-group": {
+          "cpu-usage": 0,
+          "mem-usage": 0
+        },
+        "scheduling-policy": "SCHED_OTHER",
+        "scheduling-priority": 0,
+        "enter-timeout": 1,
+        "exit-timeout": 1,
+        "execution-dependencies": [
+          {
+            "process-ref": "CM",
+            "state": "Running"
+          }
+        ]
+      }
+    ],
+    "log-config": {
+      "application-id": "SM",
+      "default-log-level": "ERROR",
+      "log-mode": "CONSOLE",
+      "dlt-contexts": []
+    },
+    "function-cluster-affiliation": "STATE_MANAGEMENT"
+  },
+  "service-instance-mappings": [
+    {
+      "name": "SM_PARA_Controller_Notification_StateNotify",
+      "port-ref": "Controller_Notification_StateNotify",
+      "service-instance-ref": "Provider_StateMachineNotification",
+      "instance-type": "user-defined",
+      "process-ref": "SM",
+      "position": {
+        "x": 62.3216337660339,
+        "y": 63.13452533576616
+      },
+      "size": {
+        "width": 314,
+        "height": 28.091968793810512
+      }
+    },
+    {
+      "name": "SM_PARA_Controller_Notification_StateReq",
+      "port-ref": "Controller_Notification_StateReq",
+      "service-instance-ref": "Provider_StateMachineService",
+      "instance-type": "user-defined",
+      "process-ref": "SM",
+      "position": {
+        "x": 72.8216337660339,
+        "y": 120.95744345804435
+      },
+      "size": {
+        "width": 293,
+        "height": 30.27502403961369
+      }
+    }
+  ],
+  "function-group-mappings": [
+    {
+      "name": "FGMap_MachineFG",
+      "function-group-ref": "HPC/MachineFG",
+      "process-ref": "SM/SM",
+      "port-ref": "MachineFG_StateClient",
+      "position": {
+        "x": 110.3216337660339,
+        "y": 178.3669928334242
+      },
+      "size": {
+        "width": 218,
+        "height": 28
+      }
+    },
+    {
+      "name": "FGMap_UserFG",
+      "function-group-ref": "HPC/UserFG",
+      "process-ref": "SM/SM",
+      "port-ref": "UserFG_StateClient",
+      "position": {
+        "x": 120.3216337660339,
+        "y": 234.3669928334242
+      },
+      "size": {
+        "width": 198,
+        "height": 32
+      }
+    }
+  ]
+}

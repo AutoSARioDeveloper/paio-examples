@@ -1,0 +1,1301 @@
+{
+  "$schema": "https://autosar.io/schemas/interface.schema.json",
+  "version": "2.0.0",
+  "metadata": {
+    "name": "Interface Dictionary",
+    "created": "2026-11-10T11:40:05.303Z",
+    "modified": "2026-11-10T11:40:05.763Z"
+  },
+  "sender-receivers": [
+    {
+      "name": "IfSensorRaw",
+      "is-service": false,
+      "data-elements": [
+        {
+          "name": "raw",
+          "type": "sint16"
+        },
+        {
+          "name": "alive",
+          "type": "uint8"
+        }
+      ]
+    },
+    {
+      "name": "IfSensorCalibration",
+      "is-service": false,
+      "data-elements": [
+        {
+          "name": "gain",
+          "type": "uint16"
+        },
+        {
+          "name": "offset",
+          "type": "sint16"
+        }
+      ]
+    },
+    {
+      "name": "IfSensorData",
+      "is-service": false,
+      "data-elements": [
+        {
+          "name": "value",
+          "type": "sint16"
+        },
+        {
+          "name": "valid",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "IfProcessedData",
+      "is-service": false,
+      "data-elements": [
+        {
+          "name": "average",
+          "type": "sint16"
+        },
+        {
+          "name": "valid",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "IfActuatorCommand",
+      "is-service": false,
+      "data-elements": [
+        {
+          "name": "state",
+          "type": "uint8"
+        },
+        {
+          "name": "level",
+          "type": "sint16"
+        },
+        {
+          "name": "alive",
+          "type": "uint8"
+        }
+      ]
+    }
+  ],
+  "client-servers": [
+    {
+      "name": "ComM_UserRequest",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "GetCurrentComMode",
+          "arguments": [
+            {
+              "name": "ComMode",
+              "type": "ComM_ModeType",
+              "direction": "out"
+            }
+          ],
+          "possible-errors": [
+            "E_NOT_OK"
+          ]
+        },
+        {
+          "name": "GetMaxComMode",
+          "arguments": [
+            {
+              "name": "ComMode",
+              "type": "ComM_ModeType",
+              "direction": "out"
+            }
+          ],
+          "possible-errors": [
+            "E_NOT_OK"
+          ]
+        },
+        {
+          "name": "GetRequestedComMode",
+          "arguments": [
+            {
+              "name": "ComMode",
+              "type": "ComM_ModeType",
+              "direction": "out"
+            }
+          ],
+          "possible-errors": [
+            "E_NOT_OK"
+          ]
+        },
+        {
+          "name": "RequestComMode",
+          "arguments": [
+            {
+              "name": "ComMode",
+              "type": "ComM_ModeType",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "COMM_E_MODE_LIMITATION",
+          "error-code": 2
+        },
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "ClearDTC",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "ClearDTC",
+          "arguments": []
+        },
+        {
+          "name": "SelectDTC",
+          "arguments": [
+            {
+              "name": "DTC",
+              "type": "Dem_DTCValueType",
+              "direction": "in"
+            },
+            {
+              "name": "DTCFormat",
+              "type": "Dem_DTCFormatType",
+              "direction": "in"
+            },
+            {
+              "name": "DTCOrigin",
+              "type": "Dem_DTCOriginType",
+              "direction": "in"
+            }
+          ],
+          "possible-errors": [
+            "E_OK",
+            "DEM_BUSY"
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_OK",
+          "error-code": 0
+        },
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        },
+        {
+          "name": "DEM_PENDING",
+          "error-code": 4
+        },
+        {
+          "name": "DEM_CLEAR_BUSY",
+          "error-code": 5
+        },
+        {
+          "name": "DEM_CLEAR_MEMORY_ERROR",
+          "error-code": 6
+        },
+        {
+          "name": "DEM_CLEAR_FAILED",
+          "error-code": 7
+        },
+        {
+          "name": "DEM_WRONG_DTC",
+          "error-code": 8
+        },
+        {
+          "name": "DEM_WRONG_DTCORIGIN",
+          "error-code": 9
+        },
+        {
+          "name": "DEM_BUSY",
+          "error-code": 22
+        }
+      ]
+    },
+    {
+      "name": "DiagnosticMonitor",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "ResetEventDebounceStatus",
+          "arguments": [
+            {
+              "name": "DebounceResetStatus",
+              "type": "Dem_DebounceResetStatusType",
+              "direction": "in"
+            }
+          ]
+        },
+        {
+          "name": "ResetEventStatus",
+          "arguments": []
+        },
+        {
+          "name": "SetEventStatus",
+          "arguments": [
+            {
+              "name": "EventStatus",
+              "type": "Dem_EventStatusType",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_OK",
+          "error-code": 0
+        },
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "DETService",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "ReportError",
+          "arguments": [
+            {
+              "name": "ApiId",
+              "type": "Det_ApiIdType",
+              "direction": "in"
+            },
+            {
+              "name": "ErrorId",
+              "type": "Det_ErrorIdType",
+              "direction": "in"
+            }
+          ]
+        },
+        {
+          "name": "ReportRuntimeError",
+          "arguments": [
+            {
+              "name": "ApiId",
+              "type": "Det_ApiIdType",
+              "direction": "in"
+            },
+            {
+              "name": "ErrorId",
+              "type": "Det_ErrorIdType",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_OK",
+          "error-code": 0
+        }
+      ]
+    },
+    {
+      "name": "DltSwcMessageService",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "RegisterContext",
+          "arguments": [
+            {
+              "name": "appId",
+              "type": "Dlt_ApplicationIDType",
+              "direction": "in"
+            },
+            {
+              "name": "contextId",
+              "type": "Dlt_ContextIDType",
+              "direction": "in"
+            },
+            {
+              "name": "appDescription",
+              "type": "Dlt_DescriptionType",
+              "direction": "in"
+            },
+            {
+              "name": "appDescLen",
+              "type": "Dlt_DescriptionLengthType",
+              "direction": "in"
+            },
+            {
+              "name": "contextDescription",
+              "type": "Dlt_DescriptionType",
+              "direction": "in"
+            },
+            {
+              "name": "contextDescLen",
+              "type": "Dlt_DescriptionLengthType",
+              "direction": "in"
+            }
+          ],
+          "possible-errors": [
+            "DLT_E_CONTEXT_ALREADY_REG",
+            "DLT_E_UNKNOWN_SESSION_ID"
+          ]
+        },
+        {
+          "name": "SendLogMessage",
+          "arguments": [
+            {
+              "name": "logInfo",
+              "type": "Dlt_MessageLogInfoType",
+              "direction": "in"
+            },
+            {
+              "name": "logData",
+              "type": "Dlt_MessagePayloadType",
+              "direction": "in"
+            },
+            {
+              "name": "logDataLength",
+              "type": "Dlt_MessageDataLengthType",
+              "direction": "in"
+            }
+          ],
+          "possible-errors": [
+            "DLT_E_MSG_TOO_LARGE",
+            "DLT_E_NO_BUFFER",
+            "DLT_E_UNKNOWN_SESSION_ID"
+          ]
+        },
+        {
+          "name": "SendLogMessageWithAttributes",
+          "arguments": [
+            {
+              "name": "logInfo",
+              "type": "Dlt_MessageLogInfoType",
+              "direction": "in"
+            },
+            {
+              "name": "logData",
+              "type": "Dlt_MessagePayloadType",
+              "direction": "in"
+            },
+            {
+              "name": "logDataLength",
+              "type": "Dlt_MessageDataLengthType",
+              "direction": "in"
+            },
+            {
+              "name": "attributes",
+              "type": "Dlt_MessageAttributesType",
+              "direction": "in"
+            }
+          ],
+          "possible-errors": [
+            "DLT_E_MSG_TOO_LARGE",
+            "DLT_E_NOT_SUPPORTED",
+            "DLT_E_NO_BUFFER",
+            "DLT_E_UNKNOWN_SESSION_ID"
+          ]
+        },
+        {
+          "name": "SendTraceMessage",
+          "arguments": [
+            {
+              "name": "traceInfo",
+              "type": "Dlt_MessageTraceInfoType",
+              "direction": "in"
+            },
+            {
+              "name": "traceData",
+              "type": "Dlt_MessagePayloadType",
+              "direction": "in"
+            },
+            {
+              "name": "traceDataLength",
+              "type": "Dlt_MessageDataLengthType",
+              "direction": "in"
+            }
+          ],
+          "possible-errors": [
+            "DLT_E_MSG_TOO_LARGE",
+            "DLT_E_NO_BUFFER",
+            "DLT_E_UNKNOWN_SESSION_ID"
+          ]
+        },
+        {
+          "name": "SendTraceMessageWithAttributes",
+          "arguments": [
+            {
+              "name": "traceInfo",
+              "type": "Dlt_MessageTraceInfoType",
+              "direction": "in"
+            },
+            {
+              "name": "traceData",
+              "type": "Dlt_MessagePayloadType",
+              "direction": "in"
+            },
+            {
+              "name": "traceDataLength",
+              "type": "Dlt_MessageDataLengthType",
+              "direction": "in"
+            },
+            {
+              "name": "attributes",
+              "type": "Dlt_MessageAttributesType",
+              "direction": "in"
+            }
+          ],
+          "possible-errors": [
+            "DLT_E_MSG_TOO_LARGE",
+            "DLT_E_NOT_SUPPORTED",
+            "DLT_E_NO_BUFFER",
+            "DLT_E_UNKNOWN_SESSION_ID"
+          ]
+        },
+        {
+          "name": "UnregisterContext",
+          "arguments": [
+            {
+              "name": "appId",
+              "type": "Dlt_ApplicationIDType",
+              "direction": "in"
+            },
+            {
+              "name": "contextId",
+              "type": "Dlt_ContextIDType",
+              "direction": "in"
+            }
+          ],
+          "possible-errors": [
+            "DLT_E_CONTEXT_NOT_YET_REG",
+            "DLT_E_UNKNOWN_SESSION_ID"
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "DLT_E_MSG_TOO_LARGE",
+          "error-code": 2
+        },
+        {
+          "name": "DLT_E_CONTEXT_ALREADY_REG",
+          "error-code": 3
+        },
+        {
+          "name": "DLT_E_UNKNOWN_SESSION_ID",
+          "error-code": 4
+        },
+        {
+          "name": "DLT_E_NO_BUFFER",
+          "error-code": 5
+        },
+        {
+          "name": "DLT_E_CONTEXT_NOT_YET_REG",
+          "error-code": 6
+        },
+        {
+          "name": "DLT_E_NOT_SUPPORTED",
+          "error-code": 7
+        }
+      ]
+    },
+    {
+      "name": "LogTraceSessionControl",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "LogLevelChangedNotification",
+          "arguments": [
+            {
+              "name": "appId",
+              "type": "Dlt_ApplicationIDType",
+              "direction": "in"
+            },
+            {
+              "name": "contextId",
+              "type": "Dlt_ContextIDType",
+              "direction": "in"
+            },
+            {
+              "name": "logLevel",
+              "type": "Dlt_MessageLogLevelType",
+              "direction": "in"
+            }
+          ]
+        },
+        {
+          "name": "TraceStatusChangedNotification",
+          "arguments": [
+            {
+              "name": "appId",
+              "type": "Dlt_ApplicationIDType",
+              "direction": "in"
+            },
+            {
+              "name": "contextId",
+              "type": "Dlt_ContextIDType",
+              "direction": "in"
+            },
+            {
+              "name": "newTraceStatus",
+              "type": "boolean",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": []
+    },
+    {
+      "name": "EcuM_AlarmClock",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "AbortWakeupAlarm",
+          "arguments": [],
+          "possible-errors": [
+            "E_NOT_OK",
+            "ECUM_E_NOT_ACTIVE"
+          ]
+        },
+        {
+          "name": "SetAbsWakeupAlarm",
+          "arguments": [
+            {
+              "name": "time",
+              "type": "EcuM_TimeType",
+              "direction": "in"
+            }
+          ],
+          "possible-errors": [
+            "E_NOT_OK",
+            "ECUM_E_EARLIER_ACTIVE",
+            "ECUM_E_PAST"
+          ]
+        },
+        {
+          "name": "SetClock",
+          "arguments": [
+            {
+              "name": "time",
+              "type": "EcuM_TimeType",
+              "direction": "in"
+            }
+          ],
+          "possible-errors": [
+            "E_NOT_OK"
+          ]
+        },
+        {
+          "name": "SetRelWakeupAlarm",
+          "arguments": [
+            {
+              "name": "time",
+              "type": "EcuM_TimeType",
+              "direction": "in"
+            }
+          ],
+          "possible-errors": [
+            "E_NOT_OK",
+            "ECUM_E_EARLIER_ACTIVE"
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        },
+        {
+          "name": "ECUM_E_EARLIER_ACTIVE",
+          "error-code": 3
+        },
+        {
+          "name": "ECUM_E_PAST",
+          "error-code": 4
+        },
+        {
+          "name": "ECUM_E_NOT_ACTIVE",
+          "error-code": 5
+        }
+      ]
+    },
+    {
+      "name": "EcuM_BootTarget",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "GetBootTarget",
+          "arguments": [
+            {
+              "name": "target",
+              "type": "EcuM_BootTargetType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "SelectBootTarget",
+          "arguments": [
+            {
+              "name": "target",
+              "type": "EcuM_BootTargetType",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "EcuM_ShutdownTarget",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "GetLastShutdownTarget",
+          "arguments": [
+            {
+              "name": "shutdownTarget",
+              "type": "EcuM_ShutdownTargetType",
+              "direction": "out"
+            },
+            {
+              "name": "shutdownMode",
+              "type": "EcuM_ShutdownModeType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "GetShutdownCause",
+          "arguments": [
+            {
+              "name": "shutdownCause",
+              "type": "EcuM_ShutdownCauseType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "GetShutdownTarget",
+          "arguments": [
+            {
+              "name": "shutdownTarget",
+              "type": "EcuM_ShutdownTargetType",
+              "direction": "out"
+            },
+            {
+              "name": "shutdownMode",
+              "type": "EcuM_ShutdownModeType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "SelectShutdownCause",
+          "arguments": [
+            {
+              "name": "shutdownCause",
+              "type": "EcuM_ShutdownCauseType",
+              "direction": "in"
+            }
+          ]
+        },
+        {
+          "name": "SelectShutdownTarget",
+          "arguments": [
+            {
+              "name": "shutdownTarget",
+              "type": "EcuM_ShutdownTargetType",
+              "direction": "in"
+            },
+            {
+              "name": "shutdownMode",
+              "type": "EcuM_ShutdownModeType",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "EcuM_StateRequest",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "ReleasePOSTRUN",
+          "arguments": []
+        },
+        {
+          "name": "ReleaseRUN",
+          "arguments": []
+        },
+        {
+          "name": "RequestPOSTRUN",
+          "arguments": []
+        },
+        {
+          "name": "RequestRUN",
+          "arguments": []
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "EcuM_Time",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "GetCurrentTime",
+          "arguments": [
+            {
+              "name": "time",
+              "type": "EcuM_TimeType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "GetWakeupTime",
+          "arguments": [
+            {
+              "name": "time",
+              "type": "EcuM_TimeType",
+              "direction": "out"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "NvMNotifyInitBlock",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "InitBlock",
+          "arguments": [
+            {
+              "name": "InitBlockRequest",
+              "type": "NvM_InitBlockRequestType",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "RTE_E_RAM_UNCHANGED",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "NvMNotifyJobFinished",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "JobFinished",
+          "arguments": [
+            {
+              "name": "BlockRequest",
+              "type": "NvM_BlockRequestType",
+              "direction": "in"
+            },
+            {
+              "name": "JobResult",
+              "type": "NvM_RequestResultType",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": []
+    },
+    {
+      "name": "NvMService",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "EraseBlock",
+          "arguments": []
+        },
+        {
+          "name": "GetDataIndex",
+          "arguments": [
+            {
+              "name": "DataIndex",
+              "type": "NvM_DataIndexType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "GetErrorStatus",
+          "arguments": [
+            {
+              "name": "RequestResult",
+              "type": "NvM_RequestResultType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "InvalidateNvBlock",
+          "arguments": []
+        },
+        {
+          "name": "ReadBlock",
+          "arguments": [
+            {
+              "name": "DstPtr",
+              "type": "VoidPtr",
+              "direction": "in"
+            }
+          ]
+        },
+        {
+          "name": "ReadPRAMBlock",
+          "arguments": []
+        },
+        {
+          "name": "RestoreBlockDefaults",
+          "arguments": [
+            {
+              "name": "DstPtr",
+              "type": "VoidPtr",
+              "direction": "in"
+            }
+          ]
+        },
+        {
+          "name": "RestorePRAMBlockDefaults",
+          "arguments": []
+        },
+        {
+          "name": "SetDataIndex",
+          "arguments": [
+            {
+              "name": "DataIndex",
+              "type": "NvM_DataIndexType",
+              "direction": "in"
+            }
+          ]
+        },
+        {
+          "name": "SetRamBlockStatus",
+          "arguments": [
+            {
+              "name": "BlockChanged",
+              "type": "NvM_BooleanFlagType",
+              "direction": "in"
+            }
+          ]
+        },
+        {
+          "name": "WriteBlock",
+          "arguments": [
+            {
+              "name": "SrcPtr",
+              "type": "ConstVoidPtr",
+              "direction": "in"
+            }
+          ]
+        },
+        {
+          "name": "WritePRAMBlock",
+          "arguments": []
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "NvMAdmin",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "SetBlockProtection",
+          "arguments": [
+            {
+              "name": "ProtectionEnabled",
+              "type": "NvM_BooleanFlagType",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "WdgM_LocalSupervision",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "CheckpointReached",
+          "arguments": []
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "WdgM_LocalSupervisionStatus",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "GetLocalStatus",
+          "arguments": [
+            {
+              "name": "Status",
+              "type": "WdgM_LocalStatusType",
+              "direction": "out"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "WdgM_GlobalSupervision",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "GetFirstExpiredSEID",
+          "arguments": [
+            {
+              "name": "SEID",
+              "type": "WdgM_SupervisedEntityIdType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "GetGlobalStatus",
+          "arguments": [
+            {
+              "name": "Status",
+              "type": "WdgM_GlobalStatusType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "GetMode",
+          "arguments": [
+            {
+              "name": "Mode",
+              "type": "WdgM_ModeType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "PerformReset",
+          "arguments": [],
+          "possible-errors": []
+        },
+        {
+          "name": "SetMode",
+          "arguments": [
+            {
+              "name": "Mode",
+              "type": "WdgM_ModeType",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    }
+  ],
+  "service-interfaces": [],
+  "mode-switches": [
+    {
+      "name": "ComM_CurrentMode",
+      "mode-group": {
+        "state-machine": {
+          "name": "currentMode",
+          "type-name": "ComMMode",
+          "category": "ALPHABETIC_ORDER",
+          "initial-mode": "COMM_NO_COMMUNICATION",
+          "mode-declarations": [
+            {
+              "name": "COMM_FULL_COMMUNICATION"
+            },
+            {
+              "name": "COMM_NO_COMMUNICATION"
+            },
+            {
+              "name": "COMM_SILENT_COMMUNICATION"
+            }
+          ],
+          "transitions": []
+        }
+      }
+    },
+    {
+      "name": "Dcm_EcuResetModeSwitchInterface",
+      "mode-group": {
+        "state-machine": {
+          "name": "DcmEcuReset",
+          "type-name": "DcmEcuReset",
+          "category": "EXPLICIT_ORDER",
+          "initial-mode": "DCM_NONE",
+          "mode-declarations": [
+            {
+              "name": "DCM_NONE",
+              "value": 0
+            },
+            {
+              "name": "DCM_HARD",
+              "value": 1
+            },
+            {
+              "name": "DCM_KEYONOFF",
+              "value": 2
+            },
+            {
+              "name": "DCM_SOFT",
+              "value": 3
+            },
+            {
+              "name": "DCM_JUMPTOBOOTLOADER",
+              "value": 4
+            },
+            {
+              "name": "DCM_JUMPTOSYSSUPPLIERBOOTLOADER",
+              "value": 5
+            },
+            {
+              "name": "DCM_EXECUTE",
+              "value": 6
+            }
+          ],
+          "transitions": [],
+          "on-transition-value": 255
+        }
+      }
+    },
+    {
+      "name": "Dcm_ModeRapidPowerShutDownModeSwitchInterface",
+      "mode-group": {
+        "state-machine": {
+          "name": "DcmModeRapidPowerShutDown",
+          "type-name": "DcmModeRapidPowerShutDown",
+          "category": "EXPLICIT_ORDER",
+          "initial-mode": "DCM_ENABLE_RAPIDPOWERSHUTDOWN",
+          "mode-declarations": [
+            {
+              "name": "DCM_ENABLE_RAPIDPOWERSHUTDOWN",
+              "value": 0
+            },
+            {
+              "name": "DCM_DISABLE_RAPIDPOWERSHUTDOWN",
+              "value": 1
+            }
+          ],
+          "transitions": [],
+          "on-transition-value": 255
+        }
+      }
+    },
+    {
+      "name": "Dcm_ControlDTCSettingModeSwitchInterface",
+      "mode-group": {
+        "state-machine": {
+          "name": "DcmControlDTCSetting",
+          "type-name": "DcmControlDTCSetting",
+          "category": "EXPLICIT_ORDER",
+          "initial-mode": "DCM_ENABLEDTCSETTING",
+          "mode-declarations": [
+            {
+              "name": "DCM_ENABLEDTCSETTING",
+              "value": 0
+            },
+            {
+              "name": "DCM_DISABLEDTCSETTING",
+              "value": 1
+            }
+          ],
+          "transitions": [],
+          "on-transition-value": 255
+        }
+      }
+    },
+    {
+      "name": "EcuM_CurrentMode",
+      "mode-group": {
+        "state-machine": {
+          "name": "currentMode",
+          "type-name": "EcuM_Mode",
+          "category": "ALPHABETIC_ORDER",
+          "initial-mode": "STARTUP",
+          "mode-declarations": [
+            {
+              "name": "POST_RUN"
+            },
+            {
+              "name": "RUN"
+            },
+            {
+              "name": "SHUTDOWN"
+            },
+            {
+              "name": "SLEEP"
+            },
+            {
+              "name": "STARTUP"
+            }
+          ],
+          "transitions": []
+        }
+      }
+    },
+    {
+      "name": "WdgM_LocalMode",
+      "mode-group": {
+        "state-machine": {
+          "name": "currentMode",
+          "type-name": "WdgM_Mode",
+          "category": "EXPLICIT_ORDER",
+          "initial-mode": "SUPERVISION_OK",
+          "mode-declarations": [
+            {
+              "name": "SUPERVISION_OK",
+              "value": 0
+            },
+            {
+              "name": "SUPERVISION_FAILED",
+              "value": 1
+            },
+            {
+              "name": "SUPERVISION_EXPIRED",
+              "value": 2
+            },
+            {
+              "name": "SUPERVISION_STOPPED",
+              "value": 3
+            },
+            {
+              "name": "SUPERVISION_DEACTIVATED",
+              "value": 4
+            }
+          ],
+          "transitions": [],
+          "on-transition-value": 255
+        }
+      }
+    },
+    {
+      "name": "WdgM_GlobalMode",
+      "mode-group": {
+        "state-machine": {
+          "name": "currentMode",
+          "type-name": "WdgM_Mode",
+          "category": "EXPLICIT_ORDER",
+          "initial-mode": "SUPERVISION_OK",
+          "mode-declarations": [
+            {
+              "name": "SUPERVISION_OK",
+              "value": 0
+            },
+            {
+              "name": "SUPERVISION_FAILED",
+              "value": 1
+            },
+            {
+              "name": "SUPERVISION_EXPIRED",
+              "value": 2
+            },
+            {
+              "name": "SUPERVISION_STOPPED",
+              "value": 3
+            },
+            {
+              "name": "SUPERVISION_DEACTIVATED",
+              "value": 4
+            }
+          ],
+          "transitions": [],
+          "on-transition-value": 255
+        }
+      }
+    }
+  ],
+  "trigger-interfaces": [],
+  "log-and-trace-interfaces": [],
+  "state-management-interfaces": [],
+  "error-domains": [],
+  "phm-supervised-entity-interfaces": [],
+  "phm-supervision-recovery-notification-interfaces": [],
+  "network-management-interfaces": [],
+  "sync-time-base-consumer-interfaces": [],
+  "sync-time-base-provider-interfaces": [],
+  "crypto-key-slot-interfaces": [],
+  "crypto-key-slot-client-interfaces": [],
+  "crypto-certificate-interfaces": [],
+  "crypto-certificate-group-interfaces": [],
+  "crypto-provider-interfaces": [],
+  "raw-data-stream-client-interfaces": [],
+  "raw-data-stream-server-interfaces": [],
+  "ieee1722-raw-data-stream-consumer-interfaces": [],
+  "ieee1722-raw-data-stream-producer-interfaces": [],
+  "persistency-key-value-storage-interfaces": [],
+  "persistency-file-storage-interfaces": [],
+  "security-event-report-interfaces": [],
+  "idsm-timestamp-provider-interfaces": [],
+  "idsm-context-provider-interfaces": [],
+  "idsm-reporting-mode-provider-interfaces": [],
+  "idsm-qualified-event-receiver-interfaces": [],
+  "diagnostic-interfaces": []
+}

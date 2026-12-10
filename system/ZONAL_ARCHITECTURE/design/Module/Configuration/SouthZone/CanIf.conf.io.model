@@ -1,0 +1,550 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "CanIf",
+    "definition": "CanIf",
+    "ecu": "SouthZone",
+    "containers": [
+      {
+        "definition": "CanIfDispatchCfg",
+        "name": "CanIfDispatchCfg",
+        "conf-param-values": [
+          {
+            "type": "enum",
+            "definition": "CanIfDispatchCfg/CanIfDispatchUserCtrlBusOffUL",
+            "value": "CAN_SM"
+          },
+          {
+            "type": "enum",
+            "definition": "CanIfDispatchCfg/CanIfDispatchUserCtrlModeIndicationUL",
+            "value": "CAN_SM"
+          }
+        ]
+      },
+      {
+        "definition": "CanIfPublicCfg",
+        "name": "CanIfPublicCfg",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "CanIfPublicCfg/CanIfDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanIfPublicCfg/CanIfSetBaudrateApi",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "CanIfPublicCfg/CanIfWakeupSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanIfPublicCfg/CanIfPublicTxBuffering",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "CanIfPublicCfg/CanIfGlobalTimeSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanIfPublicCfg/CanIfPublicMultipleDrvSupport",
+            "value": false
+          },
+          {
+            "type": "enum",
+            "definition": "CanIfPublicCfg/CanIfPublicHandleTypeEnum",
+            "value": "UINT16"
+          },
+          {
+            "type": "boolean",
+            "definition": "CanIfPublicCfg/CanIfBusMirroringSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanIfPublicCfg/CanIfEnableSecurityEventReporting",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanIfPublicCfg/CanIfPublicCtrlPnEnable",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanIfPublicCfg/CanIfPublicPnSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanIfPublicCfg/CanIfPublicReadRxPduDataApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanIfPublicCfg/CanIfPublicReadRxPduNotifyStatusApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanIfPublicCfg/CanIfPublicReadTxPduNotifyStatusApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanIfPublicCfg/CanIfPublicSetDynamicTxIdApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanIfPublicCfg/CanIfPublicTrcvPnEnable",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanIfPublicCfg/CanIfPublicWakeupCheckValidSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanIfPublicCfg/CanIfTriggerTransmitSupport",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "CanIfPublicCfg/CanIfTxOfflineActiveSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanIfPublicCfg/CanIfVersionInfoApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanIfPublicCfg/CanIfPublicTxConfirmPollingSupport",
+            "value": true
+          }
+        ]
+      },
+      {
+        "definition": "CanIfPrivateCfg",
+        "name": "CanIfPrivateCfg",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "CanIfPrivateCfg/CanIfFixedBuffer",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanIfPrivateCfg/CanIfPrivateDataLengthCheck",
+            "value": true
+          },
+          {
+            "type": "enum",
+            "definition": "CanIfPrivateCfg/CanIfPrivateSoftwareFilterType",
+            "value": "LINEAR"
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": []
+      },
+      {
+        "definition": "CanIfInitCfg",
+        "name": "CanIfInitCfg",
+        "conf-param-values": [
+          {
+            "type": "string",
+            "definition": "CanIfInitCfg/CanIfInitCfgSet",
+            "value": "CanIf_Config"
+          }
+        ],
+        "containers": [
+          {
+            "definition": "CanIfInitCfg/CanIfInitHohCfg",
+            "name": "CanIfInitHohCfg",
+            "containers": [
+              {
+                "definition": "CanIfInitCfg/CanIfInitHohCfg/CanIfHthCfg",
+                "name": "SouthZone_Can_Controller_Tx",
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "CanIfInitCfg/CanIfInitHohCfg/CanIfHthCfg/CanIfHthCanCtrlIdRef",
+                    "value": "CanIf/CanIfCtrlDrvCfg/SouthZone_Can_Controller"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "CanIfInitCfg/CanIfInitHohCfg/CanIfHthCfg/CanIfHthIdSymRef",
+                    "value": "Can/CanConfigSet/SouthZone_Can_Controller_Tx"
+                  }
+                ]
+              },
+              {
+                "definition": "CanIfInitCfg/CanIfInitHohCfg/CanIfHrhCfg",
+                "name": "SouthZone_Can_Controller_Rx",
+                "conf-param-values": [
+                  {
+                    "type": "boolean",
+                    "definition": "CanIfInitCfg/CanIfInitHohCfg/CanIfHrhCfg/CanIfHrhSoftwareFilter",
+                    "value": true
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "CanIfInitCfg/CanIfInitHohCfg/CanIfHrhCfg/CanIfHrhCanCtrlIdRef",
+                    "value": "CanIf/CanIfCtrlDrvCfg/SouthZone_Can_Controller"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "CanIfInitCfg/CanIfInitHohCfg/CanIfHrhCfg/CanIfHrhIdSymRef",
+                    "value": "Can/CanConfigSet/SouthZone_Can_Controller_Rx"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "CanIfInitCfg/CanIfBufferCfg",
+            "name": "SouthZone_Can_Controller_TxBuffer",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "CanIfInitCfg/CanIfBufferCfg/CanIfBufferSize",
+                "value": 3
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "CanIfInitCfg/CanIfBufferCfg/CanIfBufferHthRef",
+                "value": "CanIf/CanIfInitCfg/CanIfInitHohCfg/SouthZone_Can_Controller_Tx"
+              }
+            ]
+          },
+          {
+            "definition": "CanIfInitCfg/CanIfRxPduCfg",
+            "name": "PduEpbStatus",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduCanId",
+                "value": 418
+              },
+              {
+                "type": "integer",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduDataLength",
+                "value": 8
+              },
+              {
+                "type": "boolean",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduDataLengthCheck",
+                "value": true
+              },
+              {
+                "type": "integer",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduId",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduReadData",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduReadNotifyStatus",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduHrhIdRef",
+                "value": "CanIf/CanIfInitCfg/CanIfInitHohCfg/SouthZone_Can_Controller_Rx"
+              },
+              {
+                "type": "reference",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEpbStatus"
+              }
+            ]
+          },
+          {
+            "definition": "CanIfInitCfg/CanIfRxPduCfg",
+            "name": "PduRduStatus",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduCanId",
+                "value": 417
+              },
+              {
+                "type": "integer",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduDataLength",
+                "value": 8
+              },
+              {
+                "type": "boolean",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduDataLengthCheck",
+                "value": true
+              },
+              {
+                "type": "integer",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduId",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduReadData",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduReadNotifyStatus",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduHrhIdRef",
+                "value": "CanIf/CanIfInitCfg/CanIfInitHohCfg/SouthZone_Can_Controller_Rx"
+              },
+              {
+                "type": "reference",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduRduStatus"
+              }
+            ]
+          },
+          {
+            "definition": "CanIfInitCfg/CanIfRxPduCfg",
+            "name": "PduRduThermal",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduCanId",
+                "value": 673
+              },
+              {
+                "type": "integer",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduDataLength",
+                "value": 8
+              },
+              {
+                "type": "boolean",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduDataLengthCheck",
+                "value": true
+              },
+              {
+                "type": "integer",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduId",
+                "value": 2
+              },
+              {
+                "type": "boolean",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduReadData",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduReadNotifyStatus",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduHrhIdRef",
+                "value": "CanIf/CanIfInitCfg/CanIfInitHohCfg/SouthZone_Can_Controller_Rx"
+              },
+              {
+                "type": "reference",
+                "definition": "CanIfInitCfg/CanIfRxPduCfg/CanIfRxPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduRduThermal"
+              }
+            ]
+          },
+          {
+            "definition": "CanIfInitCfg/CanIfTxPduCfg",
+            "name": "PduEpbCommand",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduCanId",
+                "value": 290
+              },
+              {
+                "type": "integer",
+                "definition": "CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduId",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduReadNotifyStatus",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduTruncation",
+                "value": true
+              },
+              {
+                "type": "enum",
+                "definition": "CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduType",
+                "value": "STATIC"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduBufferRef",
+                "value": "CanIf/CanIfInitCfg/SouthZone_Can_Controller_TxBuffer"
+              },
+              {
+                "type": "reference",
+                "definition": "CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEpbCommand"
+              }
+            ]
+          },
+          {
+            "definition": "CanIfInitCfg/CanIfTxPduCfg",
+            "name": "PduRduCommand",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduCanId",
+                "value": 289
+              },
+              {
+                "type": "integer",
+                "definition": "CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduId",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduReadNotifyStatus",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduTruncation",
+                "value": true
+              },
+              {
+                "type": "enum",
+                "definition": "CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduType",
+                "value": "STATIC"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduBufferRef",
+                "value": "CanIf/CanIfInitCfg/SouthZone_Can_Controller_TxBuffer"
+              },
+              {
+                "type": "reference",
+                "definition": "CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduRduCommand"
+              }
+            ]
+          },
+          {
+            "definition": "CanIfInitCfg/CanIfTxPduCfg",
+            "name": "PduSzVehicleState",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduCanId",
+                "value": 801
+              },
+              {
+                "type": "integer",
+                "definition": "CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduId",
+                "value": 2
+              },
+              {
+                "type": "boolean",
+                "definition": "CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduReadNotifyStatus",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduTruncation",
+                "value": true
+              },
+              {
+                "type": "enum",
+                "definition": "CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduType",
+                "value": "STATIC"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduBufferRef",
+                "value": "CanIf/CanIfInitCfg/SouthZone_Can_Controller_TxBuffer"
+              },
+              {
+                "type": "reference",
+                "definition": "CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduSzVehicleState"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "CanIfCtrlDrvCfg",
+        "name": "CanIfCtrlDrvCfg",
+        "conf-refer-values": [
+          {
+            "type": "reference",
+            "definition": "CanIfCtrlDrvCfg/CanIfCtrlDrvNameRef",
+            "value": "Can/CanGeneral"
+          },
+          {
+            "type": "reference",
+            "definition": "CanIfCtrlDrvCfg/CanIfCtrlDrvInitHohConfigRef",
+            "value": "CanIf/CanIfInitCfg/CanIfInitHohCfg"
+          }
+        ],
+        "containers": [
+          {
+            "definition": "CanIfCtrlDrvCfg/CanIfCtrlCfg",
+            "name": "SouthZone_Can_Controller",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "CanIfCtrlDrvCfg/CanIfCtrlCfg/CanIfCtrlId",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "CanIfCtrlDrvCfg/CanIfCtrlCfg/CanIfCtrlWakeupSupport",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "CanIfCtrlDrvCfg/CanIfCtrlCfg/CanIfCtrlCanCtrlRef",
+                "value": "Can/CanConfigSet/SouthZone_Can_Controller"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

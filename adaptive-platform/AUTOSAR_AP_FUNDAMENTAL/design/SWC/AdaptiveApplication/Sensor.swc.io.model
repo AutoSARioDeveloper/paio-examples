@@ -1,0 +1,106 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "Sensor",
+  "type": "adaptive-application",
+  "ports": [
+    {
+      "name": "Sensor",
+      "direction": "provided",
+      "port-interface": "Sensor",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "PerKvs",
+      "direction": "pr",
+      "port-interface": "SensorStorage",
+      "port-interface-category": "persistency-key-value-storage"
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [],
+    "rte-events": [],
+    "canvas-size": {
+      "width": 272,
+      "height": 206.26220734726041
+    },
+    "port-positions": {
+      "Sensor": {
+        "x": 272,
+        "y": 117.13110367363021
+      },
+      "PerKvs": {
+        "x": 0,
+        "y": 117.13110367363021
+      }
+    }
+  },
+  "executable": {
+    "name": "Sensor",
+    "root-swc-prototype": "AA",
+    "version": "1.0.0",
+    "category": "APPLICATION_LEVEL",
+    "reporting-behavior": "REPORTS-EXECUTION-STATE"
+  },
+  "process": {
+    "name": "Sensor",
+    "startup-configs": [
+      {
+        "function-group-states": [
+          {
+            "function-group": "UserFG",
+            "state": "On"
+          }
+        ],
+        "resource-group": {
+          "cpu-usage": 0,
+          "mem-usage": 0
+        },
+        "scheduling-policy": "SCHED_OTHER",
+        "scheduling-priority": 0,
+        "enter-timeout": 1,
+        "exit-timeout": 1,
+        "execution-dependencies": []
+      }
+    ],
+    "log-config": {
+      "application-id": "SENS",
+      "default-log-level": "VERBOSE",
+      "log-mode": "CONSOLE",
+      "dlt-contexts": []
+    }
+  },
+  "service-instance-mappings": [
+    {
+      "name": "Sensor_AA_Sensor",
+      "port-ref": "Sensor",
+      "service-instance-ref": "Provider_Sensor",
+      "instance-type": "someip",
+      "process-ref": "Sensor",
+      "position": {
+        "x": 56,
+        "y": 124
+      },
+      "size": {
+        "width": 160,
+        "height": 32
+      }
+    }
+  ],
+  "persistency-key-value-storage-mappings": [
+    {
+      "name": "Sensor_AA_PerKvs",
+      "port-ref": "PerKvs",
+      "process-ref": "Sensor",
+      "storage-ref": "SensorKvs",
+      "position": {
+        "x": 56,
+        "y": 64
+      },
+      "size": {
+        "width": 160,
+        "height": 32
+      }
+    }
+  ]
+}

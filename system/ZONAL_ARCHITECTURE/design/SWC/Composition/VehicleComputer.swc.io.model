@@ -1,0 +1,871 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "VehicleComputer",
+  "type": "composition",
+  "description": "Software of the Vehicle Computer (Machine VehicleComputer): one boundary port per zone service interface, delegated to every application port of that interface.",
+  "ports": [
+    {
+      "name": "CabinDoor",
+      "direction": "required",
+      "port-interface": "CabinDoor",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyMirror",
+      "direction": "required",
+      "port-interface": "BodyMirror",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyLights",
+      "direction": "required",
+      "port-interface": "BodyLights",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyWindshield",
+      "direction": "required",
+      "port-interface": "BodyWindshield",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyTrunk",
+      "direction": "required",
+      "port-interface": "BodyTrunk",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyHood",
+      "direction": "required",
+      "port-interface": "BodyHood",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyHorn",
+      "direction": "required",
+      "port-interface": "BodyHorn",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "RainLightSensor",
+      "direction": "required",
+      "port-interface": "RainLightSensor",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyRearMainSpoiler",
+      "direction": "required",
+      "port-interface": "BodyRearMainSpoiler",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinLight",
+      "direction": "required",
+      "port-interface": "CabinLight",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinSunroof",
+      "direction": "required",
+      "port-interface": "CabinSunroof",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinRearShade",
+      "direction": "required",
+      "port-interface": "CabinRearShade",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinRearviewMirror",
+      "direction": "required",
+      "port-interface": "CabinRearviewMirror",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinConvertible",
+      "direction": "required",
+      "port-interface": "CabinConvertible",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinWindowChildLock",
+      "direction": "required",
+      "port-interface": "CabinWindowChildLock",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "VehicleBodyConfiguration",
+      "direction": "required",
+      "port-interface": "VehicleBodyConfiguration",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "ZonePowerOptimize",
+      "direction": "required",
+      "port-interface": "ZonePowerOptimize",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "DriveMotor",
+      "direction": "required",
+      "port-interface": "DriveMotor",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "TractionBattery",
+      "direction": "required",
+      "port-interface": "TractionBattery",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BatteryCharging",
+      "direction": "required",
+      "port-interface": "BatteryCharging",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "SteeringSystem",
+      "direction": "required",
+      "port-interface": "SteeringSystem",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BrakeSystem",
+      "direction": "required",
+      "port-interface": "BrakeSystem",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "ParkingBrake",
+      "direction": "required",
+      "port-interface": "ParkingBrake",
+      "port-interface-category": "service"
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "BodyStateMonitor",
+      "swc-ref": "AdaptiveApplication/BodyStateMonitor"
+    },
+    {
+      "name": "AccessController",
+      "swc-ref": "AdaptiveApplication/AccessController"
+    },
+    {
+      "name": "LightingController",
+      "swc-ref": "AdaptiveApplication/LightingController"
+    },
+    {
+      "name": "VisibilityController",
+      "swc-ref": "AdaptiveApplication/VisibilityController"
+    },
+    {
+      "name": "SecurityMonitor",
+      "swc-ref": "AdaptiveApplication/SecurityMonitor"
+    },
+    {
+      "name": "VehicleMotionController",
+      "swc-ref": "AdaptiveApplication/VehicleMotionController"
+    },
+    {
+      "name": "EnergyManager",
+      "swc-ref": "AdaptiveApplication/EnergyManager"
+    },
+    {
+      "name": "ModeController",
+      "swc-ref": "AdaptiveApplication/ModeController"
+    },
+    {
+      "name": "PARA",
+      "swc-ref": "Composition/PARA_VehicleComputer"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Delegation_CabinDoor_BodyStateMonitor",
+      "category": "delegation",
+      "outer-port": "CabinDoor",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "CabinDoorWestZone"
+      }
+    },
+    {
+      "name": "Delegation_CabinDoor_BodyStateMonitor_2",
+      "category": "delegation",
+      "outer-port": "CabinDoor",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "CabinDoorEastZone"
+      }
+    },
+    {
+      "name": "Delegation_CabinDoor_AccessController",
+      "category": "delegation",
+      "outer-port": "CabinDoor",
+      "inner": {
+        "prototype": "AccessController",
+        "port": "CabinDoorWestZone"
+      }
+    },
+    {
+      "name": "Delegation_CabinDoor_AccessController_2",
+      "category": "delegation",
+      "outer-port": "CabinDoor",
+      "inner": {
+        "prototype": "AccessController",
+        "port": "CabinDoorEastZone"
+      }
+    },
+    {
+      "name": "Delegation_CabinDoor_LightingController",
+      "category": "delegation",
+      "outer-port": "CabinDoor",
+      "inner": {
+        "prototype": "LightingController",
+        "port": "CabinDoorWestZone"
+      }
+    },
+    {
+      "name": "Delegation_CabinDoor_LightingController_2",
+      "category": "delegation",
+      "outer-port": "CabinDoor",
+      "inner": {
+        "prototype": "LightingController",
+        "port": "CabinDoorEastZone"
+      }
+    },
+    {
+      "name": "Delegation_CabinDoor_SecurityMonitor",
+      "category": "delegation",
+      "outer-port": "CabinDoor",
+      "inner": {
+        "prototype": "SecurityMonitor",
+        "port": "CabinDoorWestZone"
+      }
+    },
+    {
+      "name": "Delegation_CabinDoor_SecurityMonitor_2",
+      "category": "delegation",
+      "outer-port": "CabinDoor",
+      "inner": {
+        "prototype": "SecurityMonitor",
+        "port": "CabinDoorEastZone"
+      }
+    },
+    {
+      "name": "Delegation_CabinDoor_EnergyManager",
+      "category": "delegation",
+      "outer-port": "CabinDoor",
+      "inner": {
+        "prototype": "EnergyManager",
+        "port": "CabinDoorWestZone"
+      }
+    },
+    {
+      "name": "Delegation_CabinDoor_EnergyManager_2",
+      "category": "delegation",
+      "outer-port": "CabinDoor",
+      "inner": {
+        "prototype": "EnergyManager",
+        "port": "CabinDoorEastZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyMirror_BodyStateMonitor",
+      "category": "delegation",
+      "outer-port": "BodyMirror",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "BodyMirrorWestZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyMirror_BodyStateMonitor_2",
+      "category": "delegation",
+      "outer-port": "BodyMirror",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "BodyMirrorEastZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyMirror_AccessController",
+      "category": "delegation",
+      "outer-port": "BodyMirror",
+      "inner": {
+        "prototype": "AccessController",
+        "port": "BodyMirrorWestZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyMirror_AccessController_2",
+      "category": "delegation",
+      "outer-port": "BodyMirror",
+      "inner": {
+        "prototype": "AccessController",
+        "port": "BodyMirrorEastZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyMirror_VisibilityController",
+      "category": "delegation",
+      "outer-port": "BodyMirror",
+      "inner": {
+        "prototype": "VisibilityController",
+        "port": "BodyMirrorWestZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyMirror_VisibilityController_2",
+      "category": "delegation",
+      "outer-port": "BodyMirror",
+      "inner": {
+        "prototype": "VisibilityController",
+        "port": "BodyMirrorEastZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyLights_BodyStateMonitor",
+      "category": "delegation",
+      "outer-port": "BodyLights",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "BodyLightsWestZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyLights_BodyStateMonitor_2",
+      "category": "delegation",
+      "outer-port": "BodyLights",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "BodyLightsEastZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyLights_BodyStateMonitor_3",
+      "category": "delegation",
+      "outer-port": "BodyLights",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "BodyLightsSouthZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyLights_AccessController",
+      "category": "delegation",
+      "outer-port": "BodyLights",
+      "inner": {
+        "prototype": "AccessController",
+        "port": "BodyLightsWestZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyLights_AccessController_2",
+      "category": "delegation",
+      "outer-port": "BodyLights",
+      "inner": {
+        "prototype": "AccessController",
+        "port": "BodyLightsEastZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyLights_AccessController_3",
+      "category": "delegation",
+      "outer-port": "BodyLights",
+      "inner": {
+        "prototype": "AccessController",
+        "port": "BodyLightsSouthZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyLights_LightingController",
+      "category": "delegation",
+      "outer-port": "BodyLights",
+      "inner": {
+        "prototype": "LightingController",
+        "port": "BodyLightsWestZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyLights_LightingController_2",
+      "category": "delegation",
+      "outer-port": "BodyLights",
+      "inner": {
+        "prototype": "LightingController",
+        "port": "BodyLightsEastZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyLights_LightingController_3",
+      "category": "delegation",
+      "outer-port": "BodyLights",
+      "inner": {
+        "prototype": "LightingController",
+        "port": "BodyLightsSouthZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyLights_SecurityMonitor",
+      "category": "delegation",
+      "outer-port": "BodyLights",
+      "inner": {
+        "prototype": "SecurityMonitor",
+        "port": "BodyLightsWestZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyLights_SecurityMonitor_2",
+      "category": "delegation",
+      "outer-port": "BodyLights",
+      "inner": {
+        "prototype": "SecurityMonitor",
+        "port": "BodyLightsEastZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyLights_SecurityMonitor_3",
+      "category": "delegation",
+      "outer-port": "BodyLights",
+      "inner": {
+        "prototype": "SecurityMonitor",
+        "port": "BodyLightsSouthZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyWindshield_BodyStateMonitor",
+      "category": "delegation",
+      "outer-port": "BodyWindshield",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "BodyWindshieldEastZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyWindshield_BodyStateMonitor_2",
+      "category": "delegation",
+      "outer-port": "BodyWindshield",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "BodyWindshieldSouthZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyWindshield_VisibilityController",
+      "category": "delegation",
+      "outer-port": "BodyWindshield",
+      "inner": {
+        "prototype": "VisibilityController",
+        "port": "BodyWindshieldEastZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyWindshield_VisibilityController_2",
+      "category": "delegation",
+      "outer-port": "BodyWindshield",
+      "inner": {
+        "prototype": "VisibilityController",
+        "port": "BodyWindshieldSouthZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyTrunk_BodyStateMonitor",
+      "category": "delegation",
+      "outer-port": "BodyTrunk",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "BodyTrunkEastZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyTrunk_BodyStateMonitor_2",
+      "category": "delegation",
+      "outer-port": "BodyTrunk",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "BodyTrunkSouthZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyTrunk_AccessController",
+      "category": "delegation",
+      "outer-port": "BodyTrunk",
+      "inner": {
+        "prototype": "AccessController",
+        "port": "BodyTrunkEastZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyTrunk_AccessController_2",
+      "category": "delegation",
+      "outer-port": "BodyTrunk",
+      "inner": {
+        "prototype": "AccessController",
+        "port": "BodyTrunkSouthZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyTrunk_SecurityMonitor",
+      "category": "delegation",
+      "outer-port": "BodyTrunk",
+      "inner": {
+        "prototype": "SecurityMonitor",
+        "port": "BodyTrunkEastZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyTrunk_SecurityMonitor_2",
+      "category": "delegation",
+      "outer-port": "BodyTrunk",
+      "inner": {
+        "prototype": "SecurityMonitor",
+        "port": "BodyTrunkSouthZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyHood_BodyStateMonitor",
+      "category": "delegation",
+      "outer-port": "BodyHood",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "BodyHoodWestZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyHood_AccessController",
+      "category": "delegation",
+      "outer-port": "BodyHood",
+      "inner": {
+        "prototype": "AccessController",
+        "port": "BodyHoodWestZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyHood_SecurityMonitor",
+      "category": "delegation",
+      "outer-port": "BodyHood",
+      "inner": {
+        "prototype": "SecurityMonitor",
+        "port": "BodyHoodWestZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyHorn_BodyStateMonitor",
+      "category": "delegation",
+      "outer-port": "BodyHorn",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "BodyHornWestZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyHorn_SecurityMonitor",
+      "category": "delegation",
+      "outer-port": "BodyHorn",
+      "inner": {
+        "prototype": "SecurityMonitor",
+        "port": "BodyHornWestZone"
+      }
+    },
+    {
+      "name": "Delegation_RainLightSensor_BodyStateMonitor",
+      "category": "delegation",
+      "outer-port": "RainLightSensor",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "RainLightSensorEastZone"
+      }
+    },
+    {
+      "name": "Delegation_RainLightSensor_LightingController",
+      "category": "delegation",
+      "outer-port": "RainLightSensor",
+      "inner": {
+        "prototype": "LightingController",
+        "port": "RainLightSensorEastZone"
+      }
+    },
+    {
+      "name": "Delegation_RainLightSensor_VisibilityController",
+      "category": "delegation",
+      "outer-port": "RainLightSensor",
+      "inner": {
+        "prototype": "VisibilityController",
+        "port": "RainLightSensorEastZone"
+      }
+    },
+    {
+      "name": "Delegation_BodyRearMainSpoiler_BodyStateMonitor",
+      "category": "delegation",
+      "outer-port": "BodyRearMainSpoiler",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "BodyRearMainSpoilerSouthZone"
+      }
+    },
+    {
+      "name": "Delegation_CabinLight_BodyStateMonitor",
+      "category": "delegation",
+      "outer-port": "CabinLight",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "CabinLightWestZone"
+      }
+    },
+    {
+      "name": "Delegation_CabinLight_BodyStateMonitor_2",
+      "category": "delegation",
+      "outer-port": "CabinLight",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "CabinLightEastZone"
+      }
+    },
+    {
+      "name": "Delegation_CabinLight_LightingController",
+      "category": "delegation",
+      "outer-port": "CabinLight",
+      "inner": {
+        "prototype": "LightingController",
+        "port": "CabinLightWestZone"
+      }
+    },
+    {
+      "name": "Delegation_CabinLight_LightingController_2",
+      "category": "delegation",
+      "outer-port": "CabinLight",
+      "inner": {
+        "prototype": "LightingController",
+        "port": "CabinLightEastZone"
+      }
+    },
+    {
+      "name": "Delegation_CabinSunroof_BodyStateMonitor",
+      "category": "delegation",
+      "outer-port": "CabinSunroof",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "CabinSunroofEastZone"
+      }
+    },
+    {
+      "name": "Delegation_CabinSunroof_AccessController",
+      "category": "delegation",
+      "outer-port": "CabinSunroof",
+      "inner": {
+        "prototype": "AccessController",
+        "port": "CabinSunroofEastZone"
+      }
+    },
+    {
+      "name": "Delegation_CabinRearShade_BodyStateMonitor",
+      "category": "delegation",
+      "outer-port": "CabinRearShade",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "CabinRearShadeSouthZone"
+      }
+    },
+    {
+      "name": "Delegation_CabinRearviewMirror_BodyStateMonitor",
+      "category": "delegation",
+      "outer-port": "CabinRearviewMirror",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "CabinRearviewMirrorEastZone"
+      }
+    },
+    {
+      "name": "Delegation_CabinConvertible_BodyStateMonitor",
+      "category": "delegation",
+      "outer-port": "CabinConvertible",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "CabinConvertibleSouthZone"
+      }
+    },
+    {
+      "name": "Delegation_CabinWindowChildLock_BodyStateMonitor",
+      "category": "delegation",
+      "outer-port": "CabinWindowChildLock",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "CabinWindowChildLockWestZone"
+      }
+    },
+    {
+      "name": "Delegation_CabinWindowChildLock_AccessController",
+      "category": "delegation",
+      "outer-port": "CabinWindowChildLock",
+      "inner": {
+        "prototype": "AccessController",
+        "port": "CabinWindowChildLockWestZone"
+      }
+    },
+    {
+      "name": "Delegation_VehicleBodyConfiguration_BodyStateMonitor",
+      "category": "delegation",
+      "outer-port": "VehicleBodyConfiguration",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "VehicleBodyConfigurationWestZone"
+      }
+    },
+    {
+      "name": "Delegation_ZonePowerOptimize_BodyStateMonitor",
+      "category": "delegation",
+      "outer-port": "ZonePowerOptimize",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "ZonePowerOptimizeWestZone"
+      }
+    },
+    {
+      "name": "Delegation_ZonePowerOptimize_BodyStateMonitor_2",
+      "category": "delegation",
+      "outer-port": "ZonePowerOptimize",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "ZonePowerOptimizeEastZone"
+      }
+    },
+    {
+      "name": "Delegation_ZonePowerOptimize_BodyStateMonitor_3",
+      "category": "delegation",
+      "outer-port": "ZonePowerOptimize",
+      "inner": {
+        "prototype": "BodyStateMonitor",
+        "port": "ZonePowerOptimizeSouthZone"
+      }
+    },
+    {
+      "name": "Delegation_ZonePowerOptimize_AccessController",
+      "category": "delegation",
+      "outer-port": "ZonePowerOptimize",
+      "inner": {
+        "prototype": "AccessController",
+        "port": "ZonePowerOptimizeWestZone"
+      }
+    },
+    {
+      "name": "Delegation_ZonePowerOptimize_AccessController_2",
+      "category": "delegation",
+      "outer-port": "ZonePowerOptimize",
+      "inner": {
+        "prototype": "AccessController",
+        "port": "ZonePowerOptimizeEastZone"
+      }
+    },
+    {
+      "name": "Delegation_ZonePowerOptimize_AccessController_3",
+      "category": "delegation",
+      "outer-port": "ZonePowerOptimize",
+      "inner": {
+        "prototype": "AccessController",
+        "port": "ZonePowerOptimizeSouthZone"
+      }
+    },
+    {
+      "name": "Delegation_DriveMotor_VehicleMotionController",
+      "category": "delegation",
+      "outer-port": "DriveMotor",
+      "inner": {
+        "prototype": "VehicleMotionController",
+        "port": "DriveMotorWestZone"
+      }
+    },
+    {
+      "name": "Delegation_DriveMotor_VehicleMotionController_2",
+      "category": "delegation",
+      "outer-port": "DriveMotor",
+      "inner": {
+        "prototype": "VehicleMotionController",
+        "port": "DriveMotorSouthZone"
+      }
+    },
+    {
+      "name": "Delegation_DriveMotor_EnergyManager",
+      "category": "delegation",
+      "outer-port": "DriveMotor",
+      "inner": {
+        "prototype": "EnergyManager",
+        "port": "DriveMotorWestZone"
+      }
+    },
+    {
+      "name": "Delegation_DriveMotor_EnergyManager_2",
+      "category": "delegation",
+      "outer-port": "DriveMotor",
+      "inner": {
+        "prototype": "EnergyManager",
+        "port": "DriveMotorSouthZone"
+      }
+    },
+    {
+      "name": "Delegation_TractionBattery_VehicleMotionController",
+      "category": "delegation",
+      "outer-port": "TractionBattery",
+      "inner": {
+        "prototype": "VehicleMotionController",
+        "port": "TractionBatteryEastZone"
+      }
+    },
+    {
+      "name": "Delegation_TractionBattery_EnergyManager",
+      "category": "delegation",
+      "outer-port": "TractionBattery",
+      "inner": {
+        "prototype": "EnergyManager",
+        "port": "TractionBatteryEastZone"
+      }
+    },
+    {
+      "name": "Delegation_BatteryCharging_VehicleMotionController",
+      "category": "delegation",
+      "outer-port": "BatteryCharging",
+      "inner": {
+        "prototype": "VehicleMotionController",
+        "port": "BatteryChargingEastZone"
+      }
+    },
+    {
+      "name": "Delegation_BatteryCharging_EnergyManager",
+      "category": "delegation",
+      "outer-port": "BatteryCharging",
+      "inner": {
+        "prototype": "EnergyManager",
+        "port": "BatteryChargingEastZone"
+      }
+    },
+    {
+      "name": "Delegation_SteeringSystem_VehicleMotionController",
+      "category": "delegation",
+      "outer-port": "SteeringSystem",
+      "inner": {
+        "prototype": "VehicleMotionController",
+        "port": "SteeringSystemWestZone"
+      }
+    },
+    {
+      "name": "Delegation_BrakeSystem_VehicleMotionController",
+      "category": "delegation",
+      "outer-port": "BrakeSystem",
+      "inner": {
+        "prototype": "VehicleMotionController",
+        "port": "BrakeSystemWestZone"
+      }
+    },
+    {
+      "name": "Delegation_ParkingBrake_VehicleMotionController",
+      "category": "delegation",
+      "outer-port": "ParkingBrake",
+      "inner": {
+        "prototype": "VehicleMotionController",
+        "port": "ParkingBrakeSouthZone"
+      }
+    }
+  ]
+}

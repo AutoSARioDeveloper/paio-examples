@@ -1,0 +1,126 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "Dlt",
+  "type": "bsw-service",
+  "owner-node": "CONSUMER",
+  "ports": [
+    {
+      "name": "SwcMessageService_SwcConsumer",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    }
+  ],
+  "internal-behavior": {
+    "name": "DltBehavior",
+    "runnable-entities": [
+      {
+        "name": "DltSrvRegisterContext_SwcConsumer",
+        "symbol": "Dlt_RegisterContext",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "DltSrvSendLogMessage_SwcConsumer",
+        "symbol": "Dlt_SendLogMessage",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "DltSrvSendLogMessageWithAttributes_SwcConsumer",
+        "symbol": "Dlt_SendLogMessageWithAttributes",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "DltSrvSendTraceMessage_SwcConsumer",
+        "symbol": "Dlt_SendTraceMessage",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "DltSrvSendTraceMessageWithAttributes_SwcConsumer",
+        "symbol": "Dlt_SendTraceMessageWithAttributes",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "DltSrvUnregisterContext_SwcConsumer",
+        "symbol": "Dlt_UnregisterContext",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "operation-invoked-event",
+        "name": "DltRegisterContextEvent_SwcConsumer",
+        "start-on-event": "DltSrvRegisterContext_SwcConsumer",
+        "p-port-prototype": "SwcMessageService_SwcConsumer",
+        "data-element": "RegisterContext"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "DltSendLogMessageEvent_SwcConsumer",
+        "start-on-event": "DltSrvSendLogMessage_SwcConsumer",
+        "p-port-prototype": "SwcMessageService_SwcConsumer",
+        "data-element": "SendLogMessage"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "DltSendLogMessageWithAttributesEvent_SwcConsumer",
+        "start-on-event": "DltSrvSendLogMessageWithAttributes_SwcConsumer",
+        "p-port-prototype": "SwcMessageService_SwcConsumer",
+        "data-element": "SendLogMessageWithAttributes"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "DltSendTraceMessageEvent_SwcConsumer",
+        "start-on-event": "DltSrvSendTraceMessage_SwcConsumer",
+        "p-port-prototype": "SwcMessageService_SwcConsumer",
+        "data-element": "SendTraceMessage"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "DltSendTraceMessageWithAttributesEvent_SwcConsumer",
+        "start-on-event": "DltSrvSendTraceMessageWithAttributes_SwcConsumer",
+        "p-port-prototype": "SwcMessageService_SwcConsumer",
+        "data-element": "SendTraceMessageWithAttributes"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "DltUnregisterContextEvent_SwcConsumer",
+        "start-on-event": "DltSrvUnregisterContext_SwcConsumer",
+        "p-port-prototype": "SwcMessageService_SwcConsumer",
+        "data-element": "UnregisterContext"
+      }
+    ],
+    "port-api-options": [
+      {
+        "port": "SwcMessageService_SwcConsumer",
+        "port-arg-values": [
+          {
+            "value": {
+              "kind": "numerical",
+              "value": 4096
+            },
+            "value-type-ref": "Dlt_SessionIDType"
+          }
+        ]
+      }
+    ]
+  },
+  "implementation": {
+    "name": "DltImplementation",
+    "programming-language": "c",
+    "sw-version": "1.0.0",
+    "vendor-id": 79
+  }
+}

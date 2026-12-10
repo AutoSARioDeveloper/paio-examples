@@ -1,0 +1,1099 @@
+{
+  "module": {
+    "name": "PduR",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "PduRBswModules",
+        "mult-min": 0,
+        "mult-max": 255,
+        "description": "Each container describes a specific BSW module (upper/CDD/lower/IpduM) that the PDU Router shall interface to.\n\nThe reason to have it as own configuration container instead of implication of the routing path is to be able to configure CDDs properly and to force module's to be used in a post-build situation even though no routing is made to/from this module (future configurations may include these modules).",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "multiplicity-config-classes": [
+          {
+            "class": "PRE-COMPILE",
+            "variant": "VARIANT-PRE-COMPILE"
+          }
+        ],
+        "params": [
+          {
+            "type": "boolean",
+            "name": "PduRCancelReceive",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if the Transport protocol module supports the CancelReceive API or not. Value true the API is supported.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "PduRCancelTransmit",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if the BSW module supports the CancelTransmit API or not. Value true the API is supported.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "PduRCommunicationInterface",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if the BSW module supports the Communication Interface APIs or not. Value true the APIs are supported.\n\nA module can have both Communication Interface APIs and Transport Protocol APIs (e.g. the COM module).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "PduRCopyRxData",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if the Transport protocol module supports the CopyRxData API or not. Value true the API is supported.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "PduRCopyTxData",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if the Transport protocol module supports the CopyTxData API or not. Value true the API is supported.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "PduRLowerModule",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "The PduRLowerModule will decide who will call the APIs and who will implement the APIs.\n\nFor example, if the CanIf module is referenced then the PDU Router module will implement the PduR_CanIfRxIndication API. And the PDUR module will call the CanIf_Transmit API. Other APIs are of course also covered. An upper module can also be an lower module (e.g. the IpduM module).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "PduRReleaseRxBuffer",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if BSW module supports the ReleaseRxBuffer API or not. Value true the API is supported.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "PduRRetransmission",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "If set to true this means that the destination transport protocol module will use the retransmission feature. This parameter might be set to false if the retransmission feature is not used, even though the destination transport protocol is supporting it.\n\nThis parameter is only valid for transport protocol modules and gateway operations. If transmission from a local upper layer module this module will handle the retransmission.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "PduRRxIndication",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if BSW module supports the RxIndication API or not. Value true the API is supported.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "PduRStartOfReception",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if the Transport protocol module supports the StartOfReception API or not. Value true the API is supported.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "PduRTpRxIndication",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if the Transport protocol module supports the TpRxIndication API or not. Value true the API is supported.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "PduRTpTransmit",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if BSW module supports the TP Transmit API or not. Value true the API is supported.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "PduRTpTxConfirmation",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if the Transport protocol module supports the TpTxConfirmation API or not. Value true the API is supported.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "PduRTransmit",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if BSW module supports the (IF) Transmit API or not. Value true the API is supported.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "PduRTransportProtocol",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "The PDU Router module shall use the API parameters specified for transport protocol interface.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "PduRTriggertransmit",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if the BSW module supports the TriggerTransmit API or not. Value true means that the BSW module supports the TriggerTransmit interface which a lower layer module can call and also that it can call the TriggerTransmit interface of an upper layer module. Value false means that the BSW module does not support the TriggerTransmit interface which a lower layer module can call and also that it shall not call the TriggerTransmit interface of an upper layer module.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "PduRTxConfirmation",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if the BSW module supports the TxConfirmation API or not. Value true the API is supported.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "PduRUpperModule",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "The PduRUpperModule will decide who will call the APIs and who will implement the APIs.\n\nFor example, if the COM module is referenced then the PDU Router module will implement the PduR_Transmit API. And the PDUR module will call the Com_RxIndication API. Other APIs are of course also covered. An upper module can also be an lower module (e.g. the IpduM module).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ],
+        "refers": [
+          {
+            "type": "foreign-reference",
+            "name": "PduRBswModuleRef",
+            "destination": "ECUC-MODULE-CONFIGURATION-VALUES",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This is a reference to one BSW module's configuration (i.e. not the ECUC parameter definition template).\n\nExample, there could be several configurations of LinIf and this reference selects one of them.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "destination-type": "ECUC-MODULE-CONFIGURATION-VALUES"
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "PduRDemEventParameterRefs",
+        "mult-min": 0,
+        "mult-max": 1,
+        "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error references.",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "multiplicity-config-classes": [
+          {
+            "class": "PRE-COMPILE",
+            "variant": "VARIANT-PRE-COMPILE"
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "PDUR_ROUTING_PATH_BUFFER_OVERFLOW",
+            "destination": "Dem/DemConfigSet/DemEventParameter",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case PDUR_ROUTING_PATH_BUFFER_OVERFLOW error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "PduRGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container is a subcontainer of PduR and specifies the general configuration parameters of the PDU Router.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "PduRDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.\n\n* true: detection and notification is enabled. * false: detection and notification is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "PduRMetaDataSupport",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Enable support for MetaData handling. The MetaData is defined by the referenced MetaDataType of the global PDU definitions. This feature may be used for efficient address based routing and generic CAN-CAN-routing, where the MetaData contains the CAN ID.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "PduRVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "If true the PduR_GetVersionInfo API is available.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "PduRZeroCostOperation",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "If set the PduR configuration generator will report an error if zero-cost-operation cannot be fulfilled.\n\nThis parameter shall be seen as an input requirement to the configuration generator.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "PduRRoutingPaths",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "Represents one table of routing paths.\n\nThis routing table allows multiple configurations that can be used to create several routing tables in the same configuration. This is mainly used for post-build (e.g. post-build selectable) but can be used by pre-compile and link-time for variant handling.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "integer",
+            "name": "PduRConfigurationId",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Identification of the configuration of the PduR configuration. This identification can be read using the PduR API.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535
+          },
+          {
+            "type": "integer",
+            "name": "PduRMaxRoutingPathCnt",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Maximum number of RoutingPaths in all RoutingTables. This parameter is needed only in case of post-build loadable implementation using static memory allocation.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535
+          },
+          {
+            "type": "integer",
+            "name": "PduRMaxRoutingPathGroupCnt",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Maximum number of RoutingPathGroups. This parameter is needed only in case of post-build loadable implementation using static memory allocation.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "PduRBuffer",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "Specifies a buffer used for gatewaying via communication interfaces or transport protocols, transport protocol 1:n receiving, or for fan-in reception routing for communication interface modules.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "integer",
+                "name": "PduRPduMaxLength",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Length of the PDU buffer in bytes. This parameter limits the size of buffered routed PDUs.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 4294967295
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "PduRDestPdu",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "This container is a subcontainer of PduRRoutingPath and specifies one destination for the PDU to be routed.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "enum",
+                "name": "PduRDestPduDataProvision",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies how data are provided: direct (as part of the Transmit call) or via The generator requires this value for the destination of an IF gateway routing path (ECUC_PduR_00289, SWS_PduR_00303, SWS_PduR_00306).\n\nthe TriggerTransmit callback function. Only required for non-TP gatewayed I-PDUs.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "PDUR_DIRECT",
+                  "PDUR_TRIGGERTRANSMIT"
+                ],
+                "literals": [
+                  {
+                    "name": "PDUR_DIRECT",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "PDUR_TRIGGERTRANSMIT",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "integer",
+                "name": "PduRDestPduHandleId",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "PDU identifier assigned by PDU Router. Used by communication interface and transport protocol modules for confirmation (PduR_<Lo>TxConfirmation) and for TriggerTransmit (PduR_<Lo>TriggerTransmit).",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              },
+              {
+                "type": "boolean",
+                "name": "PduRTransmissionConfirmation",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter is only for communication interfaces. Transport protocol modules will always call the TxConfirmation function.\n\nIf set the destination communication interface module will call the TxConfirmation. However the TxConfirmation may be not called due to error. So the PduR shall not block until the TxConfirmation is called. One background for this parameter is for the PduR to know when all modules have confirmed a multicast operation.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "PduRDestPduRef",
+                "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Destination PDU reference; reference to unique PDU identifier which shall be used by the PDU Router instead of the source PDU ID when calling the related function of the destination module.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "PduRRoutingPath",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "This container is a subcontainer of PduRRoutingTable and specifies the routing path of a PDU.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "integer",
+                "name": "PduRQueueDepth",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This parameter defines the queue depth for this routing path. The generator requires this value for a TP gateway routing path and for an IF gateway destination with PduRDestPduDataProvision PDUR_TRIGGERTRANSMIT (ECUC_PduR_00356, chapter 7.1.1).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 255
+              },
+              {
+                "type": "enum",
+                "name": "PduRQueueingStrategy",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies the buffering strategy in case of fan-in or multicast operations, relating to queue usage. Read on every fan-in gateway path (PDUR_COMMON_QUEUE) and on every path of a gateway source with several gateway destinations; an IF multicast with PDUR_COMMON_QUEUE shares one FIFO whose oldest element leaves only after every active destination took it, PDUR_DEDICATED_QUEUE gives every destination its own FIFO, and a 1:N transport-protocol gateway consumes its shared slot in lock step (PDUR_COMMON_QUEUE). A transmission from an upper module is not buffered (SWS_PduR_00629), so the paths of an upper source with several destinations do not read it.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "PDUR_COMMON_QUEUE",
+                  "PDUR_DEDICATED_QUEUE"
+                ],
+                "literals": [
+                  {
+                    "name": "PDUR_COMMON_QUEUE",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "PDUR_DEDICATED_QUEUE",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "integer",
+                "name": "PduRTpThreshold",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This parameter is only relevant for TP routings.\n\nWhen configured, it enables on-the-fly routing and defines the number of bytes which must have been received before transmission on the destination bus may start. When omitted, direct TP routing is enforced. The PduRouter shall ensure that a buffer is allocated for this routing path which is at least as large as the threshold.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "PduRDestBufferRef",
+                "destination": "PduR/PduRRoutingPaths/PduRBuffer",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "Reference to a buffer in the PduR. This buffer is required for communication interface gatewaying, and for transport protocol gatewaying or for fan-in reception routing for communication interface modules.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "PduRDestPduRRef",
+                "destination": "PduR/PduRRoutingPaths/PduRDestPdu",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "PduRRoutingPathGroupRef",
+                "destination": "PduR/PduRRoutingPaths/PduRRoutingPathGroup",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "Reference to routing paths.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "PduRSrcPduRRef",
+                "destination": "PduR/PduRRoutingPaths/PduRSrcPdu",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "PduRDefaultValue",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies the default value of the I-PDU. Only required for gateway operation and if at least one PDU specified by PduRDestPdu uses TriggerTransmit Data provision.\n\nRepresented as an array of IntegerParamDef.",
+                "origin": "AUTOSAR_ECUC",
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "PduRDefaultValueElement",
+                    "mult-min": 0,
+                    "mult-max": 65535,
+                    "description": "Each value element is represented by the element and the position in an array.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "PduRDefaultValueElement",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "The default value consists of a number of elements. Each element is one byte long and the number of elements is specified by SduLength. The position of this parameter in the container is specified by the PduRElementBytePosition parameter.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      },
+                      {
+                        "type": "integer",
+                        "name": "PduRDefaultValueElementBytePosition",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "This parameter specifies the byte position of the element within the default value",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 4294967294
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "PduRRoutingPathGroup",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "This container groups routing paths. By this grouping, it is possible to switch all routings related to one network, or to one kind of PDUs. PduRRoutingPaths link one source with one destination. Enabling and disabling of routing path groups is done using the PduR API.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "boolean",
+                "name": "PduRIsEnabledAtInit",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "If set to true this routing path group will be enabled after initializing the PDU Router module (i.e. enabled in the PduR_Init function).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "integer",
+                "name": "PduRRoutingPathGroupId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Identification of the routing group.\n\nThe identification will be used by the disable/enable API in the PDU Router module API.",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "PduRSrcPdu",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "This container is a subcontainer of PduRRoutingPath and specifies the source of the PDU to be routed.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "PduRSourcePduBlockSize",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Minimum amount of buffer space required by receiving transport protocol layer to continue reception. On a transport-protocol gateway path the buffer size reported to the lower TP is 0 while the free slot space is below this value and does not hold the rest of the announced I-PDU, so the TP waits until a slot is released; absent = no lower bound.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 4294967295
+              },
+              {
+                "type": "integer",
+                "name": "PduRSourcePduHandleId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "PDU identifier assigned by PDU Router.",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              },
+              {
+                "type": "boolean",
+                "name": "PduRSrcPduUpTxConf",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "When enabled, the TxConfirmation will be\n\nforwarded to the upper layer. Prerequisites: Lower layer and upper layer support TxConfirmation.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": true
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "PduRSrcPduRef",
+                "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Source PDU reference; reference to unique PDU identifier which shall be used for the requested PDU Router operation.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the PduR (PDU Router) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

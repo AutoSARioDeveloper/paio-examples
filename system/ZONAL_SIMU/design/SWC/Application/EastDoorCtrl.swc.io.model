@@ -1,0 +1,166 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "EastDoorCtrl",
+  "type": "application",
+  "ports": [
+    {
+      "name": "DoorStatus",
+      "direction": "provided",
+      "port-interface": "Door_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "Door_SR/LockStatus",
+          "data-update-period": 0,
+          "minimum-send-interval": 0,
+          "transmission-ack-timeout": 0,
+          "use-e2e-protection": false
+        }
+      ]
+    },
+    {
+      "name": "DoorOperation",
+      "direction": "provided",
+      "port-interface": "Door_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "Door_CS/Open",
+          "queue-length": 1
+        },
+        {
+          "type": "server",
+          "operation": "Door_CS/Close",
+          "queue-length": 1
+        }
+      ]
+    },
+    {
+      "name": "UR_EastZone",
+      "direction": "required",
+      "port-interface": "ComM_UserRequest",
+      "port-interface-category": "client-server"
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "EastDoor_Main",
+        "symbol": "EastDoor_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_DoorStatus_LockStatus",
+            "data-element": "LockStatus",
+            "p-port-prototype": "DoorStatus"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_UR_EastZone_RequestComMode",
+            "data-element": "RequestComMode",
+            "r-port-prototype": "UR_EastZone",
+            "timeout": 0
+          }
+        ],
+        "position": {
+          "x": 300,
+          "y": 68
+        },
+        "size": {
+          "width": 200,
+          "height": 32
+        }
+      },
+      {
+        "name": "EastDoor_Open",
+        "symbol": "EastDoor_Open",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_DoorStatus_LockStatus",
+            "data-element": "LockStatus",
+            "p-port-prototype": "DoorStatus"
+          }
+        ],
+        "position": {
+          "x": 40,
+          "y": 128
+        },
+        "size": {
+          "width": 200,
+          "height": 32
+        }
+      },
+      {
+        "name": "EastDoor_Close",
+        "symbol": "EastDoor_Close",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_DoorStatus_LockStatus",
+            "data-element": "LockStatus",
+            "p-port-prototype": "DoorStatus"
+          }
+        ],
+        "position": {
+          "x": 40,
+          "y": 68
+        },
+        "size": {
+          "width": 200,
+          "height": 32
+        }
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "timing-event",
+        "name": "T_EastDoor_Main",
+        "start-on-event": "EastDoor_Main",
+        "period": 1,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastDoor_Open_DoorOperation_Open",
+        "start-on-event": "EastDoor_Open",
+        "p-port-prototype": "DoorOperation",
+        "data-element": "Open"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastDoor_Close_DoorOperation_Close",
+        "start-on-event": "EastDoor_Close",
+        "p-port-prototype": "DoorOperation",
+        "data-element": "Close"
+      }
+    ],
+    "canvas-size": {
+      "width": 540,
+      "height": 260
+    },
+    "port-positions": {
+      "DoorStatus": {
+        "x": 540,
+        "y": 144
+      },
+      "DoorOperation": {
+        "x": 0,
+        "y": 144
+      },
+      "UR_EastZone": {
+        "x": 0,
+        "y": 108
+      }
+    }
+  }
+}

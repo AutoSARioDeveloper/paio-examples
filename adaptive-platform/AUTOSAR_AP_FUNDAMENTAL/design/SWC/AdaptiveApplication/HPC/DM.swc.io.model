@@ -1,0 +1,65 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "DM",
+  "type": "adaptive-application",
+  "owner-node": "HPC",
+  "description": "PARA, Diagnostic Management Daemon (for ara::diag)",
+  "ports": [],
+  "internal-behavior": {
+    "runnable-entities": [],
+    "rte-events": [],
+    "canvas-size": {
+      "width": 120,
+      "height": 93
+    },
+    "port-positions": {}
+  },
+  "executable": {
+    "name": "DM",
+    "root-swc-prototype": "PARA",
+    "version": "1.0.0",
+    "category": "PLATFORM_LEVEL",
+    "reporting-behavior": "REPORTS-EXECUTION-STATE"
+  },
+  "process": {
+    "name": "DM",
+    "startup-configs": [
+      {
+        "function-group-states": [
+          {
+            "function-group": "MachineFG",
+            "state": "Startup"
+          },
+          {
+            "function-group": "MachineFG",
+            "state": "Shutdown"
+          },
+          {
+            "function-group": "MachineFG",
+            "state": "Restart"
+          },
+          {
+            "function-group": "MachineFG",
+            "state": "Verify"
+          }
+        ],
+        "resource-group": {
+          "cpu-usage": 0,
+          "mem-usage": 0
+        },
+        "scheduling-policy": "SCHED_OTHER",
+        "scheduling-priority": 0,
+        "enter-timeout": 1,
+        "exit-timeout": 1,
+        "execution-dependencies": []
+      }
+    ],
+    "log-config": {
+      "application-id": "DM",
+      "default-log-level": "ERROR",
+      "log-mode": "CONSOLE",
+      "dlt-contexts": []
+    }
+  }
+}

@@ -1,0 +1,2493 @@
+{
+  "module": {
+    "name": "Eth",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "EthConfigSet",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the configuration parameters and sub containers of the AUTOSAR Eth module.",
+        "origin": "AUTOSAR_ECUC",
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "EthCtrlConfig",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "Configuration of the individual controller",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "EthCtrEgressHardwareSupportedDataTransferThreshold",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "EthCtrEgressHardwareSupportedDataTransferThreshold define a threshold in bytes, if data, which is requested to be transmitted, shall be transferred with an hardware supported instruction (e.g. DMA) or via CPU copying process.\n\nIf given data length for transmission exceeds the configured threshold, then the Eth driver shall initiate a hardware supported data transfer from the given source address(es) to the used egress queue entry (e.g. via DMA instruction). Otherwise the Eth driver shall perform a CPU driven copy of data to the used egress queue entry to the corresponding egress queue (e.g. via DMA instruction).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535,
+                "default": 0
+              },
+              {
+                "type": "boolean",
+                "name": "EthCtrlEnableEgressHardwareSupportedDataTransfer",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Eth driver shall use hardware supported data transfer form the upper layers to the corresponding egress queue (e.g. via DMA instruction)\n\ntrue: hardware supported data transfer is enabled false: hardware supported data transfer is disabled",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "boolean",
+                "name": "EthCtrlEnableMii",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables / Disables Media Independent Interface (MII) for transceiver access.\n\nNote: In case a MACPHY (external Ethernet controller) is use this parameter has to be enabled to ensure the existence of Eth_WriteMii and Eth_ReadMii. Within the function call of Eth_WriteMii and Eth_ReadMii, the register access is transformed to an SPI command.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "EthCtrlEnableMmd",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables/Disables Clause 45 Media Independent Interface (MII) for transceiver access",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "boolean",
+                "name": "EthCtrlEnableRxInterrupt",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables / Disables receive interrupt.\n\nNote: If this parameter is set to TRUE, then all ingress queues are handled in interrupt mode. If specific ingress queue need to be handled in interrupt mode, then this global parameter need to be set to FALSE and the specific ingress queue parameter EthCtrlEnableIngressQueueInterrupt need to be set to TRUE.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "EthCtrlEnableSpiInterface",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This optional parameter enables the processing of control data and Ethernet frames over the SPI interface specific for MACPHY device. The use of this parameter implies the respect of the SPI protocol described in OA TC6.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "boolean",
+                "name": "EthCtrlEnableTxInterrupt",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables / Disables transmit interrupt",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "EthCtrlFramePreemptionEnable",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "Configures whether frame preemption for this Ethernet controller is enabled.\n\nIf this parameter is set to TRUE and the Ethernet controller hardware supports frame preemption, then frame preemption for this Ethernet controller is enabled.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "integer",
+                "name": "EthCtrlIdx",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies the instance ID of the configured controller.",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              },
+              {
+                "type": "integer",
+                "name": "EthCtrlInterPacketGap",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This parameter defines the transmit Inter-Packet Gap (IPG) (also called interframe gap (IFG)) between transmitted Ethernet packets in \"byte times\". This parameter can only exist if the hardware and driver support setting the IPG.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 10000,
+                "default": 12
+              },
+              {
+                "type": "enum",
+                "name": "EthCtrlMacLayerSpeed",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Defines the baud rate of the MAC layer.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "ETH_MAC_LAYER_SPEED_100M",
+                  "ETH_MAC_LAYER_SPEED_10G",
+                  "ETH_MAC_LAYER_SPEED_10M",
+                  "ETH_MAC_LAYER_SPEED_1G",
+                  "ETH_MAC_LAYER_SPEED_2500M",
+                  "ETH_MAC_LAYER_SPEED_5G"
+                ],
+                "literals": [
+                  {
+                    "name": "ETH_MAC_LAYER_SPEED_100M",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "ETH_MAC_LAYER_SPEED_10G",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "ETH_MAC_LAYER_SPEED_10M",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "ETH_MAC_LAYER_SPEED_1G",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "ETH_MAC_LAYER_SPEED_2500M",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "ETH_MAC_LAYER_SPEED_5G",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "enum",
+                "name": "EthCtrlMacLayerSubType",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Defines the MAC layer subtype of a switch port",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "REDUCED",
+                  "REVERSED",
+                  "SERIAL",
+                  "STANDARD",
+                  "UNIVERSAL_SERIAL"
+                ],
+                "literals": [
+                  {
+                    "name": "REDUCED",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "REVERSED",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "SERIAL",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "STANDARD",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "UNIVERSAL_SERIAL",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "enum",
+                "name": "EthCtrlMacLayerType",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Defines the physical MAC/PHY Ethernet Interface type of the ethernet controller.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "ETH_MAC_LAYER_TYPE_XGMII",
+                  "ETH_MAC_LAYER_TYPE_XMII",
+                  "ETH_MAC_LAYER_TYPE_XXGMII"
+                ],
+                "literals": [
+                  {
+                    "name": "ETH_MAC_LAYER_TYPE_XGMII",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "ETH_MAC_LAYER_TYPE_XMII",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "ETH_MAC_LAYER_TYPE_XXGMII",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "EthCtrlMacSecEnabled",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "Specifies if MACsec according to IEEE802.1AE (MACsec protocol) and IEEE802.1X (MACsec Key Agreement protocol) is supported by the used Ethernet\n\ncontroller hardware and if the functionality (MACsec protection) is enabled. If the parameter is configured, MACsec is supported according to IEEE802.1AE and IEEE802.1X by the used Ethernet controller hardware. If the parameter is set to TRUE, the MACsec functionality according to IEEE802.1AE and IEEE802.1X is enabled. If the parameter is set to FALSE, the MACsec functionality according to IEEE802.1AE and IEEE802.1X is disabled. Note: Disabling of the MACsec functionality at this Ethernet controller is used if connected Ethernet hardware parts (e.g. Ethernet switch port or PHY) perform the MACsec protection.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "string",
+                "name": "EthCtrlPhyAddress",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies the unique 48-bit physical address (MAC address) of the controller in network byte order.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min-length": 17,
+                "max-length": 17,
+                "regular-expression": "([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}"
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "EthCtrlEcucPartitionRef",
+                "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Maps the Ethernet controller to zero or one ECUC partitions. The ECUC partition referenced is a subset of the ECUC partitions where the Ethernet driver is mapped to.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "EthClkUnit",
+                "mult-min": 0,
+                "mult-max": 255,
+                "description": "This container contains the configuration of HW clock unit in the Ethernet Controller, which encapsulates a HW clock for ingress/egress timestamping and optionally an adjustable HW clock to follow the PTP time.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "enum",
+                    "name": "EthClkUnitCrossTimestampingSupport",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Defines the type of cross-timestamping between 2 HW clocks in the Ethernet Controller.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "HW_XTIMESTAMPING",
+                      "NO_XTIMESTAMPING",
+                      "SW_XTIMESTAMPING"
+                    ],
+                    "literals": [
+                      {
+                        "name": "HW_XTIMESTAMPING",
+                        "origin": "AUTOSAR_ECUC",
+                        "description": "Tags: atp.Status=draft"
+                      },
+                      {
+                        "name": "NO_XTIMESTAMPING",
+                        "origin": "AUTOSAR_ECUC",
+                        "description": "Tags: atp.Status=draft"
+                      },
+                      {
+                        "name": "SW_XTIMESTAMPING",
+                        "origin": "AUTOSAR_ECUC",
+                        "description": "Tags: atp.Status=draft"
+                      }
+                    ],
+                    "default": "NO_XTIMESTAMPING"
+                  },
+                  {
+                    "type": "integer",
+                    "name": "EthClkUnitIdx",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Zero-based consecutive index of the HW clock units in the Ethernet Controller. Upper layer BSW modules and the Eth itself use this index to identify a clock in the Ethernet Controller.",
+                    "origin": "AUTOSAR_ECUC",
+                    "with-auto": true,
+                    "symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "EthClkUnitTimePhcRef",
+                    "destination": "Eth/EthConfigSet/EthCtrlConfig/EthCtrlClk",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to a HW clock in the Ethernet controller, which can be configured as PTP hardware clock (PHC).",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "EthClkUnitTimeStampingRef",
+                    "destination": "Eth/EthConfigSet/EthCtrlConfig/EthCtrlClk",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Reference to a HW clock in the Ethernet controller, which is used by the Ethernet Controller for ingress/egrees timestamping of frames.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "EthCtrlClk",
+                "mult-min": 0,
+                "mult-max": 255,
+                "description": "This container contains the configuration of a HW clock in the Ethernet Controller.\n\nPlease note: It is recommended to always use the same hardware clock tree of the used platform for Ethernet hardware clocks which refer to the same EthClkUnit, otherwise cross-timestamping is needed.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "boolean",
+                    "name": "EthCtrlClkAdjustmentEnable",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Defines whether clock adjustment is enabled for this EthCtrlClk.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "default": false
+                  },
+                  {
+                    "type": "integer",
+                    "name": "EthCtrlClkIdx",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Zero-based consecutive index of the HW clocks in the Ethernet Controller. Upper layer BSW modules and the Eth itself use this index to identify a clock in the Ethernet Controller.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "EthCtrlConfigEgress",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Configuration of one Ethernet controler egress behavior.",
+                "origin": "AUTOSAR_ECUC",
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "EthCtrlConfigEgressLastSchedulerRef",
+                    "destination": "Eth/EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress/EthCtrlConfigScheduler",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Reference to the scheduler which is the last in the egress structure.",
+                    "origin": "AUTOSAR_ECUC",
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "EthCtrlConfigEgressQueue",
+                    "mult-min": 1,
+                    "mult-max": 255,
+                    "description": "Represents a queue at the egress side.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-index": true,
+                    "post-build-variant-multiplicity": false,
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "EthCtrlConfigEgressQueueBufLenByte",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Defines the length of one queue element in bytes.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65535
+                      },
+                      {
+                        "type": "integer",
+                        "name": "EthCtrlConfigEgressQueueBufTotal",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Defines the count of queue elements for one queue.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65535
+                      },
+                      {
+                        "type": "integer",
+                        "name": "EthCtrlConfigEgressQueueIdx",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Defines the queue index.",
+                        "origin": "AUTOSAR_ECUC",
+                        "with-auto": true,
+                        "symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "type": "param-def-container",
+                        "name": "EthCtrlConfigEgressQueueSortingType",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Defines the sorting filter for the queue. Optional if only one queue is available.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-multiplicity": false,
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "containers": [
+                          {
+                            "type": "param-def-container",
+                            "name": "EthCtrlConfigEgressQueueSortingEntry",
+                            "mult-min": 1,
+                            "mult-max": 255,
+                            "description": "Defines a field of the sorting filter.",
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-multiplicity": false,
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "params": [
+                              {
+                                "type": "integer",
+                                "name": "EthCtrlConfigEgressQueueSortingKey",
+                                "mult-min": 1,
+                                "mult-max": 1,
+                                "description": "Defines the value the masked filtered field has to match.",
+                                "origin": "AUTOSAR_ECUC",
+                                "symbolic-name-value": false,
+                                "post-build-variant-value": false,
+                                "value-config-classes": [
+                                  {
+                                    "class": "PRE-COMPILE",
+                                    "variant": "VARIANT-PRE-COMPILE"
+                                  }
+                                ],
+                                "min": 0,
+                                "max": "18446744073709551615"
+                              },
+                              {
+                                "type": "integer",
+                                "name": "EthCtrlConfigEgressQueueSortingMask",
+                                "mult-min": 1,
+                                "mult-max": 1,
+                                "description": "Defines the mask for matching the filtered field.",
+                                "origin": "AUTOSAR_ECUC",
+                                "symbolic-name-value": false,
+                                "post-build-variant-value": false,
+                                "value-config-classes": [
+                                  {
+                                    "class": "PRE-COMPILE",
+                                    "variant": "VARIANT-PRE-COMPILE"
+                                  }
+                                ],
+                                "min": 0,
+                                "max": "18446744073709551615"
+                              },
+                              {
+                                "type": "integer",
+                                "name": "EthCtrlConfigEgressQueueSortingOffset",
+                                "mult-min": 1,
+                                "mult-max": 1,
+                                "description": "Defines the offset of the filtered field in bytes, where 0 denotes the position of the destination MAC address.",
+                                "origin": "AUTOSAR_ECUC",
+                                "symbolic-name-value": false,
+                                "post-build-variant-value": false,
+                                "value-config-classes": [
+                                  {
+                                    "class": "PRE-COMPILE",
+                                    "variant": "VARIANT-PRE-COMPILE"
+                                  }
+                                ],
+                                "min": 0,
+                                "max": 47
+                              },
+                              {
+                                "type": "enum",
+                                "name": "EthCtrlConfigEgressQueueSortingSize",
+                                "mult-min": 1,
+                                "mult-max": 1,
+                                "description": "Defines the size of the filtered field.",
+                                "origin": "AUTOSAR_ECUC",
+                                "symbolic-name-value": false,
+                                "post-build-variant-value": false,
+                                "value-config-classes": [
+                                  {
+                                    "class": "PRE-COMPILE",
+                                    "variant": "VARIANT-PRE-COMPILE"
+                                  }
+                                ],
+                                "literal": [
+                                  "UINT16",
+                                  "UINT32",
+                                  "UINT64",
+                                  "UINT8"
+                                ],
+                                "literals": [
+                                  {
+                                    "name": "UINT16",
+                                    "origin": "AUTOSAR_ECUC",
+                                    "description": "Tags: atp.Status=draft"
+                                  },
+                                  {
+                                    "name": "UINT32",
+                                    "origin": "AUTOSAR_ECUC",
+                                    "description": "Tags: atp.Status=draft"
+                                  },
+                                  {
+                                    "name": "UINT64",
+                                    "origin": "AUTOSAR_ECUC",
+                                    "description": "Tags: atp.Status=draft"
+                                  },
+                                  {
+                                    "name": "UINT8",
+                                    "origin": "AUTOSAR_ECUC",
+                                    "description": "Tags: atp.Status=draft"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "EthCtrlConfigEgressQueueTransmissionSelection",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Represents the transmission selection of a queue at the egress side.",
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "enum",
+                            "name": "EthCtrlConfigEgressQueueTransmissionSelectionAlgorithm",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Represents the transmission selection of a queue at the egress side.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "literal": [
+                              "ETH_TRANSMISSION_SELECTION_ATS",
+                              "ETH_TRANSMISSION_SELECTION_CBS",
+                              "ETH_TRANSMISSION_SELECTION_ETS",
+                              "ETH_TRANSMISSION_SELECTION_UNSHAPED"
+                            ],
+                            "literals": [
+                              {
+                                "name": "ETH_TRANSMISSION_SELECTION_ATS",
+                                "origin": "AUTOSAR_ECUC",
+                                "description": "No parameter of EthCtrlConfigEgressQueueTransmissionSelection defines the eligibility time of the asynchronous traffic shaper, so the generator rejects this literal; CBS, ETS and UNSHAPED are implemented."
+                              },
+                              {
+                                "name": "ETH_TRANSMISSION_SELECTION_CBS",
+                                "origin": "AUTOSAR_ECUC",
+                                "description": "Tags: atp.Status=draft"
+                              },
+                              {
+                                "name": "ETH_TRANSMISSION_SELECTION_ETS",
+                                "origin": "AUTOSAR_ECUC",
+                                "description": "Tags: atp.Status=draft"
+                              },
+                              {
+                                "name": "ETH_TRANSMISSION_SELECTION_UNSHAPED",
+                                "origin": "AUTOSAR_ECUC",
+                                "description": "Tags: atp.Status=draft"
+                              }
+                            ],
+                            "default": "ETH_TRANSMISSION_SELECTION_UNSHAPED"
+                          }
+                        ],
+                        "containers": [
+                          {
+                            "type": "param-def-container",
+                            "name": "EthCtrlConfigEgressQueueTransmissionSelectionCBSConfig",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "Represents the configuration of a credit based shaper transmission selection algorithm for an queue at the egress side.\n\nThis configuration is used if the EthCtrlConfigEgressQueueTransmissionSelectionAlgorithm is set to ETH_TRANSMISSION_SELECTION_CBS. Lower and upper boundaries of the CBS credit are not configurable by the Eth driver. If the credit counter of an implementation should over- or under-run its upper or lower limit at runtime, the resulting behavior is not specified by AUTOSAR or by IEEE and remains implementation specific.",
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-multiplicity": false,
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "params": [
+                              {
+                                "type": "integer",
+                                "name": "EthCtrlConfigEgressQueueCreditBasedShaperIdleSlope",
+                                "mult-min": 0,
+                                "mult-max": 1,
+                                "description": "Defines the idle slope of a queue at egress side.",
+                                "origin": "AUTOSAR_ECUC",
+                                "symbolic-name-value": false,
+                                "post-build-variant-value": false,
+                                "post-build-variant-multiplicity": false,
+                                "value-config-classes": [
+                                  {
+                                    "class": "PRE-COMPILE",
+                                    "variant": "VARIANT-PRE-COMPILE"
+                                  }
+                                ],
+                                "multiplicity-config-classes": [
+                                  {
+                                    "class": "PRE-COMPILE",
+                                    "variant": "VARIANT-PRE-COMPILE"
+                                  }
+                                ],
+                                "min": 0,
+                                "max": "18446744073709551615"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "param-def-container",
+                            "name": "EthCtrlConfigEgressQueueTransmissionSelectionETS",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "Represents the configuration of an enhanced transmission selection algorithm of an egress queue. This configuration is used if the EthCtrlConfigEgressQueueTransmissionSelection is set to ETH_SCHEDULER_ENHANCED_TRAFFIC_SHAPER. The subordinated configuration parameters allow to configure the ETS in different variants to support commonly used scheduler algorithms (e.g. weighted round robin).",
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-multiplicity": false,
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "params": [
+                              {
+                                "type": "integer",
+                                "name": "EthCtrlETSConfigAvailableBandwidthInPercent",
+                                "mult-min": 0,
+                                "mult-max": 1,
+                                "description": "Represents the configuration of an enhanced transmission selection algorithm for one egress queue, where the available bandwidth is configured in percent. The percent value represents the available bandwidth for emission opportunities to transmit Ethernet frames calculated in bits.\n\nThe resolution is 1%.",
+                                "origin": "AUTOSAR_ECUC",
+                                "symbolic-name-value": false,
+                                "post-build-variant-value": false,
+                                "post-build-variant-multiplicity": false,
+                                "value-config-classes": [
+                                  {
+                                    "class": "PRE-COMPILE",
+                                    "variant": "VARIANT-PRE-COMPILE"
+                                  }
+                                ],
+                                "multiplicity-config-classes": [
+                                  {
+                                    "class": "PRE-COMPILE",
+                                    "variant": "VARIANT-PRE-COMPILE"
+                                  }
+                                ],
+                                "min": 0,
+                                "max": 100,
+                                "default": 30
+                              },
+                              {
+                                "type": "integer",
+                                "name": "EthCtrlETSConfigAvailableBandwidthInWeightValue",
+                                "mult-min": 0,
+                                "mult-max": 1,
+                                "description": "Represents the configuration of an enhanced transmission selection algorithm of an egress queue, where the available bandwidth is configured as weight value. The weight value represents the number of emission opportunities to transmit Ethernet frames.",
+                                "origin": "AUTOSAR_ECUC",
+                                "symbolic-name-value": false,
+                                "post-build-variant-value": false,
+                                "post-build-variant-multiplicity": false,
+                                "value-config-classes": [
+                                  {
+                                    "class": "PRE-COMPILE",
+                                    "variant": "VARIANT-PRE-COMPILE"
+                                  }
+                                ],
+                                "multiplicity-config-classes": [
+                                  {
+                                    "class": "PRE-COMPILE",
+                                    "variant": "VARIANT-PRE-COMPILE"
+                                  }
+                                ],
+                                "min": 1,
+                                "max": 255,
+                                "default": 1
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "EthCtrlConfigScheduler",
+                    "mult-min": 1,
+                    "mult-max": 255,
+                    "description": "Represents a Scheduler on the egress side.",
+                    "origin": "AUTOSAR_ECUC",
+                    "params": [
+                      {
+                        "type": "enum",
+                        "name": "EthCtrlConfigSchedulerAlgorithm",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Defines the scheduler algorithm.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "literal": [
+                          "ETH_SCHEDULER_ENHANCED_TRAFFIC_SHAPER",
+                          "ETH_SCHEDULER_STRICT_PRIORITY"
+                        ],
+                        "literals": [
+                          {
+                            "name": "ETH_SCHEDULER_ENHANCED_TRAFFIC_SHAPER",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "ETH_SCHEDULER_STRICT_PRIORITY",
+                            "origin": "AUTOSAR_ECUC"
+                          }
+                        ]
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "type": "param-def-container",
+                        "name": "EthCtrlConfigSchedulerPredecessor",
+                        "mult-min": 1,
+                        "mult-max": 255,
+                        "description": "Defines an ordered list of predecessors for this scheduler.",
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "integer",
+                            "name": "EthCtrlConfigSchedulerPredecessorOrder",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Defines the order of the scheduler predecessors.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "max": "18446744073709551615"
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "choice-reference",
+                            "name": "EthCtrlConfigSchedulerPredecessorRef",
+                            "destination": "Eth/EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress/EthCtrlConfigEgressQueue, Eth/EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress/EthCtrlConfigScheduler",
+                            "dests": [
+                              "ECUC-PARAM-CONF-CONTAINER-DEF",
+                              "ECUC-PARAM-CONF-CONTAINER-DEF"
+                            ],
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Choice reference to the scheduler predecessor.",
+                            "origin": "AUTOSAR_ECUC",
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "destinations": [
+                              "Eth/EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress/EthCtrlConfigEgressQueue",
+                              "Eth/EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress/EthCtrlConfigScheduler"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "EthCtrlConfigIngress",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Configuration of one Ethernet controler ingress behavior.",
+                "origin": "AUTOSAR_ECUC",
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "EthCtrlConfigIngressQueue",
+                    "mult-min": 0,
+                    "mult-max": 255,
+                    "description": "Represents a queue at the ingress side.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "EthCtrlConfigIngressQueueBufLenByte",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Defines the length of one queue element in bytes.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65535
+                      },
+                      {
+                        "type": "integer",
+                        "name": "EthCtrlConfigIngressQueueBufTotal",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Defines the count of queue elements for one queue.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65535
+                      },
+                      {
+                        "type": "function-name",
+                        "name": "EthCtrlConfigIngressQueueHandlerFunction",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Specifies ingress queue handler function.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "integer",
+                        "name": "EthCtrlConfigIngressQueueIdx",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Defines the queue index.",
+                        "origin": "AUTOSAR_ECUC",
+                        "with-auto": true,
+                        "symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      },
+                      {
+                        "type": "boolean",
+                        "name": "EthCtrlConfigIngressQueueOverwriteEnabled",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Defines the handling if all ingress queue elements are occupied and the Ethernet controller needs to enqueue a further Ethernet frame.\n\nFALSE: Overwrite of the eldest available (i.e. not locked by a reception process) ingress queue element disabled. Enqueueing of further Ethernet frames is rejected. TRUE: Overwrite of the eldest available (i.e. not locked by an repetion process) ingress queue element enabled.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "default": false
+                      },
+                      {
+                        "type": "boolean",
+                        "name": "EthCtrlEnableIngressQueueInterrupt",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Enables / Disables receive interrupt of this specific queue.\n\nPlease note: This would enable an interrupt for this specific ingress queue upon reception of an Ethernet frame. Some ingress queue may be handled interrupt mode and some in polling mode. Therefore the global parameter EthCtrlEnableRxInterrupt, where all ingress queues are handled in interrupt mode, need to be set to FALSE.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "type": "param-def-container",
+                        "name": "EthCtrlConfigIngressQueueSortingType",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Defines one out of 4 possible sorting criteria for this ingress queue.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-multiplicity": false,
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "params": [
+                          {
+                            "type": "integer",
+                            "name": "EthCtrlIngressQueueSortingEtherTypeAssignment",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "Defines that the EtherType shall be used to assign frames to this ingress queue.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "max": 65535
+                          },
+                          {
+                            "type": "string",
+                            "name": "EthCtrlIngressQueueSortingMacDestinationAssignment",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "Defines that the Destination MAC Address shall be used to assign frames to this ingress queue.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min-length": 17,
+                            "max-length": 17,
+                            "regular-expression": "([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}"
+                          },
+                          {
+                            "type": "integer",
+                            "name": "EthCtrlIngressQueueSortingVlanIdAssignment",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "Defines that the VLAN ID shall be used to assign frames to this ingress queue.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "max": 65535
+                          },
+                          {
+                            "type": "integer",
+                            "name": "EthCtrlIngressQueueSortingVlanPriorityAssignment",
+                            "mult-min": 0,
+                            "mult-max": 8,
+                            "description": "Defines that the VLAN priority shall be used to assign frames to this ingress queue.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "max": 7
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "EthCtrlConfigIngressQueueSortingPriority",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Defines the sorting priority of Ethernet frame attributes (priority, MacDstAddr, VlanId). The generator requires this container when the EthCtrlConfigIngressQueue containers of the ingress sort on two or more different EthCtrlConfigIngressQueueSortingType kinds (SWS_Eth_CONSTR_00005).\n\nIf an Ethernet frame is received and several ingress queues of the same EthCtrl have different EthCtrlConfigIngressQueueSortingTypes configured, then the Ethernet frames shall be sorted regarding the EthCtrlConfigIngressQueueSortingType set to the highest priority. If no matching queue was found, proceed in decending order with the next sorting EthCtrlConfigIngressQueueSortingType. If Ethernet frame could not be sorted in any ingress queue, then drop this Ethernet frame.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "SortingPriorityEtherTypeAssignment",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Defines the sorting priority for EtherType assignment.\n\n0 has the highest priority.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 3
+                      },
+                      {
+                        "type": "integer",
+                        "name": "SortingPriorityMacDestinationAssignment",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Defines the sorting priority for MAC destination assignment.\n\n0 has the highest priority.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 3
+                      },
+                      {
+                        "type": "integer",
+                        "name": "SortingPriorityVlanIdAssignment",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Defines the sorting priority for VLAN ID assignment.\n\n0 has the highest priority.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 3
+                      },
+                      {
+                        "type": "integer",
+                        "name": "SortingPriorityVlanPriorityAssignment",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Defines the sorting priority for VLAN priority assignment.\n\n0 has the highest priority.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 3
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "EthCtrlConfigSpiConfiguration",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "SPI Interface configuration of one Ethernet controller (MACPHY use).\n\nConfigured only if EthCtrlEnableSpiInterface is set to TRUE.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "EthCtrlConfigSpiChunkPayloadSize",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Configures the size of the payload chunks which will be transferred over the SPI interface.\n\nNote: The chunk is the basic element for data transaction over the SPI which can be a section of an Ethernet frame or management command. The configured value has to be a multiple of 8.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 8,
+                    "max": 64,
+                    "default": 64
+                  },
+                  {
+                    "type": "integer",
+                    "name": "EthCtrlConfigSpiCommRetries",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Indicates the maximum number of communication retries in case of a failed SPI communication (applies both to timed out communication and to errors/NACK in the response data). If configured value is '0', no retry is allowed (communication is expected to succeed at first try).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  },
+                  {
+                    "type": "float",
+                    "name": "EthCtrlConfigSpiCommTimeout",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Indicates the maximum time allowed to the Ethernet controller for replying (either positively or negatively) to a SPI command. Timeout is configured in seconds. Timeout value of '0' means that no specific timeout is to be used by Ethernet controller and the communication is executed at the best of the SPI HW capacity.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "min-interval-type": "CLOSED",
+                    "max": 0.1,
+                    "max-interval-type": "CLOSED"
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "EthCtrlConfigSpiEnableControlDataProtection",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Enables the control data protection.\n\nWhen set, all control data written to and read from the MACPHY will be transferred with its complement for detection of bit errors as defined in OA TC6. FALSE: Control data read/write protection is disabled (unprotected). TRUE: Control data read/write rotection is enabled (protected).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "default": false
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "EthCtrlConfigSpiEnableRxCSAlign",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Configures the CSn Align Receive frame.\n\nTRUE: all received Ethernet frames data shall start at the beginning of the first receive data chunk payload following CSn assertion FALSE: received frames may begin within any receive data chunk of the transaction when this bit is clear.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "default": false
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "EthCtrlConfigSpiEnableRxCutThrough",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "When supported by the HW, enables the cut through mode of frame from the network to the SPI host.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "default": false
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "EthCtrlConfigSpiEnableRxZeroAlign",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Configures the zero-align receive frame.\n\nTRUE: all received Ethernet frames data shall be aligned to start at the beginning of any receive data chunk payload. FALSE: Received frames may begin anywhere within the receive data chunk payload.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "default": false
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "EthCtrlConfigSpiEnableTransmitDataHdrSequence",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "When supported by the HW, enables the transmit data sequence monitoring.\n\nFALSE: transmit data header sequence bit monitoring disabled. TRUE: transmit data header sequence bit monitoring enabled.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "default": false
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "EthCtrlConfigSpiEnableTxChecksum",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "When supported by the HW, enables the transmit frame check sequence validation.\n\n* TRUE: the final 4 octets of all Ethernet frames received will be validated as an Ethernet FCS. * FALSE : validation deactivated. Note: additionnally the MAC must be configured to expect the SPI host to pad frames to the minimum frame size and append the FCS to the frame. The MAC should also be configured to pass the FCS to the SPI host with the received FCS for validation.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "default": false
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "EthCtrlConfigSpiEnableTxCutThrough",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "When supported by the HW, enables the cut through mode of frame from SPI host to the network.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "default": false
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "EthCtrlConfigSpiSelectTimeStamp",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "When timestamp supported by the HW, selects size and format of the timestamps.\n\nFALSE: 32-bits timestamps TRUE: 64-bit timestamps",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "default": false
+                  },
+                  {
+                    "type": "integer",
+                    "name": "EthCtrlConfigSpiTransmitCreditThreshold",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Configures the minimum of available transmit credit before the writing IRQn is asserted.\n\nAs per OA TC6, this information is notified by the TXC field. 0 = 1 credit 1 = 4 credits 2 = 8 credits 3 = 16 credits",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 3,
+                    "default": 0
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "EthCtrlConfigSpiSequence",
+                    "mult-min": 0,
+                    "mult-max": 255,
+                    "description": "Container gives Ethernet controller driver information about one SPI sequence. One SPI sequence used by Ethernet controller driver is in exclusive use for it. No other driver is allowed to access this sequence. Ethernet controller driver may use one sequence to access n Ethernet controller hardwares chips of the same type or n sequences are used to access one single Ethernet controller hardware chip. If a Ethernet controller hardware has no SPI interface, there is no instance of this container.",
+                    "origin": "AUTOSAR_ECUC",
+                    "params": [
+                      {
+                        "type": "boolean",
+                        "name": "EthCtrlConfigSpiAccessSynchronous",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This parameter is used to define whether the access to the Spi sequence is synchronous or asynchronous.\n\ntrue: SPI access is synchronous. false: SPI access is asynchronous.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "default": false
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "EthCtrlConfigSpiSequenceName",
+                        "destination": "Spi/SpiDriver/SpiSequence",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 0,
+                        "mult-max": 255,
+                        "description": "Reference to a Spi sequence configuration container.",
+                        "origin": "AUTOSAR_ECUC",
+                        "requires-symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "EthCtrlMacSecConfig",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "This container contains the configuration of the MACsec functionality according to IEEE802.1AE (MACsec protocol) and IEEE802.1X (MACsec Key Agreement protocol) which is supported by this Ethernet controller hardware and used if MACsec protection for this Ethernet controller is enabled (EthCtrlMacSecEnabled set to TRUE).",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "string",
+                    "name": "EthCtrlMacSecBypassDestinationMacAddress",
+                    "mult-min": 0,
+                    "mult-max": 255,
+                    "description": "Bypassed destination MAC address (48-bit physical address). Ethernet frames, which carrying the configured destination MAC address, shall bypass the MACsec protection handling.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min-length": 17,
+                    "max-length": 17,
+                    "regular-expression": "([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}"
+                  },
+                  {
+                    "type": "integer",
+                    "name": "EthCtrlMacSecBypassEtherType",
+                    "mult-min": 0,
+                    "mult-max": 255,
+                    "description": "Bypassed EtherType. Ethernet frames, which carrying the configured EtherType, shall bypass the MACsec protection handling.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  },
+                  {
+                    "type": "integer",
+                    "name": "EthCtrlMacSecBypassVlan",
+                    "mult-min": 0,
+                    "mult-max": 255,
+                    "description": "Bypassed VLAN-ID. Ethernet frames, which carrying the configured VLAN-ID, shall bypass the MACsec protection handling. Please note: VLAN-ID 0 is interpreted as no VLAN, i.e. untagged Ethernet frames bypass the MACsec protection handling.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 4094
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "EthCtrlPulsePerSecondConfig",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "This container contains the configuration of a HW Pulse per Second (PPS) feature. If not defined the PPS feature is not used.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "EthCtrlPulsePerSecondDutyCycle",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Configuration how long each Pulse shall be defined in percent.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 100
+                  },
+                  {
+                    "type": "integer",
+                    "name": "EthCtrlPulsePerSecondFrequency",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Configuration how many Pulse per Second pulses shall be created per second.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 100
+                  },
+                  {
+                    "type": "enum",
+                    "name": "EthCtrlPulsePerSecondStartEnum",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Defines whether the pulse starts with a rising or a falling edge.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "FALLING_EDGE",
+                      "RISING_EDGE"
+                    ],
+                    "literals": [
+                      {
+                        "name": "FALLING_EDGE",
+                        "origin": "AUTOSAR_ECUC",
+                        "description": "Tags: atp.Status=draft"
+                      },
+                      {
+                        "name": "RISING_EDGE",
+                        "origin": "AUTOSAR_ECUC",
+                        "description": "Tags: atp.Status=draft"
+                      }
+                    ]
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "EthCtrlPulsePerSecondClockRef",
+                    "destination": "Eth/EthConfigSet/EthCtrlConfig/EthCtrlClk",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to a HW clock in the Ethernet controller, which is taken as the source for the PPS (Pulse Per Second).",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "EthDemEventParameterRefs",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error references.",
+                "origin": "AUTOSAR_ECUC",
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "ETH_E_ACCESS",
+                    "destination": "Dem/DemConfigSet/DemEventParameter",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the DemEventParameter which shall be issued when the error \"Controller access failed\" has occured.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "ETH_E_ALIGNMENT",
+                    "destination": "Dem/DemConfigSet/DemEventParameter",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the DemEventParameter which shall be issued when the error \"Alignment Error\" has occured.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "ETH_E_CRC",
+                    "destination": "Dem/DemConfigSet/DemEventParameter",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the DemEventParameter which shall be issued when the error \"CRC Failure\" has occured.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "ETH_E_LATECOLLISION",
+                    "destination": "Dem/DemConfigSet/DemEventParameter",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the DemEventParameter which shall be issued when the error \"Late Collisions\" has occured.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "ETH_E_MULTIPLECOLLISION",
+                    "destination": "Dem/DemConfigSet/DemEventParameter",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the DemEventParameter which shall be issued when the error \"Multiple Collisions\" has occured.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "ETH_E_OVERSIZEFRAME",
+                    "destination": "Dem/DemConfigSet/DemEventParameter",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the DemEventParameter which shall be issued when the error \"Oversized Frame\" has occured.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "ETH_E_RX_FRAMES_LOST",
+                    "destination": "Dem/DemConfigSet/DemEventParameter",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the DemEventParameter which shall be issued when the error \"receive frames lost\" has occured.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "ETH_E_SINGLECOLLISION",
+                    "destination": "Dem/DemConfigSet/DemEventParameter",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the DemEventParameter which shall be issued when the error \"Single Collisions\" has occured.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "ETH_E_UNDERSIZEFRAME",
+                    "destination": "Dem/DemConfigSet/DemEventParameter",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the DemEventParameter which shall be issued when the error \"Undersized Frame\" has occured.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "EthGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "General configuration of Ethernet Driver module",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "EthDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.\n\n* true: detection and notification is enabled. * false: detection and notification is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "EthGetCounterValuesApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables / Disables Eth_GetCounterValues API.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "EthGetRxStatsApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables/Disables Eth_GetRxStats API.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "EthGetTxErrorCounterValuesApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables/Disables Eth_GetTxErrorCounterValues API.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "EthGetTxStatsApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables/Disables Eth_GetTxStats API.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "EthGlobalTimeSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables/Disables the GlobalTime APIs used amongst others by Global Time Synchronization over Ethernet.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "integer",
+            "name": "EthIndex",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies the InstanceId of this module instance. If only one instance is present it shall have the Id 0.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 255
+          },
+          {
+            "type": "float",
+            "name": "EthMainFunctionPeriod",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies the period of main function Eth_MainFunction in seconds. Ethernet driver does not require this information but the BSW scheduler.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "min-interval-type": "OPEN",
+            "max": 65.535,
+            "max-interval-type": "CLOSED"
+          },
+          {
+            "type": "boolean",
+            "name": "EthPhcSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables/Disables the PTP HW Clock (PHC).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "EthVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables / Disables version info API",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "EthEcucPartitionRef",
+            "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "Maps the Ethernet driver to zero or multiple ECUC partitions to make the modules API available in this partition.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "EthCtrlOffloading",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Configuration of hardware offloading features.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "boolean",
+                "name": "EthCtrlEnableOffloadChecksumICMP",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables / Disables hardware offloading for ICMP checksums.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "EthCtrlEnableOffloadChecksumIPv4",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables / Disables hardware offloading for IPv4 checksums.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "EthCtrlEnableOffloadChecksumTCP",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables / Disables hardware offloading for TCP checksums.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "EthCtrlEnableOffloadChecksumUDP",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables / Disables hardware offloading for UDP checksums.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the Eth (Ethernet Driver) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

@@ -1,0 +1,326 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "EastZoneWindshield",
+  "type": "application",
+  "description": "BodyWindshield of the EastZone (right side of the vehicle (passenger side)): front windshield (heater, wipers, washer).",
+  "ports": [
+    {
+      "name": "BodyWindshieldStatus",
+      "direction": "provided",
+      "port-interface": "BodyWindshield_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BodyWindshield_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BodyWindshieldCommand",
+      "direction": "provided",
+      "port-interface": "BodyWindshield_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BodyWindshield_CS/SetIsHeatingOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyWindshield_CS/SetWipingMode",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyWindshield_CS/SetWipingIntensity",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyWindshield_CS/SetWiperSystemMode",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyWindshield_CS/SetWiperSystemFrequency",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyWindshield_CS/SetWiperSystemTargetPosition",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyWindshield_CS/SetWiperSystemActualPosition",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "ScenarioClock",
+      "direction": "required",
+      "port-interface": "ScenarioClock",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "ScenarioClock/ElapsedMs",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "EastZoneWindshield_Init",
+        "symbol": "EastZoneWindshield_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneWindshield_Main",
+        "symbol": "EastZoneWindshield_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ScenarioClock_ElapsedMs",
+            "data-element": "ElapsedMs",
+            "r-port-prototype": "ScenarioClock"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BodyWindshieldStatus_Status",
+            "data-element": "Status",
+            "p-port-prototype": "BodyWindshieldStatus"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneWindshield_BodyWindshield_SetIsHeatingOn",
+        "symbol": "EastZoneWindshield_BodyWindshield_SetIsHeatingOn",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneWindshield_BodyWindshield_SetWipingMode",
+        "symbol": "EastZoneWindshield_BodyWindshield_SetWipingMode",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneWindshield_BodyWindshield_SetWipingIntensity",
+        "symbol": "EastZoneWindshield_BodyWindshield_SetWipingIntensity",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneWindshield_BodyWindshield_SetWiperSystemMode",
+        "symbol": "EastZoneWindshield_BodyWindshield_SetWiperSystemMode",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneWindshield_BodyWindshield_SetWiperSystemFrequency",
+        "symbol": "EastZoneWindshield_BodyWindshield_SetWiperSystemFrequency",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneWindshield_BodyWindshield_SetWiperSystemTargetPosition",
+        "symbol": "EastZoneWindshield_BodyWindshield_SetWiperSystemTargetPosition",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneWindshield_BodyWindshield_SetWiperSystemActualPosition",
+        "symbol": "EastZoneWindshield_BodyWindshield_SetWiperSystemActualPosition",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "EastZoneWindshieldInitEvent",
+        "start-on-event": "EastZoneWindshield_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "EastZoneWindshieldMainTiming",
+        "start-on-event": "EastZoneWindshield_Main",
+        "period": 0.01,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneWindshield_BodyWindshield_SetIsHeatingOn",
+        "start-on-event": "EastZoneWindshield_BodyWindshield_SetIsHeatingOn",
+        "p-port-prototype": "BodyWindshieldCommand",
+        "data-element": "SetIsHeatingOn"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneWindshield_BodyWindshield_SetWipingMode",
+        "start-on-event": "EastZoneWindshield_BodyWindshield_SetWipingMode",
+        "p-port-prototype": "BodyWindshieldCommand",
+        "data-element": "SetWipingMode"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneWindshield_BodyWindshield_SetWipingIntensity",
+        "start-on-event": "EastZoneWindshield_BodyWindshield_SetWipingIntensity",
+        "p-port-prototype": "BodyWindshieldCommand",
+        "data-element": "SetWipingIntensity"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneWindshield_BodyWindshield_SetWiperSystemMode",
+        "start-on-event": "EastZoneWindshield_BodyWindshield_SetWiperSystemMode",
+        "p-port-prototype": "BodyWindshieldCommand",
+        "data-element": "SetWiperSystemMode"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneWindshield_BodyWindshield_SetWiperSystemFrequency",
+        "start-on-event": "EastZoneWindshield_BodyWindshield_SetWiperSystemFrequency",
+        "p-port-prototype": "BodyWindshieldCommand",
+        "data-element": "SetWiperSystemFrequency"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneWindshield_BodyWindshield_SetWiperSystemTargetPosition",
+        "start-on-event": "EastZoneWindshield_BodyWindshield_SetWiperSystemTargetPosition",
+        "p-port-prototype": "BodyWindshieldCommand",
+        "data-element": "SetWiperSystemTargetPosition"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneWindshield_BodyWindshield_SetWiperSystemActualPosition",
+        "start-on-event": "EastZoneWindshield_BodyWindshield_SetWiperSystemActualPosition",
+        "p-port-prototype": "BodyWindshieldCommand",
+        "data-element": "SetWiperSystemActualPosition"
+      }
+    ]
+  }
+}

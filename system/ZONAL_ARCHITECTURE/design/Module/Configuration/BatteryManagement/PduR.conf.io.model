@@ -1,0 +1,492 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "PduR",
+    "definition": "PduR",
+    "ecu": "BatteryManagement",
+    "containers": [
+      {
+        "definition": "PduRGeneral",
+        "name": "PduRGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "PduRGeneral/PduRDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "PduRGeneral/PduRVersionInfoApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "PduRGeneral/PduRZeroCostOperation",
+            "value": false
+          }
+        ]
+      },
+      {
+        "definition": "PduRRoutingPaths",
+        "name": "PduRRoutingPaths",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "PduRRoutingPaths/PduRConfigurationId",
+            "value": 0
+          }
+        ],
+        "containers": [
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPathGroup",
+            "name": "RpgAll",
+            "conf-param-values": [
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRRoutingPathGroup/PduRIsEnabledAtInit",
+                "value": true
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRRoutingPathGroup/PduRRoutingPathGroupId",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "PduBmsCell_FromCom",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduBmsCell"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "PduBmsCell_ToCanIf",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduHandleId",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduBmsCell"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "PduBmsCell",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduBmsCell_ToCanIf"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRRoutingPathGroupRef",
+                "value": "PduR/PduRRoutingPaths/RpgAll"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduBmsCell_FromCom"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "PduBmsCommand_FromCanIf",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduBmsCommand"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "PduBmsCommand_ToCom",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduHandleId",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduBmsCommand"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "PduBmsCommand",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduBmsCommand_ToCom"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRRoutingPathGroupRef",
+                "value": "PduR/PduRRoutingPaths/RpgAll"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduBmsCommand_FromCanIf"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "PduBmsHv_FromCom",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 2
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduBmsHv"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "PduBmsHv_ToCanIf",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduHandleId",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduBmsHv"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "PduBmsHv",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduBmsHv_ToCanIf"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRRoutingPathGroupRef",
+                "value": "PduR/PduRRoutingPaths/RpgAll"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduBmsHv_FromCom"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "PduBmsPack_FromCom",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 3
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduBmsPack"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "PduBmsPack_ToCanIf",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduHandleId",
+                "value": 2
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduBmsPack"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "PduBmsPack",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduBmsPack_ToCanIf"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRRoutingPathGroupRef",
+                "value": "PduR/PduRRoutingPaths/RpgAll"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduBmsPack_FromCom"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "PduChgSession_FromCanIf",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduChgSession"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "PduChgSession_ToCom",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduHandleId",
+                "value": 4
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduChgSession"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "PduChgSession",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduChgSession_ToCom"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRRoutingPathGroupRef",
+                "value": "PduR/PduRRoutingPaths/RpgAll"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduChgSession_FromCanIf"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "PduEzVehicleState_FromCanIf",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 2
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEzVehicleState"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "PduEzVehicleState_ToCom",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduHandleId",
+                "value": 5
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEzVehicleState"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "PduEzVehicleState",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduEzVehicleState_ToCom"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRRoutingPathGroupRef",
+                "value": "PduR/PduRRoutingPaths/RpgAll"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduEzVehicleState_FromCanIf"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

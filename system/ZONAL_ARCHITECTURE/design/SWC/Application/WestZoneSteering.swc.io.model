@@ -1,0 +1,278 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "WestZoneSteering",
+  "type": "application",
+  "description": "SteeringSystem of the WestZone (left side of the vehicle (driver side)): electric power steering PowerSteering on WestZoneCan.",
+  "ports": [
+    {
+      "name": "SteeringSystemStatus",
+      "direction": "provided",
+      "port-interface": "SteeringSystem_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "SteeringSystem_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "SteeringSystemCommand",
+      "direction": "provided",
+      "port-interface": "SteeringSystem_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "SteeringSystem_CS/SetOverlayTorque",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "EpsCommand",
+      "direction": "provided",
+      "port-interface": "IfEpsCommand",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfEpsCommand/OverlayTorqueRequest",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfEpsCommand/OverlayEnable",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "EpsAngle",
+      "direction": "required",
+      "port-interface": "IfEpsAngle",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfEpsAngle/SteeringWheelAngle",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfEpsAngle/SteeringAngleSpeed",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "EpsStatus",
+      "direction": "required",
+      "port-interface": "IfEpsStatus",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfEpsStatus/DriverTorque",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfEpsStatus/AssistTorque",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfEpsStatus/OverlayTorque",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfEpsStatus/OverlayActive",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "WestZoneSteering_Init",
+        "symbol": "WestZoneSteering_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneSteering_Main",
+        "symbol": "WestZoneSteering_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_SteeringSystemStatus_Status",
+            "data-element": "Status",
+            "p-port-prototype": "SteeringSystemStatus"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_EpsAngle_SteeringWheelAngle",
+            "data-element": "SteeringWheelAngle",
+            "r-port-prototype": "EpsAngle"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_EpsAngle_SteeringAngleSpeed",
+            "data-element": "SteeringAngleSpeed",
+            "r-port-prototype": "EpsAngle"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_EpsStatus_DriverTorque",
+            "data-element": "DriverTorque",
+            "r-port-prototype": "EpsStatus"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_EpsStatus_AssistTorque",
+            "data-element": "AssistTorque",
+            "r-port-prototype": "EpsStatus"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_EpsStatus_OverlayTorque",
+            "data-element": "OverlayTorque",
+            "r-port-prototype": "EpsStatus"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_EpsStatus_OverlayActive",
+            "data-element": "OverlayActive",
+            "r-port-prototype": "EpsStatus"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_EpsCommand_OverlayTorqueRequest",
+            "data-element": "OverlayTorqueRequest",
+            "p-port-prototype": "EpsCommand"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_EpsCommand_OverlayEnable",
+            "data-element": "OverlayEnable",
+            "p-port-prototype": "EpsCommand"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneSteering_SteeringSystem_SetOverlayTorque",
+        "symbol": "WestZoneSteering_SteeringSystem_SetOverlayTorque",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "WestZoneSteeringInitEvent",
+        "start-on-event": "WestZoneSteering_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "WestZoneSteeringMainTiming",
+        "start-on-event": "WestZoneSteering_Main",
+        "period": 0.01,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneSteering_SteeringSystem_SetOverlayTorque",
+        "start-on-event": "WestZoneSteering_SteeringSystem_SetOverlayTorque",
+        "p-port-prototype": "SteeringSystemCommand",
+        "data-element": "SetOverlayTorque"
+      }
+    ]
+  }
+}

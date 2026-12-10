@@ -1,0 +1,79 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "HPC",
+  "type": "composition",
+  "ports": [],
+  "prototypes": [
+    {
+      "name": "PARA",
+      "swc-ref": "Composition/PARA_HPC"
+    },
+    {
+      "name": "Sensor",
+      "swc-ref": "AdaptiveApplication/Sensor"
+    },
+    {
+      "name": "Actuator",
+      "swc-ref": "AdaptiveApplication/Actuator"
+    },
+    {
+      "name": "Fusion",
+      "swc-ref": "AdaptiveApplication/Fusion"
+    },
+    {
+      "name": "ModeController",
+      "swc-ref": "AdaptiveApplication/ModeController"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Assembly_Sensor_Sensor_Actuator_Sensor",
+      "category": "assembly",
+      "provider": {
+        "prototype": "Sensor",
+        "port": "Sensor"
+      },
+      "requester": {
+        "prototype": "Actuator",
+        "port": "Sensor"
+      }
+    },
+    {
+      "name": "Assembly_Sensor_Sensor_Fusion_Sensor",
+      "category": "assembly",
+      "provider": {
+        "prototype": "Sensor",
+        "port": "Sensor"
+      },
+      "requester": {
+        "prototype": "Fusion",
+        "port": "Sensor"
+      }
+    },
+    {
+      "name": "Assembly_PARA_Controller_Notification_StateReq_ModeController_SMServiceRPort",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PARA",
+        "port": "Controller_Notification_StateReq"
+      },
+      "requester": {
+        "prototype": "ModeController",
+        "port": "SMServiceRPort"
+      }
+    },
+    {
+      "name": "Assembly_PARA_Controller_Notification_StateNotify_ModeController_SMNotificationRPort",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PARA",
+        "port": "Controller_Notification_StateNotify"
+      },
+      "requester": {
+        "prototype": "ModeController",
+        "port": "SMNotificationRPort"
+      }
+    }
+  ]
+}

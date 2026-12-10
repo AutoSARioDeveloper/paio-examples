@@ -1,0 +1,577 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "EastZoneTractionBattery",
+  "type": "application",
+  "description": "TractionBattery of the EastZone (right side of the vehicle (passenger side)): traction battery BatteryManagement on EastZoneCan.",
+  "ports": [
+    {
+      "name": "TractionBatteryStatus",
+      "direction": "provided",
+      "port-interface": "TractionBattery_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "TractionBattery_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "TractionBatteryCommand",
+      "direction": "provided",
+      "port-interface": "TractionBattery_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "TractionBattery_CS/SetHighVoltage",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "TractionBattery_CS/NominalVoltage_Get",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "TractionBattery_CS/GrossCapacity_Get",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "TractionBattery_CS/MaxVoltage_Get",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "BmsCommand",
+      "direction": "provided",
+      "port-interface": "IfBmsCommand",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBmsCommand/HighVoltageRequest",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "BmsHv",
+      "direction": "required",
+      "port-interface": "IfBmsHv",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsHv/HighVoltageStatus",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsHv/PositiveContactorClosed",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsHv/NegativeContactorClosed",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsHv/PrechargeContactorClosed",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsHv/DcLinkVoltage",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "BmsPack",
+      "direction": "required",
+      "port-interface": "IfBmsPack",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsPack/StateOfCharge",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsPack/StateOfChargeDisplayed",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsPack/StateOfHealth",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsPack/PackVoltage",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsPack/PackCurrent",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsPack/MaxChargePower",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsPack/MaxDischargePower",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsPack/MaxChargeCurrent",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsPack/MaxChargeVoltage",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsPack/ChargeAllowed",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "BmsCell",
+      "direction": "required",
+      "port-interface": "IfBmsCell",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsCell/CellVoltageMin",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsCell/CellVoltageMax",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsCell/CellIdMin",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsCell/CellIdMax",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsCell/TemperatureMin",
+          "init-value": {
+            "kind": "numerical",
+            "value": 80
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsCell/TemperatureMax",
+          "init-value": {
+            "kind": "numerical",
+            "value": 80
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsCell/TemperatureAverage",
+          "init-value": {
+            "kind": "numerical",
+            "value": 80
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "EastZoneTractionBattery_Init",
+        "symbol": "EastZoneTractionBattery_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneTractionBattery_Main",
+        "symbol": "EastZoneTractionBattery_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_TractionBatteryStatus_Status",
+            "data-element": "Status",
+            "p-port-prototype": "TractionBatteryStatus"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsHv_HighVoltageStatus",
+            "data-element": "HighVoltageStatus",
+            "r-port-prototype": "BmsHv"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsHv_PositiveContactorClosed",
+            "data-element": "PositiveContactorClosed",
+            "r-port-prototype": "BmsHv"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsHv_NegativeContactorClosed",
+            "data-element": "NegativeContactorClosed",
+            "r-port-prototype": "BmsHv"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsHv_PrechargeContactorClosed",
+            "data-element": "PrechargeContactorClosed",
+            "r-port-prototype": "BmsHv"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsHv_DcLinkVoltage",
+            "data-element": "DcLinkVoltage",
+            "r-port-prototype": "BmsHv"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsPack_StateOfCharge",
+            "data-element": "StateOfCharge",
+            "r-port-prototype": "BmsPack"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsPack_StateOfChargeDisplayed",
+            "data-element": "StateOfChargeDisplayed",
+            "r-port-prototype": "BmsPack"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsPack_StateOfHealth",
+            "data-element": "StateOfHealth",
+            "r-port-prototype": "BmsPack"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsPack_PackVoltage",
+            "data-element": "PackVoltage",
+            "r-port-prototype": "BmsPack"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsPack_PackCurrent",
+            "data-element": "PackCurrent",
+            "r-port-prototype": "BmsPack"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsPack_MaxChargePower",
+            "data-element": "MaxChargePower",
+            "r-port-prototype": "BmsPack"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsPack_MaxDischargePower",
+            "data-element": "MaxDischargePower",
+            "r-port-prototype": "BmsPack"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsPack_MaxChargeCurrent",
+            "data-element": "MaxChargeCurrent",
+            "r-port-prototype": "BmsPack"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsPack_MaxChargeVoltage",
+            "data-element": "MaxChargeVoltage",
+            "r-port-prototype": "BmsPack"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsPack_ChargeAllowed",
+            "data-element": "ChargeAllowed",
+            "r-port-prototype": "BmsPack"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsCell_CellVoltageMin",
+            "data-element": "CellVoltageMin",
+            "r-port-prototype": "BmsCell"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsCell_CellVoltageMax",
+            "data-element": "CellVoltageMax",
+            "r-port-prototype": "BmsCell"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsCell_CellIdMin",
+            "data-element": "CellIdMin",
+            "r-port-prototype": "BmsCell"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsCell_CellIdMax",
+            "data-element": "CellIdMax",
+            "r-port-prototype": "BmsCell"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsCell_TemperatureMin",
+            "data-element": "TemperatureMin",
+            "r-port-prototype": "BmsCell"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsCell_TemperatureMax",
+            "data-element": "TemperatureMax",
+            "r-port-prototype": "BmsCell"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsCell_TemperatureAverage",
+            "data-element": "TemperatureAverage",
+            "r-port-prototype": "BmsCell"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BmsCommand_HighVoltageRequest",
+            "data-element": "HighVoltageRequest",
+            "p-port-prototype": "BmsCommand"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneTractionBattery_TractionBattery_SetHighVoltage",
+        "symbol": "EastZoneTractionBattery_TractionBattery_SetHighVoltage",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneTractionBattery_TractionBattery_NominalVoltage_Get",
+        "symbol": "EastZoneTractionBattery_TractionBattery_NominalVoltage_Get",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneTractionBattery_TractionBattery_GrossCapacity_Get",
+        "symbol": "EastZoneTractionBattery_TractionBattery_GrossCapacity_Get",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneTractionBattery_TractionBattery_MaxVoltage_Get",
+        "symbol": "EastZoneTractionBattery_TractionBattery_MaxVoltage_Get",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "EastZoneTractionBatteryInitEvent",
+        "start-on-event": "EastZoneTractionBattery_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "EastZoneTractionBatteryMainTiming",
+        "start-on-event": "EastZoneTractionBattery_Main",
+        "period": 0.01,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneTractionBattery_TractionBattery_SetHighVoltage",
+        "start-on-event": "EastZoneTractionBattery_TractionBattery_SetHighVoltage",
+        "p-port-prototype": "TractionBatteryCommand",
+        "data-element": "SetHighVoltage"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneTractionBattery_TractionBattery_NominalVoltage_Get",
+        "start-on-event": "EastZoneTractionBattery_TractionBattery_NominalVoltage_Get",
+        "p-port-prototype": "TractionBatteryCommand",
+        "data-element": "NominalVoltage_Get"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneTractionBattery_TractionBattery_GrossCapacity_Get",
+        "start-on-event": "EastZoneTractionBattery_TractionBattery_GrossCapacity_Get",
+        "p-port-prototype": "TractionBatteryCommand",
+        "data-element": "GrossCapacity_Get"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneTractionBattery_TractionBattery_MaxVoltage_Get",
+        "start-on-event": "EastZoneTractionBattery_TractionBattery_MaxVoltage_Get",
+        "p-port-prototype": "TractionBatteryCommand",
+        "data-element": "MaxVoltage_Get"
+      }
+    ]
+  }
+}

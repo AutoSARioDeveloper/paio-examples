@@ -1,0 +1,39 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "BswM",
+  "type": "bsw-service",
+  "owner-node": "EastZone",
+  "ports": [],
+  "internal-behavior": {
+    "name": "BswMServiceBehavior",
+    "runnable-entities": [
+      {
+        "name": "BswM_MainFunction",
+        "symbol": "BswM_MainFunction",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "BswM_RtePollRunnable",
+        "symbol": "BswM_RtePollRunnable",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": []
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "timing-event",
+        "name": "BswMPollTiming",
+        "start-on-event": "BswM_RtePollRunnable",
+        "period": 0.01
+      }
+    ]
+  },
+  "implementation": {
+    "sw-version": "1.0.0",
+    "vendor-id": 79
+  }
+}

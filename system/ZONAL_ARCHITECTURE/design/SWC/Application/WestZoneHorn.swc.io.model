@@ -1,0 +1,142 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "WestZoneHorn",
+  "type": "application",
+  "description": "BodyHorn of the WestZone (left side of the vehicle (driver side)): horn.",
+  "ports": [
+    {
+      "name": "BodyHornStatus",
+      "direction": "provided",
+      "port-interface": "BodyHorn_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BodyHorn_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BodyHornCommand",
+      "direction": "provided",
+      "port-interface": "BodyHorn_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BodyHorn_CS/SetIsActive",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "WestZoneHorn_Init",
+        "symbol": "WestZoneHorn_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneHorn_Main",
+        "symbol": "WestZoneHorn_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BodyHornStatus_Status",
+            "data-element": "Status",
+            "p-port-prototype": "BodyHornStatus"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneHorn_BodyHorn_SetIsActive",
+        "symbol": "WestZoneHorn_BodyHorn_SetIsActive",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "WestZoneHornInitEvent",
+        "start-on-event": "WestZoneHorn_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "WestZoneHornMainTiming",
+        "start-on-event": "WestZoneHorn_Main",
+        "period": 0.01,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneHorn_BodyHorn_SetIsActive",
+        "start-on-event": "WestZoneHorn_BodyHorn_SetIsActive",
+        "p-port-prototype": "BodyHornCommand",
+        "data-element": "SetIsActive"
+      }
+    ]
+  }
+}

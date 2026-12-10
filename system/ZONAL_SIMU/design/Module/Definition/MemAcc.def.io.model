@@ -1,0 +1,453 @@
+{
+  "module": {
+    "name": "MemAcc",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "MemAccAddressAreaConfiguration",
+        "mult-min": 1,
+        "mult-max": 65535,
+        "description": "This container contains the configuration of AddressArea specific parameters for the MemAcc module. An AddressArea is a logical area of memory: upper layers only use logical addresses to access it, the mapping between logical and physical addresses is the job of MemAcc. An AddressArea contains SubAddressAreas; each SubAddressArea is part of a physically contiguous memory area (sector batch).",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "multiplicity-config-classes": [
+          {
+            "class": "PRE-COMPILE",
+            "variant": "VARIANT-PRE-COMPILE"
+          }
+        ],
+        "params": [
+          {
+            "type": "integer",
+            "name": "MemAccAddressAreaId",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This value specifies the unique identifier used to reference the AddressArea. It is used as parameter of the MemAcc jobs to distinguish several AddressAreas with the same logical addresses.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": true,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535,
+            "default": 0
+          },
+          {
+            "type": "integer",
+            "name": "MemAccAddressAreaPriority",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This value specifies the priority of the AddressArea compared to other AddressAreas (0 = lowest priority, 65535 = highest priority). Only one job can be processed at a time per AddressArea; MemAcc processes the jobs priority based.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535,
+            "default": 0
+          },
+          {
+            "type": "integer",
+            "name": "MemAccBufferAlignmentValue",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Buffer alignment value the MemAcc upper layer modules inherit. This value shall be a multiple of MinReadSize.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 255
+          },
+          {
+            "type": "function-name",
+            "name": "MemAccJobEndNotificationName",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Job end notification function called after completion of a MemAcc job of the according address area. If this parameter is left empty (an empty value), no job end notification is triggered and the upper layer module has to poll the job results. The generator rejects the name Fee_PrteMemAccJobEndNotification when FeePollingMode (ECUC_Fee_00114) is TRUE: polling mode disables the callbacks the Fee provides to MemAcc.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "MemAccSubAddressAreaConfiguration",
+            "mult-min": 1,
+            "mult-max": 65536,
+            "description": "This container contains the configuration parameters of a physically contiguous memory area.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "integer",
+                "name": "MemAccLogicalStartAddress",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This value specifies the logical start address of the SubAddressArea.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": "18446744073709551615",
+                "default": 0
+              },
+              {
+                "type": "integer",
+                "name": "MemAccNumberOfEraseRetries",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This value specifies the number of retries of a failed erase job. 0: no retry, a failed job is aborted immediately. Greater than 0: that number of retries before the job is aborted.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255,
+                "default": 0
+              },
+              {
+                "type": "integer",
+                "name": "MemAccNumberOfSectors",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This value specifies the number of physical sectors of the SubAddressArea.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 4294967295,
+                "default": 1
+              },
+              {
+                "type": "integer",
+                "name": "MemAccNumberOfWriteRetries",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This value specifies the number of retries of a failed write job. 0: no retry, a failed job is aborted immediately. Greater than 0: that number of retries before the job is aborted.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255,
+                "default": 0
+              },
+              {
+                "type": "integer",
+                "name": "MemAccSectorOffset",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This value specifies the sector offset of the SubAddressArea in case the SubAddressArea shall not start with the first sector of the referenced MemSectorBatch.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 4294967295,
+                "default": 0
+              },
+              {
+                "type": "boolean",
+                "name": "MemAccUseEraseBurst",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter enables erase bursting for the according sub address area.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "boolean",
+                "name": "MemAccUseWriteBurst",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter enables write bursting for the according sub address area.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "MemAccSectorBatchRef",
+                "destination": "Mem/MemInstance/MemSectorBatch",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to the MemSectorBatch mapped to the SubAddressArea.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "MemAccGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "General configuration parameters of MemAcc.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "MemAcc64BitSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "If this option is selected, the address types shall be implemented as 64Bit.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "MemAccCompareApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This parameter enables/disables the MemAcc_Compare() function. It allows comparing data stored in a buffer with data stored in memory.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "MemAccDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "float",
+            "name": "MemAccMainFunctionPeriod",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This value specifies the fixed call cycle of MemAcc_MainFunction() in seconds. MemAcc does not rely on a fixed cycle time and can be triggered at an arbitrary rate.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0.0001,
+            "max": 3600
+          },
+          {
+            "type": "string",
+            "name": "MemAccPublicCddHeaderFile",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "Defines header files for callback functions which shall be included in case of CDDs. Range of characters is 1..32.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "MemAccVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Pre-compile switch that enables or disables the MemAcc_GetVersionInfo API. true: the API is available. false: the API is not available. SWS_BSW_00051 requires the availability of the Get Version Information API to be pre-compile configurable per module under the parameter name VersionInfoApi and SWS_BSW_00236 fixes the default as API not available; the MemAcc standard module definition defines no such parameter, so this vendor parameter supplies the switch.",
+            "origin": "POPCORNSAR",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "MemAccSynchronizationGroupConfiguration",
+        "mult-min": 0,
+        "mult-max": 1,
+        "description": "This container represents one synchronization group. It references the sub address areas with the same synchronization affiliation.",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "multiplicity-config-classes": [
+          {
+            "class": "PRE-COMPILE",
+            "variant": "VARIANT-PRE-COMPILE"
+          }
+        ],
+        "params": [
+          {
+            "type": "integer",
+            "name": "MemAccMSynchronizationGroupId",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This value specifies the unique identifier used to reference the synchronization group. The value is used MemAcc internally.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535,
+            "default": 0
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "MemAccMSynchronizationSubAddressAreaRef",
+            "destination": "MemAcc/MemAccAddressAreaConfiguration/MemAccSubAddressAreaConfiguration",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 1,
+            "mult-max": 65535,
+            "description": "Reference to all SubAddressAreas which are related to this synchronization group.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the MemAcc (Memory Access) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

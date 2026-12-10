@@ -1,0 +1,316 @@
+{
+  "module": {
+    "name": "LSduR",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "LSduRBswModules",
+        "mult-min": 0,
+        "mult-max": 255,
+        "description": "Each container describes one BSW module (upper or lower layer) the L-SDU Router interfaces with.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "LSduRLowerModule",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "LSduRProvideTxBuffer",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "LSduRReleaseRxBuffer",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "LSduRRxIndication",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "LSduRTransmit",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "LSduRTxConfirmation",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "LSduRUpperModule",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ],
+        "refers": [
+          {
+            "type": "foreign-reference",
+            "name": "LSduRBswModuleRef",
+            "destination": "ECUC-MODULE-CONFIGURATION-VALUES",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Reference to the interfaced BSW module's configuration values.",
+            "origin": "AUTOSAR_ECUC",
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "destination-type": "ECUC-MODULE-CONFIGURATION-VALUES"
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "LSduRConfig",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the routing configuration (routing paths) of the L-SDU Router.",
+        "origin": "AUTOSAR_ECUC",
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "LSduRPath",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "One routing path: source L-SDU to destination L-SDU.",
+            "origin": "AUTOSAR_ECUC",
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "LSduRPathDestinationPdu",
+                "mult-min": 1,
+                "mult-max": 255,
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "LSduRPathDestinationPduId",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "LSduRPathDestinationPduRef",
+                    "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "LSduRPathSourcePdu",
+                "mult-min": 1,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "LSduRPathSourcePduId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "LSduRPathSourcePduRef",
+                    "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "LSduRGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "General configuration parameters of the L-SDU Router.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "LSduRDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "LSduRMetaDataSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "LSduRVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "LSduRZeroCostOperation",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the LSduR (L-SDU Router) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

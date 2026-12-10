@@ -1,0 +1,155 @@
+{
+  "$schema": "https://autosar.io/schemas/ivc.schema.json",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "IVC",
+    "created": "2026-10-25T12:26:51.412Z",
+    "modified": "2026-11-02T03:59:07.788Z",
+    "_viewport": {
+      "x": 0,
+      "y": -2,
+      "zoom": 1
+    }
+  },
+  "ivc": {
+    "hpcs": [
+      {
+        "name": "HPC",
+        "node-type": "hpc",
+        "comm-controllers": [
+          {
+            "name": "HPC_Ethernet_Controller",
+            "type": "ethernet",
+            "position": {
+              "x": 146,
+              "y": 159
+            }
+          }
+        ],
+        "connectors": [
+          {
+            "name": "eth0",
+            "controller": "HPC_Ethernet_Controller",
+            "position": {
+              "boundary": "bottom",
+              "offset": 158
+            },
+            "type": "ethernet",
+            "unicast-ipv4-address": "",
+            "ip-v4-address-source": "AUTO-IP",
+            "multicast-ipv4-address": "224.0.0.1",
+            "multicast-port": 30490,
+            "application-endpoints": [
+              {
+                "type": "tcp",
+                "name": "Provider_Sensor_TCP",
+                "port-number": 10001
+              },
+              {
+                "type": "tcp",
+                "name": "Consumer_Sensor_TCP",
+                "port-number": 10020
+              },
+              {
+                "type": "tcp",
+                "name": "Provider_StateMachineNotification_1_TCP",
+                "port-number": 10100
+              },
+              {
+                "type": "tcp",
+                "name": "Provider_StateMachineService_1_TCP",
+                "port-number": 10101
+              },
+              {
+                "type": "tcp",
+                "name": "Consumer_StateMachineNotification_1_TCP",
+                "port-number": 10200
+              },
+              {
+                "type": "tcp",
+                "name": "Consumer_StateMachineService_1_TCP",
+                "port-number": 10201
+              },
+              {
+                "type": "udp",
+                "name": "Provider_Sensor_UDP",
+                "port-number": 10001
+              },
+              {
+                "type": "udp",
+                "name": "Consumer_Sensor_UDP",
+                "port-number": 10020
+              },
+              {
+                "type": "udp",
+                "name": "Provider_StateMachineNotification_1_UDP",
+                "port-number": 10100
+              },
+              {
+                "type": "udp",
+                "name": "Provider_StateMachineService_1_UDP",
+                "port-number": 10101
+              },
+              {
+                "type": "udp",
+                "name": "Consumer_StateMachineNotification_1_UDP",
+                "port-number": 10200
+              },
+              {
+                "type": "udp",
+                "name": "Consumer_StateMachineService_1_UDP",
+                "port-number": 10201
+              }
+            ],
+            "service-instances": [
+              {
+                "instance-type": "someip",
+                "instance-ref": "Provider_Sensor",
+                "role": "provider",
+                "tcp-port": 10001,
+                "udp-port": 10001
+              },
+              {
+                "instance-type": "someip",
+                "instance-ref": "Consumer_Sensor",
+                "role": "consumer",
+                "tcp-port": 10020,
+                "udp-port": 10020
+              }
+            ]
+          }
+        ],
+        "position": {
+          "x": 300,
+          "y": 200
+        },
+        "size": {
+          "width": 399,
+          "height": 242
+        }
+      }
+    ],
+    "ecus": [],
+    "communication-clusters": [
+      {
+        "name": "EthernetCluster",
+        "physical-channels": [
+          {
+            "name": "PhysicalChannel",
+            "connected-connectors": [
+              {
+                "node": "HPC",
+                "connector": "eth0"
+              }
+            ]
+          }
+        ],
+        "position": {
+          "x": 480,
+          "y": 540
+        },
+        "type": "ethernet"
+      }
+    ]
+  }
+}

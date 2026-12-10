@@ -1,0 +1,124 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "Dlt",
+  "type": "bsw-service",
+  "owner-node": "SENDER",
+  "ports": [
+    {
+      "name": "SwcMessageService_SwcSender",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    }
+  ],
+  "internal-behavior": {
+    "name": "DltBehavior",
+    "runnable-entities": [
+      {
+        "name": "DltSrvRegisterContext_SwcSender",
+        "symbol": "Dlt_RegisterContext",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "DltSrvSendLogMessage_SwcSender",
+        "symbol": "Dlt_SendLogMessage",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "DltSrvSendLogMessageWithAttributes_SwcSender",
+        "symbol": "Dlt_SendLogMessageWithAttributes",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "DltSrvSendTraceMessage_SwcSender",
+        "symbol": "Dlt_SendTraceMessage",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "DltSrvSendTraceMessageWithAttributes_SwcSender",
+        "symbol": "Dlt_SendTraceMessageWithAttributes",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "DltSrvUnregisterContext_SwcSender",
+        "symbol": "Dlt_UnregisterContext",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "operation-invoked-event",
+        "name": "DltRegisterContextEvent_SwcSender",
+        "start-on-event": "DltSrvRegisterContext_SwcSender",
+        "p-port-prototype": "SwcMessageService_SwcSender",
+        "data-element": "RegisterContext"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "DltSendLogMessageEvent_SwcSender",
+        "start-on-event": "DltSrvSendLogMessage_SwcSender",
+        "p-port-prototype": "SwcMessageService_SwcSender",
+        "data-element": "SendLogMessage"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "DltSendLogMessageWithAttributesEvent_SwcSender",
+        "start-on-event": "DltSrvSendLogMessageWithAttributes_SwcSender",
+        "p-port-prototype": "SwcMessageService_SwcSender",
+        "data-element": "SendLogMessageWithAttributes"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "DltSendTraceMessageEvent_SwcSender",
+        "start-on-event": "DltSrvSendTraceMessage_SwcSender",
+        "p-port-prototype": "SwcMessageService_SwcSender",
+        "data-element": "SendTraceMessage"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "DltSendTraceMessageWithAttributesEvent_SwcSender",
+        "start-on-event": "DltSrvSendTraceMessageWithAttributes_SwcSender",
+        "p-port-prototype": "SwcMessageService_SwcSender",
+        "data-element": "SendTraceMessageWithAttributes"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "DltUnregisterContextEvent_SwcSender",
+        "start-on-event": "DltSrvUnregisterContext_SwcSender",
+        "p-port-prototype": "SwcMessageService_SwcSender",
+        "data-element": "UnregisterContext"
+      }
+    ],
+    "port-api-options": [
+      {
+        "port": "SwcMessageService_SwcSender",
+        "port-arg-values": [
+          {
+            "value": {
+              "kind": "numerical",
+              "value": 4096
+            },
+            "value-type-ref": "Dlt_SessionIDType"
+          }
+        ]
+      }
+    ]
+  },
+  "implementation": {
+    "sw-version": "1.0.0",
+    "vendor-id": 79
+  }
+}

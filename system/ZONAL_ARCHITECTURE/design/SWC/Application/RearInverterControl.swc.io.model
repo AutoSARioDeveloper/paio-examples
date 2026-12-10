@@ -1,0 +1,297 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "RearInverterControl",
+  "type": "application",
+  "description": "Inverter control of the rear motor: runs the CAAM motor modes, follows the torque request within the motor limits and measures the motor speed. (RearDriveUnit, rear axle).",
+  "ports": [
+    {
+      "name": "RduStatus",
+      "direction": "provided",
+      "port-interface": "IfDriveUnitStatus",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfDriveUnitStatus/Mode",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfDriveUnitStatus/MotorTorque",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfDriveUnitStatus/MotorSpeed",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfDriveUnitStatus/MotorPower",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "SzVehicleState",
+      "direction": "required",
+      "port-interface": "IfVehicleState",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfVehicleState/ScenarioTimeMs",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfVehicleState/PowerOptimizeLevel",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RduCommand",
+      "direction": "required",
+      "port-interface": "IfDriveUnitCommand",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfDriveUnitCommand/ModeRequest",
+          "init-value": {
+            "kind": "numerical",
+            "value": 2
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfDriveUnitCommand/TorqueRequest",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RearMotorState",
+      "direction": "provided",
+      "port-interface": "MotorState",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "MotorState/Torque",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "MotorState/Speed",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RearMotorLimits",
+      "direction": "required",
+      "port-interface": "MotorLimits",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "MotorLimits/MaxTorque",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "MotorLimits/MinTorque",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "RearInverterControl_Init",
+        "symbol": "RearInverterControl_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "RearInverterControl_Main",
+        "symbol": "RearInverterControl_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_SzVehicleState_ScenarioTimeMs",
+            "data-element": "ScenarioTimeMs",
+            "r-port-prototype": "SzVehicleState"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_SzVehicleState_PowerOptimizeLevel",
+            "data-element": "PowerOptimizeLevel",
+            "r-port-prototype": "SzVehicleState"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_RduCommand_ModeRequest",
+            "data-element": "ModeRequest",
+            "r-port-prototype": "RduCommand"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_RduCommand_TorqueRequest",
+            "data-element": "TorqueRequest",
+            "r-port-prototype": "RduCommand"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_RearMotorLimits_MaxTorque",
+            "data-element": "MaxTorque",
+            "r-port-prototype": "RearMotorLimits"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_RearMotorLimits_MinTorque",
+            "data-element": "MinTorque",
+            "r-port-prototype": "RearMotorLimits"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_RduStatus_Mode",
+            "data-element": "Mode",
+            "p-port-prototype": "RduStatus"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_RduStatus_MotorTorque",
+            "data-element": "MotorTorque",
+            "p-port-prototype": "RduStatus"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_RduStatus_MotorSpeed",
+            "data-element": "MotorSpeed",
+            "p-port-prototype": "RduStatus"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_RduStatus_MotorPower",
+            "data-element": "MotorPower",
+            "p-port-prototype": "RduStatus"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_RearMotorState_Torque",
+            "data-element": "Torque",
+            "p-port-prototype": "RearMotorState"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_RearMotorState_Speed",
+            "data-element": "Speed",
+            "p-port-prototype": "RearMotorState"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "RearInverterControlInitEvent",
+        "start-on-event": "RearInverterControl_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "RearInverterControlMainTiming",
+        "start-on-event": "RearInverterControl_Main",
+        "period": 0.01,
+        "offset": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "version": "1.0.0",
+  "composition-name": "PARA_VehicleComputer",
+  "canvas-viewport": {
+    "x": 96.77731252153887,
+    "y": 81.03133377873584,
+    "zoom": 0.7574651367577884
+  },
+  "composition-layout": {
+    "position": {
+      "x": 149,
+      "y": 16
+    },
+    "size": {
+      "width": 960,
+      "height": 672
+    }
+  },
+  "boundary-port-positions": [
+    {
+      "port": "UpdateRequest",
+      "side": "right",
+      "offset": 84
+    },
+    {
+      "port": "StateMachineService",
+      "side": "right",
+      "offset": 129
+    },
+    {
+      "port": "StateMachineNotification",
+      "side": "right",
+      "offset": 171
+    },
+    {
+      "port": "UpdateAllowedService",
+      "side": "right",
+      "offset": 311
+    },
+    {
+      "port": "VehiclePackageManagement",
+      "side": "left",
+      "offset": 93
+    },
+    {
+      "port": "VehicleDriverApplication",
+      "side": "left",
+      "offset": 148
+    },
+    {
+      "port": "VehicleStateManager",
+      "side": "left",
+      "offset": 203
+    }
+  ],
+  "prototype-layouts": [
+    {
+      "name": "EM",
+      "position": {
+        "x": 650,
+        "y": 562
+      },
+      "size": {
+        "width": 122,
+        "height": 80
+      },
+      "port-positions": []
+    },
+    {
+      "name": "CM",
+      "position": {
+        "x": 514,
+        "y": 563
+      },
+      "size": {
+        "width": 120,
+        "height": 81
+      },
+      "port-positions": []
+    },
+    {
+      "name": "PHM",
+      "position": {
+        "x": 942,
+        "y": 561
+      },
+      "size": {
+        "width": 120,
+        "height": 80
+      },
+      "port-positions": []
+    },
+    {
+      "name": "SM",
+      "position": {
+        "x": 820,
+        "y": 115
+      },
+      "size": {
+        "width": 203,
+        "height": 325
+      },
+      "port-positions": [
+        {
+          "port": "UpdateRequest",
+          "x": 0,
+          "y": 212.69244909341316
+        },
+        {
+          "port": "UpdateAllowedService",
+          "x": 203,
+          "y": 218
+        },
+        {
+          "port": "MachineFG_StateClient",
+          "x": 0,
+          "y": 46.1873840445269
+        }
+      ]
+    },
+    {
+      "name": "TBM",
+      "position": {
+        "x": 293,
+        "y": 558
+      },
+      "size": {
+        "width": 126,
+        "height": 82
+      },
+      "port-positions": []
+    },
+    {
+      "name": "DM",
+      "position": {
+        "x": 584,
+        "y": 84
+      },
+      "size": {
+        "width": 148,
+        "height": 121
+      },
+      "port-positions": []
+    },
+    {
+      "name": "IDSM",
+      "position": {
+        "x": 345,
+        "y": 464
+      },
+      "size": {
+        "width": 128,
+        "height": 80
+      },
+      "port-positions": []
+    },
+    {
+      "name": "NM",
+      "position": {
+        "x": 793,
+        "y": 561
+      },
+      "size": {
+        "width": 127,
+        "height": 83
+      },
+      "port-positions": []
+    },
+    {
+      "name": "UCM",
+      "position": {
+        "x": 466,
+        "y": 247
+      },
+      "size": {
+        "width": 253,
+        "height": 147
+      },
+      "port-positions": [
+        {
+          "port": "UpdateRequest",
+          "x": 253,
+          "y": 69.05
+        },
+        {
+          "port": "PackageManagement",
+          "x": 79.15,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "name": "VUCM",
+      "position": {
+        "x": 229,
+        "y": 85
+      },
+      "size": {
+        "width": 198,
+        "height": 154
+      },
+      "port-positions": [
+        {
+          "port": "PackageManagement",
+          "x": 198,
+          "y": 107
+        },
+        {
+          "port": "VehiclePackageManagement",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "VehicleDriverApplication",
+          "x": 0,
+          "y": 80
+        },
+        {
+          "port": "VehicleStateManager",
+          "x": 0,
+          "y": 116
+        }
+      ]
+    },
+    {
+      "name": "CSM",
+      "position": {
+        "x": 209,
+        "y": 461
+      },
+      "size": {
+        "width": 125,
+        "height": 84
+      },
+      "port-positions": []
+    }
+  ],
+  "interface-mapping-layouts": [],
+  "connector-layouts": [
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "SM",
+        "port": "UpdateRequest"
+      },
+      "requester": {
+        "prototype": "UCM",
+        "port": "UpdateRequest"
+      },
+      "mode": "manual",
+      "waypoints": []
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "UCM",
+        "port": "PackageManagement"
+      },
+      "requester": {
+        "prototype": "VUCM",
+        "port": "PackageManagement"
+      },
+      "mode": "manual",
+      "waypoints": [
+        {
+          "x": 514,
+          "y": 198
+        }
+      ]
+    },
+    {
+      "category": "delegation",
+      "outer-port": "VehicleDriverApplication",
+      "inner": {
+        "prototype": "VUCM",
+        "port": "VehicleDriverApplication"
+      },
+      "mode": "manual",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "VehiclePackageManagement",
+      "inner": {
+        "prototype": "VUCM",
+        "port": "VehiclePackageManagement"
+      },
+      "mode": "manual",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "VehicleStateManager",
+      "inner": {
+        "prototype": "VUCM",
+        "port": "VehicleStateManager"
+      },
+      "mode": "manual",
+      "waypoints": []
+    }
+  ]
+}

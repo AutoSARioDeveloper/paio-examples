@@ -1,0 +1,351 @@
+{
+  "module": {
+    "name": "Fee",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "FeeBlockConfiguration",
+        "mult-min": 1,
+        "mult-max": 65535,
+        "description": "Configuration of block specific parameters for the Flash EEPROM Emulation module.",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "multiplicity-config-classes": [
+          {
+            "class": "PRE-COMPILE",
+            "variant": "VARIANT-PRE-COMPILE"
+          }
+        ],
+        "params": [
+          {
+            "type": "integer",
+            "name": "FeeBlockNumber",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Block identifier (handle). 0x0000 and 0xFFFF shall not be used for block numbers (SWS_Fee_00006).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": true,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 1,
+            "max": 65534
+          },
+          {
+            "type": "integer",
+            "name": "FeeBlockSize",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Size of the logical block in bytes.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 1,
+            "max": 65535
+          },
+          {
+            "type": "boolean",
+            "name": "FeeImmediateData",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Marker for high priority data. true: Block contains immediate data. false: Block does not contain immediate data.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "integer",
+            "name": "FeeNumberOfWriteCycles",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Number of write cycles required for this block.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 4294967295
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "FeeMemAccAddressArea",
+            "destination": "MemAcc/MemAccAddressAreaConfiguration",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Reference to the MemAccAddressAreaConfiguration this block is stored in. The PRTE Fee places the block in a slot of that area; blocks may name different areas.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "FeeGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "Container for general parameters. These parameters are not specific to a block.",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "params": [
+          {
+            "type": "boolean",
+            "name": "FeeDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off. true: detection and notification is enabled. false: detection and notification is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "float",
+            "name": "FeeMainFunctionPeriod",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "The period between successive calls to the main function in seconds.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": "1E-4",
+            "max": 3600
+          },
+          {
+            "type": "integer",
+            "name": "FeeMinimumReadPageSize",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Minimum page size will be a multiple of the minimum page size. Fee shall align read requests to this size. The PRTE Fee reads whole virtual pages, so FeeVirtualPageSize is a multiple of this value and this value is a multiple of the smallest readable unit of the address area's sector batches.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535
+          },
+          {
+            "type": "function-name",
+            "name": "FeeNvmJobEndNotification",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Mapped to the job end notification routine provided by the upper layer module (NvM_JobEndNotification). The generator rejects the name NvM_JobEndNotification when NvMPollingMode is TRUE: NvM provides that callback only while polling mode is disabled (SWS_NvM_00440).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "function-name",
+            "name": "FeeNvmJobErrorNotification",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Mapped to the job error notification routine provided by the upper layer module (NvM_JobErrorNotification). The generator rejects the name NvM_JobErrorNotification when NvMPollingMode is TRUE: NvM provides that callback only while polling mode is disabled (SWS_NvM_00441).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "FeePollingMode",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Preprocessor switch to enable and disable the polling mode for this module. true: polling mode enabled, callback functions (provided to the MemAcc module) disabled. false: polling mode disabled, callback functions (provided to the MemAcc module) enabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "FeeVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Preprocessor switch to enable / disable the API to read out the modules version information. true: Version info API enabled. false: Version info API disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "integer",
+            "name": "FeeVirtualPageSize",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "The size in bytes to which logical blocks shall be aligned.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "FeeBufferAlignmentValue",
+            "destination": "MemAcc/MemAccAddressAreaConfiguration",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Parameter determines the alignment of the start address that Fee buffers need to have. Value shall be inherited from MemAccBufferAlignmentValue. The generated Fee buffers are aligned through an AUTOSAR base member of the alignment of the referenced area (0, 1, 2, 4 or 8 bytes), and that alignment serves every area a block names.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "FeePublishedInformation",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "Additional published parameters not covered by the CommonPublishedInformation container. Note that these parameters do not have any configuration class setting, as they are published information.",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "params": [
+          {
+            "type": "integer",
+            "name": "FeeBlockOverhead",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Management overhead per logical block in bytes. PRTE on-medium layout: 3 x FeeVirtualPageSize (start/end/invalidate marker pages - ARCHITECTURE section 3 Fee record).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PUBLISHED-INFORMATION",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535
+          },
+          {
+            "type": "integer",
+            "name": "FeePageOverhead",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Management overhead per page in bytes. PRTE on-medium layout: 0 (no per-page management data).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PUBLISHED-INFORMATION",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the Fee (Flash EEPROM Emulation) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

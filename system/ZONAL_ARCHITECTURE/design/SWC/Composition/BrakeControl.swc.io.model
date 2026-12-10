@@ -1,0 +1,161 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "BrakeControl",
+  "type": "composition",
+  "description": "ECU composition of BrakeControl on WestZoneCan: Integrated brake system: the brake pedal, the brake booster, ABS, ESC, TCS and the four wheel speed sensors.",
+  "ports": [
+    {
+      "name": "BrkWheelSpeed",
+      "direction": "provided",
+      "port-interface": "IfBrkWheelSpeed",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "BrkPedal",
+      "direction": "provided",
+      "port-interface": "IfBrkPedal",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "BrkStability",
+      "direction": "provided",
+      "port-interface": "IfBrkStability",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "WzVehicleState",
+      "direction": "required",
+      "port-interface": "IfVehicleState",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "BrkCommand",
+      "direction": "required",
+      "port-interface": "IfBrkCommand",
+      "port-interface-category": "sender-receiver"
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "WheelSpeedSensing",
+      "swc-ref": "Application/WheelSpeedSensing"
+    },
+    {
+      "name": "BrakeActuation",
+      "swc-ref": "Application/BrakeActuation"
+    },
+    {
+      "name": "StabilityControl",
+      "swc-ref": "Application/StabilityControl"
+    },
+    {
+      "name": "PRTE",
+      "swc-ref": "Composition/PRTE_BrakeControl"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Delegation_BrkWheelSpeed_WheelSpeedSensing",
+      "category": "delegation",
+      "outer-port": "BrkWheelSpeed",
+      "inner": {
+        "prototype": "WheelSpeedSensing",
+        "port": "BrkWheelSpeed"
+      }
+    },
+    {
+      "name": "Delegation_BrkPedal_BrakeActuation",
+      "category": "delegation",
+      "outer-port": "BrkPedal",
+      "inner": {
+        "prototype": "BrakeActuation",
+        "port": "BrkPedal"
+      }
+    },
+    {
+      "name": "Delegation_BrkStability_StabilityControl",
+      "category": "delegation",
+      "outer-port": "BrkStability",
+      "inner": {
+        "prototype": "StabilityControl",
+        "port": "BrkStability"
+      }
+    },
+    {
+      "name": "Delegation_WzVehicleState_WheelSpeedSensing",
+      "category": "delegation",
+      "outer-port": "WzVehicleState",
+      "inner": {
+        "prototype": "WheelSpeedSensing",
+        "port": "WzVehicleState"
+      }
+    },
+    {
+      "name": "Delegation_WzVehicleState_BrakeActuation",
+      "category": "delegation",
+      "outer-port": "WzVehicleState",
+      "inner": {
+        "prototype": "BrakeActuation",
+        "port": "WzVehicleState"
+      }
+    },
+    {
+      "name": "Delegation_BrkCommand_StabilityControl",
+      "category": "delegation",
+      "outer-port": "BrkCommand",
+      "inner": {
+        "prototype": "StabilityControl",
+        "port": "BrkCommand"
+      }
+    },
+    {
+      "name": "Assembly_WheelSpeedSensing_WheelSpeeds_StabilityControl_WheelSpeeds",
+      "category": "assembly",
+      "provider": {
+        "prototype": "WheelSpeedSensing",
+        "port": "WheelSpeeds"
+      },
+      "requester": {
+        "prototype": "StabilityControl",
+        "port": "WheelSpeeds"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_WheelSpeedSensing_WheelSpeedSensing_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_WheelSpeedSensing"
+      },
+      "requester": {
+        "prototype": "WheelSpeedSensing",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_BrakeActuation_BrakeActuation_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_BrakeActuation"
+      },
+      "requester": {
+        "prototype": "BrakeActuation",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_StabilityControl_StabilityControl_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_StabilityControl"
+      },
+      "requester": {
+        "prototype": "StabilityControl",
+        "port": "RpDltLog"
+      }
+    }
+  ]
+}

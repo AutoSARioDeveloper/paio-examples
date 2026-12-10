@@ -1,0 +1,102 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "ModeController",
+  "type": "adaptive-application",
+  "description": "Switches the user function group UserFG on through the SM state machine Controller.",
+  "ports": [
+    {
+      "name": "SMServiceRPort",
+      "direction": "required",
+      "port-interface": "StateMachineService",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "SMNotificationRPort",
+      "direction": "required",
+      "port-interface": "StateMachineNotification",
+      "port-interface-category": "service"
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [],
+    "rte-events": []
+  },
+  "executable": {
+    "name": "ModeController",
+    "root-swc-prototype": "AA",
+    "version": "1.0.0",
+    "category": "APPLICATION_LEVEL",
+    "reporting-behavior": "REPORTS-EXECUTION-STATE"
+  },
+  "processes": [
+    {
+      "name": "ModeController",
+      "startup-configs": [
+        {
+          "function-group-states": [
+            {
+              "function-group": "MachineFG",
+              "state": "Startup"
+            }
+          ],
+          "resource-group": {
+            "cpu-usage": 0,
+            "mem-usage": 0
+          },
+          "scheduling-policy": "SCHED_OTHER",
+          "scheduling-priority": 0,
+          "enter-timeout": 1,
+          "exit-timeout": 1,
+          "execution-dependencies": [
+            {
+              "process-ref": "SM",
+              "state": "Running"
+            }
+          ]
+        }
+      ],
+      "log-config": {
+        "application-id": "MCON",
+        "default-log-level": "INFO",
+        "log-mode": "CONSOLE",
+        "dlt-contexts": [],
+        "application-description": "SM Controller AA"
+      }
+    }
+  ],
+  "service-instance-mappings": [
+    {
+      "name": "ModeController_AA_SMServiceRPort",
+      "port-ref": "SMServiceRPort",
+      "service-instance-ref": "Consumer_StateMachineService",
+      "instance-type": "user-defined",
+      "client-id": 1,
+      "process-ref": "ModeController",
+      "position": {
+        "x": 93,
+        "y": 118
+      },
+      "size": {
+        "width": 214,
+        "height": 32
+      }
+    },
+    {
+      "name": "ModeController_AA_SMNotificationRPort",
+      "port-ref": "SMNotificationRPort",
+      "service-instance-ref": "Consumer_StateMachineNotification",
+      "instance-type": "user-defined",
+      "client-id": 1,
+      "process-ref": "ModeController",
+      "position": {
+        "x": 81,
+        "y": 189
+      },
+      "size": {
+        "width": 235,
+        "height": 31
+      }
+    }
+  ]
+}

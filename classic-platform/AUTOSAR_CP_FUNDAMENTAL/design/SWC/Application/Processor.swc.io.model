@@ -1,0 +1,148 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "Processor",
+  "type": "application",
+  "ports": [
+    {
+      "name": "RpSensorData",
+      "direction": "required",
+      "port-interface": "IfSensorData",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfSensorData/value",
+          "init-value": "0"
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfSensorData/valid",
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "PpProcessedData",
+      "direction": "provided",
+      "port-interface": "IfProcessedData",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfProcessedData/average",
+          "init-value": "0"
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfProcessedData/valid",
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "name": "ProcessorBehavior",
+    "runnable-entities": [
+      {
+        "name": "Processor_Init",
+        "symbol": "Processor_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "Processor_Step",
+        "symbol": "Processor_Step",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "DspProcessedDataAverage",
+            "data-element": "average",
+            "p-port-prototype": "PpProcessedData"
+          },
+          {
+            "type": "data-send-point",
+            "name": "DspProcessedDataValid",
+            "data-element": "valid",
+            "p-port-prototype": "PpProcessedData"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "DrpSensorDataValue",
+            "data-element": "value",
+            "r-port-prototype": "RpSensorData"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "DrpSensorDataValid",
+            "data-element": "valid",
+            "r-port-prototype": "RpSensorData"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "timing-event",
+        "name": "ProcessorStepTiming",
+        "start-on-event": "Processor_Step",
+        "period": 0.1
+      },
+      {
+        "type": "init-event",
+        "name": "ProcessorInitEvent",
+        "start-on-event": "Processor_Init"
+      }
+    ]
+  }
+}

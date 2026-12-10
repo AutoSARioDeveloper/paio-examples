@@ -1,0 +1,651 @@
+{
+  "module": {
+    "name": "LinTp",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "LinTpGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "Container that holds all LIN transport protocol general parameters.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "LinTpChangeParameterApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This parameter, if set to true, enables the LinTp_ChangeParameter Api for this Module.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "LinTpVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the LinTp_GetVersionInfo function ON or OFF.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "LinTpGlobalConfig",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the global configuration parameters of the LinTp.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "integer",
+            "name": "LinTpMaxRxNSduCnt",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Maximum number of NSdus. This parameter is needed only in case of post-build loadable implementation using static memory allocation.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535
+          },
+          {
+            "type": "integer",
+            "name": "LinTpMaxTxNSduCnt",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Maximum number of NSdus. This parameter is needed only in case of post-build loadable implementation using static memory allocation.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "LinTpChannelConfig",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "This container contains the channel specific configuration parameters of LinTp.",
+            "origin": "AUTOSAR_ECUC",
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "boolean",
+                "name": "LinTpDropNotRequestedNad",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Configures if TP Frames of not requested LIN-Slaves are dropped or not.\n\nTRUE: Drop TP Frames of not requested LIN-Slaves FALSE: Keep TP Frames of not requested LIN-Slaves Only used for LIN Master nodes, ignored for slave nodes.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": true
+              },
+              {
+                "type": "integer",
+                "name": "LinTpMaxNumberOfRespPendingFrames",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Configures the maximum number of allowed response pending frames.\n\nOnly used for LIN Master nodes, ignored for slave nodes.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              },
+              {
+                "type": "float",
+                "name": "LinTpP2Max",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "P2*max timeout when a response pending frame is expected in seconds.\n\nNote that the minimum value of LinTpP2Max shall be more than or equal to the value of LinTpP2Timing. Only used for LIN Master nodes, ignored for slave nodes.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0.05,
+                "min-interval-type": "CLOSED",
+                "max": 10,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "float",
+                "name": "LinTpP2Timing",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Definition of the P2max timeout observation parameter in seconds.\n\nOnly used for LIN Master nodes, ignored for slave nodes.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0.05,
+                "min-interval-type": "CLOSED",
+                "max": 1,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "boolean",
+                "name": "LinTpScheduleChangeDiag",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables or disables the call of BswM_LinTp_RequestMode() to diagnostic request/response schedule.\n\nfalse: BswM is not called true: BswM is called Only used for LIN Master nodes, ignored for slave nodes.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "LinTpChannelRef",
+                "destination": "ComM/ComMConfigSet/ComMChannel",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Index of the channel this LinTp channel belongs to.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "LinTpDemEventParameterRefs",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The Event Id is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error references.",
+            "origin": "AUTOSAR_ECUC",
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "LINIF_E_SCHEDULE_TABLE_SWITCH_REQUEST_NOT_ACCEPTED",
+                "destination": "Dem/DemConfigSet/DemEventParameter",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case LINIF_E_SCHEDULE_TABLE_SWITCH_REQUEST_NOT_ACCEPTED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "LINTP_E_DROPPED_CONSECUTIVE_FRAMES_DETECTED",
+                "destination": "Dem/DemConfigSet/DemEventParameter",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case LINTP_E_DROPPED_CONSECUTIVE_FRAMES_DETECTED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "LINTP_E_LINTPNAS_TIMEOUT_OCCURRED",
+                "destination": "Dem/DemConfigSet/DemEventParameter",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case LINTP_E_LINTPNAS_TIMEOUT_OCCURRED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "LINTP_E_LINTPNCR_TIMEOUT_OCCURRED",
+                "destination": "Dem/DemConfigSet/DemEventParameter",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case LINTP_E_LINTPNCR_TIMEOUT_OCCURRED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "LINTP_E_LINTPNCS_TIMEOUT_OCCURRED",
+                "destination": "Dem/DemConfigSet/DemEventParameter",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case LINTP_E_LINTPNCS_TIMEOUT_OCCURRED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "LINTP_E_SWAPPED_CONSECUTIVE_FRAMES_RECEIVED",
+                "destination": "Dem/DemConfigSet/DemEventParameter",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case LINTP_E_SWAPPED_CONSECUTIVE_FRAMES_RECEIVED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "LinTpRxNSdu",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "This container exists once for each received N-SDU on any channel the node is connected to. This N-SDU produces meta data items of type LIN_NAD_8.",
+            "origin": "AUTOSAR_ECUC",
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "float",
+                "name": "LinTpNcr",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Value in seconds of the N_Cr timeout. N_Cr is the time until reception of the next Consecutive Frame N_PDU.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "CLOSED",
+                "max": 1,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "integer",
+                "name": "LinTpRxNSduId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The identifier of the Transport Protocol message. This ID will be used by upper layers to call LinTp_ChangeParameter.",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              },
+              {
+                "type": "integer",
+                "name": "LinTpRxNSduNad",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "A N-SDU transported on LIN is identified using the NAD for the specific slave.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "LinTpRxNSduChannelRef",
+                "destination": "ComM/ComMConfigSet/ComMChannel",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Index of the channel this N-SDU belongs to.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "LinTpRxNSduPduRef",
+                "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to the global PDU",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "LinTpTxNSdu",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "This container exists once for each transmitted N-SDU on any channel the node is connected to. This N-SDU consumes meta data items of type LIN_NAD_8.",
+            "origin": "AUTOSAR_ECUC",
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "integer",
+                "name": "LinTpMaxBufReq",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter defines the maximum number of times the LinTp should request upper layer for the Tx Buffer. It is also used to limit the number of retries for PduR_LinTpCopyTxData when no timer is active.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              },
+              {
+                "type": "float",
+                "name": "LinTpNas",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Value in seconds of the N_As timeout. N_As is the time for transmission of a LIN frame (any N_PDU) on the part of the sender.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "CLOSED",
+                "max": 1,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "float",
+                "name": "LinTpNcs",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Value in seconds of the performance requirement of N_Cs. N_Cs is the time which elapses between the transmit request of a CF N-PDU until the transmit request of the next CF N-PDU.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "CLOSED",
+                "max": 3600,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "integer",
+                "name": "LinTpTxNSduId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The identifier of the Transport Protocol message. This ID will be the one that is communicated with upper layers.",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              },
+              {
+                "type": "integer",
+                "name": "LinTpTxNSduNad",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "A N-SDU transported on LIN is identified using the NAD for the specific slave.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "LinTpTxNSduChannelRef",
+                "destination": "ComM/ComMConfigSet/ComMChannel",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Index of the channel this N-SDU belongs to.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "LinTpTxNSduPduRef",
+                "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to the global PDU",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the LIN Transport Protocol.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

@@ -1,0 +1,4074 @@
+{
+  "module": {
+    "name": "Com",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "ComConfig",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the configuration parameters and sub containers of the AUTOSAR COM module.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "integer",
+            "name": "ComDataMemSize",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Size of internal Com data in units of bytes (static memory allocation) - memory required by post-build configuration must be smaller than this constant. This parameter is needed only in case of post-build loadable implementation using static memory allocation.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": "18446744073709551615"
+          },
+          {
+            "type": "integer",
+            "name": "ComMaxIPduCnt",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Maximum number of IPdus. This parameter is needed only in case of post-build loadable implementation using static memory allocation.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": "18446744073709551615"
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "ComGwMapping",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "Each instance of this container defines one mapping of the integrated Signal Gateway.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "containers": [
+              {
+                "type": "choice-container",
+                "name": "ComGwDestination",
+                "mult-min": 1,
+                "mult-max": 65535,
+                "description": "Each instance of this choice container allows to define one routing destination either by reference to an already configured COM signal / group signal or by a destination description container.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "ComGwDestinationDescription",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Description of a gateway destination. This container allows defining a gateway destination without the configuration of a complete COM signal. This allows adding / changing gateway relations post build without the configuration of new signals.",
+                    "origin": "AUTOSAR_ECUC",
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "ComBitPosition",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Starting position within the I-PDU. This parameter refers to the position in the I-PDU and not in the shadow buffer. If the endianness conversion is configured to Opaque the parameter ComBitPosition shall define the bit0 of the first byte like in little endian byte order",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 4294967295
+                      },
+                      {
+                        "type": "enum",
+                        "name": "ComSignalEndianness",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Defines the endianness of the signal's network representation.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "literal": [
+                          "BIG_ENDIAN",
+                          "LITTLE_ENDIAN",
+                          "OPAQUE"
+                        ],
+                        "literals": [
+                          {
+                            "name": "BIG_ENDIAN",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "LITTLE_ENDIAN",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "OPAQUE",
+                            "origin": "AUTOSAR_ECUC"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "name": "ComSignalInitValue",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Initial value for this signal. In case of UINT8_N the default value is a string of length ComSignalLength with all bytes set to 0x00. In case of UINT8_DYN the initial size shall be 0.\n\nIn case the ComSignalType is UINT8, UINT16, UINT32, UINT64, SINT8, SINT16, SINT32, SINT64 the string shall be interpreted as defined in the chapter Integer Type in the AUTOSAR EcuC specification. In case the ComSignalType is FLOAT32, FLOAT64 the string shall be interpreted as defined in the chapter Float Type in the AUTOSAR EcuC specification. In case the ComSignalType is BOOLEAN the string shall be interpreted as defined in the chapter Boolean Type in the AUTOSAR EcuC specification. In case the ComSignal is a UINT8_N, UINT8_DYN the string shall be interpreted as a decimal representation of the characters separated by blanks, e.g. \"97 98 100\" means a string \"abd\", where the char \"a\" is in byte 0(lowest address), \"b\" is in byte 1, and \"d\" is in byte 2 and (highest address). For the ComSignalType UINT8_DYN the dynamic length shall be set to the number of configured characters. An empty string \"\" shall be interpreted as 0-sized dynamic signal.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "default": "0"
+                      },
+                      {
+                        "type": "enum",
+                        "name": "ComTransferProperty",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Defines if a write access to this signal can trigger the transmission of the corresponding I-PDU. If the I-PDU is triggered, depends also on the transmission mode of the corresponding I-PDU.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "literal": [
+                          "PENDING",
+                          "TRIGGERED",
+                          "TRIGGERED_ON_CHANGE",
+                          "TRIGGERED_ON_CHANGE_WITHOUT_REPETITION",
+                          "TRIGGERED_WITHOUT_REPETITION"
+                        ],
+                        "literals": [
+                          {
+                            "name": "PENDING",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "TRIGGERED",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "TRIGGERED_ON_CHANGE",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "TRIGGERED_ON_CHANGE_WITHOUT_REPETITION",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "TRIGGERED_WITHOUT_REPETITION",
+                            "origin": "AUTOSAR_ECUC"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "integer",
+                        "name": "ComUpdateBitPosition",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Bit position of update-bit inside I-PDU.\n\nIf this attribute is omitted then there is no update-bit. This setting must be consistently on sender and on receiver side. Range: 0..63 for CAN and LIN, 0..511 for CAN FD, 0..2031 for FlexRay, 0..4294967295 for TP.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 4294967295
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "ComGwIPduRef",
+                        "destination": "Com/ComConfig/ComIPdu",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Reference to an I-PDU of a Signal Gateway source or destination description.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "type": "param-def-container",
+                        "name": "ComFilter",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This container contains the configuration parameters of the AUTOSAR COM module's Filters.\n\nNote: On sender side the container is used to specify the transmission mode conditions.",
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "enum",
+                            "name": "ComFilterAlgorithm",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "The range of values is specified in the Clause 3.2.3 (Reception Filtering) of [3].",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "literal": [
+                              "ALWAYS",
+                              "MASKED_NEW_DIFFERS_MASKED_OLD",
+                              "MASKED_NEW_DIFFERS_X",
+                              "MASKED_NEW_EQUALS_X",
+                              "NEVER",
+                              "NEW_IS_OUTSIDE",
+                              "NEW_IS_WITHIN",
+                              "ONE_EVERY_N"
+                            ],
+                            "literals": [
+                              {
+                                "name": "ALWAYS",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "MASKED_NEW_DIFFERS_MASKED_OLD",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "MASKED_NEW_DIFFERS_X",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "MASKED_NEW_EQUALS_X",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "NEVER",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "NEW_IS_OUTSIDE",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "NEW_IS_WITHIN",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "ONE_EVERY_N",
+                                "origin": "AUTOSAR_ECUC"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "integer",
+                            "name": "ComFilterMask",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "The name of this attribute corresponds to the parameter name in the Clause 3.2.3 (Reception filtering) of [3]. The generator requires this value when the ComFilterAlgorithm computes with it (MASKED_NEW_EQUALS_X, MASKED_NEW_DIFFERS_X, MASKED_NEW_DIFFERS_MASKED_OLD; ECUC_Com_00235, SWS_Com_00866).",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": -2147483648,
+                            "max": 4294967295
+                          },
+                          {
+                            "type": "integer",
+                            "name": "ComFilterMax",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "The name of this attribute corresponds to the parameter name in the Clause 3.2.3 (Reception filtering) of [3]. The generator requires this value when the ComFilterAlgorithm computes with it (NEW_IS_WITHIN, NEW_IS_OUTSIDE; ECUC_Com_00317, SWS_Com_00866).",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": -2147483648,
+                            "max": 4294967295
+                          },
+                          {
+                            "type": "integer",
+                            "name": "ComFilterMin",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "The name of this attribute corresponds to the parameter name in the Clause 3.2.3 (Reception filtering) of [3]. The generator requires this value when the ComFilterAlgorithm computes with it (NEW_IS_WITHIN, NEW_IS_OUTSIDE; ECUC_Com_00318, SWS_Com_00866).",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": -2147483648,
+                            "max": 4294967295
+                          },
+                          {
+                            "type": "integer",
+                            "name": "ComFilterOffset",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "The name of this attribute corresponds to the parameter name in the Clause 3.2.3 (Reception filtering) of [3]. The generator requires this value when the ComFilterAlgorithm is ONE_EVERY_N (ECUC_Com_00313, SWS_Com_00231).\n\nRange = 0..(ComFilterPeriod-1)",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "max": 4294967294
+                          },
+                          {
+                            "type": "integer",
+                            "name": "ComFilterPeriod",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "This parameter defines the period of the ComFilterAlgorithm ONE_EVERY_N. The generator requires this value when the ComFilterAlgorithm is ONE_EVERY_N (ECUC_Com_00312, SWS_Com_00231).",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 2,
+                            "max": 4294967295
+                          },
+                          {
+                            "type": "integer",
+                            "name": "ComFilterX",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "The name of this attribute corresponds to the parameter name in the Clause 3.2.3 (Reception filtering) of [3]. The generator requires this value when the ComFilterAlgorithm computes with it (MASKED_NEW_EQUALS_X, MASKED_NEW_DIFFERS_X; ECUC_Com_00147, SWS_Com_00866).",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": -2147483648,
+                            "max": 4294967295
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "ComGwSignal",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "This container allows specifying a gateway source or destination respectively with a reference to a ComSignal or a ComGroupSignal.",
+                    "origin": "AUTOSAR_ECUC",
+                    "refers": [
+                      {
+                        "type": "choice-reference",
+                        "name": "ComGwSignalRef",
+                        "destination": "Com/ComConfig/ComSignalGroup/ComGroupSignal, Com/ComConfig/ComSignal",
+                        "dests": [
+                          "ECUC-PARAM-CONF-CONTAINER-DEF",
+                          "ECUC-PARAM-CONF-CONTAINER-DEF"
+                        ],
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Reference to an object of a gateway relation. Either to a ComSignal or a ComGroupSignal.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "destinations": [
+                          "Com/ComConfig/ComSignalGroup/ComGroupSignal",
+                          "Com/ComConfig/ComSignal"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "choice-container",
+                "name": "ComGwSource",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This choice container allows the definition of the gateway source signal either by reference to an already configured COM signal / group signal or by a source description container.",
+                "origin": "AUTOSAR_ECUC",
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "ComGwSignal",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "This container allows specifying a gateway source or destination respectively with a reference to a ComSignal or a ComGroupSignal.",
+                    "origin": "AUTOSAR_ECUC",
+                    "refers": [
+                      {
+                        "type": "choice-reference",
+                        "name": "ComGwSignalRef",
+                        "destination": "Com/ComConfig/ComSignalGroup/ComGroupSignal, Com/ComConfig/ComSignal",
+                        "dests": [
+                          "ECUC-PARAM-CONF-CONTAINER-DEF",
+                          "ECUC-PARAM-CONF-CONTAINER-DEF"
+                        ],
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Reference to an object of a gateway relation. Either to a ComSignal or a ComGroupSignal.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "destinations": [
+                          "Com/ComConfig/ComSignalGroup/ComGroupSignal",
+                          "Com/ComConfig/ComSignal"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "ComGwSourceDescription",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Description of a gateway source. This container allows defining a gateway source without the configuration of a complete COM signal. This allows adding / changing gateway relations post build without the configuration of new signals.",
+                    "origin": "AUTOSAR_ECUC",
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "ComBitPosition",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Starting position within the I-PDU. This parameter refers to the position in the I-PDU and not in the shadow buffer. If the endianness conversion is configured to Opaque the parameter ComBitPosition shall define the bit0 of the first byte like in little endian byte order",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 4294967295
+                      },
+                      {
+                        "type": "integer",
+                        "name": "ComBitSize",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Size in bits, for integer signal types. For ComSignalType UINT8_N and UINT8_DYN\n\nthe size shall be configured by ComSignalLength. For ComSignalTypes FLOAT32 and FLOAT64 the size is already defined by the signal type and therefore may be omitted.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 64
+                      },
+                      {
+                        "type": "enum",
+                        "name": "ComSignalEndianness",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Defines the endianness of the signal's network representation.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "literal": [
+                          "BIG_ENDIAN",
+                          "LITTLE_ENDIAN",
+                          "OPAQUE"
+                        ],
+                        "literals": [
+                          {
+                            "name": "BIG_ENDIAN",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "LITTLE_ENDIAN",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "OPAQUE",
+                            "origin": "AUTOSAR_ECUC"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "integer",
+                        "name": "ComSignalLength",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Description:\n\nFor ComSignalType UINT8_N this parameter specifies the length n in bytes. For ComSignalType UINT8_DYN it specifies the maximum length in bytes. For all other types this parameter shall be ignored. The supported maximum length is restricted by the used transportation system. For non TP-PDUs the maximum size of a PDU, and therefore also of any included signal, is limited by the concrete bus characteristic. For example, the limit is 8 bytes for CAN and LIN, 64 bytes for CAN FD and 254 for FlexRay.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 4294967295
+                      },
+                      {
+                        "type": "enum",
+                        "name": "ComSignalType",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "The AUTOSAR type of the signal. Whether or not the signal is signed or unsigned can be found by examining the value of this attribute.\n\nThis type could also be used to reserved appropriate storage in AUTOSAR COM.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "literal": [
+                          "BOOLEAN",
+                          "FLOAT32",
+                          "FLOAT64",
+                          "SINT16",
+                          "SINT32",
+                          "SINT64",
+                          "SINT8",
+                          "UINT16",
+                          "UINT32",
+                          "UINT64",
+                          "UINT8",
+                          "UINT8_DYN",
+                          "UINT8_N"
+                        ],
+                        "literals": [
+                          {
+                            "name": "BOOLEAN",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "FLOAT32",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "FLOAT64",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "SINT16",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "SINT32",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "SINT64",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "SINT8",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "UINT16",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "UINT32",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "UINT64",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "UINT8",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "UINT8_DYN",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "UINT8_N",
+                            "origin": "AUTOSAR_ECUC"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "integer",
+                        "name": "ComUpdateBitPosition",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Bit position of update-bit inside I-PDU.\n\nIf this attribute is omitted then there is no update-bit. This setting must be consistently on sender and on receiver side. Range: 0..63 for CAN and LIN, 0..511 for CAN FD, 0..2031 for FlexRay, 0..4294967295 for TP.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 4294967295
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "ComGwIPduRef",
+                        "destination": "Com/ComConfig/ComIPdu",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Reference to an I-PDU of a Signal Gateway source or destination description.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "ComIPdu",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "Contains the configuration parameters of the AUTOSAR COM module's I-PDUs.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "function-name",
+                "name": "ComIPduCallout",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This parameter defines the existence and the name of a callout function for the corresponding I-PDU. If this parameter is omitted no I-PDU callout shall take place for the corresponding I-PDU.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "ComIPduCancellationSupport",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Defines for I-PDUs with ComIPduType NORMAL: If the underlying IF-modul supports cancellation of transmit requests.\n\nDefines for I-PDUs with ComIPduType TP: If the underlying TP-module supports RX and TX cancellation of ongoing requests.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "enum",
+                "name": "ComIPduDirection",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The direction defines if this I-PDU, and therefore the contributing signals and signal groups, shall be sent or received.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "RECEIVE",
+                  "SEND"
+                ],
+                "literals": [
+                  {
+                    "name": "RECEIVE",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "SEND",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "integer",
+                "name": "ComIPduHandleId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The numerical value used as the ID of this I-PDU. The ComIPduHandleId is required by the API calls Com_RxIndication, Com_TpRxIndication, Com_StartOfReception and Com_CopyRxData to receive I-PDUs from the PduR (ComIP-duDirection: Receive), as well as the PduId passed to an Rx-I-PDU-callout. For Tx-I-PDUs (ComIPduDirection: Send), this handle Id is used for the APIs calls Com_TxConfirmation, Com_TriggerTransmit, Com_TriggerIPDUSend or Com_TriggerIPDUSendWithMetaData, Com_CopyTxData and Com_TpTxConfirmation to transmit respectively confirm transmissions of I-PDUs, as well as the PduId passed to the Tx-I-PDU-callout configured with ComIPduCallout and/or ComIPduTriggerTransmitCallout. This ID is used also in Com_Transmit for I-PDUs with ComIPduLargeData set to true.",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              },
+              {
+                "type": "boolean",
+                "name": "ComIPduLargeData",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter enables/disables Large Data Path support for the I-PDU.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "enum",
+                "name": "ComIPduSignalProcessing",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "For the definition of the two modes Immediate and Deferred.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "DEFERRED",
+                  "IMMEDIATE"
+                ],
+                "literals": [
+                  {
+                    "name": "DEFERRED",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "IMMEDIATE",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "function-name",
+                "name": "ComIPduTriggerTransmitCallout",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "If there is a trigger transmit callout defined for this I-PDU this parameter contains the name of the callout function.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "enum",
+                "name": "ComIPduType",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Defines if this I-PDU is a normal I-PDU that can be sent unfragmented or if this is a large I-PDU that shall be sent via the Transport Protocol of the underlying bus.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "NORMAL",
+                  "TP"
+                ],
+                "literals": [
+                  {
+                    "name": "NORMAL",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "TP",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "ComIPduGroupRef",
+                "destination": "Com/ComConfig/ComIPduGroup",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "Reference to the I-PDU groups this I-PDU belongs to.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "choice-reference",
+                "name": "ComIPduMainFunctionRef",
+                "destination": "Com/ComConfig/ComMainFunctionRx, Com/ComConfig/ComMainFunctionTx",
+                "dests": [
+                  "ECUC-PARAM-CONF-CONTAINER-DEF",
+                  "ECUC-PARAM-CONF-CONTAINER-DEF"
+                ],
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Reference to the Com_MainFunctionRx/Com_MainFunctionTx this I-PDU belongs to.\n\nMandatory, if multiple main functions of the relevant type are defined.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destinations": [
+                  "Com/ComConfig/ComMainFunctionRx",
+                  "Com/ComConfig/ComMainFunctionTx"
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "ComIPduSignalGroupRef",
+                "destination": "Com/ComConfig/ComSignalGroup",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "References to all signal groups contained in this I-Pdu",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "ComIPduSignalRef",
+                "destination": "Com/ComConfig/ComSignal",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "References to all signals contained in this I-PDU.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "ComMainFunctionRouteSignalsRef",
+                "destination": "Com/ComConfig/ComMainFunctionRouteSignals",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Reference to ComMainFunctionRouteSignals which performs signal gateway related activities.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "ComPduIdRef",
+                "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "ComMetaDataDefaultItem",
+                "mult-min": 0,
+                "mult-max": 255,
+                "description": "Defines a default value for a meta data item. Used for sending an I-PDU with meta data when it is triggered spontaneously (and not by Com_TriggerIPDUSendWithMetaData), and no meta data has been provided by the RTE. Also used for reception, when e.g. Com_ReceiveSignalWithMetaData is called before an I-PDU is received. It represents a MetaDataItem of the referenced global PDU.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "ComMetaDataDefaultValue",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Default value for MetaDataItem of the global PDU.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": "18446744073709551615"
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "ComMetaDataItemRef",
+                    "destination": "EcuC/EcucConfigSet/EcucPduCollection/MetaDataType/MetaDataItem",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Reference to a MetaDataItem of the global PDU.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "ComTxIPdu",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This container contains additional transmission related configuration parameters of the AUTOSAR COM module's I-PDUs. The generator requires this container for an I-PDU whose ComIPduDirection is SEND (SWS_Com_CONSTR_00497).",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "float",
+                    "name": "ComMinimumDelayTime",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Defines the Minimum Delay Time (MDT) between successive transmissions of this I-PDU in seconds. The MDT is independent of the possible different transmission modes. There is only one minimum delay time parameter for one I-PDU. The minimum delay timer is not reset by changing the transmission mode. Hence, it is not allowed to violate the minimum delay time by transmission mode changes. It is not possible to monitor the minimum delay time for I-PDUs that are requested using the Com_TriggerTransmit API.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "min-interval-type": "CLOSED",
+                    "max": 3600,
+                    "max-interval-type": "CLOSED"
+                  },
+                  {
+                    "type": "enum",
+                    "name": "ComTxIPduClearUpdateBit",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Defines when the update-bits of signals or signal groups, contained in this I-PDU, will be cleared. The generator requires this value for a SEND I-PDU that contains a signal or signal group with an update bit, because the emitted I-PDU row carries the clearing point (ECUC_Com_00576, SWS_Com_00062).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "Confirmation",
+                      "Transmit",
+                      "TriggerTransmit"
+                    ],
+                    "literals": [
+                      {
+                        "name": "Confirmation",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "Transmit",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "TriggerTransmit",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "name": "ComTxIPduUnusedAreasDefault",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "The AUTOSAR COM module fills not used areas of an I-PDU with this byte pattern. This attribute is mandatory to avoid undefined behaviour. This byte-pattern will be repeated throughout the I-PDU before any init-values or update-bits were set. The generator requires this value for a SEND I-PDU that is not a Large Data I-PDU (ECUC_Com_00017, SWS_Com_00015); SWS_Com_CONSTR_00942 forbids it on a Large Data I-PDU.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "ComTxModeFalse",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "This container contains the configuration parameters of the AUTOSAR COM module's transmission modes in the case the ComFilter evaluates to false.",
+                    "origin": "AUTOSAR_ECUC",
+                    "containers": [
+                      {
+                        "type": "param-def-container",
+                        "name": "ComTxMode",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "This container contains the configuration parameters of the AUTOSAR COM module's transmission modes.",
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "enum",
+                            "name": "ComTxModeMode",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "The available transmission modes described in [18] shall be extended by the additional mode None.\n\nThe transmission mode None shall not have any further sub-attributes in the ComTxMode object.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "literal": [
+                              "DIRECT",
+                              "MIXED",
+                              "NONE",
+                              "PERIODIC"
+                            ],
+                            "literals": [
+                              {
+                                "name": "DIRECT",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "MIXED",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "NONE",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "PERIODIC",
+                                "origin": "AUTOSAR_ECUC"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "integer",
+                            "name": "ComTxModeNumberOfRepetitions",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "Defines the number of repetitions for the transmission mode DIRECT and the event driven part of transmission mode MIXED. The generator requires this value when ComTxModeMode is DIRECT or MIXED (ECUC_Com_00281, SWS_Com_00305).",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "max": 255
+                          },
+                          {
+                            "type": "float",
+                            "name": "ComTxModeRepetitionPeriod",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "Defines the repetition period in seconds of the multiple transmissions in case ComTxModeNumberOfRepetitions is configured greater than or equal to 1 and ComTxModeMode is configured to DIRECT or MIXED. In case of the mixed transmission mode only the event driven part is affected. The generator requires this value when ComTxModeNumberOfRepetitions is 1 or greater and ComTxModeMode is DIRECT or MIXED (ECUC_Com_00282).",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "min-interval-type": "CLOSED",
+                            "max": 3600,
+                            "max-interval-type": "CLOSED"
+                          },
+                          {
+                            "type": "float",
+                            "name": "ComTxModeTimeOffset",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "Defines the period in seconds between the start of the I-PDU by Com_IpduGroupStart and the first transmission request in case ComTxModeMode is configured to PERIODIC or MIXED. In case of the mixed transmission mode only the periodic part is affected.\n\nIn case ComTxModeTimeOffset is omitted or configured to 0, the first periodic transmission shall be transmitted within the next invocation of Com_MainFunctionTx.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "min-interval-type": "CLOSED",
+                            "max": 3600,
+                            "max-interval-type": "CLOSED"
+                          },
+                          {
+                            "type": "float",
+                            "name": "ComTxModeTimePeriod",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "Defines the repetition period in seconds of the periodic transmission requests in case ComTxModeMode is configured to PERIODIC or MIXED. In case of the mixed transmission mode only the periodic part is affected. The generator requires this value when ComTxModeMode is PERIODIC or MIXED (ECUC_Com_00178, SWS_Com_00222).",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "min-interval-type": "CLOSED",
+                            "max": 3600,
+                            "max-interval-type": "CLOSED"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "ComTxModeTrue",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "This container contains the configuration parameters of the AUTOSAR COM module's transmission modes in the case the ComFilter evaluates to true. The generator requires this container with its ComTxMode for a SEND I-PDU that is not a Large Data I-PDU (SWS_Com_CONSTR_00465, SWS_Com_00877); SWS_Com_CONSTR_00942 forbids it on a Large Data I-PDU.",
+                    "origin": "AUTOSAR_ECUC",
+                    "containers": [
+                      {
+                        "type": "param-def-container",
+                        "name": "ComTxMode",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "This container contains the configuration parameters of the AUTOSAR COM module's transmission modes.",
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "enum",
+                            "name": "ComTxModeMode",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "The available transmission modes described in [18] shall be extended by the additional mode None.\n\nThe transmission mode None shall not have any further sub-attributes in the ComTxMode object.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "literal": [
+                              "DIRECT",
+                              "MIXED",
+                              "NONE",
+                              "PERIODIC"
+                            ],
+                            "literals": [
+                              {
+                                "name": "DIRECT",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "MIXED",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "NONE",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "PERIODIC",
+                                "origin": "AUTOSAR_ECUC"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "integer",
+                            "name": "ComTxModeNumberOfRepetitions",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "Defines the number of repetitions for the transmission mode DIRECT and the event driven part of transmission mode MIXED. The generator requires this value when ComTxModeMode is DIRECT or MIXED (ECUC_Com_00281, SWS_Com_00305).",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "max": 255
+                          },
+                          {
+                            "type": "float",
+                            "name": "ComTxModeRepetitionPeriod",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "Defines the repetition period in seconds of the multiple transmissions in case ComTxModeNumberOfRepetitions is configured greater than or equal to 1 and ComTxModeMode is configured to DIRECT or MIXED. In case of the mixed transmission mode only the event driven part is affected. The generator requires this value when ComTxModeNumberOfRepetitions is 1 or greater and ComTxModeMode is DIRECT or MIXED (ECUC_Com_00282).",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "min-interval-type": "CLOSED",
+                            "max": 3600,
+                            "max-interval-type": "CLOSED"
+                          },
+                          {
+                            "type": "float",
+                            "name": "ComTxModeTimeOffset",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "Defines the period in seconds between the start of the I-PDU by Com_IpduGroupStart and the first transmission request in case ComTxModeMode is configured to PERIODIC or MIXED. In case of the mixed transmission mode only the periodic part is affected.\n\nIn case ComTxModeTimeOffset is omitted or configured to 0, the first periodic transmission shall be transmitted within the next invocation of Com_MainFunctionTx.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "min-interval-type": "CLOSED",
+                            "max": 3600,
+                            "max-interval-type": "CLOSED"
+                          },
+                          {
+                            "type": "float",
+                            "name": "ComTxModeTimePeriod",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "Defines the repetition period in seconds of the periodic transmission requests in case ComTxModeMode is configured to PERIODIC or MIXED. In case of the mixed transmission mode only the periodic part is affected. The generator requires this value when ComTxModeMode is PERIODIC or MIXED (ECUC_Com_00178, SWS_Com_00222).",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "min-interval-type": "CLOSED",
+                            "max": 3600,
+                            "max-interval-type": "CLOSED"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "ComIPduGroup",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "Contains the configuration parameters of the AUTOSAR COM module's I-PDU groups.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "integer",
+                "name": "ComIPduGroupHandleId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The numerical value used as the ID of this I-PDU Group .\n\nThe ComIPduGroupHandleId is required by the API calls to start and stop I-PDU Groups. Range: 0 .. (ComSupportedIPduGroups-1)",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "ComIPduGroupGroupRef",
+                "destination": "Com/ComConfig/ComIPduGroup",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "References to all I-PDU groups that includes this I-PDU group. If this reference is omitted this I-PDU group does not belong to another I-PDU group.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "ComMainFunctionRouteSignals",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "Each element of this container defines one instance of Com_MainFunctionRouteSignals: the scheduled function Com_MainFunctionRouteSignals_<shortName> (SWS_Com_00400), which handles the I-PDUs referencing the instance through ComMainFunctionRouteSignalsRef and their gateway signal routings (SWS_Com_00890).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "float",
+                "name": "ComMainRouteSignalsTimeBase",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The period between successive calls to according instance of Com_MainFunctionRouteSignals in seconds. This parameter may be used by the COM generator to transform the values of the reception related timing configuration parameters of the COM module to internal implementation specific counter or tick values. The COM module's internal timing handling is implementation specific.\n\nThe COM module (generator) may rely on the fact that Com_MainFunctionRouteSignals is scheduled according to the value configured here.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "OPEN",
+                "max": 3600
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "ComMainRouteSignalsPartitionRef",
+                "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Reference to EcucPartition, where the according Com_MainFunction instance is assigned to.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "ComMainFunctionRx",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Each element of this container defines one instance of Com_MainFunctionRx. PRTE: an ECU carries at most one instance, whose scheduled function is Com_MainFunctionRx_{short name of this container} (SWS_Com_00398); further instances exist to be assigned to an EcucPartition (ComMainRxPartitionRef), and the ECU instance of the system description carries one time base for this direction (COM-CONFIGURATION-RX-TIME-BASE).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "float",
+                "name": "ComMainRxTimeBase",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The period between successive calls to according instance of Com_MainFunctionRx in seconds. This parameter may be used by the COM generator to transform the values of the reception related timing configuration parameters of the COM module to internal implementation specific counter or tick values. The COM module's internal timing handling is implementation specific. The generator requires this value whenever a signal, signal group or I-PDU of the reception direction configures a non-zero timing parameter, because the emitted cycle counts are derived from it (ECUC_Com_10018). The default value 0.01 is the period an authoring tool proposes when the configuration states none; the generator reads the authored value only, so a configuration without the value is the VSMD multiplicity error.\n\nThe COM module (generator) may rely on the fact that Com_MainFunctionRx is scheduled according to the value configured here.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "OPEN",
+                "max": 3600,
+                "default": 0.01
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "ComMainRxPartitionRef",
+                "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Reference to EcucPartition, where the according Com_MainFunction instance is assigned to.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "ComMainFunctionTx",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Each element of this container defines one instance of Com_MainFunctionTx. PRTE: an ECU carries at most one instance, whose scheduled function is Com_MainFunctionTx_{short name of this container} (SWS_Com_00399); further instances exist to be assigned to an EcucPartition (ComMainTxPartitionRef), and the ECU instance of the system description carries one time base for this direction (COM-CONFIGURATION-TX-TIME-BASE).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "float",
+                "name": "ComMainTxTimeBase",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The period between successive calls to according instance of Com_MainFunctionTx in seconds. This parameter may be used by the COM generator to transform the values of the reception related timing configuration parameters of the COM module to internal implementation specific counter or tick values. The COM module's internal timing handling is implementation specific. The generator requires this value whenever a signal, signal group or I-PDU of the transmission direction configures a non-zero timing parameter, because the emitted cycle counts are derived from it (ECUC_Com_10010). The default value 0.01 is the period an authoring tool proposes when the configuration states none; the generator reads the authored value only, so a configuration without the value is the VSMD multiplicity error.\n\nThe COM module (generator) may rely on the fact that Com_MainFunctionTx is scheduled according to the value configured here.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "OPEN",
+                "max": 3600,
+                "default": 0.01
+              },
+              {
+                "type": "function-name",
+                "name": "ComPreparationNotification",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This callback function indicates that the signals/signal groups to be sent via a dedicated Com_MainFunctionTx instance will now be prepared for transmission.\n\nIf this parameter is omitted no notification shall take place.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "ComMainTxPartitionRef",
+                "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Reference to EcucPartition, where the according Com_MainFunction instance is assigned to.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "ComSignal",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "Contains the configuration parameters of the AUTOSAR COM module's signals.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "integer",
+                "name": "ComBitPosition",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Starting position within the I-PDU. This parameter refers to the position in the I-PDU and not in the shadow buffer. If the endianness conversion is configured to Opaque the parameter ComBitPosition shall define the bit0 of the first byte like in little endian byte order",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 4294967295
+              },
+              {
+                "type": "integer",
+                "name": "ComBitSize",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Size in bits, for integer signal types. For ComSignalType UINT8_N and UINT8_DYN The generator requires this value for the integer and boolean signal types (ECUC_Com_00158, SWS_Com_CONSTR_00102).\n\nthe size shall be configured by ComSignalLength. For ComSignalTypes FLOAT32 and FLOAT64 the size is already defined by the signal type and therefore may be omitted.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 64
+              },
+              {
+                "type": "enum",
+                "name": "ComDataInvalidAction",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This parameter defines the action performed upon reception of an invalid signal. The generator requires this value when a ComSignalDataInvalidValue is configured for the signal, or for a group signal of the signal group, of a RECEIVE I-PDU (SWS_Com_CONSTR_00859, SWS_Com_CONSTR_00860).\n\nRelating to signal groups the action in case if one of the included signals is an invalid signal. If Replace is used the ComSignalInitValue will be used for the replacement.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "NOTIFY",
+                  "REPLACE"
+                ],
+                "literals": [
+                  {
+                    "name": "NOTIFY",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "REPLACE",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "float",
+                "name": "ComFirstTimeout",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Defines the length of the first deadline monitoring timeout period in seconds. This timeout is used immediately after start (or restart) of the deadline monitoring service. The timeout period of the successive periods is configured by ECUC_Com_00263.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "CLOSED",
+                "max": 3600,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "integer",
+                "name": "ComHandleId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The numerical value used as the ID.\n\nThis ID identifies signals and signal groups in the COM APIs using Com_SignalIdType or Com_SignalGroupIdType parameter respectively.",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              },
+              {
+                "type": "boolean",
+                "name": "ComInitialValueOnly",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This parameter defines that the respective signal's initial value shall be put into the respective PDU but there will not be any update of the value through the users (e.g. RTE, SwCluC). Thus the Com implementation does not need to expect any API calls for this signal (group).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "enum",
+                "name": "ComRxDataTimeoutAction",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This parameter defines the action performed upon expiration of the reception deadline monitoring timer.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "NONE",
+                  "REPLACE",
+                  "SUBSTITUTE"
+                ],
+                "literals": [
+                  {
+                    "name": "NONE",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "REPLACE",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "SUBSTITUTE",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "name": "ComSignalDataInvalidValue",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Defines the data invalid value of the signal.\n\nIn case the ComSignalType is UINT8, UINT16, UINT32, UINT64, SINT8, SINT16, SINT32, SINT64 the string shall be interpreted as defined in the chapter Integer Type in the AUTOSAR EcuC specification. In case the ComSignalType is FLOAT32, FLOAT64 the string shall be interpreted as defined in the chapter Float Type in the AUTOSAR EcuC specification. In case the ComSignalType is BOOLEAN the string shall be interpreted as defined in the chapter Boolean Type in the AUTOSAR EcuC specification. In case the ComSignal is a UINT8_N, UINT8_DYN the string shall be interpreted as a decimal representation of the characters separated by blanks, e.g. \"97 98 100\" means a string \"abd\", where the char \"a\" is in byte 0(lowest address), \"b\" is in byte 1, and \"d\" is in byte 2 and (highest address). For the ComSignalType UINT8_DYN the dynamic length shall be set to the number of configured characters. An empty string \"\" shall be interpreted as 0-sized dynamic signal.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "enum",
+                "name": "ComSignalEndianness",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Defines the endianness of the signal's network representation.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "BIG_ENDIAN",
+                  "LITTLE_ENDIAN",
+                  "OPAQUE"
+                ],
+                "literals": [
+                  {
+                    "name": "BIG_ENDIAN",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "LITTLE_ENDIAN",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "OPAQUE",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "name": "ComSignalInitValue",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Initial value for this signal. In case of UINT8_N the default value is a string of length ComSignalLength with all bytes set to 0x00. In case of UINT8_DYN the initial size shall be 0. The generator requires this value for every ComSignalType other than UINT8_N and UINT8_DYN unless the signal belongs to a Large Data I-PDU, because Com_Init initializes the signal with it (SWS_Com_00098, ECUC_Com_00170); SWS_Com_CONSTR_00944 forbids it on a Large Data I-PDU.\n\nIn case the ComSignalType is UINT8, UINT16, UINT32, UINT64, SINT8, SINT16, SINT32, SINT64 the string shall be interpreted as defined in the chapter Integer Type in the AUTOSAR EcuC specification. In case the ComSignalType is FLOAT32, FLOAT64 the string shall be interpreted as defined in the chapter Float Type in the AUTOSAR EcuC specification. In case the ComSignalType is BOOLEAN the string shall be interpreted as defined in the chapter Boolean Type in the AUTOSAR EcuC specification. In case the ComSignal is a UINT8_N, UINT8_DYN the string shall be interpreted as a decimal representation of the characters separated by blanks, e.g. \"97 98 100\" means a string \"abd\", where the char \"a\" is in byte 0(lowest address), \"b\" is in byte 1, and \"d\" is in byte 2 and (highest address). For the ComSignalType UINT8_DYN the dynamic length shall be set to the number of configured characters. An empty string \"\" shall be interpreted as 0-sized dynamic signal.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": "0"
+              },
+              {
+                "type": "integer",
+                "name": "ComSignalLength",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Description: The generator requires this value for the ComSignalType UINT8_N and UINT8_DYN (ECUC_Com_00437, SWS_Com_CONSTR_00756).\n\nFor ComSignalType UINT8_N this parameter specifies the length n in bytes. For ComSignalType UINT8_DYN it specifies the maximum length in bytes. For all other types this parameter shall be ignored. The supported maximum length is restricted by the used transportation system. For non TP-PDUs the maximum size of a PDU, and therefore also of any included signal, is limited by the concrete bus characteristic. For example, the limit is 8 bytes for CAN and LIN, 64 bytes for CAN FD and 254 for FlexRay.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 4294967295
+              },
+              {
+                "type": "enum",
+                "name": "ComSignalType",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The AUTOSAR type of the signal. Whether or not the signal is signed or unsigned can be found by examining the value of this attribute.\n\nThis type could also be used to reserved appropriate storage in AUTOSAR COM.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "BOOLEAN",
+                  "FLOAT32",
+                  "FLOAT64",
+                  "SINT16",
+                  "SINT32",
+                  "SINT64",
+                  "SINT8",
+                  "UINT16",
+                  "UINT32",
+                  "UINT64",
+                  "UINT8",
+                  "UINT8_DYN",
+                  "UINT8_N"
+                ],
+                "literals": [
+                  {
+                    "name": "BOOLEAN",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "FLOAT32",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "FLOAT64",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "SINT16",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "SINT32",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "SINT64",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "SINT8",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "UINT16",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "UINT32",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "UINT64",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "UINT8",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "UINT8_DYN",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "UINT8_N",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "float",
+                "name": "ComTimeout",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Defines the length of the deadline monitoring timeout period in seconds. The period for the first timeout period can be configured separately by ECUC_Com_00183.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "CLOSED",
+                "max": 3600,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "string",
+                "name": "ComTimeoutSubstitutionValue",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "The signal substitution value will be used in case of a timeout and ComRxDataTimeoutAction is set to SUBSTITUTE. The generator requires this value on a signal of a RECEIVE I-PDU whose governing ComRxDataTimeoutAction is SUBSTITUTE (ECUC_Com_10006, SWS_Com_00875, SWS_Com_00876).\n\nIn case of UINT8_N the default value is a string of length ComSignalLength with all bytes set to 0x00. In case ofUINT8_DYN the initial size shall be 0. In case the ComSignalType is UINT8, UINT16, UINT32, UINT64, SINT8, SINT16, SINT32, SINT64 the string shall be interpreted as defined in the chapter Integer Type in the AUTOSAR EcuC specification. In case the ComSignalType is FLOAT32, FLOAT64 the string shall be interpreted as defined in the chapter Float Type in the AUTOSAR EcuC specification. In case the ComSignalType is BOOLEAN the string shall be interpreted as defined in the chapter Boolean Type in the AUTOSAR EcuC specification. In case the ComSignal is a UINT8_N, UINT8_DYN the string shall be interpreted as a decimal representation of the characters separated by blanks, e.g. \"97 98 100\" means a string \"abd\", where the char \"a\" is in byte 0(lowest address), \"b\" is in byte 1, and \"d\" is in byte 2 and (highest address). For the ComSignalType UINT8_DYN the dynamic length shall be set to the number of configured characters. An empty string \"\" shall be interpreted as 0-sized dynamic signal.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "enum",
+                "name": "ComTransferProperty",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Defines if a write access to this signal can trigger the transmission of the corresponding I-PDU. If the I-PDU is triggered, depends also on the transmission mode of the corresponding I-PDU.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "PENDING",
+                  "TRIGGERED",
+                  "TRIGGERED_ON_CHANGE",
+                  "TRIGGERED_ON_CHANGE_WITHOUT_REPETITION",
+                  "TRIGGERED_WITHOUT_REPETITION"
+                ],
+                "literals": [
+                  {
+                    "name": "PENDING",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "TRIGGERED",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "TRIGGERED_ON_CHANGE",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "TRIGGERED_ON_CHANGE_WITHOUT_REPETITION",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "TRIGGERED_WITHOUT_REPETITION",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "integer",
+                "name": "ComUpdateBitPosition",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Bit position of update-bit inside I-PDU.\n\nIf this attribute is omitted then there is no update-bit. This setting must be consistently on sender and on receiver side. Range: 0..63 for CAN and LIN, 0..511 for CAN FD, 0..2031 for FlexRay, 0..4294967295 for TP.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 4294967295
+              }
+            ],
+            "refers": [
+              {
+                "type": "foreign-reference",
+                "name": "ComSystemTemplateSystemSignalRef",
+                "destination": "I-SIGNAL-TO-I-PDU-MAPPING",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Reference to the ISignalToIPduMapping that contains a reference to the ISignal (System Template) which this ComSignal (or ComGroupSignal) represents.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "ComDemEventParameterRefs",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameters DemEventId symbolic\n\nvalue. The standardized errors are provided in this container and can be extended by vendor-specific error references.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "COM_E_TIMEOUT",
+                    "destination": "Dem/DemConfigSet/DemEventParameter",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to configured DEM event to report timeout status.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "ComFilter",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This container contains the configuration parameters of the AUTOSAR COM module's Filters.\n\nNote: On sender side the container is used to specify the transmission mode conditions.",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "enum",
+                    "name": "ComFilterAlgorithm",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The range of values is specified in the Clause 3.2.3 (Reception Filtering) of [3].",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "ALWAYS",
+                      "MASKED_NEW_DIFFERS_MASKED_OLD",
+                      "MASKED_NEW_DIFFERS_X",
+                      "MASKED_NEW_EQUALS_X",
+                      "NEVER",
+                      "NEW_IS_OUTSIDE",
+                      "NEW_IS_WITHIN",
+                      "ONE_EVERY_N"
+                    ],
+                    "literals": [
+                      {
+                        "name": "ALWAYS",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "MASKED_NEW_DIFFERS_MASKED_OLD",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "MASKED_NEW_DIFFERS_X",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "MASKED_NEW_EQUALS_X",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "NEVER",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "NEW_IS_OUTSIDE",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "NEW_IS_WITHIN",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "ONE_EVERY_N",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "name": "ComFilterMask",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "The name of this attribute corresponds to the parameter name in the Clause 3.2.3 (Reception filtering) of [3]. The generator requires this value when the ComFilterAlgorithm computes with it (MASKED_NEW_EQUALS_X, MASKED_NEW_DIFFERS_X, MASKED_NEW_DIFFERS_MASKED_OLD; ECUC_Com_00235, SWS_Com_00866).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": -2147483648,
+                    "max": 4294967295
+                  },
+                  {
+                    "type": "integer",
+                    "name": "ComFilterMax",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "The name of this attribute corresponds to the parameter name in the Clause 3.2.3 (Reception filtering) of [3]. The generator requires this value when the ComFilterAlgorithm computes with it (NEW_IS_WITHIN, NEW_IS_OUTSIDE; ECUC_Com_00317, SWS_Com_00866).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": -2147483648,
+                    "max": 4294967295
+                  },
+                  {
+                    "type": "integer",
+                    "name": "ComFilterMin",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "The name of this attribute corresponds to the parameter name in the Clause 3.2.3 (Reception filtering) of [3]. The generator requires this value when the ComFilterAlgorithm computes with it (NEW_IS_WITHIN, NEW_IS_OUTSIDE; ECUC_Com_00318, SWS_Com_00866).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": -2147483648,
+                    "max": 4294967295
+                  },
+                  {
+                    "type": "integer",
+                    "name": "ComFilterOffset",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "The name of this attribute corresponds to the parameter name in the Clause 3.2.3 (Reception filtering) of [3]. The generator requires this value when the ComFilterAlgorithm is ONE_EVERY_N (ECUC_Com_00313, SWS_Com_00231).\n\nRange = 0..(ComFilterPeriod-1)",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 4294967294
+                  },
+                  {
+                    "type": "integer",
+                    "name": "ComFilterPeriod",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "This parameter defines the period of the ComFilterAlgorithm ONE_EVERY_N. The generator requires this value when the ComFilterAlgorithm is ONE_EVERY_N (ECUC_Com_00312, SWS_Com_00231).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 2,
+                    "max": 4294967295
+                  },
+                  {
+                    "type": "integer",
+                    "name": "ComFilterX",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "The name of this attribute corresponds to the parameter name in the Clause 3.2.3 (Reception filtering) of [3]. The generator requires this value when the ComFilterAlgorithm computes with it (MASKED_NEW_EQUALS_X, MASKED_NEW_DIFFERS_X; ECUC_Com_00147, SWS_Com_00866).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": -2147483648,
+                    "max": 4294967295
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "ComSignalGroup",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "Contains the configuration parameters of the AUTOSAR COM module's signal groups.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "enum",
+                "name": "ComDataInvalidAction",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This parameter defines the action performed upon reception of an invalid signal. The generator requires this value when a ComSignalDataInvalidValue is configured for the signal, or for a group signal of the signal group, of a RECEIVE I-PDU (SWS_Com_CONSTR_00859, SWS_Com_CONSTR_00860).\n\nRelating to signal groups the action in case if one of the included signals is an invalid signal. If Replace is used the ComSignalInitValue will be used for the replacement.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "NOTIFY",
+                  "REPLACE"
+                ],
+                "literals": [
+                  {
+                    "name": "NOTIFY",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "REPLACE",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "float",
+                "name": "ComFirstTimeout",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Defines the length of the first deadline monitoring timeout period in seconds. This timeout is used immediately after start (or restart) of the deadline monitoring service. The timeout period of the successive periods is configured by ECUC_Com_00263.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "CLOSED",
+                "max": 3600,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "integer",
+                "name": "ComHandleId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The numerical value used as the ID.\n\nThis ID identifies signals and signal groups in the COM APIs using Com_SignalIdType or Com_SignalGroupIdType parameter respectively.",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              },
+              {
+                "type": "boolean",
+                "name": "ComInitialValueOnly",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This parameter defines that the respective signal's initial value shall be put into the respective PDU but there will not be any update of the value through the users (e.g. RTE, SwCluC). Thus the Com implementation does not need to expect any API calls for this signal (group).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "enum",
+                "name": "ComRxDataTimeoutAction",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This parameter defines the action performed upon expiration of the reception deadline monitoring timer.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "NONE",
+                  "REPLACE",
+                  "SUBSTITUTE"
+                ],
+                "literals": [
+                  {
+                    "name": "NONE",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "REPLACE",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "SUBSTITUTE",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "ComSignalGroupArrayAccess",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Defines whether the uint8-array based access shall be used for this ComSignalGroup.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "float",
+                "name": "ComTimeout",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Defines the length of the deadline monitoring timeout period in seconds. The period for the first timeout period can be configured separately by ECUC_Com_00183.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "CLOSED",
+                "max": 3600,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "enum",
+                "name": "ComTransferProperty",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Defines if a write access to this signal can trigger the transmission of the corresponding I-PDU. If the I-PDU is triggered, depends also on the transmission mode of the corresponding I-PDU.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "PENDING",
+                  "TRIGGERED",
+                  "TRIGGERED_ON_CHANGE",
+                  "TRIGGERED_ON_CHANGE_WITHOUT_REPETITION",
+                  "TRIGGERED_WITHOUT_REPETITION"
+                ],
+                "literals": [
+                  {
+                    "name": "PENDING",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "TRIGGERED",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "TRIGGERED_ON_CHANGE",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "TRIGGERED_ON_CHANGE_WITHOUT_REPETITION",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "TRIGGERED_WITHOUT_REPETITION",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "integer",
+                "name": "ComUpdateBitPosition",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Bit position of update-bit inside I-PDU.\n\nIf this attribute is omitted then there is no update-bit. This setting must be consistently on sender and on receiver side. Range: 0..63 for CAN and LIN, 0..511 for CAN FD, 0..2031 for FlexRay, 0..4294967295 for TP.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 4294967295
+              }
+            ],
+            "refers": [
+              {
+                "type": "foreign-reference",
+                "name": "ComSystemTemplateSignalGroupRef",
+                "destination": "I-SIGNAL-TO-I-PDU-MAPPING",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Reference to the ISignalToIPduMapping that contains a reference to the ISignalGroup (SystemTemplate) which this ComSignalGroup represents.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "ComDemEventParameterRefs",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameters DemEventId symbolic\n\nvalue. The standardized errors are provided in this container and can be extended by vendor-specific error references.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "COM_E_TIMEOUT",
+                    "destination": "Dem/DemConfigSet/DemEventParameter",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to configured DEM event to report timeout status.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "ComGroupSignal",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "This container contains the configuration parameters of group signals. I.e. signals that are included within a signal group.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "ComBitPosition",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Starting position within the I-PDU. This parameter refers to the position in the I-PDU and not in the shadow buffer. If the endianness conversion is configured to Opaque the parameter ComBitPosition shall define the bit0 of the first byte like in little endian byte order",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 4294967295
+                  },
+                  {
+                    "type": "integer",
+                    "name": "ComBitSize",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Size in bits, for integer signal types. For ComSignalType UINT8_N and UINT8_DYN The generator requires this value for the integer and boolean signal types (ECUC_Com_00158, SWS_Com_CONSTR_00102).\n\nthe size shall be configured by ComSignalLength. For ComSignalTypes FLOAT32 and FLOAT64 the size is already defined by the signal type and therefore may be omitted.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 64
+                  },
+                  {
+                    "type": "integer",
+                    "name": "ComHandleId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The numerical value used as the ID.\n\nThis ID identifies signals and signal groups in the COM APIs using Com_SignalIdType or Com_SignalGroupIdType parameter respectively.",
+                    "origin": "AUTOSAR_ECUC",
+                    "with-auto": true,
+                    "symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  },
+                  {
+                    "type": "string",
+                    "name": "ComSignalDataInvalidValue",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Defines the data invalid value of the signal.\n\nIn case the ComSignalType is UINT8, UINT16, UINT32, UINT64, SINT8, SINT16, SINT32, SINT64 the string shall be interpreted as defined in the chapter Integer Type in the AUTOSAR EcuC specification. In case the ComSignalType is FLOAT32, FLOAT64 the string shall be interpreted as defined in the chapter Float Type in the AUTOSAR EcuC specification. In case the ComSignalType is BOOLEAN the string shall be interpreted as defined in the chapter Boolean Type in the AUTOSAR EcuC specification. In case the ComSignal is a UINT8_N, UINT8_DYN the string shall be interpreted as a decimal representation of the characters separated by blanks, e.g. \"97 98 100\" means a string \"abd\", where the char \"a\" is in byte 0(lowest address), \"b\" is in byte 1, and \"d\" is in byte 2 and (highest address). For the ComSignalType UINT8_DYN the dynamic length shall be set to the number of configured characters. An empty string \"\" shall be interpreted as 0-sized dynamic signal.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "name": "ComSignalEndianness",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Defines the endianness of the signal's network representation.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "BIG_ENDIAN",
+                      "LITTLE_ENDIAN",
+                      "OPAQUE"
+                    ],
+                    "literals": [
+                      {
+                        "name": "BIG_ENDIAN",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "LITTLE_ENDIAN",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "OPAQUE",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "name": "ComSignalInitValue",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Initial value for this signal. In case of UINT8_N the default value is a string of length ComSignalLength with all bytes set to 0x00. In case of UINT8_DYN the initial size shall be 0. The generator requires this value for every ComSignalType other than UINT8_N and UINT8_DYN, because Com_Init initializes the group signal with it (SWS_Com_00098, ECUC_Com_00170).\n\nIn case the ComSignalType is UINT8, UINT16, UINT32, UINT64, SINT8, SINT16, SINT32, SINT64 the string shall be interpreted as defined in the chapter Integer Type in the AUTOSAR EcuC specification. In case the ComSignalType is FLOAT32, FLOAT64 the string shall be interpreted as defined in the chapter Float Type in the AUTOSAR EcuC specification. In case the ComSignalType is BOOLEAN the string shall be interpreted as defined in the chapter Boolean Type in the AUTOSAR EcuC specification. In case the ComSignal is a UINT8_N, UINT8_DYN the string shall be interpreted as a decimal representation of the characters separated by blanks, e.g. \"97 98 100\" means a string \"abd\", where the char \"a\" is in byte 0(lowest address), \"b\" is in byte 1, and \"d\" is in byte 2 and (highest address). For the ComSignalType UINT8_DYN the dynamic length shall be set to the number of configured characters. An empty string \"\" shall be interpreted as 0-sized dynamic signal.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "default": "0"
+                  },
+                  {
+                    "type": "integer",
+                    "name": "ComSignalLength",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Description: The generator requires this value for the ComSignalType UINT8_N and UINT8_DYN (ECUC_Com_00437, SWS_Com_CONSTR_00756).\n\nFor ComSignalType UINT8_N this parameter specifies the length n in bytes. For ComSignalType UINT8_DYN it specifies the maximum length in bytes. For all other types this parameter shall be ignored. The supported maximum length is restricted by the used transportation system. For non TP-PDUs the maximum size of a PDU, and therefore also of any included signal, is limited by the concrete bus characteristic. For example, the limit is 8 bytes for CAN and LIN, 64 bytes for CAN FD and 254 for FlexRay.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 4294967295
+                  },
+                  {
+                    "type": "enum",
+                    "name": "ComSignalType",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The AUTOSAR type of the signal. Whether or not the signal is signed or unsigned can be found by examining the value of this attribute.\n\nThis type could also be used to reserved appropriate storage in AUTOSAR COM.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "BOOLEAN",
+                      "FLOAT32",
+                      "FLOAT64",
+                      "SINT16",
+                      "SINT32",
+                      "SINT64",
+                      "SINT8",
+                      "UINT16",
+                      "UINT32",
+                      "UINT64",
+                      "UINT8",
+                      "UINT8_DYN",
+                      "UINT8_N"
+                    ],
+                    "literals": [
+                      {
+                        "name": "BOOLEAN",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "FLOAT32",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "FLOAT64",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "SINT16",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "SINT32",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "SINT64",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "SINT8",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "UINT16",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "UINT32",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "UINT64",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "UINT8",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "UINT8_DYN",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "UINT8_N",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "name": "ComTimeoutSubstitutionValue",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "The signal substitution value will be used in case of a timeout and ComRxDataTimeoutAction is set to SUBSTITUTE. The generator requires this value on a signal of a RECEIVE I-PDU whose governing ComRxDataTimeoutAction is SUBSTITUTE (ECUC_Com_10006, SWS_Com_00875, SWS_Com_00876).\n\nIn case of UINT8_N the default value is a string of length ComSignalLength with all bytes set to 0x00. In case ofUINT8_DYN the initial size shall be 0. In case the ComSignalType is UINT8, UINT16, UINT32, UINT64, SINT8, SINT16, SINT32, SINT64 the string shall be interpreted as defined in the chapter Integer Type in the AUTOSAR EcuC specification. In case the ComSignalType is FLOAT32, FLOAT64 the string shall be interpreted as defined in the chapter Float Type in the AUTOSAR EcuC specification. In case the ComSignalType is BOOLEAN the string shall be interpreted as defined in the chapter Boolean Type in the AUTOSAR EcuC specification. In case the ComSignal is a UINT8_N, UINT8_DYN the string shall be interpreted as a decimal representation of the characters separated by blanks, e.g. \"97 98 100\" means a string \"abd\", where the char \"a\" is in byte 0(lowest address), \"b\" is in byte 1, and \"d\" is in byte 2 and (highest address). For the ComSignalType UINT8_DYN the dynamic length shall be set to the number of configured characters. An empty string \"\" shall be interpreted as 0-sized dynamic signal.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "name": "ComTransferProperty",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Optionally defines whether this group signal shall contribute to the TRIGGERED_ON_CHANGE transfer property of the signal group. If at least one group signal of a signal group has the \"ComTransferProperty\" configured all other group signals of that signal group shall have the attribute configured as well. The generator requires this value on a group signal when at least one other group signal of the same signal group configures it (ECUC_Com_00560).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "PENDING",
+                      "TRIGGERED_ON_CHANGE"
+                    ],
+                    "literals": [
+                      {
+                        "name": "PENDING",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "TRIGGERED_ON_CHANGE",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "foreign-reference",
+                    "name": "ComSystemTemplateSystemSignalRef",
+                    "destination": "I-SIGNAL-TO-I-PDU-MAPPING",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the ISignalToIPduMapping that contains a reference to the ISignal (System Template) which this ComSignal (or ComGroupSignal) represents.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "destination-type": "I-SIGNAL-TO-I-PDU-MAPPING"
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "ComFilter",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "This container contains the configuration parameters of the AUTOSAR COM module's Filters.\n\nNote: On sender side the container is used to specify the transmission mode conditions.",
+                    "origin": "AUTOSAR_ECUC",
+                    "params": [
+                      {
+                        "type": "enum",
+                        "name": "ComFilterAlgorithm",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "The range of values is specified in the Clause 3.2.3 (Reception Filtering) of [3].",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "literal": [
+                          "ALWAYS",
+                          "MASKED_NEW_DIFFERS_MASKED_OLD",
+                          "MASKED_NEW_DIFFERS_X",
+                          "MASKED_NEW_EQUALS_X",
+                          "NEVER",
+                          "NEW_IS_OUTSIDE",
+                          "NEW_IS_WITHIN",
+                          "ONE_EVERY_N"
+                        ],
+                        "literals": [
+                          {
+                            "name": "ALWAYS",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "MASKED_NEW_DIFFERS_MASKED_OLD",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "MASKED_NEW_DIFFERS_X",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "MASKED_NEW_EQUALS_X",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "NEVER",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "NEW_IS_OUTSIDE",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "NEW_IS_WITHIN",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "ONE_EVERY_N",
+                            "origin": "AUTOSAR_ECUC"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "integer",
+                        "name": "ComFilterMask",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "The name of this attribute corresponds to the parameter name in the Clause 3.2.3 (Reception filtering) of [3]. The generator requires this value when the ComFilterAlgorithm computes with it (MASKED_NEW_EQUALS_X, MASKED_NEW_DIFFERS_X, MASKED_NEW_DIFFERS_MASKED_OLD; ECUC_Com_00235, SWS_Com_00866).",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": -2147483648,
+                        "max": 4294967295
+                      },
+                      {
+                        "type": "integer",
+                        "name": "ComFilterMax",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "The name of this attribute corresponds to the parameter name in the Clause 3.2.3 (Reception filtering) of [3]. The generator requires this value when the ComFilterAlgorithm computes with it (NEW_IS_WITHIN, NEW_IS_OUTSIDE; ECUC_Com_00317, SWS_Com_00866).",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": -2147483648,
+                        "max": 4294967295
+                      },
+                      {
+                        "type": "integer",
+                        "name": "ComFilterMin",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "The name of this attribute corresponds to the parameter name in the Clause 3.2.3 (Reception filtering) of [3]. The generator requires this value when the ComFilterAlgorithm computes with it (NEW_IS_WITHIN, NEW_IS_OUTSIDE; ECUC_Com_00318, SWS_Com_00866).",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": -2147483648,
+                        "max": 4294967295
+                      },
+                      {
+                        "type": "integer",
+                        "name": "ComFilterOffset",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "The name of this attribute corresponds to the parameter name in the Clause 3.2.3 (Reception filtering) of [3]. The generator requires this value when the ComFilterAlgorithm is ONE_EVERY_N (ECUC_Com_00313, SWS_Com_00231).\n\nRange = 0..(ComFilterPeriod-1)",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 4294967294
+                      },
+                      {
+                        "type": "integer",
+                        "name": "ComFilterPeriod",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This parameter defines the period of the ComFilterAlgorithm ONE_EVERY_N. The generator requires this value when the ComFilterAlgorithm is ONE_EVERY_N (ECUC_Com_00312, SWS_Com_00231).",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 2,
+                        "max": 4294967295
+                      },
+                      {
+                        "type": "integer",
+                        "name": "ComFilterX",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "The name of this attribute corresponds to the parameter name in the Clause 3.2.3 (Reception filtering) of [3]. The generator requires this value when the ComFilterAlgorithm computes with it (MASKED_NEW_EQUALS_X, MASKED_NEW_DIFFERS_X; ECUC_Com_00147, SWS_Com_00866).",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": -2147483648,
+                        "max": 4294967295
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "ComUserModule",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "Contains the configuration parameters of the Com user modules.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "ComUserModuleCnfRef",
+                "destination": "Rte/RteComUser/ComUserModuleCnf",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to the ComUserModuleCnf container of the Com user registering with this ComUserModule. The one Com user the product ships is the Rte, so the destination is the RteComUser/ComUserModuleCnf container of the Rte module definition; the StMD defines this element as a URI reference onto the destination URI ComUserUriDefSet/ComUser, which a PRTE VSMD never authors.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "ComGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "Contains the general configuration parameters of the module.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "ComCancellationSupport",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter enables/disables the cancellation feature:\n\ntrue: enabled false: disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": true
+          },
+          {
+            "type": "boolean",
+            "name": "ComConfigurationUseDet",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "The error hook shall contain code to call the Det.\n\nIf this parameter is configured COM_DEV_ERROR_DETECT shall be set to ON as output of the configuration tool. (as input for the source code).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "ComEnableMDTForCyclicTransmission",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Enables globally for the whole Com module the minimum delay time monitoring for cyclic and repeated transmissions (ComTxModeMode=PERIODIC or ComTxModeMode=MIXED for the cyclic transmissions, ComTxModeNumberOfRepetitions > 0 for repeated transmissions).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": true
+          },
+          {
+            "type": "boolean",
+            "name": "ComEnableSecurityEventReporting",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the reporting of security events to the IdsM.\n\n* true: reporting is enabled. * false: reporting is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "ComEnableSignalGroupArrayApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Activate/Deactivate the signal group array access APIs (Com_SendSignalGroupArray, Com_ReceiveSignalGroupArray).\n\ntrue: signal group array access APIs activated false: signal group array access APIs deactivated",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "ComLargeDataSupport",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter enables/disables Large Data Path support for COM module.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "ComMetaDataSupport",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter enables/disables the support of meta-data feature including the API Com_TriggerIPDUSendWithMetaData.\n\ntrue: enabled false: disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "ComRetryFailedTransmitRequests",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "If this Parameter is set to true, retry of failed transmission requests is enabled. If this Parameter is not present, the default value is assumed.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "integer",
+            "name": "ComSupportedIPduGroups",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Defines the maximum number of supported I-PDU groups.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535
+          },
+          {
+            "type": "string",
+            "name": "ComUserCbkHeaderFile",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "Defines the header files for callback functions which shall be included by the COM module.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min-length": 1,
+            "max-length": 32
+          },
+          {
+            "type": "boolean",
+            "name": "ComVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Activate/Deactivate the version information API (Com_GetVersionInfo).\n\nTrue: version information API activated False: version information API deactivated",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "ComSecurityEventRefs",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Container for the references to IdsMEvent elements representing the security events that the COM module shall report to the IdsM in case the corresponding security related event occurs (and if ComEnableSecurityEventReporting is set to \"true\"). The standardized security events in this container can be extended by vendor-specific security events.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "SEV_COM_RX_SIGNAL_VALUE_UNEXPECTED",
+                "destination": "IdsM/IdsMConfiguration/IdsMEvent",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Signal or group signal is received with out of range value.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the AUTOSAR COM module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

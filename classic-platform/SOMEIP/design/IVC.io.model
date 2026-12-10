@@ -1,0 +1,226 @@
+{
+  "$schema": "https://autosar.io/schemas/ivc.schema.json",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "IVC",
+    "created": "2026-10-04T14:22:23.818Z",
+    "modified": "2026-11-24T22:36:26.038Z",
+    "_viewport": {
+      "x": 548.437908496732,
+      "y": -4.640522875816998,
+      "zoom": 1.3660130718954249
+    }
+  },
+  "ivc": {
+    "hpcs": [],
+    "ecus": [
+      {
+        "name": "CONSUMER",
+        "node-type": "ecu",
+        "sleep-mode-supported": false,
+        "wake-up-over-bus-supported": false,
+        "comm-controllers": [
+          {
+            "name": "CONSUMER_Ethernet_Controller_0",
+            "type": "ethernet",
+            "mac-address": "02:00:00:00:00:0b",
+            "position": {
+              "x": 108,
+              "y": 92
+            }
+          }
+        ],
+        "connectors": [
+          {
+            "name": "CONSUMER_Ethernet_Connector_0",
+            "controller": "CONSUMER_Ethernet_Controller_0",
+            "position": {
+              "boundary": "bottom",
+              "offset": 120
+            },
+            "type": "ethernet",
+            "unicast-ipv4-address": "192.168.20.12",
+            "network-mask": "255.255.255.0",
+            "tx-pdus": [
+              "SvcCalc_Calc_Call_PDU",
+              "SvcCalc_ping_PDU"
+            ],
+            "rx-pdus": [
+              "SvcTelemetry_tpMsg_PDU",
+              "SvcTelemetry_ev_Notifier_PDU",
+              "SvcCalc_Calc_Return_PDU"
+            ],
+            "application-endpoints": [
+              {
+                "type": "udp",
+                "name": "CltTelemetry_UDP",
+                "port-number": 40012
+              },
+              {
+                "type": "udp",
+                "name": "CltCalc_UDP",
+                "port-number": 40014
+              }
+            ],
+            "service-instances": [
+              {
+                "instance-type": "someip",
+                "instance-ref": "CltTelemetry",
+                "role": "consumer",
+                "udp-port": 40012
+              },
+              {
+                "instance-type": "someip",
+                "instance-ref": "CltCalc",
+                "role": "consumer",
+                "udp-port": 40014
+              }
+            ]
+          }
+        ],
+        "position": {
+          "x": 40,
+          "y": 40
+        },
+        "size": {
+          "width": 240,
+          "height": 160
+        }
+      },
+      {
+        "name": "PROVIDER",
+        "node-type": "ecu",
+        "sleep-mode-supported": false,
+        "wake-up-over-bus-supported": false,
+        "comm-controllers": [
+          {
+            "name": "PROVIDER_Ethernet_Controller_0",
+            "type": "ethernet",
+            "mac-address": "02:00:00:00:00:0a",
+            "position": {
+              "x": 132,
+              "y": 44
+            }
+          }
+        ],
+        "connectors": [
+          {
+            "name": "PROVIDER_Ethernet_Connector_0",
+            "controller": "PROVIDER_Ethernet_Controller_0",
+            "position": {
+              "boundary": "top",
+              "offset": 144
+            },
+            "type": "ethernet",
+            "unicast-ipv4-address": "192.168.20.11",
+            "network-mask": "255.255.255.0",
+            "tx-pdus": [
+              "SvcTelemetry_tpMsg_PDU",
+              "SvcTelemetry_ev_Notifier_PDU",
+              "SvcCalc_Calc_Return_PDU"
+            ],
+            "rx-pdus": [
+              "SvcCalc_Calc_Call_PDU",
+              "SvcCalc_ping_PDU"
+            ],
+            "application-endpoints": [
+              {
+                "type": "udp",
+                "name": "SrvTelemetry_UDP",
+                "port-number": 40011
+              },
+              {
+                "type": "udp",
+                "name": "SrvCalc_UDP",
+                "port-number": 40013
+              }
+            ],
+            "service-instances": [
+              {
+                "instance-type": "someip",
+                "instance-ref": "SrvTelemetry",
+                "role": "provider",
+                "udp-port": 40011
+              },
+              {
+                "instance-type": "someip",
+                "instance-ref": "SrvCalc",
+                "role": "provider",
+                "udp-port": 40013
+              }
+            ]
+          }
+        ],
+        "position": {
+          "x": 40,
+          "y": 492
+        },
+        "size": {
+          "width": 240,
+          "height": 160
+        }
+      }
+    ],
+    "communication-clusters": [
+      {
+        "name": "EthNet",
+        "physical-channels": [
+          {
+            "name": "PhysicalChannel",
+            "connected-connectors": [
+              {
+                "node": "CONSUMER",
+                "connector": "CONSUMER_Ethernet_Connector_0"
+              },
+              {
+                "node": "PROVIDER",
+                "connector": "PROVIDER_Ethernet_Connector_0"
+              }
+            ]
+          }
+        ],
+        "position": {
+          "x": 160,
+          "y": 334
+        },
+        "type": "ethernet"
+      }
+    ]
+  },
+  "edge-routes": [
+    {
+      "category": "cluster-connection",
+      "node": "CONSUMER",
+      "connector": "CONSUMER_Ethernet_Connector_0",
+      "cluster": "EthNet",
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 160,
+          "y": 273
+        },
+        {
+          "x": 172,
+          "y": 273
+        }
+      ]
+    },
+    {
+      "category": "cluster-connection",
+      "node": "PROVIDER",
+      "connector": "PROVIDER_Ethernet_Connector_0",
+      "cluster": "EthNet",
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 184,
+          "y": 419
+        },
+        {
+          "x": 172,
+          "y": 419
+        }
+      ]
+    }
+  ]
+}

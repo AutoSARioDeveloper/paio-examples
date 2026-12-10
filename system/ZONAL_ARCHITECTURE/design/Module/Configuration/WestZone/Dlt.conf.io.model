@@ -1,0 +1,1004 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "Dlt",
+    "definition": "Dlt",
+    "ecu": "WestZone",
+    "containers": [
+      {
+        "definition": "DltGeneral",
+        "name": "DltGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "DltGeneral/DltGeneralDevErrorDetect",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "DltGeneral/DltGeneralTimeStampSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "DltGeneral/DltGeneralTrafficShapingSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "DltGeneral/DltGeneralVersionInfoApi",
+            "value": true
+          },
+          {
+            "type": "integer",
+            "definition": "DltGeneral/DltMaxNumberOfChannels",
+            "value": 1
+          },
+          {
+            "type": "integer",
+            "definition": "DltGeneral/DltProtocolVersion",
+            "value": 2
+          },
+          {
+            "type": "boolean",
+            "definition": "DltGeneral/DltGeneralInjectionSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "DltGeneral/DltGeneralNvRAMSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "DltGeneral/DltGeneralRegisterContextNotification",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "DltGeneral/DltGeneralRxDataPathSupport",
+            "value": false
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": []
+      },
+      {
+        "definition": "DltConfigSet",
+        "name": "DltConfigSet",
+        "conf-param-values": [],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "DltConfigSet/DltProtocol",
+            "name": "DltProtocol",
+            "conf-param-values": [
+              {
+                "type": "boolean",
+                "definition": "DltConfigSet/DltProtocol/DltHeaderUseEcuId",
+                "value": true
+              },
+              {
+                "type": "boolean",
+                "definition": "DltConfigSet/DltProtocol/DltHeaderUseSessionID",
+                "value": true
+              },
+              {
+                "type": "boolean",
+                "definition": "DltConfigSet/DltProtocol/DltHeaderUseTimestamp",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "DltConfigSet/DltProtocol/DltUseExtHeaderInNonVerbMode",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "DltConfigSet/DltProtocol/DltUseVerboseMode",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": [
+              {
+                "definition": "DltConfigSet/DltProtocol/DltEcuId",
+                "name": "DltEcuId",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "DltConfigSet/DltProtocol/DltEcuId/DltEcuIdValueChoice",
+                    "name": "DltEcuIdValueChoice",
+                    "conf-param-values": [
+                      {
+                        "type": "string",
+                        "definition": "DltConfigSet/DltProtocol/DltEcuId/DltEcuIdValueChoice/DltEcuIdValue",
+                        "value": "WZON"
+                      }
+                    ],
+                    "conf-refer-values": [],
+                    "containers": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "DltConfigSet/DltLogLevelSetting",
+            "name": "DltLogLevelSetting",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "DltConfigSet/DltLogLevelSetting/DltDefaultLogLevel",
+                "value": "DLT_LOG_INFO"
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          },
+          {
+            "definition": "DltConfigSet/DltTraceStatusSetting",
+            "name": "DltTraceStatusSetting",
+            "conf-param-values": [
+              {
+                "type": "boolean",
+                "definition": "DltConfigSet/DltTraceStatusSetting/DltDefaultTraceStatus",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          },
+          {
+            "definition": "DltConfigSet/DltLogOutput",
+            "name": "DltLogOutput",
+            "conf-param-values": [],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "DltConfigSet/DltLogOutput/DltDefaultLogChannelRef",
+                "value": "Dlt/DltConfigSet/DltLogOutput/ConsoleChannel"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "DltConfigSet/DltLogOutput/DltLogChannel",
+                "name": "ConsoleChannel",
+                "conf-param-values": [
+                  {
+                    "type": "float",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannel/DltLogChannelBufferOverflowTimer",
+                    "value": 0.05
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannel/DltLogChannelBufferSize",
+                    "value": 8192
+                  },
+                  {
+                    "type": "string",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannel/DltLogChannelId",
+                    "value": "CONS"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannel/DltLogChannelMaxMessageLength",
+                    "value": 256
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannel/DltLogChannelMaxNumOfRetries",
+                    "value": 1
+                  },
+                  {
+                    "type": "boolean",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannel/DltLogChannelSegmentationSupported",
+                    "value": false
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannel/DltLogChannelThreshold",
+                    "value": "DLT_LOG_INFO"
+                  },
+                  {
+                    "type": "float",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannel/DltLogChannelTransmitCycle",
+                    "value": 0.01
+                  },
+                  {
+                    "type": "boolean",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannel/DltLogTraceStatusFlag",
+                    "value": false
+                  }
+                ],
+                "conf-refer-values": [],
+                "containers": []
+              },
+              {
+                "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment",
+                "name": "AssignWestZoneDoor",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelAssignmentSwcContextRef",
+                    "value": "Dlt/WestZoneDoor/MainContext"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelRef",
+                    "value": "Dlt/DltConfigSet/DltLogOutput/ConsoleChannel"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment",
+                "name": "AssignWestZoneMirror",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelAssignmentSwcContextRef",
+                    "value": "Dlt/WestZoneMirror/MainContext"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelRef",
+                    "value": "Dlt/DltConfigSet/DltLogOutput/ConsoleChannel"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment",
+                "name": "AssignWestZoneExteriorLight",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelAssignmentSwcContextRef",
+                    "value": "Dlt/WestZoneExteriorLight/MainContext"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelRef",
+                    "value": "Dlt/DltConfigSet/DltLogOutput/ConsoleChannel"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment",
+                "name": "AssignWestZoneHood",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelAssignmentSwcContextRef",
+                    "value": "Dlt/WestZoneHood/MainContext"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelRef",
+                    "value": "Dlt/DltConfigSet/DltLogOutput/ConsoleChannel"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment",
+                "name": "AssignWestZoneHorn",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelAssignmentSwcContextRef",
+                    "value": "Dlt/WestZoneHorn/MainContext"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelRef",
+                    "value": "Dlt/DltConfigSet/DltLogOutput/ConsoleChannel"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment",
+                "name": "AssignWestZoneInteriorLight",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelAssignmentSwcContextRef",
+                    "value": "Dlt/WestZoneInteriorLight/MainContext"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelRef",
+                    "value": "Dlt/DltConfigSet/DltLogOutput/ConsoleChannel"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment",
+                "name": "AssignWestZoneWindowChildLock",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelAssignmentSwcContextRef",
+                    "value": "Dlt/WestZoneWindowChildLock/MainContext"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelRef",
+                    "value": "Dlt/DltConfigSet/DltLogOutput/ConsoleChannel"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment",
+                "name": "AssignWestZoneBodyConfiguration",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelAssignmentSwcContextRef",
+                    "value": "Dlt/WestZoneBodyConfiguration/MainContext"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelRef",
+                    "value": "Dlt/DltConfigSet/DltLogOutput/ConsoleChannel"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment",
+                "name": "AssignWestZonePowerManager",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelAssignmentSwcContextRef",
+                    "value": "Dlt/WestZonePowerManager/MainContext"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelRef",
+                    "value": "Dlt/DltConfigSet/DltLogOutput/ConsoleChannel"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment",
+                "name": "AssignWestZoneDriveMotor",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelAssignmentSwcContextRef",
+                    "value": "Dlt/WestZoneDriveMotor/MainContext"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelRef",
+                    "value": "Dlt/DltConfigSet/DltLogOutput/ConsoleChannel"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment",
+                "name": "AssignWestZoneSteering",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelAssignmentSwcContextRef",
+                    "value": "Dlt/WestZoneSteering/MainContext"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelRef",
+                    "value": "Dlt/DltConfigSet/DltLogOutput/ConsoleChannel"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment",
+                "name": "AssignWestZoneBrake",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelAssignmentSwcContextRef",
+                    "value": "Dlt/WestZoneBrake/MainContext"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelRef",
+                    "value": "Dlt/DltConfigSet/DltLogOutput/ConsoleChannel"
+                  }
+                ],
+                "containers": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "DltSwc",
+        "name": "WestZoneDoor",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "DltSwc/DltSwcSessionId",
+            "value": 4096
+          },
+          {
+            "type": "boolean",
+            "definition": "DltSwc/DltSwcSupportLogLevelAndTraceStatusChangeNotification",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcLogMessageLength",
+            "value": 200
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcTraceMessageLength",
+            "value": 128
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "DltSwc/DltSwcContext",
+            "name": "MainContext",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcApplicationId",
+                "value": 1463960397
+              },
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcContextId",
+                "value": 1146048338
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "DltSwc",
+        "name": "WestZoneMirror",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "DltSwc/DltSwcSessionId",
+            "value": 4097
+          },
+          {
+            "type": "boolean",
+            "definition": "DltSwc/DltSwcSupportLogLevelAndTraceStatusChangeNotification",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcLogMessageLength",
+            "value": 200
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcTraceMessageLength",
+            "value": 128
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "DltSwc/DltSwcContext",
+            "name": "MainContext",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcApplicationId",
+                "value": 1463960397
+              },
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcContextId",
+                "value": 1296650834
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "DltSwc",
+        "name": "WestZoneExteriorLight",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "DltSwc/DltSwcSessionId",
+            "value": 4098
+          },
+          {
+            "type": "boolean",
+            "definition": "DltSwc/DltSwcSupportLogLevelAndTraceStatusChangeNotification",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcLogMessageLength",
+            "value": 200
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcTraceMessageLength",
+            "value": 128
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "DltSwc/DltSwcContext",
+            "name": "MainContext",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcApplicationId",
+                "value": 1463960397
+              },
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcContextId",
+                "value": 1163416652
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "DltSwc",
+        "name": "WestZoneHood",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "DltSwc/DltSwcSessionId",
+            "value": 4099
+          },
+          {
+            "type": "boolean",
+            "definition": "DltSwc/DltSwcSupportLogLevelAndTraceStatusChangeNotification",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcLogMessageLength",
+            "value": 200
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcTraceMessageLength",
+            "value": 128
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "DltSwc/DltSwcContext",
+            "name": "MainContext",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcApplicationId",
+                "value": 1463960397
+              },
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcContextId",
+                "value": 1213157188
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "DltSwc",
+        "name": "WestZoneHorn",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "DltSwc/DltSwcSessionId",
+            "value": 4100
+          },
+          {
+            "type": "boolean",
+            "definition": "DltSwc/DltSwcSupportLogLevelAndTraceStatusChangeNotification",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcLogMessageLength",
+            "value": 200
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcTraceMessageLength",
+            "value": 128
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "DltSwc/DltSwcContext",
+            "name": "MainContext",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcApplicationId",
+                "value": 1463960397
+              },
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcContextId",
+                "value": 1213157966
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "DltSwc",
+        "name": "WestZoneInteriorLight",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "DltSwc/DltSwcSessionId",
+            "value": 4101
+          },
+          {
+            "type": "boolean",
+            "definition": "DltSwc/DltSwcSupportLogLevelAndTraceStatusChangeNotification",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcLogMessageLength",
+            "value": 200
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcTraceMessageLength",
+            "value": 128
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "DltSwc/DltSwcContext",
+            "name": "MainContext",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcApplicationId",
+                "value": 1463960397
+              },
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcContextId",
+                "value": 1229870156
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "DltSwc",
+        "name": "WestZoneWindowChildLock",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "DltSwc/DltSwcSessionId",
+            "value": 4102
+          },
+          {
+            "type": "boolean",
+            "definition": "DltSwc/DltSwcSupportLogLevelAndTraceStatusChangeNotification",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcLogMessageLength",
+            "value": 200
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcTraceMessageLength",
+            "value": 128
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "DltSwc/DltSwcContext",
+            "name": "MainContext",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcApplicationId",
+                "value": 1463960397
+              },
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcContextId",
+                "value": 1128811595
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "DltSwc",
+        "name": "WestZoneBodyConfiguration",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "DltSwc/DltSwcSessionId",
+            "value": 4103
+          },
+          {
+            "type": "boolean",
+            "definition": "DltSwc/DltSwcSupportLogLevelAndTraceStatusChangeNotification",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcLogMessageLength",
+            "value": 200
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcTraceMessageLength",
+            "value": 128
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "DltSwc/DltSwcContext",
+            "name": "MainContext",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcApplicationId",
+                "value": 1463960397
+              },
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcContextId",
+                "value": 1111705159
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "DltSwc",
+        "name": "WestZonePowerManager",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "DltSwc/DltSwcSessionId",
+            "value": 4104
+          },
+          {
+            "type": "boolean",
+            "definition": "DltSwc/DltSwcSupportLogLevelAndTraceStatusChangeNotification",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcLogMessageLength",
+            "value": 200
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcTraceMessageLength",
+            "value": 128
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "DltSwc/DltSwcContext",
+            "name": "MainContext",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcApplicationId",
+                "value": 1463960397
+              },
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcContextId",
+                "value": 1347376978
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "DltSwc",
+        "name": "WestZoneDriveMotor",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "DltSwc/DltSwcSessionId",
+            "value": 4105
+          },
+          {
+            "type": "boolean",
+            "definition": "DltSwc/DltSwcSupportLogLevelAndTraceStatusChangeNotification",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcLogMessageLength",
+            "value": 200
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcTraceMessageLength",
+            "value": 128
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "DltSwc/DltSwcContext",
+            "name": "MainContext",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcApplicationId",
+                "value": 1463960397
+              },
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcContextId",
+                "value": 1145917268
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "DltSwc",
+        "name": "WestZoneSteering",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "DltSwc/DltSwcSessionId",
+            "value": 4106
+          },
+          {
+            "type": "boolean",
+            "definition": "DltSwc/DltSwcSupportLogLevelAndTraceStatusChangeNotification",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcLogMessageLength",
+            "value": 200
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcTraceMessageLength",
+            "value": 128
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "DltSwc/DltSwcContext",
+            "name": "MainContext",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcApplicationId",
+                "value": 1463960397
+              },
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcContextId",
+                "value": 1398035015
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "DltSwc",
+        "name": "WestZoneBrake",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "DltSwc/DltSwcSessionId",
+            "value": 4107
+          },
+          {
+            "type": "boolean",
+            "definition": "DltSwc/DltSwcSupportLogLevelAndTraceStatusChangeNotification",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcLogMessageLength",
+            "value": 200
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcTraceMessageLength",
+            "value": 128
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "DltSwc/DltSwcContext",
+            "name": "MainContext",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcApplicationId",
+                "value": 1463960397
+              },
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcContextId",
+                "value": 1112689491
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          }
+        ]
+      }
+    ]
+  }
+}

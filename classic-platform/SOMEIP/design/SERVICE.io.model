@@ -1,0 +1,159 @@
+{
+  "$schema": "https://autosar.io/schemas/service.schema.json",
+  "version": "2.0.0",
+  "metadata": {
+    "name": "Service Model",
+    "created": "2026-10-04T14:23:47.478Z",
+    "modified": "2026-10-04T14:23:47.478Z"
+  },
+  "someip-service-interface-deployments": [
+    {
+      "name": "SvcTelemetry",
+      "interface": "SvcTelemetry",
+      "service-id": 4660,
+      "major-version": 1,
+      "minor-version": 2,
+      "event-deployments": [
+        {
+          "event": "tpMsg",
+          "event-id": 2,
+          "transport": "udp",
+          "maximum-segment-length": 1392
+        }
+      ],
+      "method-deployments": [],
+      "field-deployments": [
+        {
+          "field": "ev",
+          "getter": null,
+          "setter": null,
+          "notifier": {
+            "event-id": 1,
+            "transport": "udp",
+            "event-group-id": 2
+          }
+        }
+      ],
+      "event-groups": [
+        {
+          "id": 16,
+          "name": "Eh0",
+          "events": [
+            "tpMsg",
+            "ev.Notifier"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SvcCalc",
+      "interface": "SvcCalc",
+      "service-id": 4661,
+      "major-version": 1,
+      "minor-version": 0,
+      "event-deployments": [],
+      "method-deployments": [
+        {
+          "method": "Calc",
+          "method-id": 1,
+          "transport": "udp"
+        },
+        {
+          "method": "ping",
+          "method-id": 2,
+          "transport": "udp"
+        }
+      ],
+      "field-deployments": [],
+      "event-groups": []
+    }
+  ],
+  "dds-service-interface-deployments": [],
+  "service-providers": {
+    "someip": [
+      {
+        "name": "SrvTelemetry",
+        "service": "SvcTelemetry",
+        "instance-id": 1,
+        "sd-server-config": {
+          "initial-delay-min": 0.01,
+          "initial-delay-max": 0.1,
+          "repetition-base-delay": 0.2,
+          "repetition-max": 3,
+          "offer-cyclic-delay": 0.5,
+          "request-response-delay-min": 0,
+          "request-response-delay-max": 0,
+          "ttl": 16777215
+        },
+        "provided-event-groups": [
+          {
+            "event-group": "Eh0",
+            "multicast-threshold": 0,
+            "ipv4-multicast-address": "",
+            "ipv6-multicast-address": "",
+            "multicast-udp-port": 0,
+            "request-response-delay-min": 0,
+            "request-response-delay-max": 0
+          }
+        ]
+      },
+      {
+        "name": "SrvCalc",
+        "service": "SvcCalc",
+        "instance-id": 1,
+        "sd-server-config": {
+          "initial-delay-min": 0.01,
+          "initial-delay-max": 0.1,
+          "repetition-base-delay": 0.2,
+          "repetition-max": 3,
+          "offer-cyclic-delay": 0.5,
+          "request-response-delay-min": 0,
+          "request-response-delay-max": 0,
+          "ttl": 16777215
+        },
+        "provided-event-groups": []
+      }
+    ],
+    "dds": []
+  },
+  "service-consumers": {
+    "someip": [
+      {
+        "name": "CltTelemetry",
+        "service": "SvcTelemetry",
+        "required-instance-id": 1,
+        "sd-client-config": {
+          "initial-delay-min": 0.01,
+          "initial-delay-max": 0.1,
+          "repetition-base-delay": 0.2,
+          "repetition-max": 3,
+          "ttl": 16777215
+        },
+        "required-event-groups": [
+          {
+            "event-group": "Eh0",
+            "ttl": 16777215,
+            "request-response-delay-min": 0,
+            "request-response-delay-max": 0,
+            "retry-delay": 0.5,
+            "retry-max": 3
+          }
+        ]
+      },
+      {
+        "name": "CltCalc",
+        "service": "SvcCalc",
+        "required-instance-id": 1,
+        "sd-client-config": {
+          "initial-delay-min": 0.01,
+          "initial-delay-max": 0.1,
+          "repetition-base-delay": 0.2,
+          "repetition-max": 3,
+          "ttl": 16777215
+        },
+        "required-event-groups": []
+      }
+    ],
+    "dds": []
+  }
+}

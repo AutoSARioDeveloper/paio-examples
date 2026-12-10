@@ -1,0 +1,1423 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "BswM",
+    "definition": "BswM",
+    "containers": [
+      {
+        "definition": "BswMGeneral",
+        "name": "BswMGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMDevErrorDetect",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMVersionInfoApi",
+            "value": true
+          },
+          {
+            "type": "float",
+            "definition": "BswMGeneral/BswMMainFunctionPeriod",
+            "value": 0.01
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMCanSMEnabled",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMComMEnabled",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMDcmEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMEcuMEnabled",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMEthIfEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMEthSMEnabled",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMGenericRequestEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMNmEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMNvMEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMSdControlEnabled",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMSdEnabled",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMSoAdEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMLinSMEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMLinTPEnabled",
+            "value": false
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": []
+      },
+      {
+        "definition": "BswMConfig",
+        "name": "BswMConfig",
+        "conf-param-values": [],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "BswMConfig/BswMArbitration",
+            "name": "BswMArbitration",
+            "conf-param-values": [],
+            "conf-refer-values": [],
+            "containers": [
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort",
+                "name": "EcuMCurrentState",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMRequestProcessing",
+                    "value": "BSWM_DEFERRED"
+                  }
+                ],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource",
+                    "name": "BswMModeRequestSource",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource/BswMEcuMIndication",
+                        "name": "EcuMState",
+                        "conf-param-values": [],
+                        "conf-refer-values": [],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort",
+                "name": "EthSMState_ZonalBackbone",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMRequestProcessing",
+                    "value": "BSWM_DEFERRED"
+                  }
+                ],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource",
+                    "name": "BswMModeRequestSource",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource/BswMEthSMIndication",
+                        "name": "BswMEthSMIndication",
+                        "conf-param-values": [],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource/BswMEthSMIndication/BswMEthSMChannelRef",
+                            "value": "ComM/ComMConfigSet/ZonalBackbone"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMModeCondition",
+                "name": "CondEcuMStartup",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionType",
+                    "value": "BSWM_EQUALS"
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionMode",
+                    "value": "BswM/BswMConfig/BswMArbitration/EcuMCurrentState"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionValue",
+                    "name": "BswMConditionValue",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionValue/BswMBswMode",
+                        "name": "Value",
+                        "conf-param-values": [
+                          {
+                            "type": "string",
+                            "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionValue/BswMBswMode/BswMBswRequestedMode",
+                            "value": "ECUM_STATE_STARTUP"
+                          }
+                        ],
+                        "conf-refer-values": [],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMModeCondition",
+                "name": "CondEthSMOnline_ZonalBackbone",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionType",
+                    "value": "BSWM_EQUALS"
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionMode",
+                    "value": "BswM/BswMConfig/BswMArbitration/EthSMState_ZonalBackbone"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionValue",
+                    "name": "BswMConditionValue",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionValue/BswMBswMode",
+                        "name": "BswMBswMode",
+                        "conf-param-values": [
+                          {
+                            "type": "string",
+                            "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionValue/BswMBswMode/BswMBswRequestedMode",
+                            "value": "ETHSM_STATE_ONLINE"
+                          }
+                        ],
+                        "conf-refer-values": [],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMLogicalExpression",
+                "name": "ExprEcuMStartup",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMLogicalExpression/BswMArgumentRef",
+                    "value": "BswM/BswMConfig/BswMArbitration/CondEcuMStartup"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMLogicalExpression",
+                "name": "ExprEthSMOnline_ZonalBackbone",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMLogicalExpression/BswMArgumentRef",
+                    "value": "BswM/BswMConfig/BswMArbitration/CondEthSMOnline_ZonalBackbone"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMRule",
+                "name": "RuleStartup",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMRuleInitState",
+                    "value": "BSWM_FALSE"
+                  },
+                  {
+                    "type": "boolean",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMNestedExecutionOnly",
+                    "value": false
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMRuleExpressionRef",
+                    "value": "BswM/BswMConfig/BswMArbitration/ExprEcuMStartup"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMRuleTrueActionList",
+                    "value": "BswM/BswMConfig/BswMModeControl/AlStartup"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMRule",
+                "name": "RuleEthSMOnline_ZonalBackbone",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMRuleInitState",
+                    "value": "BSWM_FALSE"
+                  },
+                  {
+                    "type": "boolean",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMNestedExecutionOnly",
+                    "value": false
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMRuleExpressionRef",
+                    "value": "BswM/BswMConfig/BswMArbitration/ExprEthSMOnline_ZonalBackbone"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMRuleTrueActionList",
+                    "value": "BswM/BswMConfig/BswMModeControl/AlEthSMOnline_ZonalBackbone"
+                  }
+                ],
+                "containers": []
+              }
+            ]
+          },
+          {
+            "definition": "BswMConfig/BswMModeControl",
+            "name": "BswMModeControl",
+            "conf-param-values": [],
+            "conf-refer-values": [],
+            "containers": [
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "ComStackInit",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMEcuMDriverInitListBswM",
+                        "name": "Kind",
+                        "conf-param-values": [],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMEcuMDriverInitListBswM/BswMEcuMDriverInitListBswMRef",
+                            "value": "EcuM/EcuMConfiguration/EcuMFlexConfiguration/ComStack"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "StartRte",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMRteStart",
+                        "name": "Kind",
+                        "conf-param-values": [],
+                        "conf-refer-values": [],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "AllowEthCom",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMComMAllowCom",
+                        "name": "Kind",
+                        "conf-param-values": [
+                          {
+                            "type": "boolean",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMComMAllowCom/BswMComAllowed",
+                            "value": true
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMComMAllowCom/BswMComMAllowChannelRef",
+                            "value": "ComM/ComMConfigSet/ZonalBackbone"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "AllowCanCom",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMComMAllowCom",
+                        "name": "Kind",
+                        "conf-param-values": [
+                          {
+                            "type": "boolean",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMComMAllowCom/BswMComAllowed",
+                            "value": true
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMComMAllowCom/BswMComMAllowChannelRef",
+                            "value": "ComM/ComMConfigSet/WestZoneCan"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "RequestComFull",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMComMModeSwitch",
+                        "name": "Kind",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMComMModeSwitch/BswMComMRequestedMode",
+                            "value": "BSWM_COMM_FULL_COMMUNICATION"
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMComMModeSwitch/BswMComMUserRef",
+                            "value": "ComM/ComMConfigSet/UsrBswM"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "Act_SdAvailable_CabinDoor_WestZone",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest",
+                        "name": "BswMSdServerServiceModeRequest",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerServiceState",
+                            "value": "BSWM_SD_SERVER_SERVICE_AVAILABLE"
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerMethodsRef",
+                            "value": "Sd/SdConfig/ZonalBackbone/CabinDoor_WestZone"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "Act_SdAvailable_BodyMirror_WestZone",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest",
+                        "name": "BswMSdServerServiceModeRequest",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerServiceState",
+                            "value": "BSWM_SD_SERVER_SERVICE_AVAILABLE"
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerMethodsRef",
+                            "value": "Sd/SdConfig/ZonalBackbone/BodyMirror_WestZone"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "Act_SdAvailable_BodyLights_WestZone",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest",
+                        "name": "BswMSdServerServiceModeRequest",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerServiceState",
+                            "value": "BSWM_SD_SERVER_SERVICE_AVAILABLE"
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerMethodsRef",
+                            "value": "Sd/SdConfig/ZonalBackbone/BodyLights_WestZone"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "Act_SdAvailable_BodyHood_WestZone",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest",
+                        "name": "BswMSdServerServiceModeRequest",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerServiceState",
+                            "value": "BSWM_SD_SERVER_SERVICE_AVAILABLE"
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerMethodsRef",
+                            "value": "Sd/SdConfig/ZonalBackbone/BodyHood_WestZone"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "Act_SdAvailable_BodyHorn_WestZone",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest",
+                        "name": "BswMSdServerServiceModeRequest",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerServiceState",
+                            "value": "BSWM_SD_SERVER_SERVICE_AVAILABLE"
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerMethodsRef",
+                            "value": "Sd/SdConfig/ZonalBackbone/BodyHorn_WestZone"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "Act_SdAvailable_CabinLight_WestZone",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest",
+                        "name": "BswMSdServerServiceModeRequest",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerServiceState",
+                            "value": "BSWM_SD_SERVER_SERVICE_AVAILABLE"
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerMethodsRef",
+                            "value": "Sd/SdConfig/ZonalBackbone/CabinLight_WestZone"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "Act_SdAvailable_CabinWindowChildLock_WestZone",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest",
+                        "name": "BswMSdServerServiceModeRequest",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerServiceState",
+                            "value": "BSWM_SD_SERVER_SERVICE_AVAILABLE"
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerMethodsRef",
+                            "value": "Sd/SdConfig/ZonalBackbone/CabinWindowChildLock_WestZone"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "Act_SdAvailable_VehicleBodyConfiguration_WestZone",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest",
+                        "name": "BswMSdServerServiceModeRequest",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerServiceState",
+                            "value": "BSWM_SD_SERVER_SERVICE_AVAILABLE"
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerMethodsRef",
+                            "value": "Sd/SdConfig/ZonalBackbone/VehicleBodyConfiguration_WestZone"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "Act_SdAvailable_ZonePowerOptimize_WestZone",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest",
+                        "name": "BswMSdServerServiceModeRequest",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerServiceState",
+                            "value": "BSWM_SD_SERVER_SERVICE_AVAILABLE"
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerMethodsRef",
+                            "value": "Sd/SdConfig/ZonalBackbone/ZonePowerOptimize_WestZone"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "Act_SdAvailable_DriveMotor_WestZone",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest",
+                        "name": "BswMSdServerServiceModeRequest",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerServiceState",
+                            "value": "BSWM_SD_SERVER_SERVICE_AVAILABLE"
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerMethodsRef",
+                            "value": "Sd/SdConfig/ZonalBackbone/DriveMotor_WestZone"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "Act_SdAvailable_SteeringSystem_WestZone",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest",
+                        "name": "BswMSdServerServiceModeRequest",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerServiceState",
+                            "value": "BSWM_SD_SERVER_SERVICE_AVAILABLE"
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerMethodsRef",
+                            "value": "Sd/SdConfig/ZonalBackbone/SteeringSystem_WestZone"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "Act_SdAvailable_BrakeSystem_WestZone",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest",
+                        "name": "BswMSdServerServiceModeRequest",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerServiceState",
+                            "value": "BSWM_SD_SERVER_SERVICE_AVAILABLE"
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerMethodsRef",
+                            "value": "Sd/SdConfig/ZonalBackbone/BrakeSystem_WestZone"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMActionList",
+                "name": "AlStartup",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListExecution",
+                    "value": "BSWM_TRIGGER"
+                  }
+                ],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item0",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 0
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/ComStackInit"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item1",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 1
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/StartRte"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item2",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 2
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/AllowEthCom"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item3",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 3
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/AllowCanCom"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item4",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 4
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/RequestComFull"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item5",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 5
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/RequestEcuMRun"
+                      }
+                    ],
+                    "containers": []
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMActionList",
+                "name": "AlEthSMOnline_ZonalBackbone",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListExecution",
+                    "value": "BSWM_TRIGGER"
+                  }
+                ],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item_Act_SdAvailable_CabinDoor_WestZone",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 0
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/Act_SdAvailable_CabinDoor_WestZone"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item_Act_SdAvailable_BodyMirror_WestZone",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 1
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/Act_SdAvailable_BodyMirror_WestZone"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item_Act_SdAvailable_BodyLights_WestZone",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 2
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/Act_SdAvailable_BodyLights_WestZone"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item_Act_SdAvailable_BodyHood_WestZone",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 3
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/Act_SdAvailable_BodyHood_WestZone"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item_Act_SdAvailable_BodyHorn_WestZone",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 4
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/Act_SdAvailable_BodyHorn_WestZone"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item_Act_SdAvailable_CabinLight_WestZone",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 5
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/Act_SdAvailable_CabinLight_WestZone"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item_Act_SdAvailable_CabinWindowChildLock_WestZone",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 6
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/Act_SdAvailable_CabinWindowChildLock_WestZone"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item_Act_SdAvailable_VehicleBodyConfiguration_WestZone",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 7
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/Act_SdAvailable_VehicleBodyConfiguration_WestZone"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item_Act_SdAvailable_ZonePowerOptimize_WestZone",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 8
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/Act_SdAvailable_ZonePowerOptimize_WestZone"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item_Act_SdAvailable_DriveMotor_WestZone",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 9
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/Act_SdAvailable_DriveMotor_WestZone"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item_Act_SdAvailable_SteeringSystem_WestZone",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 10
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/Act_SdAvailable_SteeringSystem_WestZone"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item_Act_SdAvailable_BrakeSystem_WestZone",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 11
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/Act_SdAvailable_BrakeSystem_WestZone"
+                      }
+                    ],
+                    "containers": []
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "RequestEcuMRun",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMEcuMStateSwitch",
+                        "name": "Kind",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMEcuMStateSwitch/BswMEcuMState",
+                            "value": "BSWM_ECUM_STATE_RUN"
+                          }
+                        ],
+                        "conf-refer-values": [],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "ecu": "WestZone"
+  }
+}

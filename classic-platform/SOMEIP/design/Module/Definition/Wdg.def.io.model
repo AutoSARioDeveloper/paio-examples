@@ -1,0 +1,452 @@
+{
+  "module": {
+    "name": "Wdg",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "WdgDemEventParameterRefs",
+        "mult-min": 0,
+        "mult-max": 1,
+        "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value (the extended production errors WDG_E_MODE_FAILED / WDG_E_DISABLE_REJECTED, SWS_Wdg_00178/00179).",
+        "origin": "AUTOSAR_ECUC",
+        "refers": [
+          {
+            "type": "reference",
+            "name": "WDG_E_DISABLE_REJECTED",
+            "destination": "Dem/DemConfigSet/DemEventParameter",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Reference to the DemEventParameter which shall be issued when the error \"Initialization or mode switch failed because it would disable the watchdog\" has occurred.",
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "WDG_E_MODE_FAILED",
+            "destination": "Dem/DemConfigSet/DemEventParameter",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Reference to the DemEventParameter which shall be issued when the error \"Setting a watchdog mode failed (during initialization or mode switch)\" has occurred.",
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "WdgGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "All general parameters of the watchdog driver are collected here.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "WdgDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off. true: detection and notification is enabled. false: detection and notification is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "WdgDisableAllowed",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Compile switch to allow/forbid disabling the watchdog driver during runtime. True: it is allowed to disable the watchdog driver during runtime. False: it is not allowed to disable the watchdog driver during runtime. This is a safety-related compile switch and must agree with the corresponding Watchdog Manager configuration. The generator rejects WdgDefaultMode WDGIF_OFF_MODE when this switch is false (SWS_Wdg_00025).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "integer",
+            "name": "WdgIndex",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies the InstanceId of this module instance. Shall have the Id 0 if only one instance is present. The generator carries the authored value into Wdg_ConfigType.InstanceId, the InstanceId the driver reports to the Det, and accepts every value of the range: the generated code is correct for any of them.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": true,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 255
+          },
+          {
+            "type": "float",
+            "name": "WdgInitialTimeout",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "The initial timeout (sec) for the trigger condition to be initialized during the Init function. It shall not be larger than WdgMaxTimeout (checked by the generator, which materializes the value in milliseconds for Wdg_ConfigType.InitialTimeoutMs).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65.535
+          },
+          {
+            "type": "float",
+            "name": "WdgMaxTimeout",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "The maximum timeout (sec) to which the watchdog trigger condition can be initialized (Wdg_SetTriggerCondition rejects a larger value with WDG_E_PARAM_TIMEOUT, SWS_Wdg_00146). Materialized in milliseconds for Wdg_ConfigType.MaxTimeoutMs.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65.535
+          },
+          {
+            "type": "enum",
+            "name": "WdgRunArea",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Indicates whether the watchdog driver execution area is ROM (Flash) or RAM, as required on the particular microcontroller. A host process has no ROM/RAM execution area, so the value has no code effect in the PRTE vECU (SWS_Wdg_00168 excluded(emulation) in the matrix; the parameter is kept for the real-target configuration workflow).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "RAM",
+              "ROM"
+            ],
+            "literals": [
+              {
+                "name": "RAM",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "ROM",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "WdgVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Compile switch to enable/disable the version information API. True: API enabled. False: API disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "WdgEcucPartitionRef",
+            "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "DISABLED (upperMultiplicity 0): the PRTE vECU is single-partition, so a partition mapping authored here is not read and raises no diagnostic (Gpt/Pwm/Adc sealing precedent, matrix out of scope).",
+            "origin": "AUTOSAR_ECUC",
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "WdgPublishedInformation",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "Container holding all Wdg specific published information parameters.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "enum",
+            "name": "WdgTriggerMode",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Watchdog trigger mode (toggle/window/both). Published for information purposes only - the parameter is not used to configure the Watchdog Driver or modules using the Watchdog Driver (SWS ch.10.3.1 note). The emulated one-shot timeout window of this virtual watchdog is WDG_WINDOW, the value that keeps the publication truthful; the generator does not read the parameter, so no literal changes the generated code or raises a diagnostic.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PUBLISHED-INFORMATION",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "WDG_BOTH",
+              "WDG_TOGGLE",
+              "WDG_WINDOW"
+            ],
+            "literals": [
+              {
+                "name": "WDG_BOTH",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "WDG_TOGGLE",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "WDG_WINDOW",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "WdgSettingsConfig",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "Configuration items for the different watchdog settings. The configuration set provided to the initialization routine contains the hardware/driver specific parameters to be used in each watchdog mode (SWS_Wdg_00051).",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "enum",
+            "name": "WdgDefaultMode",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Default mode for the watchdog driver initialization (ImplementationType: WdgIf_ModeType). The \"Off\" mode is only possible if disabling the watchdog driver is allowed (WdgDisableAllowed - checked by the generator, SWS_Wdg_00025).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "WDGIF_FAST_MODE",
+              "WDGIF_OFF_MODE",
+              "WDGIF_SLOW_MODE"
+            ],
+            "literals": [
+              {
+                "name": "WDGIF_FAST_MODE",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "WDGIF_OFF_MODE",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "WDGIF_SLOW_MODE",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "WdgExternalConfiguration",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "DISABLED (upperMultiplicity 0): configuration items for external watchdog hardware. PRTE's Wdg is the INTERNAL (on-chip) virtual watchdog only (SWS_Wdg_00055/00076/00077/00078 excluded(external-watchdog) in the matrix) - a configured instance is not read and raises no diagnostic.",
+            "origin": "AUTOSAR_ECUC",
+            "refers": [
+              {
+                "type": "choice-reference",
+                "name": "WdgExternalContainerRef",
+                "destination": "Dio/DioConfig/DioPort/DioChannelGroup",
+                "dests": [
+                  "ECUC-PARAM-CONF-CONTAINER-DEF"
+                ],
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Reference to one of: a DioChannelGroup container if the hardware watchdog is connected via DIO pins, a SpiSequenceConfiguration container if the watchdog hardware is accessed via SPI, an I2CSequenceConfiguration container if the watchdog hardware is accessed via I2C. Unreachable in PRTE (the parent container is sealed at upperMultiplicity 0 - internal watchdog only).",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destinations": [
+                  "Dio/DioConfig/DioPort/DioChannelGroup"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "WdgSettingsFast",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Hardware dependent settings for the \"fast\" mode of the watchdog driver. The SWS defines no standard parameters here (\"the containers may be extended by vendor specific configuration parameters, but these could not be standardized\" - SWS ch.10.2.1); the PRTE vendor parameters below are this virtual watchdog's per-mode hardware settings.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "WdgTriggerPeriodMs",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "POPCORNSAR vendor parameter (the SWS states that the three mode containers carry no parameter and are extended by vendor and hardware specific settings that could not be standardized; ECUC_Wdg_00121 includes no parameter; SWS_Wdg_00051 puts the hardware and driver specific parameters of each mode into the configuration set): period of the watchdog servicing time base in the fast mode, milliseconds (Wdg_ConfigType.FastTriggerPeriodMs). The servicing routine runs once per this period and re-arms (\"triggers\") the emulated hardware window while the trigger counter is above zero (SWS ch.7.4 triggering concept). On the virtual MCU the time base is a host timer of the Wdg posix island (emulation-only realization); the real-target counterpart is the servicing period of the watchdog hardware in this mode, the rate at which the real driver's trigger routine refreshes the watchdog, which a real MCAL VSMD carries as its own mode attribute. Must be below WdgWindowTimeoutMs of the same mode (checked by the generator - a window not exceeding the trigger period would expire between two servicings even while triggering is permitted).",
+                "origin": "POPCORNSAR",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 65535
+              },
+              {
+                "type": "integer",
+                "name": "WdgWindowTimeoutMs",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "POPCORNSAR vendor parameter (the same vendor extension clause of the mode containers as WdgTriggerPeriodMs; the standard WdgInitialTimeout and WdgMaxTimeout of ECUC_Wdg_00130/00131 bound the trigger condition, not the hardware window): the one-shot hardware timeout window a single trigger re-arms in the fast mode, milliseconds (Wdg_ConfigType.FastWindowTimeoutMs). When the window expires without a trigger, the Wdg posix island records the watchdog raw reset value on the Mcu-owned reset-reason channel and restarts the process image (next boot's Mcu_GetResetReason returns MCU_WATCHDOG_RESET); that reset path is the emulation-only realization. The real-target counterpart is the hardware watchdog timeout of this mode, the timeout register value (counter reload and clock divider) the real driver programs into the watchdog unit, which a real MCAL VSMD carries as its own mode attribute. Must exceed WdgTriggerPeriodMs of the same mode (checked by the generator).",
+                "origin": "POPCORNSAR",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 65535
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "WdgSettingsOff",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Hardware dependent settings for the \"off\" mode of the watchdog driver. Deliberately empty: the OFF mode disables the emulated watchdog hardware entirely, so no per-mode hardware setting exists.",
+            "origin": "AUTOSAR_ECUC"
+          },
+          {
+            "type": "param-def-container",
+            "name": "WdgSettingsSlow",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Hardware dependent settings for the \"slow\" mode of the watchdog driver. Same vendor parameter set and meaning as WdgSettingsFast, materialized as Wdg_ConfigType.SlowTriggerPeriodMs / SlowWindowTimeoutMs.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "WdgTriggerPeriodMs",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "POPCORNSAR vendor parameter (vendor extension of the mode container, ECUC_Wdg_00123 includes no parameter): period of the watchdog servicing time base in the slow mode, milliseconds (Wdg_ConfigType.SlowTriggerPeriodMs). Emulation-only realization on a host timer; real-target counterpart: the servicing period of the watchdog hardware in the slow mode. See WdgSettingsFast/WdgTriggerPeriodMs.",
+                "origin": "POPCORNSAR",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 65535
+              },
+              {
+                "type": "integer",
+                "name": "WdgWindowTimeoutMs",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "POPCORNSAR vendor parameter (vendor extension of the mode container, ECUC_Wdg_00123 includes no parameter): the one-shot hardware timeout window a single trigger re-arms in the slow mode, milliseconds (Wdg_ConfigType.SlowWindowTimeoutMs). Emulation-only realization (expiry restarts the process image through the Mcu reset-reason channel); real-target counterpart: the hardware watchdog timeout register value of the slow mode. See WdgSettingsFast/WdgWindowTimeoutMs.",
+                "origin": "POPCORNSAR",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 65535
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the Wdg (Watchdog driver) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

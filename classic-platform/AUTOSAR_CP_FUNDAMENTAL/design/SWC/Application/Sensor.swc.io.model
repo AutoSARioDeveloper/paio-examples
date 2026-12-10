@@ -1,0 +1,180 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "Sensor",
+  "type": "application",
+  "ports": [
+    {
+      "name": "RpSensorRaw",
+      "direction": "required",
+      "port-interface": "IfSensorRaw",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfSensorRaw/raw",
+          "alive-timeout": 0.5,
+          "init-value": "0"
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfSensorRaw/alive",
+          "alive-timeout": 0.5,
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "RpCalibration",
+      "direction": "required",
+      "port-interface": "IfSensorCalibration",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfSensorCalibration/gain",
+          "init-value": "1000"
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfSensorCalibration/offset",
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "PpSensorData",
+      "direction": "provided",
+      "port-interface": "IfSensorData",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfSensorData/value",
+          "init-value": "0"
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfSensorData/valid",
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "name": "SensorBehavior",
+    "runnable-entities": [
+      {
+        "name": "Sensor_Init",
+        "symbol": "Sensor_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "Sensor_Step",
+        "symbol": "Sensor_Step",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "DspSensorDataValue",
+            "data-element": "value",
+            "p-port-prototype": "PpSensorData"
+          },
+          {
+            "type": "data-send-point",
+            "name": "DspSensorDataValid",
+            "data-element": "valid",
+            "p-port-prototype": "PpSensorData"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "DrpSensorRawRaw",
+            "data-element": "raw",
+            "r-port-prototype": "RpSensorRaw"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "DrpSensorRawAlive",
+            "data-element": "alive",
+            "r-port-prototype": "RpSensorRaw"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "DrpCalibrationGain",
+            "data-element": "gain",
+            "r-port-prototype": "RpCalibration"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "DrpCalibrationOffset",
+            "data-element": "offset",
+            "r-port-prototype": "RpCalibration"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "timing-event",
+        "name": "SensorStepTiming",
+        "start-on-event": "Sensor_Step",
+        "period": 0.1
+      },
+      {
+        "type": "init-event",
+        "name": "SensorInitEvent",
+        "start-on-event": "Sensor_Init"
+      }
+    ]
+  }
+}

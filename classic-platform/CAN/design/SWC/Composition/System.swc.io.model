@@ -1,0 +1,43 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "System",
+  "type": "composition",
+  "ports": [],
+  "prototypes": [
+    {
+      "name": "SENDER",
+      "swc-ref": "Composition/SENDER"
+    },
+    {
+      "name": "RECEIVER",
+      "swc-ref": "Composition/RECEIVER"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "SenderCommand",
+      "category": "assembly",
+      "provider": {
+        "prototype": "SENDER",
+        "port": "PpCommand"
+      },
+      "requester": {
+        "prototype": "RECEIVER",
+        "port": "RpCommand"
+      }
+    },
+    {
+      "name": "ReceiverStatus",
+      "category": "assembly",
+      "provider": {
+        "prototype": "RECEIVER",
+        "port": "PpStatus"
+      },
+      "requester": {
+        "prototype": "SENDER",
+        "port": "RpStatus"
+      }
+    }
+  ]
+}

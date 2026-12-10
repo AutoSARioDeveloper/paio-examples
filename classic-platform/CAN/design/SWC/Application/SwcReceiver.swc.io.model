@@ -1,0 +1,150 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "SwcReceiver",
+  "type": "application",
+  "ports": [
+    {
+      "name": "RpCommand",
+      "direction": "required",
+      "port-interface": "IfCommand",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "setpoint",
+          "alive-timeout": 0.5,
+          "init-value": "0"
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "alive",
+          "alive-timeout": 0.5,
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "PpStatus",
+      "direction": "provided",
+      "port-interface": "IfStatus",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "actual",
+          "init-value": "0"
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "alive",
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "name": "SwcReceiverBehavior",
+    "runnable-entities": [
+      {
+        "name": "SwcReceiver_Init",
+        "symbol": "SwcReceiver_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "SwcReceiver_Step",
+        "symbol": "SwcReceiver_Step",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "DspStatusActual",
+            "data-element": "actual",
+            "p-port-prototype": "PpStatus"
+          },
+          {
+            "type": "data-send-point",
+            "name": "DspStatusAlive",
+            "data-element": "alive",
+            "p-port-prototype": "PpStatus"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "DrpCommandSetpoint",
+            "data-element": "setpoint",
+            "r-port-prototype": "RpCommand"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "DrpCommandAlive",
+            "data-element": "alive",
+            "r-port-prototype": "RpCommand"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "timing-event",
+        "name": "SwcReceiverStepTiming",
+        "start-on-event": "SwcReceiver_Step",
+        "period": 0.1
+      },
+      {
+        "type": "init-event",
+        "name": "SwcReceiverInitEvent",
+        "start-on-event": "SwcReceiver_Init"
+      }
+    ]
+  }
+}

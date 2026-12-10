@@ -1,0 +1,437 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "EcuC",
+    "definition": "EcuC",
+    "ecu": "PROVIDER",
+    "containers": [
+      {
+        "definition": "EcucConfigSet",
+        "name": "EcucConfigSet",
+        "containers": [
+          {
+            "definition": "EcucConfigSet/EcucPduCollection",
+            "name": "EcucPduCollection",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "EcucConfigSet/EcucPduCollection/PduIdTypeEnum",
+                "value": "UINT16"
+              },
+              {
+                "type": "enum",
+                "definition": "EcucConfigSet/EcucPduCollection/PduLengthTypeEnum",
+                "value": "UINT32"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PROVIDER_SD_Rx_PDU",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 1472
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/PT_PROVIDER_SD_Rx_PDU",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PROVIDER_SD_Rx_PDU_Multicast",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 1472
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/PT_PROVIDER_SD_Rx_PDU",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PROVIDER_SD_Tx_PDU",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 1472
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/PT_PROVIDER_SD_Tx_PDU",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "SvcCalc_Calc_Call_PDU",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 12
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/PT_SvcCalc_Calc_Call_PDU",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "SvcCalc_Calc_Return_PDU",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 10
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/PT_SvcCalc_Calc_Return_PDU",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "SvcCalc_ping_PDU",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 8
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/PT_SvcCalc_ping_PDU",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "SvcTelemetry_ev_Notifier_PDU",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 11
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/PT_SvcTelemetry_ev_Notifier_PDU",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "SvcTelemetry_tpMsg_PDU",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 3008
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/PT_SvcTelemetry_tpMsg_PDU",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "SvcTelemetry_tpMsg_PDU_NPdu",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 1404
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PduEth_Ipv4Rx_PROVIDER_Ethernet_Connector_0",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 1500
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/MetaDataTypeRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/TcpIpRxMetaData"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PduEth_Ipv4Tx_PROVIDER_Ethernet_Connector_0",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 1500
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/MetaDataTypeRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/TcpIpTxMetaData"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PduEth_Ipv4Tx_PROVIDER_Ethernet_Connector_0_1",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 1500
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/MetaDataTypeRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/TcpIpTxMetaData"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PduEth_Ipv4Tx_PROVIDER_Ethernet_Connector_0_2",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 1500
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/MetaDataTypeRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/TcpIpTxMetaData"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PduEth_Ipv4Tx_PROVIDER_Ethernet_Connector_0_3",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 1500
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/MetaDataTypeRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/TcpIpTxMetaData"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PduEth_ArpRx_PROVIDER_Ethernet_Connector_0",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 1500
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/MetaDataTypeRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/TcpIpRxMetaData"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PduEth_ArpTx_PROVIDER_Ethernet_Connector_0",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 1500
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/MetaDataTypeRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/TcpIpTxMetaData"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/MetaDataType",
+                "name": "TcpIpTxMetaData",
+                "containers": [
+                  {
+                    "definition": "EcucConfigSet/EcucPduCollection/MetaDataType/MetaDataItem",
+                    "name": "ETHERNET_MAC_64",
+                    "index": 0,
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "EcucConfigSet/EcucPduCollection/MetaDataType/MetaDataItem/MetaDataItemLength",
+                        "value": 8
+                      },
+                      {
+                        "type": "enum",
+                        "definition": "EcucConfigSet/EcucPduCollection/MetaDataType/MetaDataItem/MetaDataItemType",
+                        "value": "ETHERNET_MAC_64"
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "EcucConfigSet/EcucPduCollection/MetaDataType/MetaDataItem",
+                    "name": "LISTELEM_PTR",
+                    "index": 1,
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "EcucConfigSet/EcucPduCollection/MetaDataType/MetaDataItem/MetaDataItemLength",
+                        "value": 8
+                      },
+                      {
+                        "type": "enum",
+                        "definition": "EcucConfigSet/EcucPduCollection/MetaDataType/MetaDataItem/MetaDataItemType",
+                        "value": "LISTELEM_PTR"
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "EcucConfigSet/EcucPduCollection/MetaDataType/MetaDataItem",
+                    "name": "PRIORITY_8",
+                    "index": 2,
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "EcucConfigSet/EcucPduCollection/MetaDataType/MetaDataItem/MetaDataItemLength",
+                        "value": 1
+                      },
+                      {
+                        "type": "enum",
+                        "definition": "EcucConfigSet/EcucPduCollection/MetaDataType/MetaDataItem/MetaDataItemType",
+                        "value": "PRIORITY_8"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/MetaDataType",
+                "name": "TcpIpRxMetaData",
+                "containers": [
+                  {
+                    "definition": "EcucConfigSet/EcucPduCollection/MetaDataType/MetaDataItem",
+                    "name": "ETHERNET_MAC_64",
+                    "index": 0,
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "EcucConfigSet/EcucPduCollection/MetaDataType/MetaDataItem/MetaDataItemLength",
+                        "value": 8
+                      },
+                      {
+                        "type": "enum",
+                        "definition": "EcucConfigSet/EcucPduCollection/MetaDataType/MetaDataItem/MetaDataItemType",
+                        "value": "ETHERNET_MAC_64"
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "EcucConfigSet/EcucPduCollection/MetaDataType/MetaDataItem",
+                    "name": "BROADCAST_8",
+                    "index": 1,
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "EcucConfigSet/EcucPduCollection/MetaDataType/MetaDataItem/MetaDataItemLength",
+                        "value": 1
+                      },
+                      {
+                        "type": "enum",
+                        "definition": "EcucConfigSet/EcucPduCollection/MetaDataType/MetaDataItem/MetaDataItemType",
+                        "value": "BROADCAST_8"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "EcucHardware",
+        "name": "EcucHardware",
+        "containers": [
+          {
+            "definition": "EcucHardware/EcucCoreDefinition",
+            "name": "Core0",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "EcucHardware/EcucCoreDefinition/EcucCoreId",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

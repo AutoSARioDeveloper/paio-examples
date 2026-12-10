@@ -1,0 +1,163 @@
+{
+  "$schema": "https://autosar.io/schemas/service.schema.json",
+  "version": "2.0.0",
+  "metadata": {
+    "name": "Service Model",
+    "created": "2026-10-25T14:34:39.558Z",
+    "modified": "2026-11-01T13:22:33.152Z"
+  },
+  "someip-service-interface-deployments": [
+    {
+      "name": "Sensor",
+      "interface": "Sensor",
+      "service-id": 111,
+      "major-version": 1,
+      "minor-version": 0,
+      "event-deployments": [
+        {
+          "event": "SensorData",
+          "event-id": 1,
+          "transport": "udp"
+        }
+      ],
+      "method-deployments": [
+        {
+          "method": "Calibrate",
+          "method-id": 1,
+          "transport": "udp"
+        }
+      ],
+      "field-deployments": [],
+      "event-groups": [
+        {
+          "id": 1,
+          "name": "EG_SensorData",
+          "events": [
+            "SensorData"
+          ]
+        }
+      ]
+    }
+  ],
+  "dds-service-interface-deployments": [],
+  "user-defined-service-interface-deployments": [
+    {
+      "name": "StateMachineService",
+      "interface": "StateMachineService",
+      "category": "SERVICE_INTERFACE_DEPLOYMENT_IPC",
+      "service-interface-id": 21,
+      "major-version": 1,
+      "minor-version": 0,
+      "event-deployments": [],
+      "method-deployments": [
+        {
+          "method": "RequestTransition",
+          "method-id": 1
+        }
+      ],
+      "field-deployments": []
+    },
+    {
+      "name": "StateMachineNotification",
+      "interface": "StateMachineNotification",
+      "category": "SERVICE_INTERFACE_DEPLOYMENT_IPC",
+      "service-interface-id": 22,
+      "major-version": 1,
+      "minor-version": 0,
+      "event-deployments": [],
+      "method-deployments": [],
+      "field-deployments": [
+        {
+          "field": "CurrentState",
+          "getter": {
+            "method-id": 1
+          },
+          "setter": null,
+          "notifier": {
+            "event-id": 1
+          }
+        }
+      ]
+    }
+  ],
+  "service-providers": {
+    "someip": [
+      {
+        "name": "Provider_Sensor",
+        "service": "Sensor",
+        "instance-id": 1,
+        "sd-server-config": {
+          "initial-delay-min": 0.01,
+          "initial-delay-max": 0.1,
+          "repetition-base-delay": 0.2,
+          "repetition-max": 3,
+          "offer-cyclic-delay": 0.5,
+          "request-response-delay-min": 0,
+          "request-response-delay-max": 0,
+          "ttl": 16777215
+        },
+        "provided-event-groups": [
+          {
+            "event-group": "EG_SensorData",
+            "multicast-threshold": 0,
+            "ipv4-multicast-address": "",
+            "ipv6-multicast-address": "",
+            "multicast-udp-port": 0,
+            "request-response-delay-min": 0,
+            "request-response-delay-max": 0
+          }
+        ]
+      }
+    ],
+    "dds": [],
+    "user-defined": [
+      {
+        "name": "Provider_StateMachineService",
+        "service": "StateMachineService",
+        "instance-id": 1
+      },
+      {
+        "name": "Provider_StateMachineNotification",
+        "service": "StateMachineNotification",
+        "instance-id": 1
+      }
+    ]
+  },
+  "service-consumers": {
+    "someip": [
+      {
+        "name": "Consumer_Sensor",
+        "service": "Sensor",
+        "required-instance-id": 65535,
+        "sd-client-config": {
+          "initial-delay-min": 0.01,
+          "initial-delay-max": 0.1,
+          "repetition-base-delay": 0.2,
+          "repetition-max": 3,
+          "ttl": 16777215
+        },
+        "required-event-groups": [
+          {
+            "event-group": "EG_SensorData",
+            "ttl": 16777215,
+            "request-response-delay-min": 0,
+            "request-response-delay-max": 0,
+            "retry-delay": 0.5,
+            "retry-max": 3
+          }
+        ]
+      }
+    ],
+    "dds": [],
+    "user-defined": [
+      {
+        "name": "Consumer_StateMachineService",
+        "service": "StateMachineService"
+      },
+      {
+        "name": "Consumer_StateMachineNotification",
+        "service": "StateMachineNotification"
+      }
+    ]
+  }
+}

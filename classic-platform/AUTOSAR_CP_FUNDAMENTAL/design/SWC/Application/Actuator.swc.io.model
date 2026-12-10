@@ -1,0 +1,159 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "Actuator",
+  "type": "application",
+  "ports": [
+    {
+      "name": "RpProcessedData",
+      "direction": "required",
+      "port-interface": "IfProcessedData",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfProcessedData/average",
+          "init-value": "0"
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfProcessedData/valid",
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "PpActuatorCommand",
+      "direction": "provided",
+      "port-interface": "IfActuatorCommand",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfActuatorCommand/state",
+          "init-value": "0"
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfActuatorCommand/level",
+          "init-value": "0"
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfActuatorCommand/alive",
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "name": "ActuatorBehavior",
+    "runnable-entities": [
+      {
+        "name": "Actuator_Init",
+        "symbol": "Actuator_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "Actuator_Step",
+        "symbol": "Actuator_Step",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "DspActuatorCommandState",
+            "data-element": "state",
+            "p-port-prototype": "PpActuatorCommand"
+          },
+          {
+            "type": "data-send-point",
+            "name": "DspActuatorCommandLevel",
+            "data-element": "level",
+            "p-port-prototype": "PpActuatorCommand"
+          },
+          {
+            "type": "data-send-point",
+            "name": "DspActuatorCommandAlive",
+            "data-element": "alive",
+            "p-port-prototype": "PpActuatorCommand"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "DrpProcessedDataAverage",
+            "data-element": "average",
+            "r-port-prototype": "RpProcessedData"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "DrpProcessedDataValid",
+            "data-element": "valid",
+            "r-port-prototype": "RpProcessedData"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "timing-event",
+        "name": "ActuatorStepTiming",
+        "start-on-event": "Actuator_Step",
+        "period": 0.1
+      },
+      {
+        "type": "init-event",
+        "name": "ActuatorInitEvent",
+        "start-on-event": "Actuator_Init"
+      }
+    ]
+  }
+}

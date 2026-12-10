@@ -1,0 +1,268 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "CanTp",
+    "definition": "CanTp",
+    "ecu": "BCM",
+    "containers": [
+      {
+        "definition": "CanTpConfig",
+        "name": "CanTpConfig",
+        "conf-param-values": [
+          {
+            "type": "float",
+            "definition": "CanTpConfig/CanTpMainFunctionPeriod",
+            "value": 0.01
+          }
+        ],
+        "containers": [
+          {
+            "definition": "CanTpConfig/CanTpChannel",
+            "name": "TpChannel0",
+            "containers": [
+              {
+                "definition": "CanTpConfig/CanTpChannel/CanTpRxNSdu",
+                "name": "DiagRequestCan",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "CanTpConfig/CanTpChannel/CanTpRxNSdu/CanTpBs",
+                    "value": 8
+                  },
+                  {
+                    "type": "float",
+                    "definition": "CanTpConfig/CanTpChannel/CanTpRxNSdu/CanTpNar",
+                    "value": 0.1
+                  },
+                  {
+                    "type": "float",
+                    "definition": "CanTpConfig/CanTpChannel/CanTpRxNSdu/CanTpNbr",
+                    "value": 0.1
+                  },
+                  {
+                    "type": "float",
+                    "definition": "CanTpConfig/CanTpChannel/CanTpRxNSdu/CanTpNcr",
+                    "value": 1
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "CanTpConfig/CanTpChannel/CanTpRxNSdu/CanTpRxAddressingFormat",
+                    "value": "CANTP_STANDARD"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "CanTpConfig/CanTpChannel/CanTpRxNSdu/CanTpRxNSduId",
+                    "value": 0
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "CanTpConfig/CanTpChannel/CanTpRxNSdu/CanTpRxPaddingActivation",
+                    "value": "CANTP_ON"
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "CanTpConfig/CanTpChannel/CanTpRxNSdu/CanTpRxTaType",
+                    "value": "CANTP_PHYSICAL"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "CanTpConfig/CanTpChannel/CanTpRxNSdu/CanTpRxWftMax",
+                    "value": 4
+                  },
+                  {
+                    "type": "float",
+                    "definition": "CanTpConfig/CanTpChannel/CanTpRxNSdu/CanTpSTmin",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "CanTpConfig/CanTpChannel/CanTpRxNSdu/CanTpRxNSduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/DiagRequestCan"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "CanTpConfig/CanTpChannel/CanTpRxNSdu/CanTpRxNPdu",
+                    "name": "RxNPdu",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "CanTpConfig/CanTpChannel/CanTpRxNSdu/CanTpRxNPdu/CanTpRxNPduId",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "CanTpConfig/CanTpChannel/CanTpRxNSdu/CanTpRxNPdu/CanTpRxNPduRef",
+                        "value": "EcuC/EcucConfigSet/EcucPduCollection/DiagRequestCan_NPdu"
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "CanTpConfig/CanTpChannel/CanTpRxNSdu/CanTpTxFcNPdu",
+                    "name": "TxFcNPdu",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "CanTpConfig/CanTpChannel/CanTpRxNSdu/CanTpTxFcNPdu/CanTpTxFcNPduConfirmationPduId",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "CanTpConfig/CanTpChannel/CanTpRxNSdu/CanTpTxFcNPdu/CanTpTxFcNPduRef",
+                        "value": "EcuC/EcucConfigSet/EcucPduCollection/DiagResponseCan_NPdu"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "CanTpConfig/CanTpChannel",
+            "name": "TpChannel1",
+            "containers": [
+              {
+                "definition": "CanTpConfig/CanTpChannel/CanTpTxNSdu",
+                "name": "DiagResponseCan",
+                "conf-param-values": [
+                  {
+                    "type": "float",
+                    "definition": "CanTpConfig/CanTpChannel/CanTpTxNSdu/CanTpNas",
+                    "value": 0.1
+                  },
+                  {
+                    "type": "float",
+                    "definition": "CanTpConfig/CanTpChannel/CanTpTxNSdu/CanTpNbs",
+                    "value": 1
+                  },
+                  {
+                    "type": "float",
+                    "definition": "CanTpConfig/CanTpChannel/CanTpTxNSdu/CanTpNcs",
+                    "value": 0.1
+                  },
+                  {
+                    "type": "boolean",
+                    "definition": "CanTpConfig/CanTpChannel/CanTpTxNSdu/CanTpTc",
+                    "value": false
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "CanTpConfig/CanTpChannel/CanTpTxNSdu/CanTpTxAddressingFormat",
+                    "value": "CANTP_STANDARD"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "CanTpConfig/CanTpChannel/CanTpTxNSdu/CanTpTxNSduId",
+                    "value": 0
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "CanTpConfig/CanTpChannel/CanTpTxNSdu/CanTpTxPaddingActivation",
+                    "value": "CANTP_ON"
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "CanTpConfig/CanTpChannel/CanTpTxNSdu/CanTpTxTaType",
+                    "value": "CANTP_PHYSICAL"
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "CanTpConfig/CanTpChannel/CanTpTxNSdu/CanTpTxNSduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/DiagResponseCan"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "CanTpConfig/CanTpChannel/CanTpTxNSdu/CanTpRxFcNPdu",
+                    "name": "RxFcNPdu",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "CanTpConfig/CanTpChannel/CanTpTxNSdu/CanTpRxFcNPdu/CanTpRxFcNPduId",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "CanTpConfig/CanTpChannel/CanTpTxNSdu/CanTpRxFcNPdu/CanTpRxFcNPduRef",
+                        "value": "EcuC/EcucConfigSet/EcucPduCollection/DiagRequestCan_NPdu"
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "CanTpConfig/CanTpChannel/CanTpTxNSdu/CanTpTxNPdu",
+                    "name": "TxNPdu",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "CanTpConfig/CanTpChannel/CanTpTxNSdu/CanTpTxNPdu/CanTpTxNPduConfirmationPduId",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "CanTpConfig/CanTpChannel/CanTpTxNSdu/CanTpTxNPdu/CanTpTxNPduRef",
+                        "value": "EcuC/EcucConfigSet/EcucPduCollection/DiagResponseCan_NPdu"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "CanTpGeneral",
+        "name": "CanTpGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "CanTpGeneral/CanTpChangeParameterApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanTpGeneral/CanTpDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "CanTpGeneral/CanTpPaddingByte",
+            "value": 204
+          },
+          {
+            "type": "boolean",
+            "definition": "CanTpGeneral/CanTpPendingTxNSduSupport",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "CanTpGeneral/CanTpReadParameterApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanTpGeneral/CanTpEnableSecurityEventReporting",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanTpGeneral/CanTpVersionInfoApi",
+            "value": false
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "WestZoneDriveMotor",
+  "type": "application",
+  "description": "DriveMotor of the WestZone (left side of the vehicle (driver side)): front drive unit FrontDriveUnit on WestZoneCan.",
+  "ports": [
+    {
+      "name": "DriveMotorStatus",
+      "direction": "provided",
+      "port-interface": "DriveMotor_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "DriveMotor_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "DriveMotorCommand",
+      "direction": "provided",
+      "port-interface": "DriveMotor_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "DriveMotor_CS/SetTorque",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "DriveMotor_CS/SetMode",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "DriveMotor_CS/MaxPower_Get",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "DriveMotor_CS/MaxTorque_Get",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "DriveMotor_CS/MaxRegenTorque_Get",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "FduCommand",
+      "direction": "provided",
+      "port-interface": "IfDriveUnitCommand",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfDriveUnitCommand/ModeRequest",
+          "init-value": {
+            "kind": "numerical",
+            "value": 2
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfDriveUnitCommand/TorqueRequest",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "FduStatus",
+      "direction": "required",
+      "port-interface": "IfDriveUnitStatus",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfDriveUnitStatus/Mode",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfDriveUnitStatus/MotorTorque",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfDriveUnitStatus/MotorSpeed",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfDriveUnitStatus/MotorPower",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "FduThermal",
+      "direction": "required",
+      "port-interface": "IfDriveUnitThermal",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfDriveUnitThermal/MotorTemperature",
+          "init-value": {
+            "kind": "numerical",
+            "value": 70
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfDriveUnitThermal/CoolantTemperature",
+          "init-value": {
+            "kind": "numerical",
+            "value": 70
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfDriveUnitThermal/MaxTorqueAvailable",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfDriveUnitThermal/MinTorqueAvailable",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfDriveUnitThermal/Derating",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "WestZoneDriveMotor_Init",
+        "symbol": "WestZoneDriveMotor_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneDriveMotor_Main",
+        "symbol": "WestZoneDriveMotor_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_DriveMotorStatus_Status",
+            "data-element": "Status",
+            "p-port-prototype": "DriveMotorStatus"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_FduStatus_Mode",
+            "data-element": "Mode",
+            "r-port-prototype": "FduStatus"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_FduStatus_MotorTorque",
+            "data-element": "MotorTorque",
+            "r-port-prototype": "FduStatus"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_FduStatus_MotorSpeed",
+            "data-element": "MotorSpeed",
+            "r-port-prototype": "FduStatus"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_FduStatus_MotorPower",
+            "data-element": "MotorPower",
+            "r-port-prototype": "FduStatus"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_FduThermal_MotorTemperature",
+            "data-element": "MotorTemperature",
+            "r-port-prototype": "FduThermal"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_FduThermal_CoolantTemperature",
+            "data-element": "CoolantTemperature",
+            "r-port-prototype": "FduThermal"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_FduThermal_MaxTorqueAvailable",
+            "data-element": "MaxTorqueAvailable",
+            "r-port-prototype": "FduThermal"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_FduThermal_MinTorqueAvailable",
+            "data-element": "MinTorqueAvailable",
+            "r-port-prototype": "FduThermal"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_FduThermal_Derating",
+            "data-element": "Derating",
+            "r-port-prototype": "FduThermal"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_FduCommand_ModeRequest",
+            "data-element": "ModeRequest",
+            "p-port-prototype": "FduCommand"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_FduCommand_TorqueRequest",
+            "data-element": "TorqueRequest",
+            "p-port-prototype": "FduCommand"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneDriveMotor_DriveMotor_SetTorque",
+        "symbol": "WestZoneDriveMotor_DriveMotor_SetTorque",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneDriveMotor_DriveMotor_SetMode",
+        "symbol": "WestZoneDriveMotor_DriveMotor_SetMode",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneDriveMotor_DriveMotor_MaxPower_Get",
+        "symbol": "WestZoneDriveMotor_DriveMotor_MaxPower_Get",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneDriveMotor_DriveMotor_MaxTorque_Get",
+        "symbol": "WestZoneDriveMotor_DriveMotor_MaxTorque_Get",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneDriveMotor_DriveMotor_MaxRegenTorque_Get",
+        "symbol": "WestZoneDriveMotor_DriveMotor_MaxRegenTorque_Get",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "WestZoneDriveMotorInitEvent",
+        "start-on-event": "WestZoneDriveMotor_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "WestZoneDriveMotorMainTiming",
+        "start-on-event": "WestZoneDriveMotor_Main",
+        "period": 0.01,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneDriveMotor_DriveMotor_SetTorque",
+        "start-on-event": "WestZoneDriveMotor_DriveMotor_SetTorque",
+        "p-port-prototype": "DriveMotorCommand",
+        "data-element": "SetTorque"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneDriveMotor_DriveMotor_SetMode",
+        "start-on-event": "WestZoneDriveMotor_DriveMotor_SetMode",
+        "p-port-prototype": "DriveMotorCommand",
+        "data-element": "SetMode"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneDriveMotor_DriveMotor_MaxPower_Get",
+        "start-on-event": "WestZoneDriveMotor_DriveMotor_MaxPower_Get",
+        "p-port-prototype": "DriveMotorCommand",
+        "data-element": "MaxPower_Get"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneDriveMotor_DriveMotor_MaxTorque_Get",
+        "start-on-event": "WestZoneDriveMotor_DriveMotor_MaxTorque_Get",
+        "p-port-prototype": "DriveMotorCommand",
+        "data-element": "MaxTorque_Get"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneDriveMotor_DriveMotor_MaxRegenTorque_Get",
+        "start-on-event": "WestZoneDriveMotor_DriveMotor_MaxRegenTorque_Get",
+        "p-port-prototype": "DriveMotorCommand",
+        "data-element": "MaxRegenTorque_Get"
+      }
+    ]
+  }
+}

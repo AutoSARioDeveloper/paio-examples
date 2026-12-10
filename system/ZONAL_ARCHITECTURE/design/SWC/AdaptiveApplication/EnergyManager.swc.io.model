@@ -1,0 +1,185 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "EnergyManager",
+  "type": "adaptive-application",
+  "description": "Energy management: the high voltage of the traction battery for driving and for charging, the charging session (flap, cable lock, charge limit, start and end) and the energy situation of the vehicle; the driver door and the locks tell it when the driver enters, leaves and returns.",
+  "ports": [
+    {
+      "name": "CabinDoorWestZone",
+      "direction": "required",
+      "port-interface": "CabinDoor",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinDoorEastZone",
+      "direction": "required",
+      "port-interface": "CabinDoor",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "DriveMotorWestZone",
+      "direction": "required",
+      "port-interface": "DriveMotor",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "DriveMotorSouthZone",
+      "direction": "required",
+      "port-interface": "DriveMotor",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "TractionBatteryEastZone",
+      "direction": "required",
+      "port-interface": "TractionBattery",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BatteryChargingEastZone",
+      "direction": "required",
+      "port-interface": "BatteryCharging",
+      "port-interface-category": "service"
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [],
+    "rte-events": []
+  },
+  "executable": {
+    "name": "EnergyManager",
+    "root-swc-prototype": "AA",
+    "version": "1.0.0",
+    "category": "APPLICATION_LEVEL",
+    "reporting-behavior": "REPORTS-EXECUTION-STATE"
+  },
+  "processes": [
+    {
+      "name": "EnergyManager",
+      "startup-configs": [
+        {
+          "function-group-states": [
+            {
+              "function-group": "UserFG",
+              "state": "On"
+            }
+          ],
+          "resource-group": {
+            "cpu-usage": 0,
+            "mem-usage": 0
+          },
+          "scheduling-policy": "SCHED_OTHER",
+          "scheduling-priority": 0,
+          "enter-timeout": 1,
+          "exit-timeout": 1,
+          "execution-dependencies": []
+        }
+      ],
+      "log-config": {
+        "application-id": "ENGY",
+        "default-log-level": "INFO",
+        "log-mode": "CONSOLE",
+        "dlt-contexts": [],
+        "application-description": "Energy management: the high voltage of the traction battery for driving and for charging, the charging session (flap, cable lock, charge limit, start and end) and the energy situation of the vehicle; the driver door and the locks tell it when the driver enters, leaves and returns."
+      }
+    }
+  ],
+  "service-instance-mappings": [
+    {
+      "name": "EnergyManager_AA_CabinDoorWestZone",
+      "port-ref": "CabinDoorWestZone",
+      "service-instance-ref": "CabinDoor_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 71,
+      "process-ref": "EnergyManager",
+      "position": {
+        "x": 60,
+        "y": 40
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "EnergyManager_AA_CabinDoorEastZone",
+      "port-ref": "CabinDoorEastZone",
+      "service-instance-ref": "CabinDoor_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 72,
+      "process-ref": "EnergyManager",
+      "position": {
+        "x": 60,
+        "y": 84
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "EnergyManager_AA_DriveMotorWestZone",
+      "port-ref": "DriveMotorWestZone",
+      "service-instance-ref": "DriveMotor_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 73,
+      "process-ref": "EnergyManager",
+      "position": {
+        "x": 60,
+        "y": 128
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "EnergyManager_AA_DriveMotorSouthZone",
+      "port-ref": "DriveMotorSouthZone",
+      "service-instance-ref": "DriveMotor_SouthZone_Client",
+      "instance-type": "someip",
+      "client-id": 74,
+      "process-ref": "EnergyManager",
+      "position": {
+        "x": 60,
+        "y": 172
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "EnergyManager_AA_TractionBatteryEastZone",
+      "port-ref": "TractionBatteryEastZone",
+      "service-instance-ref": "TractionBattery_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 75,
+      "process-ref": "EnergyManager",
+      "position": {
+        "x": 60,
+        "y": 216
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "EnergyManager_AA_BatteryChargingEastZone",
+      "port-ref": "BatteryChargingEastZone",
+      "service-instance-ref": "BatteryCharging_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 76,
+      "process-ref": "EnergyManager",
+      "position": {
+        "x": 60,
+        "y": 260
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    }
+  ]
+}

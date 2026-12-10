@@ -1,0 +1,288 @@
+{
+  "version": "1.0.0",
+  "composition-name": "ECU",
+  "canvas-viewport": {
+    "x": 54.19402985074627,
+    "y": 167.3597014925373,
+    "zoom": 0.9134328358208955
+  },
+  "composition-layout": {
+    "position": {
+      "x": 60,
+      "y": 28
+    },
+    "size": {
+      "width": 1340,
+      "height": 549
+    }
+  },
+  "boundary-port-positions": [],
+  "prototype-layouts": [
+    {
+      "name": "Sensor",
+      "position": {
+        "x": 586,
+        "y": 96
+      },
+      "size": {
+        "width": 160,
+        "height": 120
+      },
+      "port-positions": [
+        {
+          "port": "RpSensorRaw",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "RpCalibration",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "PpSensorData",
+          "x": 160,
+          "y": 42
+        },
+        {
+          "port": "RpDltLog",
+          "x": 160,
+          "y": 70
+        }
+      ]
+    },
+    {
+      "name": "Processor",
+      "position": {
+        "x": 874,
+        "y": 96
+      },
+      "size": {
+        "width": 160,
+        "height": 120
+      },
+      "port-positions": [
+        {
+          "port": "RpSensorData",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "PpProcessedData",
+          "x": 160,
+          "y": 42
+        },
+        {
+          "port": "RpDltLog",
+          "x": 160,
+          "y": 70
+        }
+      ]
+    },
+    {
+      "name": "Actuator",
+      "position": {
+        "x": 1162,
+        "y": 96
+      },
+      "size": {
+        "width": 160,
+        "height": 120
+      },
+      "port-positions": [
+        {
+          "port": "RpProcessedData",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "PpActuatorCommand",
+          "x": 160,
+          "y": 42
+        },
+        {
+          "port": "RpDltLog",
+          "x": 160,
+          "y": 70
+        }
+      ]
+    },
+    {
+      "name": "PRTE",
+      "position": {
+        "x": 158,
+        "y": 293
+      },
+      "size": {
+        "width": 300,
+        "height": 240
+      },
+      "port-positions": [
+        {
+          "port": "UR_UsrBswM",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "UM_UsrBswM",
+          "x": 300,
+          "y": 42
+        },
+        {
+          "port": "SwcMessageService_Actuator",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "SwcMessageService_Processor",
+          "x": 0,
+          "y": 98
+        },
+        {
+          "port": "SwcMessageService_Sensor",
+          "x": 0,
+          "y": 126
+        },
+        {
+          "port": "currentMode",
+          "x": 300,
+          "y": 70
+        },
+        {
+          "port": "StateRequest_VecuMaster",
+          "x": 0,
+          "y": 154
+        },
+        {
+          "port": "ShutdownTarget_VecuMaster",
+          "x": 0,
+          "y": 182
+        },
+        {
+          "port": "BootTarget_VecuMaster",
+          "x": 0,
+          "y": 210
+        }
+      ]
+    }
+  ],
+  "interface-mapping-layouts": [],
+  "connector-layouts": [
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_Actuator"
+      },
+      "requester": {
+        "prototype": "Actuator",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 124,
+          "y": 363
+        },
+        {
+          "x": 124,
+          "y": 269
+        },
+        {
+          "x": 1356,
+          "y": 269
+        },
+        {
+          "x": 1356,
+          "y": 166
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_Processor"
+      },
+      "requester": {
+        "prototype": "Processor",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 114,
+          "y": 391
+        },
+        {
+          "x": 114,
+          "y": 254
+        },
+        {
+          "x": 1068,
+          "y": 254
+        },
+        {
+          "x": 1068,
+          "y": 166
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_Sensor"
+      },
+      "requester": {
+        "prototype": "Sensor",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 104,
+          "y": 419
+        },
+        {
+          "x": 104,
+          "y": 240
+        },
+        {
+          "x": 780,
+          "y": 240
+        },
+        {
+          "x": 780,
+          "y": 166
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "Processor",
+        "port": "PpProcessedData"
+      },
+      "requester": {
+        "prototype": "Actuator",
+        "port": "RpProcessedData"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "Sensor",
+        "port": "PpSensorData"
+      },
+      "requester": {
+        "prototype": "Processor",
+        "port": "RpSensorData"
+      },
+      "mode": "auto",
+      "waypoints": []
+    }
+  ]
+}

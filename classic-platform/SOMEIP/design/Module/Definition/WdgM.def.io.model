@@ -1,0 +1,1038 @@
+{
+  "module": {
+    "name": "WdgM",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "WdgMConfigSet",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container holds the mode-dependent configuration: the modes, the initial mode and the Dem event references.",
+        "origin": "AUTOSAR_ECUC",
+        "refers": [
+          {
+            "type": "reference",
+            "name": "WdgMInitialMode",
+            "destination": "WdgM/WdgMConfigSet/WdgMMode",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Reference to the initial mode activated by WdgM_Init (SWS_WdgM_00179).",
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "WdgMDemEventParameterRefs",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value (WDGM_E_SUPERVISION, SWS_WdgM_00129/00375/00408).",
+            "origin": "AUTOSAR_ECUC",
+            "refers": [
+              {
+                "type": "reference",
+                "name": "WDGM_E_SUPERVISION",
+                "destination": "Dem/DemConfigSet/DemEventParameter",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Reference to the DemEventParameter of the WDGM_E_SUPERVISION production error (Global Supervision Status reached WDGM_GLOBAL_STATUS_STOPPED in the previous operation cycle).",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "WdgMMode",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "One Watchdog Manager mode. The WdgMModeId of a mode is a lookup key: the generator accepts any set of ids without a repeat (WDGM_MODE_ID_DUPLICATE, SWS_WdgM_00178), every emitted mode row carries its id and the module finds a mode by its value.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "WdgMExpiredSupervisionCycleTol",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Number of expired supervision cycles tolerated before the Global Supervision Status changes from EXPIRED to STOPPED (error reaction deferral, SWS_WdgM_00215/00219/00220).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              },
+              {
+                "type": "integer",
+                "name": "WdgMModeId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Unique identifier of the Watchdog Manager mode.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "WdgMAliveSupervision",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "Alive Supervision of one Checkpoint in this mode (SWS_WdgM_00098).",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "WdgMExpectedAliveIndications",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Expected number of alive indications of the Checkpoint within one Supervision Reference Cycle.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  },
+                  {
+                    "type": "integer",
+                    "name": "WdgMMaxMargin",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Allowed number of additional alive indications above the expectation (SWS_WdgM_00074).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  },
+                  {
+                    "type": "integer",
+                    "name": "WdgMMinMargin",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Allowed number of missing alive indications below the expectation (SWS_WdgM_00074).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  },
+                  {
+                    "type": "integer",
+                    "name": "WdgMSupervisionReferenceCycle",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Length of the Supervision Reference Cycle in Supervision Cycles (the Alive Supervision examination period, SWS_WdgM_00098).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 1,
+                    "max": 65535
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "WdgMAliveSupervisionCheckpointRef",
+                    "destination": "WdgM/WdgMGeneral/WdgMSupervisedEntity/WdgMCheckpoint",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The supervised Checkpoint.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "WdgMDeadlineSupervision",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "Deadline Supervision between two Checkpoints of one Supervised Entity in this mode (SWS_WdgM_CONSTR_06505).",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "float",
+                    "name": "WdgMDeadlineMax",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Maximum allowed time span between the start and the stop Checkpoint, seconds. The range stays unbounded as in the StMD because the value INF is itself defined: a configured VALUE of INF selects the no-upper-check materialization (SWS_WdgM_00294); a finite value is pre-scaled into ticks of the entity's WdgMOSCounter (SWS_WdgM_00374) and must fit the uint32 tick cell.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0
+                  },
+                  {
+                    "type": "float",
+                    "name": "WdgMDeadlineMin",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Minimum allowed time span between the start and the stop Checkpoint, seconds (StMD INF bound replaced by 4294 s).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 4294
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "WdgMDeadlineStartRef",
+                    "destination": "WdgM/WdgMGeneral/WdgMSupervisedEntity/WdgMCheckpoint",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The deadline start Checkpoint.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "WdgMDeadlineStopRef",
+                    "destination": "WdgM/WdgMGeneral/WdgMSupervisedEntity/WdgMCheckpoint",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The deadline stop Checkpoint.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "WdgMExternalLogicalSupervision",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "External Logical Supervision graph of this mode, spanning several Supervised Entities (SWS_WdgM_00252).",
+                "origin": "AUTOSAR_ECUC",
+                "refers": [
+                  {
+                    "type": "choice-reference",
+                    "name": "WdgMExternalCheckpointFinalRef",
+                    "destination": "WdgM/WdgMGeneral/WdgMSupervisedEntity/WdgMCheckpoint, WdgM/WdgMConfigSet/WdgMMode/WdgMExternalLogicalSupervision/WdgMTransitionProxy",
+                    "dests": [
+                      "ECUC-PARAM-CONF-CONTAINER-DEF",
+                      "ECUC-PARAM-CONF-CONTAINER-DEF"
+                    ],
+                    "mult-min": 1,
+                    "mult-max": 65535,
+                    "description": "Reference to the final Checkpoint(s) of this External Graph. The WdgMTransitionProxy alternative belongs to the sealed SwCluC axis and is not configurable.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "destinations": [
+                      "WdgM/WdgMGeneral/WdgMSupervisedEntity/WdgMCheckpoint",
+                      "WdgM/WdgMConfigSet/WdgMMode/WdgMExternalLogicalSupervision/WdgMTransitionProxy"
+                    ]
+                  },
+                  {
+                    "type": "choice-reference",
+                    "name": "WdgMExternalCheckpointInitialRef",
+                    "destination": "WdgM/WdgMGeneral/WdgMSupervisedEntity/WdgMCheckpoint, WdgM/WdgMConfigSet/WdgMMode/WdgMExternalLogicalSupervision/WdgMTransitionProxy",
+                    "dests": [
+                      "ECUC-PARAM-CONF-CONTAINER-DEF",
+                      "ECUC-PARAM-CONF-CONTAINER-DEF"
+                    ],
+                    "mult-min": 1,
+                    "mult-max": 65535,
+                    "description": "Reference to the initial Checkpoint(s) of this External Graph. The WdgMTransitionProxy alternative belongs to the sealed SwCluC axis and is not configurable.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "destinations": [
+                      "WdgM/WdgMGeneral/WdgMSupervisedEntity/WdgMCheckpoint",
+                      "WdgM/WdgMConfigSet/WdgMMode/WdgMExternalLogicalSupervision/WdgMTransitionProxy"
+                    ]
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "WdgMCrossClusterTransition",
+                    "mult-min": 0,
+                    "mult-max": 0,
+                    "description": "Cross-cluster transition of a clustered software architecture - sealed: PRTE has no SwCluC module (excluded(SwCluC) axis).",
+                    "origin": "AUTOSAR_ECUC",
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "choice-reference",
+                        "name": "WdgMCrossClusterTransitionDestRef",
+                        "destination": "WdgM/WdgMGeneral/WdgMSupervisedEntity/WdgMCheckpoint, WdgM/WdgMConfigSet/WdgMMode/WdgMExternalLogicalSupervision/WdgMTransitionProxy",
+                        "dests": [
+                          "ECUC-PARAM-CONF-CONTAINER-DEF",
+                          "ECUC-PARAM-CONF-CONTAINER-DEF"
+                        ],
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Transition destination (sealed with its container).",
+                        "origin": "AUTOSAR_ECUC",
+                        "requires-symbolic-name-value": true,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "destinations": [
+                          "WdgM/WdgMGeneral/WdgMSupervisedEntity/WdgMCheckpoint",
+                          "WdgM/WdgMConfigSet/WdgMMode/WdgMExternalLogicalSupervision/WdgMTransitionProxy"
+                        ]
+                      },
+                      {
+                        "type": "choice-reference",
+                        "name": "WdgMCrossClusterTransitionSourceRef",
+                        "destination": "WdgM/WdgMGeneral/WdgMSupervisedEntity/WdgMCheckpoint, WdgM/WdgMConfigSet/WdgMMode/WdgMExternalLogicalSupervision/WdgMTransitionProxy",
+                        "dests": [
+                          "ECUC-PARAM-CONF-CONTAINER-DEF",
+                          "ECUC-PARAM-CONF-CONTAINER-DEF"
+                        ],
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Transition source (sealed with its container).",
+                        "origin": "AUTOSAR_ECUC",
+                        "requires-symbolic-name-value": true,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "destinations": [
+                          "WdgM/WdgMGeneral/WdgMSupervisedEntity/WdgMCheckpoint",
+                          "WdgM/WdgMConfigSet/WdgMMode/WdgMExternalLogicalSupervision/WdgMTransitionProxy"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "WdgMExternalTransition",
+                    "mult-min": 0,
+                    "mult-max": 65535,
+                    "description": "One allowed transition of this External Graph.",
+                    "origin": "AUTOSAR_ECUC",
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "WdgMExternalTransitionDestRef",
+                        "destination": "WdgM/WdgMGeneral/WdgMSupervisedEntity/WdgMCheckpoint",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Transition destination Checkpoint.",
+                        "origin": "AUTOSAR_ECUC",
+                        "requires-symbolic-name-value": true,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "reference",
+                        "name": "WdgMExternalTransitionSourceRef",
+                        "destination": "WdgM/WdgMGeneral/WdgMSupervisedEntity/WdgMCheckpoint",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Transition source Checkpoint.",
+                        "origin": "AUTOSAR_ECUC",
+                        "requires-symbolic-name-value": true,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "WdgMTransitionProxy",
+                    "mult-min": 0,
+                    "mult-max": 0,
+                    "description": "Transition proxy of a clustered software architecture - sealed: PRTE has no SwCluC module (excluded(SwCluC) axis).",
+                    "origin": "AUTOSAR_ECUC",
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "WdgMLocalStatusParams",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "Mode-dependent Local Supervision Status parameters of one activated Supervised Entity (the activation condition of SWS_WdgM_00282).",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "WdgMFailedAliveSupervisionRefCycleTol",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Number of consecutive failed Alive Supervision Reference Cycles tolerated in WDGM_LOCAL_STATUS_FAILED before the Supervised Entity expires (SWS_WdgM_00203/00204/00206).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "WdgMLocalStatusSupervisedEntityRef",
+                    "destination": "WdgM/WdgMGeneral/WdgMSupervisedEntity",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The Supervised Entity activated in this mode.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "WdgMMainFunctionModeProps",
+                "mult-min": 0,
+                "mult-max": 255,
+                "description": "Mode-dependent properties of one Main Function instance.",
+                "origin": "AUTOSAR_ECUC",
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "float",
+                    "name": "WdgMMainFunctionModePropsTimePeriod",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Main Function period in seconds that the WdgM generator may use (ECUC_WdgM_00370); the PRTE generator does not read it, the period of a Main Function is its Rte BSW event's. StMD ]0..INF[ bound replaced by ]0..4294].",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 4294
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "WdgMMainFunctionModePropsMainFunctionRef",
+                    "destination": "WdgM/WdgMGeneral/WdgMMainFunction",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The Main Function instance these properties belong to.",
+                    "origin": "AUTOSAR_ECUC",
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "WdgMTrigger",
+                "mult-min": 0,
+                "mult-max": 255,
+                "description": "Watchdog handling of one watchdog while this mode is active (SWS_WdgM_00181/00186/00223).",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "WdgMTriggerConditionValue",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Trigger condition value handed to WdgIf_SetTriggerCondition while the Global Supervision Status permits triggering; the value 0 is set only through the STOPPED and WdgM_PerformReset paths (SWS_WdgM_00119..00122).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 1,
+                    "max": 65535
+                  },
+                  {
+                    "type": "enum",
+                    "name": "WdgMWatchdogMode",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Watchdog driver mode applied on the switch into this mode (Implementation Type: WdgIf_ModeType, SWS_WdgM_00186).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "WDGIF_FAST_MODE",
+                      "WDGIF_OFF_MODE",
+                      "WDGIF_SLOW_MODE"
+                    ],
+                    "literals": [
+                      {
+                        "name": "WDGIF_FAST_MODE",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "WDGIF_OFF_MODE",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "WDGIF_SLOW_MODE",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "WdgMTriggerWatchdogRef",
+                    "destination": "WdgM/WdgMGeneral/WdgMWatchdog",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The triggered watchdog.",
+                    "origin": "AUTOSAR_ECUC",
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "WdgMGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container collects the mode-independent parameters, the Supervised Entities and the watchdogs.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "WdgMDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "WdgMEnableTimeoutDetection",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the timeout part of the Deadline Supervision in WdgM_MainFunction on or off (SWS_WdgM_00403/00414).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "WdgMImmediateReset",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "With TRUE, reaching WDGM_GLOBAL_STATUS_STOPPED calls Mcu_PerformReset immediately (SWS_WdgM_00133); settable TRUE only with McuPerformResetApi TRUE (SWS_WdgM_CONSTR_06500, generator-checked).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "WdgMOffModeEnabled",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Whether switching watchdogs off (WDGIF_OFF_MODE) is allowed (SWS_WdgM_00030/00031).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "enum",
+            "name": "WdgMSwClusterSupport",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Clustered-software-architecture support - PRTE has no SwCluC module, so the generator does not read the parameter: an authored ENABLE_SW_CLUSTER_SUPPORT changes no generated code and raises no diagnostic (excluded(SwCluC) axis; SWS_WdgM_CONSTR_06516).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "DISABLE_SW_CLUSTER_SUPPORT",
+              "ENABLE_SW_CLUSTER_SUPPORT"
+            ],
+            "literals": [
+              {
+                "name": "DISABLE_SW_CLUSTER_SUPPORT",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "ENABLE_SW_CLUSTER_SUPPORT",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ],
+            "default": "DISABLE_SW_CLUSTER_SUPPORT"
+          },
+          {
+            "type": "boolean",
+            "name": "WdgMVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Pre-processor switch to enable / disable the service returning the version information.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "WdgMBaseSocket",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Base socket of a clustered software architecture - sealed: PRTE has no SwCluC module (excluded(SwCluC) axis).",
+            "origin": "AUTOSAR_ECUC",
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "WdgMMainFunction",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "One Main Function instance. With a single instance the module's WdgM_MainFunction is that instance; with several, each is the generated function WdgM_MainFunction_<shortName> of the project configuration (SWS_WdgM_00415), which runs the Alive and Deadline Supervision of the entities referencing it (SWS_WdgM_00413).",
+            "origin": "AUTOSAR_ECUC",
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "WdgMMainFunctionPartitionRef",
+                "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Partition of this Main Function instance (ECUC_WdgM_00369); not needed for a single-partition software architecture, and not read by the generator.",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "WdgMSupervisedEntity",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "One Supervised Entity: its identity, its Checkpoints and its Internal Graph.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "WdgMSupervisedEntityId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Unique identifier of the Supervised Entity (SWS_WdgM_CONSTR_06502, generator-checked).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "WdgMInternalCheckpointInitialRef",
+                "destination": "WdgM/WdgMGeneral/WdgMSupervisedEntity/WdgMCheckpoint",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "Initial Checkpoint(s) of the Internal Graph (SWS_WdgM_00274).",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "WdgMInternallCheckpointFinalRef",
+                "destination": "WdgM/WdgMGeneral/WdgMSupervisedEntity/WdgMCheckpoint",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "Final Checkpoint(s) of the Internal Graph (the parameter-name spelling is the SWS's own).",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "WdgMMainFunctionRef",
+                "destination": "WdgM/WdgMGeneral/WdgMMainFunction",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "The Main Function instance this Supervised Entity belongs to, relevant for its Alive and Deadline Supervision (ECUC_WdgM_00368, SWS_WdgM_00413); absent in a single-instance configuration.",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "WdgMOSCounter",
+                "destination": "Os/OsCounter",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "OS counter used for the Deadline Supervision timestamps of this Supervised Entity (SWS_WdgM_00373; mandatory whenever any mode configures a Deadline Supervision for the entity, SWS_WdgM_CONSTR_06513 - generator-checked).",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "WdgMCheckpoint",
+                "mult-min": 1,
+                "mult-max": 65535,
+                "description": "One Checkpoint of this Supervised Entity.",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "WdgMCheckpointId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Identifier of the Checkpoint, unique within its Supervised Entity (SWS_WdgM_00357).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "WdgMInternalTransition",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "One allowed transition of the Internal Graph; both Checkpoints belong to this Supervised Entity (SWS_WdgM_CONSTR_06506, generator-checked).",
+                "origin": "AUTOSAR_ECUC",
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "WdgMInternalTransitionDestRef",
+                    "destination": "WdgM/WdgMGeneral/WdgMSupervisedEntity/WdgMCheckpoint",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Transition destination Checkpoint.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "WdgMInternalTransitionSourceRef",
+                    "destination": "WdgM/WdgMGeneral/WdgMSupervisedEntity/WdgMCheckpoint",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Transition source Checkpoint.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "WdgMWatchdog",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "One watchdog controlled by the Watchdog Manager (parallel watchdogs, SWS_WdgM_00002).",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "string",
+                "name": "WdgMWatchdogName",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Name of the watchdog.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "WdgMWatchdogDeviceRef",
+                "destination": "WdgIf/WdgIfDevice",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The WdgIf device of this watchdog; its WdgIfDeviceIndex is the DeviceIndex handed to WdgIf_SetMode and WdgIf_SetTriggerCondition.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the WdgM (Watchdog Manager) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

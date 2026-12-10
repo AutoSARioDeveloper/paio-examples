@@ -1,0 +1,280 @@
+{
+  "version": "1.0.0",
+  "composition-name": "SWITCH",
+  "canvas-viewport": {
+    "x": 44.859375,
+    "y": -5.25,
+    "zoom": 1.7265625
+  },
+  "composition-layout": {
+    "position": {
+      "x": 60,
+      "y": 32
+    },
+    "size": {
+      "width": 764,
+      "height": 512
+    }
+  },
+  "boundary-port-positions": [
+    {
+      "port": "PpSwitchPosition",
+      "side": "right",
+      "offset": 274
+    },
+    {
+      "port": "PpButtonEvent",
+      "side": "right",
+      "offset": 302
+    },
+    {
+      "port": "PpDimRequest",
+      "side": "right",
+      "offset": 330
+    },
+    {
+      "port": "RpLightCommand",
+      "side": "left",
+      "offset": 106
+    },
+    {
+      "port": "RpBacklightRequest",
+      "side": "left",
+      "offset": 134
+    }
+  ],
+  "prototype-layouts": [
+    {
+      "name": "SwcSwitchInput",
+      "position": {
+        "x": 576,
+        "y": 264
+      },
+      "size": {
+        "width": 160,
+        "height": 156
+      },
+      "port-positions": [
+        {
+          "port": "PpSwitchPosition",
+          "x": 160,
+          "y": 42
+        },
+        {
+          "port": "PpButtonEvent",
+          "x": 160,
+          "y": 70
+        },
+        {
+          "port": "PpDimRequest",
+          "x": 160,
+          "y": 98
+        },
+        {
+          "port": "RpDltLog",
+          "x": 160,
+          "y": 126
+        }
+      ]
+    },
+    {
+      "name": "SwcBacklight",
+      "position": {
+        "x": 576,
+        "y": 96
+      },
+      "size": {
+        "width": 160,
+        "height": 120
+      },
+      "port-positions": [
+        {
+          "port": "RpLightCommand",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "RpBacklightRequest",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "RpDltLog",
+          "x": 160,
+          "y": 42
+        }
+      ]
+    },
+    {
+      "name": "PRTE",
+      "position": {
+        "x": 148,
+        "y": 264
+      },
+      "size": {
+        "width": 300,
+        "height": 212
+      },
+      "port-positions": [
+        {
+          "port": "UR_UsrBswM",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "UM_UsrBswM",
+          "x": 300,
+          "y": 42
+        },
+        {
+          "port": "DiagnosticSessionControlModeSwitchInterface",
+          "x": 300,
+          "y": 70
+        },
+        {
+          "port": "SwcMessageService_SwcBacklight",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "SwcMessageService_SwcSwitchInput",
+          "x": 0,
+          "y": 98
+        },
+        {
+          "port": "currentMode",
+          "x": 300,
+          "y": 98
+        },
+        {
+          "port": "StateRequest_VecuMaster",
+          "x": 0,
+          "y": 126
+        },
+        {
+          "port": "ShutdownTarget_VecuMaster",
+          "x": 0,
+          "y": 154
+        },
+        {
+          "port": "BootTarget_VecuMaster",
+          "x": 0,
+          "y": 182
+        }
+      ]
+    }
+  ],
+  "interface-mapping-layouts": [],
+  "connector-layouts": [
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SwcBacklight"
+      },
+      "requester": {
+        "prototype": "SwcBacklight",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 114,
+          "y": 334
+        },
+        {
+          "x": 114,
+          "y": 240
+        },
+        {
+          "x": 770,
+          "y": 240
+        },
+        {
+          "x": 770,
+          "y": 138
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SwcSwitchInput"
+      },
+      "requester": {
+        "prototype": "SwcSwitchInput",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 114,
+          "y": 362
+        },
+        {
+          "x": 114,
+          "y": 500
+        },
+        {
+          "x": 770,
+          "y": 500
+        },
+        {
+          "x": 770,
+          "y": 390
+        }
+      ]
+    },
+    {
+      "category": "delegation",
+      "outer-port": "PpButtonEvent",
+      "inner": {
+        "prototype": "SwcSwitchInput",
+        "port": "PpButtonEvent"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "PpDimRequest",
+      "inner": {
+        "prototype": "SwcSwitchInput",
+        "port": "PpDimRequest"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "PpSwitchPosition",
+      "inner": {
+        "prototype": "SwcSwitchInput",
+        "port": "PpSwitchPosition"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "RpBacklightRequest",
+      "inner": {
+        "prototype": "SwcBacklight",
+        "port": "RpBacklightRequest"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "RpLightCommand",
+      "inner": {
+        "prototype": "SwcBacklight",
+        "port": "RpLightCommand"
+      },
+      "mode": "auto",
+      "waypoints": []
+    }
+  ]
+}

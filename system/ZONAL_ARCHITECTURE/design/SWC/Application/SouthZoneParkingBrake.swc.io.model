@@ -1,0 +1,255 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "SouthZoneParkingBrake",
+  "type": "application",
+  "description": "ParkingBrake of the SouthZone (rear of the vehicle): electric parking brake ParkingBrake on SouthZoneCan.",
+  "ports": [
+    {
+      "name": "ParkingBrakeStatus",
+      "direction": "provided",
+      "port-interface": "ParkingBrake_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "ParkingBrake_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "ParkingBrakeCommand",
+      "direction": "provided",
+      "port-interface": "ParkingBrake_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "ParkingBrake_CS/SetIsEngaged",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "ParkingBrake_CS/SetIsAutoApplyEnabled",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "EpbCommand",
+      "direction": "provided",
+      "port-interface": "IfEpbCommand",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfEpbCommand/SwitchRequest",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfEpbCommand/AutoApplyEnable",
+          "init-value": {
+            "kind": "numerical",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "EpbStatus",
+      "direction": "required",
+      "port-interface": "IfEpbStatus",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfEpbStatus/ActuatorState",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfEpbStatus/Engaged",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfEpbStatus/AutoApplyEnabled",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "SouthZoneParkingBrake_Init",
+        "symbol": "SouthZoneParkingBrake_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "SouthZoneParkingBrake_Main",
+        "symbol": "SouthZoneParkingBrake_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_ParkingBrakeStatus_Status",
+            "data-element": "Status",
+            "p-port-prototype": "ParkingBrakeStatus"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_EpbStatus_ActuatorState",
+            "data-element": "ActuatorState",
+            "r-port-prototype": "EpbStatus"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_EpbStatus_Engaged",
+            "data-element": "Engaged",
+            "r-port-prototype": "EpbStatus"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_EpbStatus_AutoApplyEnabled",
+            "data-element": "AutoApplyEnabled",
+            "r-port-prototype": "EpbStatus"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_EpbCommand_SwitchRequest",
+            "data-element": "SwitchRequest",
+            "p-port-prototype": "EpbCommand"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_EpbCommand_AutoApplyEnable",
+            "data-element": "AutoApplyEnable",
+            "p-port-prototype": "EpbCommand"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "SouthZoneParkingBrake_ParkingBrake_SetIsEngaged",
+        "symbol": "SouthZoneParkingBrake_ParkingBrake_SetIsEngaged",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "SouthZoneParkingBrake_ParkingBrake_SetIsAutoApplyEnabled",
+        "symbol": "SouthZoneParkingBrake_ParkingBrake_SetIsAutoApplyEnabled",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "SouthZoneParkingBrakeInitEvent",
+        "start-on-event": "SouthZoneParkingBrake_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "SouthZoneParkingBrakeMainTiming",
+        "start-on-event": "SouthZoneParkingBrake_Main",
+        "period": 0.01,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_SouthZoneParkingBrake_ParkingBrake_SetIsEngaged",
+        "start-on-event": "SouthZoneParkingBrake_ParkingBrake_SetIsEngaged",
+        "p-port-prototype": "ParkingBrakeCommand",
+        "data-element": "SetIsEngaged"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_SouthZoneParkingBrake_ParkingBrake_SetIsAutoApplyEnabled",
+        "start-on-event": "SouthZoneParkingBrake_ParkingBrake_SetIsAutoApplyEnabled",
+        "p-port-prototype": "ParkingBrakeCommand",
+        "data-element": "SetIsAutoApplyEnabled"
+      }
+    ]
+  }
+}

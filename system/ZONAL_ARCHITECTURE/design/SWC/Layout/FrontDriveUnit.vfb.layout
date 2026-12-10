@@ -1,0 +1,344 @@
+{
+  "version": "1.0.0",
+  "composition-name": "FrontDriveUnit",
+  "canvas-viewport": {
+    "x": -33.60294117647058,
+    "y": 39.15073529411766,
+    "zoom": 1.3933823529411764
+  },
+  "composition-layout": {
+    "position": {
+      "x": 60,
+      "y": 32
+    },
+    "size": {
+      "width": 1088,
+      "height": 586
+    }
+  },
+  "boundary-port-positions": [
+    {
+      "port": "FduStatus",
+      "side": "right",
+      "offset": 238
+    },
+    {
+      "port": "FduThermal",
+      "side": "right",
+      "offset": 171
+    },
+    {
+      "port": "WzVehicleState",
+      "side": "left",
+      "offset": 238
+    },
+    {
+      "port": "FduCommand",
+      "side": "left",
+      "offset": 266
+    }
+  ],
+  "prototype-layouts": [
+    {
+      "name": "FrontInverterControl",
+      "position": {
+        "x": 874,
+        "y": 228
+      },
+      "size": {
+        "width": 176,
+        "height": 128
+      },
+      "port-positions": [
+        {
+          "port": "FduStatus",
+          "x": 176,
+          "y": 42
+        },
+        {
+          "port": "WzVehicleState",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "FduCommand",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "FrontMotorState",
+          "x": 176,
+          "y": 70
+        },
+        {
+          "port": "FrontMotorLimits",
+          "x": 0,
+          "y": 98
+        },
+        {
+          "port": "RpDltLog",
+          "x": 176,
+          "y": 98
+        }
+      ]
+    },
+    {
+      "name": "FrontMotorMonitor",
+      "position": {
+        "x": 586,
+        "y": 161
+      },
+      "size": {
+        "width": 160,
+        "height": 128
+      },
+      "port-positions": [
+        {
+          "port": "FduThermal",
+          "x": 160,
+          "y": 42
+        },
+        {
+          "port": "FrontMotorLimits",
+          "x": 160,
+          "y": 70
+        },
+        {
+          "port": "FrontMotorState",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "RpDltLog",
+          "x": 160,
+          "y": 98
+        }
+      ]
+    },
+    {
+      "name": "PRTE",
+      "position": {
+        "x": 158,
+        "y": 337
+      },
+      "size": {
+        "width": 300,
+        "height": 212
+      },
+      "port-positions": [
+        {
+          "port": "UR_UsrBswM",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "UM_UsrBswM",
+          "x": 300,
+          "y": 42
+        },
+        {
+          "port": "SwcMessageService_FrontInverterControl",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "SwcMessageService_FrontMotorMonitor",
+          "x": 0,
+          "y": 98
+        },
+        {
+          "port": "currentMode",
+          "x": 300,
+          "y": 70
+        },
+        {
+          "port": "StateRequest_VecuMaster",
+          "x": 0,
+          "y": 126
+        },
+        {
+          "port": "ShutdownTarget_VecuMaster",
+          "x": 0,
+          "y": 154
+        },
+        {
+          "port": "BootTarget_VecuMaster",
+          "x": 0,
+          "y": 182
+        }
+      ]
+    }
+  ],
+  "interface-mapping-layouts": [],
+  "connector-layouts": [
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "FrontInverterControl",
+        "port": "FrontMotorState"
+      },
+      "requester": {
+        "prototype": "FrontMotorMonitor",
+        "port": "FrontMotorState"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 1094,
+          "y": 298
+        },
+        {
+          "x": 1094,
+          "y": 380
+        },
+        {
+          "x": 492,
+          "y": 380
+        },
+        {
+          "x": 492,
+          "y": 203
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "FrontMotorMonitor",
+        "port": "FrontMotorLimits"
+      },
+      "requester": {
+        "prototype": "FrontInverterControl",
+        "port": "FrontMotorLimits"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 790,
+          "y": 231
+        },
+        {
+          "x": 790,
+          "y": 326
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_FrontInverterControl"
+      },
+      "requester": {
+        "prototype": "FrontInverterControl",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 114,
+          "y": 407
+        },
+        {
+          "x": 114,
+          "y": 573
+        },
+        {
+          "x": 1084,
+          "y": 573
+        },
+        {
+          "x": 1084,
+          "y": 326
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_FrontMotorMonitor"
+      },
+      "requester": {
+        "prototype": "FrontMotorMonitor",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 124,
+          "y": 435
+        },
+        {
+          "x": 124,
+          "y": 313
+        },
+        {
+          "x": 780,
+          "y": 313
+        },
+        {
+          "x": 780,
+          "y": 259
+        }
+      ]
+    },
+    {
+      "category": "delegation",
+      "outer-port": "FduCommand",
+      "inner": {
+        "prototype": "FrontInverterControl",
+        "port": "FduCommand"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "FduStatus",
+      "inner": {
+        "prototype": "FrontInverterControl",
+        "port": "FduStatus"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "FduThermal",
+      "inner": {
+        "prototype": "FrontMotorMonitor",
+        "port": "FduThermal"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "WzVehicleState",
+      "inner": {
+        "prototype": "FrontInverterControl",
+        "port": "WzVehicleState"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 793,
+          "y": 270
+        },
+        {
+          "x": 746,
+          "y": 317
+        },
+        {
+          "x": 586,
+          "y": 317
+        },
+        {
+          "x": 539,
+          "y": 270
+        }
+      ]
+    }
+  ]
+}

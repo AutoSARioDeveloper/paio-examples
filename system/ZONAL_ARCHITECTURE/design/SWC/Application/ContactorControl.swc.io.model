@@ -1,0 +1,295 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "ContactorControl",
+  "type": "application",
+  "description": "High voltage state machine: precharge, the positive and negative contactors, active discharge. (BatteryManagement, traction battery under the floor).",
+  "ports": [
+    {
+      "name": "BmsHv",
+      "direction": "provided",
+      "port-interface": "IfBmsHv",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBmsHv/HighVoltageStatus",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBmsHv/PositiveContactorClosed",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBmsHv/NegativeContactorClosed",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBmsHv/PrechargeContactorClosed",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBmsHv/DcLinkVoltage",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "BmsCommand",
+      "direction": "required",
+      "port-interface": "IfBmsCommand",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsCommand/HighVoltageRequest",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "HvState",
+      "direction": "provided",
+      "port-interface": "HvState",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "HvState/Connected",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "PackState",
+      "direction": "required",
+      "port-interface": "PackState",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "PackState/StateOfCharge",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "PackState/Current",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "PackState/Voltage",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "ContactorControl_Init",
+        "symbol": "ContactorControl_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "ContactorControl_Main",
+        "symbol": "ContactorControl_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsCommand_HighVoltageRequest",
+            "data-element": "HighVoltageRequest",
+            "r-port-prototype": "BmsCommand"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_PackState_StateOfCharge",
+            "data-element": "StateOfCharge",
+            "r-port-prototype": "PackState"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_PackState_Current",
+            "data-element": "Current",
+            "r-port-prototype": "PackState"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_PackState_Voltage",
+            "data-element": "Voltage",
+            "r-port-prototype": "PackState"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BmsHv_HighVoltageStatus",
+            "data-element": "HighVoltageStatus",
+            "p-port-prototype": "BmsHv"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BmsHv_PositiveContactorClosed",
+            "data-element": "PositiveContactorClosed",
+            "p-port-prototype": "BmsHv"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BmsHv_NegativeContactorClosed",
+            "data-element": "NegativeContactorClosed",
+            "p-port-prototype": "BmsHv"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BmsHv_PrechargeContactorClosed",
+            "data-element": "PrechargeContactorClosed",
+            "p-port-prototype": "BmsHv"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BmsHv_DcLinkVoltage",
+            "data-element": "DcLinkVoltage",
+            "p-port-prototype": "BmsHv"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_HvState_Connected",
+            "data-element": "Connected",
+            "p-port-prototype": "HvState"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ],
+        "position": {
+          "x": 40.22561998822755,
+          "y": 126.133314472204
+        },
+        "size": {
+          "width": 200,
+          "height": 32
+        }
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "ContactorControlInitEvent",
+        "start-on-event": "ContactorControl_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "ContactorControlMainTiming",
+        "start-on-event": "ContactorControl_Main",
+        "period": 0.01,
+        "offset": 0
+      }
+    ],
+    "canvas-size": {
+      "width": 324.3896558129494,
+      "height": 224.86147099672974
+    },
+    "port-positions": {
+      "BmsHv": {
+        "x": 324.3896558129494,
+        "y": 170.7261590798926
+      },
+      "BmsCommand": {
+        "x": 0,
+        "y": 109.35186394320212
+      },
+      "HvState": {
+        "x": 324.3896558129494,
+        "y": 122.97111695133657
+      },
+      "PackState": {
+        "x": 0,
+        "y": 185.0428472600349
+      },
+      "RpDltLog": {
+        "x": 324.3896558129494,
+        "y": 64.05711207065501
+      }
+    }
+  }
+}

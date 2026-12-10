@@ -1,0 +1,112 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "Fusion",
+  "type": "adaptive-application",
+  "ports": [
+    {
+      "name": "Sensor",
+      "direction": "required",
+      "port-interface": "Sensor",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "AverageLog",
+      "direction": "pr",
+      "port-interface": "FusionLog",
+      "port-interface-category": "persistency-file-storage"
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [],
+    "rte-events": [],
+    "canvas-size": {
+      "width": 281.9077475734011,
+      "height": 232.6399071146045
+    },
+    "port-positions": {
+      "Sensor": {
+        "x": 281.9077475734011,
+        "y": 130.31995355730226
+      },
+      "AverageLog": {
+        "x": 0,
+        "y": 130.31995355730226
+      }
+    }
+  },
+  "executable": {
+    "name": "Fusion",
+    "root-swc-prototype": "AA",
+    "version": "1.0.0",
+    "category": "APPLICATION_LEVEL",
+    "reporting-behavior": "REPORTS-EXECUTION-STATE"
+  },
+  "process": {
+    "name": "Fusion",
+    "startup-configs": [
+      {
+        "function-group-states": [
+          {
+            "function-group": "UserFG",
+            "state": "On"
+          }
+        ],
+        "resource-group": {
+          "cpu-usage": 0,
+          "mem-usage": 0
+        },
+        "scheduling-policy": "SCHED_OTHER",
+        "scheduling-priority": 0,
+        "enter-timeout": 1,
+        "exit-timeout": 1,
+        "execution-dependencies": [
+          {
+            "process-ref": "Sensor",
+            "state": "Running"
+          }
+        ]
+      }
+    ],
+    "log-config": {
+      "application-id": "FUSN",
+      "default-log-level": "VERBOSE",
+      "log-mode": "CONSOLE",
+      "dlt-contexts": []
+    }
+  },
+  "service-instance-mappings": [
+    {
+      "name": "Fusion_AA_Sensor",
+      "port-ref": "Sensor",
+      "service-instance-ref": "Consumer_Sensor",
+      "instance-type": "someip",
+      "client-id": 2,
+      "process-ref": "Fusion",
+      "position": {
+        "x": 60.95387378670054,
+        "y": 124
+      },
+      "size": {
+        "width": 160,
+        "height": 32
+      }
+    }
+  ],
+  "persistency-file-storage-mappings": [
+    {
+      "name": "Fusion_AA_AverageLog",
+      "port-ref": "AverageLog",
+      "process-ref": "Fusion",
+      "storage-ref": "FusionFs",
+      "position": {
+        "x": 60.95387378670054,
+        "y": 64
+      },
+      "size": {
+        "width": 160,
+        "height": 32
+      }
+    }
+  ]
+}

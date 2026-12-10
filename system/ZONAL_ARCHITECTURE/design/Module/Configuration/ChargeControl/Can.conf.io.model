@@ -1,0 +1,319 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "Can",
+    "definition": "Can",
+    "ecu": "ChargeControl",
+    "containers": [
+      {
+        "definition": "CanGeneral",
+        "name": "CanGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "CanGeneral/CanDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanGeneral/CanSetBaudrateApi",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "CanGeneral/CanVersionInfoApi",
+            "value": true
+          },
+          {
+            "type": "integer",
+            "definition": "CanGeneral/CanIndex",
+            "value": 0
+          },
+          {
+            "type": "boolean",
+            "definition": "CanGeneral/CanGlobalTimeSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanGeneral/CanMultiplexedTransmission",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanGeneral/CanEnableSecurityEventReporting",
+            "value": false
+          },
+          {
+            "type": "float",
+            "definition": "CanGeneral/CanMainFunctionModePeriod",
+            "value": 0.01
+          },
+          {
+            "type": "float",
+            "definition": "CanGeneral/CanTimeoutDuration",
+            "value": 0.001
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": []
+      },
+      {
+        "definition": "CanConfigSet",
+        "name": "CanConfigSet",
+        "containers": [
+          {
+            "definition": "CanConfigSet/CanController",
+            "name": "ChargeControl_Can_Controller",
+            "conf-param-values": [
+              {
+                "type": "boolean",
+                "definition": "CanConfigSet/CanController/CanControllerActivation",
+                "value": true
+              },
+              {
+                "type": "boolean",
+                "definition": "CanConfigSet/CanController/CanWakeupSupport",
+                "value": false
+              },
+              {
+                "type": "integer",
+                "definition": "CanConfigSet/CanController/CanControllerBaseAddress",
+                "value": 0
+              },
+              {
+                "type": "integer",
+                "definition": "CanConfigSet/CanController/CanControllerId",
+                "value": 0
+              },
+              {
+                "type": "enum",
+                "definition": "CanConfigSet/CanController/CanRxProcessing",
+                "value": "POLLING"
+              },
+              {
+                "type": "enum",
+                "definition": "CanConfigSet/CanController/CanTxProcessing",
+                "value": "POLLING"
+              },
+              {
+                "type": "enum",
+                "definition": "CanConfigSet/CanController/CanBusoffProcessing",
+                "value": "POLLING"
+              },
+              {
+                "type": "enum",
+                "definition": "CanConfigSet/CanController/CanWakeupProcessing",
+                "value": "POLLING"
+              },
+              {
+                "type": "boolean",
+                "definition": "CanConfigSet/CanController/CanHwPnSupport",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "CanConfigSet/CanController/CanControllerDefaultBaudrate",
+                "value": "Can/CanConfigSet/ChargeControl_Can_Controller/CanControllerBaudrateConfig_EastZoneCan"
+              },
+              {
+                "type": "reference",
+                "definition": "CanConfigSet/CanController/CanCpuClockRef",
+                "value": "Mcu/McuModuleConfiguration/Default/CoreClock"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "CanConfigSet/CanController/CanControllerBaudrateConfig",
+                "name": "CanControllerBaudrateConfig_EastZoneCan",
+                "conf-param-values": [
+                  {
+                    "type": "float",
+                    "definition": "CanConfigSet/CanController/CanControllerBaudrateConfig/CanControllerBaudRate",
+                    "value": 500
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "CanConfigSet/CanController/CanControllerBaudrateConfig/CanControllerBaudRateConfigID",
+                    "value": 0
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "CanConfigSet/CanController/CanControllerBaudrateConfig/CanControllerPropSeg",
+                    "value": 7
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "CanConfigSet/CanController/CanControllerBaudrateConfig/CanControllerSeg1",
+                    "value": 4
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "CanConfigSet/CanController/CanControllerBaudrateConfig/CanControllerSeg2",
+                    "value": 4
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "CanConfigSet/CanController/CanControllerBaudrateConfig/CanControllerSyncJumpWidth",
+                    "value": 1
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "CanConfigSet/CanController/CanControllerBaudrateConfig/CanControllerFdBaudrateConfig",
+                    "name": "CanControllerBaudrateConfig_EastZoneCan_Fd",
+                    "conf-param-values": [
+                      {
+                        "type": "float",
+                        "definition": "CanConfigSet/CanController/CanControllerBaudrateConfig/CanControllerFdBaudrateConfig/CanControllerFdBaudRate",
+                        "value": 2000
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "CanConfigSet/CanController/CanControllerBaudrateConfig/CanControllerFdBaudrateConfig/CanControllerPropSeg",
+                        "value": 3
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "CanConfigSet/CanController/CanControllerBaudrateConfig/CanControllerFdBaudrateConfig/CanControllerSeg1",
+                        "value": 2
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "CanConfigSet/CanController/CanControllerBaudrateConfig/CanControllerFdBaudrateConfig/CanControllerSeg2",
+                        "value": 2
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "CanConfigSet/CanController/CanControllerBaudrateConfig/CanControllerFdBaudrateConfig/CanControllerSyncJumpWidth",
+                        "value": 1
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "CanConfigSet/CanController/CanControllerBaudrateConfig/CanControllerFdBaudrateConfig/CanControllerTxBitRateSwitch",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "CanConfigSet/CanHardwareObject",
+            "name": "ChargeControl_Can_Controller_Rx",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "CanConfigSet/CanHardwareObject/CanHandleType",
+                "value": "BASIC"
+              },
+              {
+                "type": "enum",
+                "definition": "CanConfigSet/CanHardwareObject/CanIdType",
+                "value": "STANDARD"
+              },
+              {
+                "type": "enum",
+                "definition": "CanConfigSet/CanHardwareObject/CanObjectType",
+                "value": "RECEIVE"
+              },
+              {
+                "type": "enum",
+                "definition": "CanConfigSet/CanHardwareObject/CanObjectPayloadLength",
+                "value": "CAN_OBJECT_PL_20"
+              },
+              {
+                "type": "integer",
+                "definition": "CanConfigSet/CanHardwareObject/CanHwObjectCount",
+                "value": 16
+              },
+              {
+                "type": "integer",
+                "definition": "CanConfigSet/CanHardwareObject/CanObjectId",
+                "value": 0
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "CanConfigSet/CanHardwareObject/CanControllerRef",
+                "value": "Can/CanConfigSet/ChargeControl_Can_Controller"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "CanConfigSet/CanHardwareObject/CanHwFilter",
+                "name": "AcceptAll",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "CanConfigSet/CanHardwareObject/CanHwFilter/CanHwFilterCode",
+                    "value": 0
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "CanConfigSet/CanHardwareObject/CanHwFilter/CanHwFilterMask",
+                    "value": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "CanConfigSet/CanHardwareObject",
+            "name": "ChargeControl_Can_Controller_Tx",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "CanConfigSet/CanHardwareObject/CanHandleType",
+                "value": "BASIC"
+              },
+              {
+                "type": "enum",
+                "definition": "CanConfigSet/CanHardwareObject/CanIdType",
+                "value": "STANDARD"
+              },
+              {
+                "type": "enum",
+                "definition": "CanConfigSet/CanHardwareObject/CanObjectType",
+                "value": "TRANSMIT"
+              },
+              {
+                "type": "enum",
+                "definition": "CanConfigSet/CanHardwareObject/CanObjectPayloadLength",
+                "value": "CAN_OBJECT_PL_12"
+              },
+              {
+                "type": "integer",
+                "definition": "CanConfigSet/CanHardwareObject/CanFdPaddingValue",
+                "value": 0
+              },
+              {
+                "type": "integer",
+                "definition": "CanConfigSet/CanHardwareObject/CanHwObjectCount",
+                "value": 2
+              },
+              {
+                "type": "integer",
+                "definition": "CanConfigSet/CanHardwareObject/CanObjectId",
+                "value": 1
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "CanConfigSet/CanHardwareObject/CanControllerRef",
+                "value": "Can/CanConfigSet/ChargeControl_Can_Controller"
+              }
+            ]
+          }
+        ],
+        "conf-param-values": [],
+        "conf-refer-values": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,472 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "PduR",
+    "definition": "PduR",
+    "ecu": "CONSUMER",
+    "containers": [
+      {
+        "definition": "PduRGeneral",
+        "name": "PduRGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "PduRGeneral/PduRDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "PduRGeneral/PduRVersionInfoApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "PduRGeneral/PduRZeroCostOperation",
+            "value": false
+          }
+        ]
+      },
+      {
+        "definition": "PduRRoutingPaths",
+        "name": "PduRRoutingPaths",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "PduRRoutingPaths/PduRConfigurationId",
+            "value": 0
+          }
+        ],
+        "containers": [
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPathGroup",
+            "name": "RpgAll",
+            "conf-param-values": [
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRRoutingPathGroup/PduRIsEnabledAtInit",
+                "value": true
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRRoutingPathGroup/PduRRoutingPathGroupId",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "SvcCalc_Calc_Call_PDU_FromCom",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/SvcCalc_Calc_Call_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "SvcCalc_Calc_Call_PDU_ToSoAd",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduHandleId",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/SvcCalc_Calc_Call_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "SvcCalc_Calc_Call_PDU",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/SvcCalc_Calc_Call_PDU_ToSoAd"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRRoutingPathGroupRef",
+                "value": "PduR/PduRRoutingPaths/RpgAll"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/SvcCalc_Calc_Call_PDU_FromCom"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "SvcCalc_Calc_Return_PDU_FromSoAd",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/SvcCalc_Calc_Return_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "SvcCalc_Calc_Return_PDU_ToCom",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduHandleId",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/SvcCalc_Calc_Return_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "SvcCalc_Calc_Return_PDU",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/SvcCalc_Calc_Return_PDU_ToCom"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRRoutingPathGroupRef",
+                "value": "PduR/PduRRoutingPaths/RpgAll"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/SvcCalc_Calc_Return_PDU_FromSoAd"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "SvcCalc_ping_PDU_FromCom",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 2
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/SvcCalc_ping_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "SvcCalc_ping_PDU_ToSoAd",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduHandleId",
+                "value": 2
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/SvcCalc_ping_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "SvcCalc_ping_PDU",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/SvcCalc_ping_PDU_ToSoAd"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRRoutingPathGroupRef",
+                "value": "PduR/PduRRoutingPaths/RpgAll"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/SvcCalc_ping_PDU_FromCom"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "SvcTelemetry_ev_Notifier_PDU_FromSoAd",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/SvcTelemetry_ev_Notifier_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "SvcTelemetry_ev_Notifier_PDU_ToCom",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduHandleId",
+                "value": 3
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/SvcTelemetry_ev_Notifier_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "SvcTelemetry_ev_Notifier_PDU",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/SvcTelemetry_ev_Notifier_PDU_ToCom"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRRoutingPathGroupRef",
+                "value": "PduR/PduRRoutingPaths/RpgAll"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/SvcTelemetry_ev_Notifier_PDU_FromSoAd"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "SvcTelemetry_tpMsg_PDU_NPdu_TpSrc",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 2
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/SvcTelemetry_tpMsg_PDU_NPdu"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "SvcTelemetry_tpMsg_PDU_NPdu_TpDest",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/SvcTelemetry_tpMsg_PDU_NPdu"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "SvcTelemetry_tpMsg_PDU_NPdu_TpPath",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/SvcTelemetry_tpMsg_PDU_NPdu_TpSrc"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/SvcTelemetry_tpMsg_PDU_NPdu_TpDest"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "SvcTelemetry_tpMsg_PDU_Sdu_TpSrc",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/SvcTelemetry_tpMsg_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "SvcTelemetry_tpMsg_PDU_Sdu_TpDest",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/SvcTelemetry_tpMsg_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "SvcTelemetry_tpMsg_PDU_Sdu_TpPath",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/SvcTelemetry_tpMsg_PDU_Sdu_TpSrc"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/SvcTelemetry_tpMsg_PDU_Sdu_TpDest"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "PARA_HPC",
+  "type": "composition",
+  "description": "Software Cluster for PARA(PopcornSAR AUTOSAR Adaptive Platform).",
+  "ports": [
+    {
+      "name": "VehiclePackageManagement",
+      "direction": "provided",
+      "port-interface": "VehiclePackageManagement",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "VehicleDriverApplication",
+      "direction": "provided",
+      "port-interface": "VehicleDriverApplicationInterface",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "VehicleStateManager",
+      "direction": "provided",
+      "port-interface": "VehicleStateManagerInterface",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "Controller_Notification_StateNotify",
+      "direction": "provided",
+      "port-interface": "StateMachineNotification",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "Controller_Notification_StateReq",
+      "direction": "provided",
+      "port-interface": "StateMachineService",
+      "port-interface-category": "service"
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "EM",
+      "swc-ref": "AdaptiveApplication/HPC/EM"
+    },
+    {
+      "name": "CM",
+      "swc-ref": "AdaptiveApplication/HPC/CM"
+    },
+    {
+      "name": "PHM",
+      "swc-ref": "AdaptiveApplication/HPC/PHM"
+    },
+    {
+      "name": "SM",
+      "swc-ref": "AdaptiveApplication/HPC/SM"
+    },
+    {
+      "name": "TBM",
+      "swc-ref": "AdaptiveApplication/HPC/TBM"
+    },
+    {
+      "name": "DM",
+      "swc-ref": "AdaptiveApplication/HPC/DM"
+    },
+    {
+      "name": "IDSM",
+      "swc-ref": "AdaptiveApplication/HPC/IDSM"
+    },
+    {
+      "name": "NM",
+      "swc-ref": "AdaptiveApplication/HPC/NM"
+    },
+    {
+      "name": "UCM",
+      "swc-ref": "AdaptiveApplication/HPC/UCM"
+    },
+    {
+      "name": "VUCM",
+      "swc-ref": "AdaptiveApplication/HPC/VUCM"
+    },
+    {
+      "name": "CSM",
+      "swc-ref": "AdaptiveApplication/HPC/CSM"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Assembly_SM_UCM",
+      "category": "assembly",
+      "provider": {
+        "prototype": "SM",
+        "port": "UpdateRequest"
+      },
+      "requester": {
+        "prototype": "UCM",
+        "port": "UpdateRequest"
+      }
+    },
+    {
+      "name": "Assembly_UCM_VUCM",
+      "category": "assembly",
+      "provider": {
+        "prototype": "UCM",
+        "port": "PackageManagement"
+      },
+      "requester": {
+        "prototype": "VUCM",
+        "port": "PackageManagement"
+      }
+    },
+    {
+      "name": "Delegation_VehiclePackageManagement_VUCM",
+      "category": "delegation",
+      "outer-port": "VehiclePackageManagement",
+      "inner": {
+        "prototype": "VUCM",
+        "port": "VehiclePackageManagement"
+      }
+    },
+    {
+      "name": "Delegation_VehicleDriverApplication_VUCM",
+      "category": "delegation",
+      "outer-port": "VehicleDriverApplication",
+      "inner": {
+        "prototype": "VUCM",
+        "port": "VehicleDriverApplication"
+      }
+    },
+    {
+      "name": "Delegation_VehicleStateManager_VUCM",
+      "category": "delegation",
+      "outer-port": "VehicleStateManager",
+      "inner": {
+        "prototype": "VUCM",
+        "port": "VehicleStateManager"
+      }
+    },
+    {
+      "name": "Delegation_Controller_Notification_StateNotify_SM",
+      "category": "delegation",
+      "outer-port": "Controller_Notification_StateNotify",
+      "inner": {
+        "prototype": "SM",
+        "port": "Controller_Notification_StateNotify"
+      }
+    },
+    {
+      "name": "Delegation_Controller_Notification_StateReq_SM",
+      "category": "delegation",
+      "outer-port": "Controller_Notification_StateReq",
+      "inner": {
+        "prototype": "SM",
+        "port": "Controller_Notification_StateReq"
+      }
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "EastZoneSunroof",
+  "type": "application",
+  "description": "CabinSunroof of the EastZone (right side of the vehicle (passenger side)): sunroof and sunroof shade.",
+  "ports": [
+    {
+      "name": "CabinSunroofStatus",
+      "direction": "provided",
+      "port-interface": "CabinSunroof_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "CabinSunroof_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "CabinSunroofCommand",
+      "direction": "provided",
+      "port-interface": "CabinSunroof_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "CabinSunroof_CS/SetSwitch",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinSunroof_CS/SetShadeIsOpen",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinSunroof_CS/SetShadePosition",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinSunroof_CS/SetShadeSwitch",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "EastZoneSunroof_Init",
+        "symbol": "EastZoneSunroof_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneSunroof_Main",
+        "symbol": "EastZoneSunroof_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_CabinSunroofStatus_Status",
+            "data-element": "Status",
+            "p-port-prototype": "CabinSunroofStatus"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneSunroof_CabinSunroof_SetSwitch",
+        "symbol": "EastZoneSunroof_CabinSunroof_SetSwitch",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneSunroof_CabinSunroof_SetShadeIsOpen",
+        "symbol": "EastZoneSunroof_CabinSunroof_SetShadeIsOpen",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneSunroof_CabinSunroof_SetShadePosition",
+        "symbol": "EastZoneSunroof_CabinSunroof_SetShadePosition",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneSunroof_CabinSunroof_SetShadeSwitch",
+        "symbol": "EastZoneSunroof_CabinSunroof_SetShadeSwitch",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "EastZoneSunroofInitEvent",
+        "start-on-event": "EastZoneSunroof_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "EastZoneSunroofMainTiming",
+        "start-on-event": "EastZoneSunroof_Main",
+        "period": 0.01,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneSunroof_CabinSunroof_SetSwitch",
+        "start-on-event": "EastZoneSunroof_CabinSunroof_SetSwitch",
+        "p-port-prototype": "CabinSunroofCommand",
+        "data-element": "SetSwitch"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneSunroof_CabinSunroof_SetShadeIsOpen",
+        "start-on-event": "EastZoneSunroof_CabinSunroof_SetShadeIsOpen",
+        "p-port-prototype": "CabinSunroofCommand",
+        "data-element": "SetShadeIsOpen"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneSunroof_CabinSunroof_SetShadePosition",
+        "start-on-event": "EastZoneSunroof_CabinSunroof_SetShadePosition",
+        "p-port-prototype": "CabinSunroofCommand",
+        "data-element": "SetShadePosition"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneSunroof_CabinSunroof_SetShadeSwitch",
+        "start-on-event": "EastZoneSunroof_CabinSunroof_SetShadeSwitch",
+        "p-port-prototype": "CabinSunroofCommand",
+        "data-element": "SetShadeSwitch"
+      }
+    ]
+  }
+}

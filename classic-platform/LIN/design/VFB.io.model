@@ -1,0 +1,437 @@
+{
+  "$schema": "https://autosar.io/schemas/vfb.schema.json",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "VFB",
+    "created": "2026-12-08T03:13:15.934Z",
+    "modified": "2026-12-08T03:15:07.158Z"
+  },
+  "compositions": [
+    {
+      "name": "System",
+      "prototypes": [
+        {
+          "name": "BCM",
+          "swc-ref": "Composition/BCM"
+        },
+        {
+          "name": "SWITCH",
+          "swc-ref": "Composition/SWITCH"
+        },
+        {
+          "name": "LAMP",
+          "swc-ref": "Composition/LAMP"
+        }
+      ]
+    },
+    {
+      "name": "BCM",
+      "ports": [
+        {
+          "name": "RpSwitchPosition",
+          "direction": "required",
+          "port-interface": "IfSwitchPosition",
+          "port-interface-category": "sender-receiver"
+        },
+        {
+          "name": "RpLampBrightness",
+          "direction": "required",
+          "port-interface": "IfLampBrightness",
+          "port-interface-category": "sender-receiver"
+        },
+        {
+          "name": "PpLightCommand",
+          "direction": "provided",
+          "port-interface": "IfLightCommand",
+          "port-interface-category": "sender-receiver"
+        },
+        {
+          "name": "RpSwitchResponseError",
+          "direction": "required",
+          "port-interface": "IfResponseError",
+          "port-interface-category": "sender-receiver"
+        },
+        {
+          "name": "RpLampResponseError",
+          "direction": "required",
+          "port-interface": "IfResponseError",
+          "port-interface-category": "sender-receiver"
+        },
+        {
+          "name": "RpButtonEvent",
+          "direction": "required",
+          "port-interface": "IfCode",
+          "port-interface-category": "sender-receiver"
+        },
+        {
+          "name": "RpLampFault",
+          "direction": "required",
+          "port-interface": "IfCode",
+          "port-interface-category": "sender-receiver"
+        },
+        {
+          "name": "PpBacklightRequest",
+          "direction": "provided",
+          "port-interface": "IfLevel",
+          "port-interface-category": "sender-receiver"
+        },
+        {
+          "name": "PpSelfTestRequest",
+          "direction": "provided",
+          "port-interface": "IfCode",
+          "port-interface-category": "sender-receiver"
+        }
+      ],
+      "prototypes": [
+        {
+          "name": "SwcLightManager",
+          "swc-ref": "Application/SwcLightManager"
+        },
+        {
+          "name": "SwcNodeMonitor",
+          "swc-ref": "Application/SwcNodeMonitor"
+        },
+        {
+          "name": "PRTE",
+          "swc-ref": "Composition/PRTE_BCM"
+        }
+      ]
+    },
+    {
+      "name": "PRTE_BCM",
+      "description": "PRTE service component composition of BCM (PRTE Base Set)",
+      "ports": [
+        {
+          "name": "UR_UsrBswM",
+          "direction": "provided",
+          "port-interface": "ComM_UserRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "UM_UsrBswM",
+          "direction": "provided",
+          "port-interface": "ComM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "SwcMessageService_SwcLightManager",
+          "direction": "provided",
+          "port-interface": "DltSwcMessageService",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "SwcMessageService_SwcNodeMonitor",
+          "direction": "provided",
+          "port-interface": "DltSwcMessageService",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "currentMode",
+          "direction": "provided",
+          "port-interface": "EcuM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "StateRequest_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_StateRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "ShutdownTarget_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_ShutdownTarget",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "BootTarget_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_BootTarget",
+          "port-interface-category": "client-server"
+        }
+      ],
+      "prototypes": [
+        {
+          "name": "BswM",
+          "swc-ref": "Service/BCM/BswM"
+        },
+        {
+          "name": "ComM",
+          "swc-ref": "Service/BCM/ComM"
+        },
+        {
+          "name": "Det",
+          "swc-ref": "Service/BCM/Det"
+        },
+        {
+          "name": "Dlt",
+          "swc-ref": "Service/BCM/Dlt"
+        },
+        {
+          "name": "EcuM",
+          "swc-ref": "Service/BCM/EcuM"
+        }
+      ]
+    },
+    {
+      "name": "SWITCH",
+      "ports": [
+        {
+          "name": "PpSwitchPosition",
+          "direction": "provided",
+          "port-interface": "IfSwitchPosition",
+          "port-interface-category": "sender-receiver"
+        },
+        {
+          "name": "PpButtonEvent",
+          "direction": "provided",
+          "port-interface": "IfCode",
+          "port-interface-category": "sender-receiver"
+        },
+        {
+          "name": "PpDimRequest",
+          "direction": "provided",
+          "port-interface": "IfLevel",
+          "port-interface-category": "sender-receiver"
+        },
+        {
+          "name": "RpLightCommand",
+          "direction": "required",
+          "port-interface": "IfLightCommand",
+          "port-interface-category": "sender-receiver"
+        },
+        {
+          "name": "RpBacklightRequest",
+          "direction": "required",
+          "port-interface": "IfLevel",
+          "port-interface-category": "sender-receiver"
+        }
+      ],
+      "prototypes": [
+        {
+          "name": "SwcSwitchInput",
+          "swc-ref": "Application/SwcSwitchInput"
+        },
+        {
+          "name": "SwcBacklight",
+          "swc-ref": "Application/SwcBacklight"
+        },
+        {
+          "name": "PRTE",
+          "swc-ref": "Composition/PRTE_SWITCH"
+        }
+      ]
+    },
+    {
+      "name": "PRTE_SWITCH",
+      "description": "PRTE service component composition of SWITCH (PRTE Base Set)",
+      "ports": [
+        {
+          "name": "UR_UsrBswM",
+          "direction": "provided",
+          "port-interface": "ComM_UserRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "UM_UsrBswM",
+          "direction": "provided",
+          "port-interface": "ComM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "DiagnosticSessionControlModeSwitchInterface",
+          "direction": "provided",
+          "port-interface": "Dcm_DiagnosticSessionControlModeSwitchInterface",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "SwcMessageService_SwcBacklight",
+          "direction": "provided",
+          "port-interface": "DltSwcMessageService",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "SwcMessageService_SwcSwitchInput",
+          "direction": "provided",
+          "port-interface": "DltSwcMessageService",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "currentMode",
+          "direction": "provided",
+          "port-interface": "EcuM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "StateRequest_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_StateRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "ShutdownTarget_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_ShutdownTarget",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "BootTarget_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_BootTarget",
+          "port-interface-category": "client-server"
+        }
+      ],
+      "prototypes": [
+        {
+          "name": "BswM",
+          "swc-ref": "Service/SWITCH/BswM"
+        },
+        {
+          "name": "ComM",
+          "swc-ref": "Service/SWITCH/ComM"
+        },
+        {
+          "name": "Dcm",
+          "swc-ref": "Service/SWITCH/Dcm"
+        },
+        {
+          "name": "Det",
+          "swc-ref": "Service/SWITCH/Det"
+        },
+        {
+          "name": "Dlt",
+          "swc-ref": "Service/SWITCH/Dlt"
+        },
+        {
+          "name": "EcuM",
+          "swc-ref": "Service/SWITCH/EcuM"
+        }
+      ]
+    },
+    {
+      "name": "LAMP",
+      "ports": [
+        {
+          "name": "RpLightCommand",
+          "direction": "required",
+          "port-interface": "IfLightCommand",
+          "port-interface-category": "sender-receiver"
+        },
+        {
+          "name": "RpDimRequest",
+          "direction": "required",
+          "port-interface": "IfLevel",
+          "port-interface-category": "sender-receiver"
+        },
+        {
+          "name": "PpLampBrightness",
+          "direction": "provided",
+          "port-interface": "IfLampBrightness",
+          "port-interface-category": "sender-receiver"
+        },
+        {
+          "name": "RpSelfTestRequest",
+          "direction": "required",
+          "port-interface": "IfCode",
+          "port-interface-category": "sender-receiver"
+        },
+        {
+          "name": "PpLampFault",
+          "direction": "provided",
+          "port-interface": "IfCode",
+          "port-interface-category": "sender-receiver"
+        }
+      ],
+      "prototypes": [
+        {
+          "name": "SwcLampDriver",
+          "swc-ref": "Application/SwcLampDriver"
+        },
+        {
+          "name": "SwcLampSupervisor",
+          "swc-ref": "Application/SwcLampSupervisor"
+        },
+        {
+          "name": "PRTE",
+          "swc-ref": "Composition/PRTE_LAMP"
+        }
+      ]
+    },
+    {
+      "name": "PRTE_LAMP",
+      "description": "PRTE service component composition of LAMP (PRTE Base Set)",
+      "ports": [
+        {
+          "name": "UR_UsrBswM",
+          "direction": "provided",
+          "port-interface": "ComM_UserRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "UM_UsrBswM",
+          "direction": "provided",
+          "port-interface": "ComM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "SwcMessageService_SwcLampDriver",
+          "direction": "provided",
+          "port-interface": "DltSwcMessageService",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "SwcMessageService_SwcLampSupervisor",
+          "direction": "provided",
+          "port-interface": "DltSwcMessageService",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "currentMode",
+          "direction": "provided",
+          "port-interface": "EcuM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "StateRequest_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_StateRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "ShutdownTarget_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_ShutdownTarget",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "BootTarget_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_BootTarget",
+          "port-interface-category": "client-server"
+        }
+      ],
+      "prototypes": [
+        {
+          "name": "BswM",
+          "swc-ref": "Service/LAMP/BswM"
+        },
+        {
+          "name": "ComM",
+          "swc-ref": "Service/LAMP/ComM"
+        },
+        {
+          "name": "Det",
+          "swc-ref": "Service/LAMP/Det"
+        },
+        {
+          "name": "Dlt",
+          "swc-ref": "Service/LAMP/Dlt"
+        },
+        {
+          "name": "EcuM",
+          "swc-ref": "Service/LAMP/EcuM"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2135 @@
+{
+  "module": {
+    "name": "Can",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "CanConfigSet",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the configuration parameters and sub containers of the AUTOSAR Can module.",
+        "origin": "AUTOSAR_ECUC",
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "CanController",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "This container contains the configuration parameters of the CAN controller(s).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "enum",
+                "name": "CanBusoffProcessing",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables / disables API Can_MainFunction_BusOff() for handling busoff events in polling mode.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "INTERRUPT",
+                  "POLLING"
+                ],
+                "literals": [
+                  {
+                    "name": "INTERRUPT",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "POLLING",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "CanControllerActivation",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Defines if a CAN controller is used in the configuration.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "integer",
+                "name": "CanControllerBaseAddress",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies the CAN controller base address.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 4294967295
+              },
+              {
+                "type": "integer",
+                "name": "CanControllerId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter provides the controller ID which is unique in a given CAN Driver. The value for this parameter starts with 0 and continue without any gaps.",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              },
+              {
+                "type": "boolean",
+                "name": "CanHwPnSupport",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Indicates whether the HW supports the selective wakeup function.\n\nTRUE = Selective wakeup feature is supported by the CAN controller. FALSE = Selective wakeup functionality is not available in the CAN controller.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "enum",
+                "name": "CanRxProcessing",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables / disables API Can_MainFunction_Read() for handling PDU reception events in polling mode.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "INTERRUPT",
+                  "MIXED",
+                  "POLLING"
+                ],
+                "literals": [
+                  {
+                    "name": "INTERRUPT",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "MIXED",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "POLLING",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "enum",
+                "name": "CanTxProcessing",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables / disables API Can_MainFunction_Write() for handling PDU transmission events in polling mode.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "INTERRUPT",
+                  "MIXED",
+                  "POLLING"
+                ],
+                "literals": [
+                  {
+                    "name": "INTERRUPT",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "MIXED",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "POLLING",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "enum",
+                "name": "CanWakeupProcessing",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables / disables API Can_MainFunction_Wakeup() for handling wakeup events in polling mode.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "INTERRUPT",
+                  "POLLING"
+                ],
+                "literals": [
+                  {
+                    "name": "INTERRUPT",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "POLLING",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "CanWakeupSupport",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "CAN driver support for wakeup over CAN Bus.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "CanControllerDefaultBaudrate",
+                "destination": "Can/CanConfigSet/CanController/CanControllerBaudrateConfig",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to baudrate configuration container configured for the Can Controller.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "CanControllerEcucPartitionRef",
+                "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "Maps the CAN controller to zero or one ECUC partitions. The ECUC partition referenced is a subset of the ECUC partitions where the CAN driver is mapped to.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "CanCpuClockRef",
+                "destination": "Mcu/McuModuleConfiguration/McuClockSettingConfig/McuClockReferencePoint",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to the CPU clock configuration, which is set in the MCU driver configuration",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "CanWakeupSourceRef",
+                "destination": "EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This parameter contains a reference to the Wakeup Source for this controller as defined in the ECU State Manager. The generator requires this reference when CanWakeupSupport is true (SWS_Can_00364, ECUC_Can_00359).\n\nImplementation Type: reference to EcuM_WakeupSourceType",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "CanControllerBaudrateConfig",
+                "mult-min": 1,
+                "mult-max": 255,
+                "description": "This container contains bit timing related configuration parameters of the CAN controller(s).",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "float",
+                    "name": "CanControllerBaudRate",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Specifies the baudrate of the controller in kbps.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "min-interval-type": "CLOSED",
+                    "max": 2000,
+                    "max-interval-type": "CLOSED"
+                  },
+                  {
+                    "type": "integer",
+                    "name": "CanControllerBaudRateConfigID",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "This ID is used by SetBaudrate API and uniquely identifies a specific baud rate configuration within a controller configuration.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535,
+                    "default": 0
+                  },
+                  {
+                    "type": "integer",
+                    "name": "CanControllerPropSeg",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Specifies propagation delay in time quantas.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 384
+                  },
+                  {
+                    "type": "integer",
+                    "name": "CanControllerSeg1",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Specifies phase segment 1 in time quantas.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  },
+                  {
+                    "type": "integer",
+                    "name": "CanControllerSeg2",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Specifies phase segment 2 in time quantas.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  },
+                  {
+                    "type": "integer",
+                    "name": "CanControllerSyncJumpWidth",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Specifies the synchronization jump width for the controller in time quantas.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "CanControllerFdBaudrateConfig",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "This optional container contains bit timing related configuration parameters of the CAN controller(s) for payload and CRC of a CAN FD frame. If this container exists the controller supports CAN FD frames.",
+                    "origin": "AUTOSAR_ECUC",
+                    "params": [
+                      {
+                        "type": "float",
+                        "name": "CanControllerFdBaudRate",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies the data segment baud rate of the controller in kbps.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "min-interval-type": "CLOSED",
+                        "max": 16000,
+                        "max-interval-type": "CLOSED"
+                      },
+                      {
+                        "type": "integer",
+                        "name": "CanControllerPropSeg",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies propagation delay in time quantas.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      },
+                      {
+                        "type": "integer",
+                        "name": "CanControllerSeg1",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies phase segment 1 in time quantas.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      },
+                      {
+                        "type": "integer",
+                        "name": "CanControllerSeg2",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies phase segment 2 in time quantas.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      },
+                      {
+                        "type": "integer",
+                        "name": "CanControllerSspOffset",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Specifies the Transmitter Delay Compensation Offset in minimum time quanta (see [17]). Transmitter Delay Compensation Offset is used to adjust the position of the Secondary Sample Point (SSP), relative to the beginning of the received bit. If this parameter is configured, the Transmitter Delay Compensation is done by measurement of the CAN controller. If not specified, Transmitter Delay Compensation is disabled.\n\nNote: MTQ == Minimum Time Quanta in seconds == 1/(frequency of the CAN controller clock) Secondary Sample Point Offset in seconds = CanControllerSspOffset * MTQ Example: CAN controller clock frequency = 20MHz => MTQ = 1/20 * 10^(-6) s = 0,05 us = 50ns Baud rate = 1MBit/s => BitTime = 1/(1 * 10^6) s/Bit = 1 * 10^(-6) = 1us/Bit SSP = 75% => SSP in seconds = 0,75 * 1us = 750 ns CanControllerSspOffset in MTQ = 750ns / 50ns = 15 Note: Please consider the minimum range (0..63) stated in [17] and the range definition (0..127) used as per [19].",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      },
+                      {
+                        "type": "integer",
+                        "name": "CanControllerSyncJumpWidth",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies the synchronization jump width for the controller in time quantas.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      },
+                      {
+                        "type": "boolean",
+                        "name": "CanControllerTxBitRateSwitch",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies if the bit rate switching shall be used for transmissions.\n\nIf FALSE: CAN FD frames shall be sent without bit rate switching.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "default": true
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "CanXLBaudrateConfig",
+                    "mult-min": 0,
+                    "mult-max": 0,
+                    "description": "This container is specified in the SWS CAN XL Driver and contains bit timing related configuration parameters of the CAN controller(s) for payload and CRC of a CAN XL frame.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "float",
+                        "name": "CanXLBaudRate",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies the data segment baud rate of the controller in kbps.\n\nNote: The CAN XL baudrate should be at least twice the nominal bitrate so that an error flag can safely destroy a CAN XL frame.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "min-interval-type": "CLOSED",
+                        "max": 20000,
+                        "max-interval-type": "CLOSED"
+                      },
+                      {
+                        "type": "boolean",
+                        "name": "CanXLErrorSignaling",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies if error signaling shall be enabled.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "integer",
+                        "name": "CanXLPropSeg",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies propagation delay in time quantas.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      },
+                      {
+                        "type": "integer",
+                        "name": "CanXLPwmL",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies the PWM long phase length.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      },
+                      {
+                        "type": "integer",
+                        "name": "CanXLPwmO",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies the PWM time offset.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      },
+                      {
+                        "type": "integer",
+                        "name": "CanXLPwmS",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies the PWM short phase length.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      },
+                      {
+                        "type": "integer",
+                        "name": "CanXLSeg1",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies phase segment 1 in time quantas.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      },
+                      {
+                        "type": "integer",
+                        "name": "CanXLSeg2",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies phase segment 2 in time quantas.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      },
+                      {
+                        "type": "integer",
+                        "name": "CanXLSspOffset",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Specifies the Transmitter Delay Compensation Offset in minimum time quanta. If this parameter is configured, the Transmitter Delay Compensation is done by measurement of the CAN controller. If not specified, Transmitter Delay Compensation is disabled.\n\nSee ECUC_Can_00494 for details.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      },
+                      {
+                        "type": "integer",
+                        "name": "CanXLSyncJumpWidth",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies the synchronization jump width for the controller in time quantas.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      },
+                      {
+                        "type": "boolean",
+                        "name": "CanXLTrcvPwmMode",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies if the transceiver shall be set to the PWM mode.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "CanPartialNetwork",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Container gives CAN Controller driver information about the configuration of Partial Networking functionality.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "boolean",
+                    "name": "CanDynamicPnFrameDataMaskEnabled",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Indicates if the data payload mask to be used on the received payload in order to determine if the controller must be woken up by the received Wake-up Frame (WUF) can be updated during runtime.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "default": false
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "CanPnEnabled",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Indicates whether the selective wake-up function is enabled or disabled in HW.\n\nTRUE = Selective wakeup feature is enabled in the controller hardware FALSE = Selective wakeup feature is disabled in the controller hardware",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "default": false
+                  },
+                  {
+                    "type": "integer",
+                    "name": "CanPnFrameCanId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "CAN ID of the Wake-up Frame (WUF).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 4294967295
+                  },
+                  {
+                    "type": "integer",
+                    "name": "CanPnFrameCanIdMask",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "ID Mask for the selective activation of the CAN controller. It is used to enableFrame Wake-up (WUF) on a group of IDs.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 4294967295
+                  },
+                  {
+                    "type": "integer",
+                    "name": "CanPnFrameDlc",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Data Length of the Wake-up Frame (WUF).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 8
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "CanPnFrameDataMaskSpec",
+                    "mult-min": 0,
+                    "mult-max": 8,
+                    "description": "Defines data payload mask to be used on the received payload in order to determine if the controller must be woken up by the received Wake-up Frame (WUF).",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "CanPnFrameDataMask",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Defines the n byte (Byte0 = LSB) of the data payload mask to be used on the received payload in order to determine if the controller must be woken up by the received Wake-up Frame (WUF).",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      },
+                      {
+                        "type": "integer",
+                        "name": "CanPnFrameDataMaskIndex",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Holds the position n in frame of the mask-part",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 7
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "CanXLController",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "This container is specified in the SWS CAN XL Driver and represents a CAN XL channel. If this container is present, the CAN driver will provide the extended CanXL API.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "CanXLCtrlEthDefaultPriority",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Defines the default CAN XL Priority ID to be used for outgoing tunneled Ethernet frames.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 2047
+                  },
+                  {
+                    "type": "integer",
+                    "name": "CanXLEthDefaultQueue",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Defines the default CAN XL Queue to be used for outgoing tunneled Ethernet frames.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  },
+                  {
+                    "type": "string",
+                    "name": "CanXLEthPhysAddress",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Specifies the unique 48-bit physical address (MAC address) of the controller in network byte order.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min-length": 17,
+                    "max-length": 17,
+                    "regular-expression": "([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}"
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "CanXLEthEcucPartitionRef",
+                    "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Maps the Ethernet Interface access to the CAN XL controller to zero or one ECUC partitions.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "CanXLEthEgressFifo",
+                    "mult-min": 0,
+                    "mult-max": 0,
+                    "description": "Represents a Fifo at the egress side.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "CanXLEthEgressFifoCanXLPriority",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Defines the CAN XL Priority ID to be used for outgoing tunneled Ethernet frames using this FIFO.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 2047
+                      },
+                      {
+                        "type": "integer",
+                        "name": "CanXLEthEgressFifoCanXLQueue",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Defines the CAN XL Queue to be used for outgoing tunneled Ethernet frames using this FIFO.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      },
+                      {
+                        "type": "integer",
+                        "name": "CanXLEthEgressFifoIdx",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Egress Fifo index.",
+                        "origin": "AUTOSAR_ECUC",
+                        "with-auto": true,
+                        "symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "CanXLEthIngressFifo",
+                    "mult-min": 0,
+                    "mult-max": 0,
+                    "description": "Represents a Fifo at the ingress side.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "CanXLEthIngressFifoCanXLQueue",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Defines the CAN XL Queue to be used for incoming tunneled Ethernet frames using this FIFO.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      },
+                      {
+                        "type": "integer",
+                        "name": "CanXLEthIngressFifoIdx",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Ingress Fifo index.",
+                        "origin": "AUTOSAR_ECUC",
+                        "with-auto": true,
+                        "symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      },
+                      {
+                        "type": "integer",
+                        "name": "CanXLEthIngressFifoVcid",
+                        "mult-min": 0,
+                        "mult-max": 256,
+                        "description": "Configures a VCID to be accepted by this FIFO. If not present, all VCIDs shall be accepted.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "CanHardwareObject",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "This container contains the configuration (parameters) of CAN Hardware Objects.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "integer",
+                "name": "CanFdPaddingValue",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies the value which is used to pad unspecified data in CAN FD frames > 8 bytes for transmission. This is necessary due to the discrete possible values of the DLC if > 8 bytes. The generator requires CanFdPaddingValue (ECUC_Can_00485) for a TRANSMIT hardware object of a controller whose default baud rate configuration (CanControllerDefaultBaudrate) carries a CanControllerFdBaudrateConfig (SWS_Can_00502, SWS_Can_00486).\n\nIf the length of a PDU which was requested to be sent does not match the allowed DLC values, the remaining bytes up to the next possible value shall be padded with this value.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255,
+                "default": 0
+              },
+              {
+                "type": "enum",
+                "name": "CanHandleType",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies the type (Full-CAN or Basic-CAN) of a hardware object.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "BASIC",
+                  "FULL"
+                ],
+                "literals": [
+                  {
+                    "name": "BASIC",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "FULL",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "CanHardwareObjectUsesPolling",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Enables polling of this hardware object. The generator requires this value when the CanRxProcessing or CanTxProcessing of the owning controller is MIXED (ECUC_Can_00490).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "integer",
+                "name": "CanHwObjectCount",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Number of hardware objects used to implement one HOH. In case of a HRH this parameter defines the number of elements in the hardware FIFO or the number of shadow buffers, in case of a HTH it defines the number of hardware objects used for multiplexed transmission or for a hardware FIFO used by a FullCAN HTH.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 65535,
+                "default": 1
+              },
+              {
+                "type": "enum",
+                "name": "CanIdType",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies whether the IdValue is of type standard identifier, extended identifier or mixed mode.\n\nImplementationType: Can_IdType",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "EXTENDED",
+                  "MIXED",
+                  "STANDARD"
+                ],
+                "literals": [
+                  {
+                    "name": "EXTENDED",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "MIXED",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "STANDARD",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "integer",
+                "name": "CanObjectId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Holds the handle ID of HRH or HTH. The value of this parameter is unique in a given CAN Driver, and it should start with 0 and continue without any gaps.\n\nThe HRH and HTH Ids share a common ID range. Example: HRH0-0, HRH1-1, HTH0-2, HTH1-3",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              },
+              {
+                "type": "enum",
+                "name": "CanObjectPayloadLength",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies the maximum L-PDU payload length in bytes the hardware object can store.\n\nIf the parameter is not provided, Can driver configuration generators have to assume the maximum length of the underlying CAN derivate, e.g. 8 bytes for CAN, 64 bytes for CAN-FD.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "CAN_OBJECT_PL_12",
+                  "CAN_OBJECT_PL_16",
+                  "CAN_OBJECT_PL_20",
+                  "CAN_OBJECT_PL_24",
+                  "CAN_OBJECT_PL_32",
+                  "CAN_OBJECT_PL_48",
+                  "CAN_OBJECT_PL_64",
+                  "CAN_OBJECT_PL_8"
+                ],
+                "literals": [
+                  {
+                    "name": "CAN_OBJECT_PL_12",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "CAN_OBJECT_PL_16",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "CAN_OBJECT_PL_20",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "CAN_OBJECT_PL_24",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "CAN_OBJECT_PL_32",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "CAN_OBJECT_PL_48",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "CAN_OBJECT_PL_64",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "CAN_OBJECT_PL_8",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "enum",
+                "name": "CanObjectType",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies if the HardwareObject is used as Transmit or as Receive object",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "RECEIVE",
+                  "TRANSMIT"
+                ],
+                "literals": [
+                  {
+                    "name": "RECEIVE",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "TRANSMIT",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "CanTriggerTransmitEnable",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This parameter defines if or if not Can supports the trigger-transmit API for this handle.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "CanControllerRef",
+                "destination": "Can/CanConfigSet/CanController",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to CAN Controller to which the HOH is associated to.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "CanMainFunctionRWPeriodRef",
+                "destination": "Can/CanGeneral/CanMainFunctionRWPeriods",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Reference to CanMainFunctionPeriod. If configured, this hardware object will be polled.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "CanHwFilter",
+                "mult-min": 0,
+                "mult-max": 255,
+                "description": "This container is only valid for HRHs and contains the configuration (parameters) of one hardware filter.",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "CanHwFilterCode",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Specifies (together with the filter mask) the identifiers range that passes the hardware filter.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 4294967295
+                  },
+                  {
+                    "type": "integer",
+                    "name": "CanHwFilterMask",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Describes a mask for hardware-based filtering of CAN identifiers. The CAN identifiers of incoming messages are masked with the appropriate CanFilterMaskValue. Bits holding a 0 mean don't care, i.e. do not compare the message's identifier in the respective bit position.\n\nThe mask shall be build by filling with leading 0. In case of CanIdType EXTENDED or MIXED a 29 bit mask shall be build. In case of CanIdType STANDARD a 11 bit mask shall be build",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 4294967295
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "CanXLHardwareObject",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "This container is specified in the SWS CAN XL Driver and contains the configuration (parameters) of CAN XL Hardware Objects.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "enum",
+                "name": "CanObjectType",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies if the HardwareObject is used as Transmit or as Receive object",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "RECEIVE",
+                  "TRANSMIT"
+                ],
+                "literals": [
+                  {
+                    "name": "RECEIVE",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "TRANSMIT",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "integer",
+                "name": "CanXLObjectId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Holds the handle ID of CAN XL HRH or HTH.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "CanControllerRef",
+                "destination": "Can/CanConfigSet/CanController",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to CAN Controller to which the HOH is associated to.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "CanMainFunctionRWPeriodRef",
+                "destination": "Can/CanGeneral/CanMainFunctionRWPeriods",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Reference to CanMainFunctionPeriod. If configured, this hardware object will be polled.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "CanXLHwFilter",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "This container is only valid for CAN XL HRHs and contains the configuration (parameters) of one hardware filter.\n\nThis container is intentionally left empty, because the parameters are very hardware specific and shall be filled in by the VSMD.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "CanGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the parameters related each CAN Driver Unit.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "CanDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.\n\n* true: detection and notification is enabled. * false: detection and notification is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanEnableSecurityEventReporting",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the reporting of security events to the IdsM:\n\n- true: reporting is enabled. - false: reporting is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanGlobalTimeSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables/Disables the Global Time APIs used when hardware timestamping is supported by CAN controller.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "integer",
+            "name": "CanIndex",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies the InstanceId of this module instance. If only one instance is present it shall have the Id 0.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 255
+          },
+          {
+            "type": "function-name",
+            "name": "CanLPduReceiveCalloutFunction",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter defines the existence and the name of a callout function that is called after a successful reception of a received CAN Rx L-PDU. If this parameter is omitted no callout shall take place.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "float",
+            "name": "CanMainFunctionBusoffPeriod",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter describes the period for cyclic call to Can_MainFunction_Busoff. Unit is seconds.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "min-interval-type": "OPEN",
+            "max": 65.535
+          },
+          {
+            "type": "float",
+            "name": "CanMainFunctionModePeriod",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This parameter describes the period for cyclic call to Can_MainFunction_Mode. Unit is seconds.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "min-interval-type": "OPEN",
+            "max": 65.535
+          },
+          {
+            "type": "float",
+            "name": "CanMainFunctionWakeupPeriod",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter describes the period for cyclic call to Can_MainFunction_Wakeup. Unit is seconds.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "min-interval-type": "OPEN",
+            "max": 65.535
+          },
+          {
+            "type": "boolean",
+            "name": "CanMultiplexedTransmission",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if multiplexed transmission shall be supported.ON or OFF",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "CanSetBaudrateApi",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "The support of the Can_SetBaudrate API is optional.\n\nIf this parameter is set to true the Can_SetBaudrate API shall be supported. Otherwise the API is not supported.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "float",
+            "name": "CanTimeoutDuration",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies the maximum time for blocking function until a timeout is detected. Unit is seconds.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": "1E-6",
+            "min-interval-type": "CLOSED",
+            "max": 65.535,
+            "max-interval-type": "CLOSED"
+          },
+          {
+            "type": "boolean",
+            "name": "CanVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the Can_GetVersionInfo() API ON or OFF.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "CanEcucPartitionRef",
+            "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Maps the CAN driver to zero or multiple ECUC partitions to make the modules API available in this partition.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "CanOsCounterRef",
+            "destination": "Os/OsCounter",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter contains a reference to the OsCounter, which is used by the CAN driver.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "CanMainFunctionRWPeriods",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "This container contains the parameter for configuring the period for cyclic call to Can_MainFunction_Read or Can_MainFunction_Write depending on the referring item.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "float",
+                "name": "CanMainFunctionPeriod",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter describes the period for cyclic call to Can_MainFunction_Read or Can_MainFunction_Write depending on the referring item. Unit is seconds. Different poll-cycles will be configurable if more than one CanMainFunctionPeriod is configured. In this case multiple Can_MainFunction_Read() or Can_MainFunction_Write() will be provided by the CAN Driver module.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "OPEN",
+                "max": 65.535
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "CanXLGeneral",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "This container is specified in the SWS CAN XL Driver and contains global parameters of the CAN XL Driver.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "boolean",
+                "name": "CanXLEthGlobalTimeSupport",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables/Disables the Global Time APIs for the Ethernet Interface used when hardware timestamping is supported by CAN controller.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "This container holds the configuration of a single CAN Driver.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

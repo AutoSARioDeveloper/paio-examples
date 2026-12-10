@@ -1,0 +1,240 @@
+{
+  "version": "1.0.0",
+  "composition-name": "CONSUMER",
+  "canvas-viewport": {
+    "x": -3.9809160305343596,
+    "y": -101.69465648854964,
+    "zoom": 1.5801526717557253
+  },
+  "composition-layout": {
+    "position": {
+      "x": 60,
+      "y": 32
+    },
+    "size": {
+      "width": 774,
+      "height": 442
+    }
+  },
+  "boundary-port-positions": [
+    {
+      "port": "RpTele",
+      "side": "right",
+      "offset": 134
+    },
+    {
+      "port": "RpCalc",
+      "side": "right",
+      "offset": 162
+    }
+  ],
+  "prototype-layouts": [
+    {
+      "name": "PRTE",
+      "position": {
+        "x": 148,
+        "y": 96
+      },
+      "size": {
+        "width": 300,
+        "height": 296
+      },
+      "port-positions": [
+        {
+          "port": "UR_UsrBswM",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "UM_UsrBswM",
+          "x": 300,
+          "y": 42
+        },
+        {
+          "port": "UR_UsrNode",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "UM_UsrNode",
+          "x": 300,
+          "y": 70
+        },
+        {
+          "port": "SwcMessageService_SwcConsumer",
+          "x": 0,
+          "y": 98
+        },
+        {
+          "port": "currentMode",
+          "x": 300,
+          "y": 98
+        },
+        {
+          "port": "StateRequest_VecuAux",
+          "x": 0,
+          "y": 126
+        },
+        {
+          "port": "ShutdownTarget_VecuAux",
+          "x": 0,
+          "y": 154
+        },
+        {
+          "port": "BootTarget_VecuAux",
+          "x": 0,
+          "y": 182
+        },
+        {
+          "port": "StateRequest_VecuMaster",
+          "x": 0,
+          "y": 210
+        },
+        {
+          "port": "ShutdownTarget_VecuMaster",
+          "x": 0,
+          "y": 238
+        },
+        {
+          "port": "BootTarget_VecuMaster",
+          "x": 0,
+          "y": 266
+        }
+      ]
+    },
+    {
+      "name": "SwcConsumer",
+      "position": {
+        "x": 576,
+        "y": 124
+      },
+      "size": {
+        "width": 160,
+        "height": 156
+      },
+      "port-positions": [
+        {
+          "port": "RpTele",
+          "x": 160,
+          "y": 42
+        },
+        {
+          "port": "RpCalc",
+          "x": 160,
+          "y": 70
+        },
+        {
+          "port": "UR_UsrNode",
+          "x": 160,
+          "y": 98
+        },
+        {
+          "port": "UM_UsrNode",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "RpDltLog",
+          "x": 160,
+          "y": 126
+        }
+      ]
+    }
+  ],
+  "interface-mapping-layouts": [],
+  "connector-layouts": [
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SwcConsumer"
+      },
+      "requester": {
+        "prototype": "SwcConsumer",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 114,
+          "y": 194
+        },
+        {
+          "x": 114,
+          "y": 416
+        },
+        {
+          "x": 770,
+          "y": 416
+        },
+        {
+          "x": 770,
+          "y": 250
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "UM_UsrNode"
+      },
+      "requester": {
+        "prototype": "SwcConsumer",
+        "port": "UM_UsrNode"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "UR_UsrNode"
+      },
+      "requester": {
+        "prototype": "SwcConsumer",
+        "port": "UR_UsrNode"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 104,
+          "y": 166
+        },
+        {
+          "x": 104,
+          "y": 430
+        },
+        {
+          "x": 780,
+          "y": 430
+        },
+        {
+          "x": 780,
+          "y": 222
+        }
+      ]
+    },
+    {
+      "category": "delegation",
+      "outer-port": "RpTele",
+      "inner": {
+        "prototype": "SwcConsumer",
+        "port": "RpTele"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "RpCalc",
+      "inner": {
+        "prototype": "SwcConsumer",
+        "port": "RpCalc"
+      },
+      "mode": "auto",
+      "waypoints": []
+    }
+  ]
+}

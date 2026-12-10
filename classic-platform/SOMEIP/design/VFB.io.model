@@ -1,0 +1,343 @@
+{
+  "$schema": "https://autosar.io/schemas/vfb.schema.json",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "VFB",
+    "created": "2026-10-04T14:24:29.689Z",
+    "modified": "2026-11-25T00:45:13.084Z"
+  },
+  "compositions": [
+    {
+      "name": "SOMEIP",
+      "prototypes": [
+        {
+          "name": "CONSUMER",
+          "swc-ref": "Composition/CONSUMER"
+        },
+        {
+          "name": "PROVIDER",
+          "swc-ref": "Composition/PROVIDER"
+        }
+      ]
+    },
+    {
+      "name": "CONSUMER",
+      "ports": [
+        {
+          "name": "RpTele",
+          "direction": "required",
+          "port-interface": "SvcTelemetry_SR",
+          "port-interface-category": "sender-receiver"
+        },
+        {
+          "name": "RpCalc",
+          "direction": "required",
+          "port-interface": "SvcCalc_CS",
+          "port-interface-category": "client-server"
+        }
+      ],
+      "prototypes": [
+        {
+          "name": "PRTE",
+          "swc-ref": "Composition/PRTE_CONSUMER"
+        },
+        {
+          "name": "SwcConsumer",
+          "swc-ref": "Application/SwcConsumer"
+        }
+      ]
+    },
+    {
+      "name": "PRTE_CONSUMER",
+      "description": "PRTE service component composition of CONSUMER (PRTE Base Set)",
+      "ports": [
+        {
+          "name": "UR_UsrBswM",
+          "direction": "provided",
+          "port-interface": "ComM_UserRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "UM_UsrBswM",
+          "direction": "provided",
+          "port-interface": "ComM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "UR_UsrNode",
+          "direction": "provided",
+          "port-interface": "ComM_UserRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "UM_UsrNode",
+          "direction": "provided",
+          "port-interface": "ComM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "SwcMessageService_SwcConsumer",
+          "direction": "provided",
+          "port-interface": "DltSwcMessageService",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "currentMode",
+          "direction": "provided",
+          "port-interface": "EcuM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "StateRequest_VecuAux",
+          "direction": "provided",
+          "port-interface": "EcuM_StateRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "ShutdownTarget_VecuAux",
+          "direction": "provided",
+          "port-interface": "EcuM_ShutdownTarget",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "BootTarget_VecuAux",
+          "direction": "provided",
+          "port-interface": "EcuM_BootTarget",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "StateRequest_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_StateRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "ShutdownTarget_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_ShutdownTarget",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "BootTarget_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_BootTarget",
+          "port-interface-category": "client-server"
+        }
+      ],
+      "prototypes": [
+        {
+          "name": "BswM",
+          "swc-ref": "Service/CONSUMER/BswM"
+        },
+        {
+          "name": "ComM",
+          "swc-ref": "Service/CONSUMER/ComM"
+        },
+        {
+          "name": "Det",
+          "swc-ref": "Service/CONSUMER/Det"
+        },
+        {
+          "name": "Dlt",
+          "swc-ref": "Service/CONSUMER/Dlt"
+        },
+        {
+          "name": "EcuM",
+          "swc-ref": "Service/CONSUMER/EcuM"
+        },
+        {
+          "name": "NvM",
+          "swc-ref": "Service/CONSUMER/NvM"
+        },
+        {
+          "name": "WdgM",
+          "swc-ref": "Service/CONSUMER/WdgM"
+        }
+      ]
+    },
+    {
+      "name": "PROVIDER",
+      "ports": [
+        {
+          "name": "PpTele",
+          "direction": "provided",
+          "port-interface": "SvcTelemetry_SR",
+          "port-interface-category": "sender-receiver"
+        },
+        {
+          "name": "PpCalc",
+          "direction": "provided",
+          "port-interface": "SvcCalc_CS",
+          "port-interface-category": "client-server"
+        }
+      ],
+      "prototypes": [
+        {
+          "name": "PRTE",
+          "swc-ref": "Composition/PRTE_PROVIDER"
+        },
+        {
+          "name": "SwcProvider",
+          "swc-ref": "Application/SwcProvider"
+        }
+      ]
+    },
+    {
+      "name": "PRTE_PROVIDER",
+      "description": "PRTE service component composition of PROVIDER (PRTE Base Set)",
+      "ports": [
+        {
+          "name": "UR_UsrBswM",
+          "direction": "provided",
+          "port-interface": "ComM_UserRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "UM_UsrBswM",
+          "direction": "provided",
+          "port-interface": "ComM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "UR_UsrNode",
+          "direction": "provided",
+          "port-interface": "ComM_UserRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "UM_UsrNode",
+          "direction": "provided",
+          "port-interface": "ComM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "SwcMessageService_SwcProvider",
+          "direction": "provided",
+          "port-interface": "DltSwcMessageService",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "currentMode",
+          "direction": "provided",
+          "port-interface": "EcuM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "StateRequest_VecuAux",
+          "direction": "provided",
+          "port-interface": "EcuM_StateRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "ShutdownTarget_VecuAux",
+          "direction": "provided",
+          "port-interface": "EcuM_ShutdownTarget",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "BootTarget_VecuAux",
+          "direction": "provided",
+          "port-interface": "EcuM_BootTarget",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "StateRequest_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_StateRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "ShutdownTarget_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_ShutdownTarget",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "BootTarget_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_BootTarget",
+          "port-interface-category": "client-server"
+        }
+      ],
+      "prototypes": [
+        {
+          "name": "BswM",
+          "swc-ref": "Service/PROVIDER/BswM"
+        },
+        {
+          "name": "ComM",
+          "swc-ref": "Service/PROVIDER/ComM"
+        },
+        {
+          "name": "Det",
+          "swc-ref": "Service/PROVIDER/Det"
+        },
+        {
+          "name": "Dlt",
+          "swc-ref": "Service/PROVIDER/Dlt"
+        },
+        {
+          "name": "EcuM",
+          "swc-ref": "Service/PROVIDER/EcuM"
+        },
+        {
+          "name": "NvM",
+          "swc-ref": "Service/PROVIDER/NvM"
+        },
+        {
+          "name": "WdgM",
+          "swc-ref": "Service/PROVIDER/WdgM"
+        }
+      ]
+    }
+  ],
+  "interfaceMappings": [
+    {
+      "name": "IM_SvcTelemetry",
+      "service-interface": "SvcTelemetry",
+      "cp-interfaces": [
+        "SvcTelemetry_SR"
+      ],
+      "mapping-status": "complete",
+      "event-mappings": [
+        {
+          "service-event-name": "tpMsg",
+          "data-element-ref": "tpMsg",
+          "cp-interface-name": "SvcTelemetry_SR"
+        }
+      ],
+      "field-mappings": [
+        {
+          "service-field-name": "ev",
+          "notifier-ref": "ev",
+          "notifier-cp-interface": "SvcTelemetry_SR",
+          "cp-interface-names": [
+            "SvcTelemetry_SR"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "IM_SvcCalc",
+      "service-interface": "SvcCalc",
+      "cp-interfaces": [
+        "SvcCalc_CS"
+      ],
+      "mapping-status": "complete",
+      "method-mappings": [
+        {
+          "service-method-name": "Calc",
+          "operation-ref": "Calc",
+          "cp-interface-name": "SvcCalc_CS",
+          "fire-and-forget": false
+        },
+        {
+          "service-method-name": "ping",
+          "operation-ref": "ping",
+          "cp-interface-name": "SvcCalc_CS",
+          "fire-and-forget": true
+        }
+      ]
+    }
+  ]
+}

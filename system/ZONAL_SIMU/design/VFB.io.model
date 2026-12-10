@@ -1,0 +1,437 @@
+{
+  "$schema": "https://autosar.io/schemas/vfb.schema.json",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "VFB",
+    "created": "2026-12-09T03:43:42.941Z",
+    "modified": "2026-12-10T01:26:58.120Z"
+  },
+  "compositions": [
+    {
+      "name": "System",
+      "prototypes": [
+        {
+          "name": "VehicleComputer",
+          "swc-ref": "Composition/VehicleComputer"
+        },
+        {
+          "name": "WEST_ZONE",
+          "swc-ref": "Composition/WEST_ZONE"
+        },
+        {
+          "name": "EAST_ZONE",
+          "swc-ref": "Composition/EAST_ZONE"
+        }
+      ]
+    },
+    {
+      "name": "VehicleComputer",
+      "ports": [
+        {
+          "name": "DoorService",
+          "direction": "required",
+          "port-interface": "Door",
+          "port-interface-category": "service"
+        },
+        {
+          "name": "SteeringService",
+          "direction": "required",
+          "port-interface": "Steering",
+          "port-interface-category": "service"
+        }
+      ],
+      "prototypes": [
+        {
+          "name": "PARA",
+          "swc-ref": "Composition/PARA_VehicleComputer"
+        }
+      ]
+    },
+    {
+      "name": "PARA_VehicleComputer",
+      "description": "Software Cluster for PARA(PopcornSAR AUTOSAR Adaptive Platform).",
+      "ports": [
+        {
+          "name": "VehiclePackageManagement",
+          "direction": "provided",
+          "port-interface": "VehiclePackageManagement",
+          "port-interface-category": "service"
+        },
+        {
+          "name": "VehicleDriverApplication",
+          "direction": "provided",
+          "port-interface": "VehicleDriverApplicationInterface",
+          "port-interface-category": "service"
+        },
+        {
+          "name": "VehicleStateManager",
+          "direction": "provided",
+          "port-interface": "VehicleStateManagerInterface",
+          "port-interface-category": "service"
+        }
+      ],
+      "prototypes": [
+        {
+          "name": "EM",
+          "swc-ref": "AdaptiveApplication/VehicleComputer/EM"
+        },
+        {
+          "name": "CM",
+          "swc-ref": "AdaptiveApplication/VehicleComputer/CM"
+        },
+        {
+          "name": "PHM",
+          "swc-ref": "AdaptiveApplication/VehicleComputer/PHM"
+        },
+        {
+          "name": "SM",
+          "swc-ref": "AdaptiveApplication/VehicleComputer/SM"
+        },
+        {
+          "name": "TBM",
+          "swc-ref": "AdaptiveApplication/VehicleComputer/TBM"
+        },
+        {
+          "name": "DM",
+          "swc-ref": "AdaptiveApplication/VehicleComputer/DM"
+        },
+        {
+          "name": "IDSM",
+          "swc-ref": "AdaptiveApplication/VehicleComputer/IDSM"
+        },
+        {
+          "name": "NM",
+          "swc-ref": "AdaptiveApplication/VehicleComputer/NM"
+        },
+        {
+          "name": "UCM",
+          "swc-ref": "AdaptiveApplication/VehicleComputer/UCM"
+        },
+        {
+          "name": "VUCM",
+          "swc-ref": "AdaptiveApplication/VehicleComputer/VUCM"
+        },
+        {
+          "name": "CSM",
+          "swc-ref": "AdaptiveApplication/VehicleComputer/CSM"
+        }
+      ]
+    },
+    {
+      "name": "WEST_ZONE",
+      "ports": [
+        {
+          "name": "DoorStatus",
+          "direction": "provided",
+          "port-interface": "Door_SR",
+          "port-interface-category": "sender-receiver"
+        },
+        {
+          "name": "DoorOperation",
+          "direction": "provided",
+          "port-interface": "Door_CS",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "EpsCan",
+          "direction": "required",
+          "port-interface": "EpsCan_SR",
+          "port-interface-category": "sender-receiver"
+        },
+        {
+          "name": "SteeringStatus",
+          "direction": "provided",
+          "port-interface": "Steering_SR",
+          "port-interface-category": "sender-receiver"
+        }
+      ],
+      "prototypes": [
+        {
+          "name": "PRTE",
+          "swc-ref": "Composition/PRTE_WEST_ZONE"
+        },
+        {
+          "name": "WestDoorCtrl",
+          "swc-ref": "Application/WestDoorCtrl"
+        },
+        {
+          "name": "WestSteering",
+          "swc-ref": "Application/WestSteering"
+        }
+      ]
+    },
+    {
+      "name": "PRTE_WEST_ZONE",
+      "description": "PRTE service component composition of WEST_ZONE (PRTE Base Set)",
+      "ports": [
+        {
+          "name": "UR_WestZone",
+          "direction": "provided",
+          "port-interface": "ComM_UserRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "UM_WestZone",
+          "direction": "provided",
+          "port-interface": "ComM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "currentMode",
+          "direction": "provided",
+          "port-interface": "EcuM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "StateRequest_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_StateRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "ShutdownTarget_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_ShutdownTarget",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "BootTarget_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_BootTarget",
+          "port-interface-category": "client-server"
+        }
+      ],
+      "prototypes": [
+        {
+          "name": "BswM",
+          "swc-ref": "Service/WEST_ZONE/BswM"
+        },
+        {
+          "name": "ComM",
+          "swc-ref": "Service/WEST_ZONE/ComM"
+        },
+        {
+          "name": "Det",
+          "swc-ref": "Service/WEST_ZONE/Det"
+        },
+        {
+          "name": "Dlt",
+          "swc-ref": "Service/WEST_ZONE/Dlt"
+        },
+        {
+          "name": "EcuM",
+          "swc-ref": "Service/WEST_ZONE/EcuM"
+        },
+        {
+          "name": "NvM",
+          "swc-ref": "Service/WEST_ZONE/NvM"
+        },
+        {
+          "name": "WdgM",
+          "swc-ref": "Service/WEST_ZONE/WdgM"
+        }
+      ]
+    },
+    {
+      "name": "EAST_ZONE",
+      "ports": [
+        {
+          "name": "DoorStatus",
+          "direction": "provided",
+          "port-interface": "Door_SR",
+          "port-interface-category": "sender-receiver"
+        },
+        {
+          "name": "DoorOperation",
+          "direction": "provided",
+          "port-interface": "Door_CS",
+          "port-interface-category": "client-server"
+        }
+      ],
+      "prototypes": [
+        {
+          "name": "PRTE",
+          "swc-ref": "Composition/PRTE_EAST_ZONE"
+        },
+        {
+          "name": "EastDoorCtrl",
+          "swc-ref": "Application/EastDoorCtrl"
+        }
+      ]
+    },
+    {
+      "name": "PRTE_EAST_ZONE",
+      "description": "PRTE service component composition of EAST_ZONE (PRTE Base Set)",
+      "ports": [
+        {
+          "name": "UR_EastZone",
+          "direction": "provided",
+          "port-interface": "ComM_UserRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "UM_EastZone",
+          "direction": "provided",
+          "port-interface": "ComM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "currentMode",
+          "direction": "provided",
+          "port-interface": "EcuM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "StateRequest_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_StateRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "ShutdownTarget_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_ShutdownTarget",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "BootTarget_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_BootTarget",
+          "port-interface-category": "client-server"
+        }
+      ],
+      "prototypes": [
+        {
+          "name": "BswM",
+          "swc-ref": "Service/EAST_ZONE/BswM"
+        },
+        {
+          "name": "ComM",
+          "swc-ref": "Service/EAST_ZONE/ComM"
+        },
+        {
+          "name": "Det",
+          "swc-ref": "Service/EAST_ZONE/Det"
+        },
+        {
+          "name": "Dlt",
+          "swc-ref": "Service/EAST_ZONE/Dlt"
+        },
+        {
+          "name": "EcuM",
+          "swc-ref": "Service/EAST_ZONE/EcuM"
+        },
+        {
+          "name": "NvM",
+          "swc-ref": "Service/EAST_ZONE/NvM"
+        },
+        {
+          "name": "WdgM",
+          "swc-ref": "Service/EAST_ZONE/WdgM"
+        }
+      ]
+    }
+  ],
+  "interfaceMappings": [
+    {
+      "name": "IM_Door",
+      "service-interface": "Door",
+      "cp-interfaces": [
+        "Door_SR",
+        "Door_CS"
+      ],
+      "mapping-status": "complete",
+      "connected-ports": [
+        "VehicleComputer/DoorService",
+        "WEST_ZONE/DoorStatus",
+        "WEST_ZONE/DoorOperation",
+        "EAST_ZONE/DoorStatus",
+        "EAST_ZONE/DoorOperation"
+      ],
+      "edges": [
+        {
+          "name": "DoorService_mapping",
+          "port": "VehicleComputer/DoorService",
+          "side": "service"
+        },
+        {
+          "name": "DoorStatus_mapping",
+          "port": "WEST_ZONE/DoorStatus",
+          "side": "classic"
+        },
+        {
+          "name": "DoorOperation_mapping",
+          "port": "WEST_ZONE/DoorOperation",
+          "side": "classic"
+        },
+        {
+          "name": "DoorStatus_mapping",
+          "port": "EAST_ZONE/DoorStatus",
+          "side": "classic"
+        },
+        {
+          "name": "DoorOperation_mapping",
+          "port": "EAST_ZONE/DoorOperation",
+          "side": "classic"
+        }
+      ],
+      "event-mappings": [
+        {
+          "service-event-name": "LockStatus",
+          "data-element-ref": "LockStatus",
+          "cp-interface-name": "Door_SR"
+        }
+      ],
+      "method-mappings": [
+        {
+          "service-method-name": "Open",
+          "operation-ref": "Open",
+          "cp-interface-name": "Door_CS",
+          "fire-and-forget": false
+        },
+        {
+          "service-method-name": "Close",
+          "operation-ref": "Close",
+          "cp-interface-name": "Door_CS",
+          "fire-and-forget": false
+        }
+      ]
+    },
+    {
+      "name": "IM_Steering",
+      "service-interface": "Steering",
+      "cp-interfaces": [
+        "Steering_SR"
+      ],
+      "mapping-status": "complete",
+      "connected-ports": [
+        "WEST_ZONE/SteeringStatus",
+        "VehicleComputer/SteeringService"
+      ],
+      "edges": [
+        {
+          "name": "SteeringStatus_mapping",
+          "port": "WEST_ZONE/SteeringStatus",
+          "side": "classic"
+        },
+        {
+          "name": "SteeringService_mapping",
+          "port": "VehicleComputer/SteeringService",
+          "side": "service"
+        }
+      ],
+      "event-mappings": [
+        {
+          "service-event-name": "SteeringAngle",
+          "data-element-ref": "SteeringAngle",
+          "cp-interface-name": "Steering_SR"
+        },
+        {
+          "service-event-name": "EpsStatus",
+          "data-element-ref": "EpsStatus",
+          "cp-interface-name": "Steering_SR"
+        }
+      ]
+    }
+  ]
+}

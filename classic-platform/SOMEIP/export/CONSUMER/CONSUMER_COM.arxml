@@ -1,0 +1,980 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00054.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>System</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>EcuInstance</SHORT-NAME>
+          <ELEMENTS>
+            <ECU-INSTANCE>
+              <SHORT-NAME>CONSUMER</SHORT-NAME>
+              <ASSOCIATED-CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUPS>
+                <CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF-CONDITIONAL>
+                  <CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF DEST="CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP">/System/Service/CpServiceGroup/CONSUMER_ServiceGroup</CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF>
+                </CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF-CONDITIONAL>
+              </ASSOCIATED-CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUPS>
+              <COMM-CONTROLLERS>
+                <ETHERNET-COMMUNICATION-CONTROLLER>
+                  <SHORT-NAME>CONSUMER_Ethernet_Controller_0</SHORT-NAME>
+                  <ETHERNET-COMMUNICATION-CONTROLLER-VARIANTS>
+                    <ETHERNET-COMMUNICATION-CONTROLLER-CONDITIONAL>
+                      <MAC-UNICAST-ADDRESS>02:00:00:00:00:0b</MAC-UNICAST-ADDRESS>
+                    </ETHERNET-COMMUNICATION-CONTROLLER-CONDITIONAL>
+                  </ETHERNET-COMMUNICATION-CONTROLLER-VARIANTS>
+                </ETHERNET-COMMUNICATION-CONTROLLER>
+              </COMM-CONTROLLERS>
+              <CONNECTORS>
+                <ETHERNET-COMMUNICATION-CONNECTOR>
+                  <SHORT-NAME>CONSUMER_Ethernet_Connector_0</SHORT-NAME>
+                  <COMM-CONTROLLER-REF DEST="ETHERNET-COMMUNICATION-CONTROLLER">/System/EcuInstance/CONSUMER/CONSUMER_Ethernet_Controller_0</COMM-CONTROLLER-REF>
+                  <ECU-COMM-PORT-INSTANCES>
+                    <I-PDU-PORT>
+                      <SHORT-NAME>IPduPort_Out</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                    </I-PDU-PORT>
+                    <I-PDU-PORT>
+                      <SHORT-NAME>IPduPort_In</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                    </I-PDU-PORT>
+                    <I-SIGNAL-PORT>
+                      <SHORT-NAME>SignalPort_Out</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                    </I-SIGNAL-PORT>
+                    <I-SIGNAL-PORT>
+                      <SHORT-NAME>SignalPort_In</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                    </I-SIGNAL-PORT>
+                  </ECU-COMM-PORT-INSTANCES>
+                  <NETWORK-ENDPOINT-REFS>
+                    <NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/CONSUMER_CONSUMER_Ethernet_Connector_0_Endpoint</NETWORK-ENDPOINT-REF>
+                  </NETWORK-ENDPOINT-REFS>
+                </ETHERNET-COMMUNICATION-CONNECTOR>
+              </CONNECTORS>
+              <SLEEP-MODE-SUPPORTED>false</SLEEP-MODE-SUPPORTED>
+              <WAKE-UP-OVER-BUS-SUPPORTED>false</WAKE-UP-OVER-BUS-SUPPORTED>
+            </ECU-INSTANCE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>CommunicationCluster</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Ethernet</SHORT-NAME>
+              <ELEMENTS>
+                <ETHERNET-CLUSTER>
+                  <SHORT-NAME>EthNet</SHORT-NAME>
+                  <ETHERNET-CLUSTER-VARIANTS>
+                    <ETHERNET-CLUSTER-CONDITIONAL>
+                      <PHYSICAL-CHANNELS>
+                        <ETHERNET-PHYSICAL-CHANNEL>
+                          <SHORT-NAME>PhysicalChannel</SHORT-NAME>
+                          <COMM-CONNECTORS>
+                            <COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                              <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/System/EcuInstance/CONSUMER/CONSUMER_Ethernet_Connector_0</COMMUNICATION-CONNECTOR-REF>
+                            </COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                          </COMM-CONNECTORS>
+                          <I-SIGNAL-TRIGGERINGS>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_SvcTelemetry_tpMsg_ISignal</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/CONSUMER/CONSUMER_Ethernet_Connector_0/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/SvcTelemetry_tpMsg_ISignal</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_SvcTelemetry_ev_Notifier_ISignal</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/CONSUMER/CONSUMER_Ethernet_Connector_0/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/SvcTelemetry_ev_Notifier_ISignal</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_SvcCalc_Calc_Call_ISignal</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/CONSUMER/CONSUMER_Ethernet_Connector_0/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/SvcCalc_Calc_Call_ISignal</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_SvcCalc_Calc_Return_ISignal</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/CONSUMER/CONSUMER_Ethernet_Connector_0/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/SvcCalc_Calc_Return_ISignal</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_SvcCalc_ping_ISignal</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/CONSUMER/CONSUMER_Ethernet_Connector_0/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/SvcCalc_ping_ISignal</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                          </I-SIGNAL-TRIGGERINGS>
+                          <PDU-TRIGGERINGS>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_SvcTelemetry_tpMsg_PDU</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/CONSUMER/CONSUMER_Ethernet_Connector_0/IPduPort_In</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/SvcTelemetry_tpMsg_PDU</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/ST_SvcTelemetry_tpMsg_ISignal</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_SvcTelemetry_ev_Notifier_PDU</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/CONSUMER/CONSUMER_Ethernet_Connector_0/IPduPort_In</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/SvcTelemetry_ev_Notifier_PDU</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/ST_SvcTelemetry_ev_Notifier_ISignal</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_SvcCalc_Calc_Call_PDU</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/CONSUMER/CONSUMER_Ethernet_Connector_0/IPduPort_Out</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/SvcCalc_Calc_Call_PDU</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/ST_SvcCalc_Calc_Call_ISignal</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_SvcCalc_Calc_Return_PDU</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/CONSUMER/CONSUMER_Ethernet_Connector_0/IPduPort_In</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/SvcCalc_Calc_Return_PDU</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/ST_SvcCalc_Calc_Return_ISignal</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_SvcCalc_ping_PDU</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/CONSUMER/CONSUMER_Ethernet_Connector_0/IPduPort_Out</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/SvcCalc_ping_PDU</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/ST_SvcCalc_ping_ISignal</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_CONSUMER_SD_Tx_PDU</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/CONSUMER/CONSUMER_Ethernet_Connector_0/IPduPort_Out</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="GENERAL-PURPOSE-PDU">/System/Pdu/GeneralPurposePdu/CONSUMER_SD_Tx_PDU</I-PDU-REF>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_CONSUMER_SD_Rx_PDU</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/CONSUMER/CONSUMER_Ethernet_Connector_0/IPduPort_In</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="GENERAL-PURPOSE-PDU">/System/Pdu/GeneralPurposePdu/CONSUMER_SD_Rx_PDU</I-PDU-REF>
+                            </PDU-TRIGGERING>
+                          </PDU-TRIGGERINGS>
+                          <NETWORK-ENDPOINTS>
+                            <NETWORK-ENDPOINT>
+                              <SHORT-NAME>CONSUMER_CONSUMER_Ethernet_Connector_0_Endpoint</SHORT-NAME>
+                              <NETWORK-ENDPOINT-ADDRESSES>
+                                <IPV-4-CONFIGURATION>
+                                  <IPV-4-ADDRESS>192.168.20.12</IPV-4-ADDRESS>
+                                  <NETWORK-MASK>255.255.255.0</NETWORK-MASK>
+                                </IPV-4-CONFIGURATION>
+                              </NETWORK-ENDPOINT-ADDRESSES>
+                            </NETWORK-ENDPOINT>
+                            <NETWORK-ENDPOINT>
+                              <SHORT-NAME>PhysicalChannel_SD_MC_NE</SHORT-NAME>
+                              <NETWORK-ENDPOINT-ADDRESSES>
+                                <IPV-4-CONFIGURATION>
+                                  <IPV-4-ADDRESS>224.244.224.245</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
+                                </IPV-4-CONFIGURATION>
+                              </NETWORK-ENDPOINT-ADDRESSES>
+                            </NETWORK-ENDPOINT>
+                            <NETWORK-ENDPOINT>
+                              <SHORT-NAME>PhysicalChannel_ANY_NE</SHORT-NAME>
+                              <NETWORK-ENDPOINT-ADDRESSES>
+                                <IPV-4-CONFIGURATION>
+                                  <IPV-4-ADDRESS>ANY</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
+                                </IPV-4-CONFIGURATION>
+                              </NETWORK-ENDPOINT-ADDRESSES>
+                            </NETWORK-ENDPOINT>
+                          </NETWORK-ENDPOINTS>
+                          <SO-AD-CONFIG>
+                            <SOCKET-ADDRESSS>
+                              <SOCKET-ADDRESS>
+                                <SHORT-NAME>CltTelemetry_UDP</SHORT-NAME>
+                                <APPLICATION-ENDPOINT>
+                                  <SHORT-NAME>CltTelemetry_UDP</SHORT-NAME>
+                                  <NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/CONSUMER_CONSUMER_Ethernet_Connector_0_Endpoint</NETWORK-ENDPOINT-REF>
+                                  <TP-CONFIGURATION>
+                                    <UDP-TP>
+                                      <UDP-TP-PORT>
+                                        <PORT-NUMBER>40012</PORT-NUMBER>
+                                      </UDP-TP-PORT>
+                                    </UDP-TP>
+                                  </TP-CONFIGURATION>
+                                </APPLICATION-ENDPOINT>
+                                <CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/System/EcuInstance/CONSUMER/CONSUMER_Ethernet_Connector_0</CONNECTOR-REF>
+                              </SOCKET-ADDRESS>
+                              <SOCKET-ADDRESS>
+                                <SHORT-NAME>CONSUMER_SD_AEP</SHORT-NAME>
+                                <APPLICATION-ENDPOINT>
+                                  <SHORT-NAME>CONSUMER_SD_AEP</SHORT-NAME>
+                                  <NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/CONSUMER_CONSUMER_Ethernet_Connector_0_Endpoint</NETWORK-ENDPOINT-REF>
+                                  <TP-CONFIGURATION>
+                                    <UDP-TP>
+                                      <UDP-TP-PORT>
+                                        <PORT-NUMBER>30490</PORT-NUMBER>
+                                      </UDP-TP-PORT>
+                                    </UDP-TP>
+                                  </TP-CONFIGURATION>
+                                </APPLICATION-ENDPOINT>
+                                <CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/System/EcuInstance/CONSUMER/CONSUMER_Ethernet_Connector_0</CONNECTOR-REF>
+                                <STATIC-SOCKET-CONNECTIONS>
+                                  <STATIC-SOCKET-CONNECTION>
+                                    <SHORT-NAME>CONSUMER_SD_Unicast_SSC</SHORT-NAME>
+                                    <I-PDU-IDENTIFIERS>
+                                      <SO-CON-I-PDU-IDENTIFIER-REF-CONDITIONAL>
+                                        <SO-CON-I-PDU-IDENTIFIER-REF DEST="SO-CON-I-PDU-IDENTIFIER">/System/Service/CpPduIdentifier/PhysicalChannel_PduIdentifierSet/CONSUMER_SD_Tx_PDU_PduId</SO-CON-I-PDU-IDENTIFIER-REF>
+                                      </SO-CON-I-PDU-IDENTIFIER-REF-CONDITIONAL>
+                                      <SO-CON-I-PDU-IDENTIFIER-REF-CONDITIONAL>
+                                        <SO-CON-I-PDU-IDENTIFIER-REF DEST="SO-CON-I-PDU-IDENTIFIER">/System/Service/CpPduIdentifier/PhysicalChannel_PduIdentifierSet/CONSUMER_SD_Rx_PDU_PduId</SO-CON-I-PDU-IDENTIFIER-REF>
+                                      </SO-CON-I-PDU-IDENTIFIER-REF-CONDITIONAL>
+                                    </I-PDU-IDENTIFIERS>
+                                    <REMOTE-ADDRESSS>
+                                      <SOCKET-ADDRESS-REF-CONDITIONAL>
+                                        <SOCKET-ADDRESS-REF DEST="SOCKET-ADDRESS">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/PhysicalChannel_SD_ANY</SOCKET-ADDRESS-REF>
+                                      </SOCKET-ADDRESS-REF-CONDITIONAL>
+                                    </REMOTE-ADDRESSS>
+                                  </STATIC-SOCKET-CONNECTION>
+                                </STATIC-SOCKET-CONNECTIONS>
+                              </SOCKET-ADDRESS>
+                              <SOCKET-ADDRESS>
+                                <SHORT-NAME>PhysicalChannel_SD_MC_AEP</SHORT-NAME>
+                                <APPLICATION-ENDPOINT>
+                                  <SHORT-NAME>PhysicalChannel_SD_MC_AEP</SHORT-NAME>
+                                  <NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/PhysicalChannel_SD_MC_NE</NETWORK-ENDPOINT-REF>
+                                  <TP-CONFIGURATION>
+                                    <UDP-TP>
+                                      <UDP-TP-PORT>
+                                        <PORT-NUMBER>30490</PORT-NUMBER>
+                                      </UDP-TP-PORT>
+                                    </UDP-TP>
+                                  </TP-CONFIGURATION>
+                                </APPLICATION-ENDPOINT>
+                                <STATIC-SOCKET-CONNECTIONS>
+                                  <STATIC-SOCKET-CONNECTION>
+                                    <SHORT-NAME>CONSUMER_SD_Multicast_SSC</SHORT-NAME>
+                                    <I-PDU-IDENTIFIERS>
+                                      <SO-CON-I-PDU-IDENTIFIER-REF-CONDITIONAL>
+                                        <SO-CON-I-PDU-IDENTIFIER-REF DEST="SO-CON-I-PDU-IDENTIFIER">/System/Service/CpPduIdentifier/PhysicalChannel_PduIdentifierSet/CONSUMER_SD_Rx_PDU_PduId</SO-CON-I-PDU-IDENTIFIER-REF>
+                                      </SO-CON-I-PDU-IDENTIFIER-REF-CONDITIONAL>
+                                    </I-PDU-IDENTIFIERS>
+                                    <REMOTE-ADDRESSS>
+                                      <SOCKET-ADDRESS-REF-CONDITIONAL>
+                                        <SOCKET-ADDRESS-REF DEST="SOCKET-ADDRESS">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/PhysicalChannel_SD_ANY</SOCKET-ADDRESS-REF>
+                                      </SOCKET-ADDRESS-REF-CONDITIONAL>
+                                    </REMOTE-ADDRESSS>
+                                  </STATIC-SOCKET-CONNECTION>
+                                </STATIC-SOCKET-CONNECTIONS>
+                              </SOCKET-ADDRESS>
+                              <SOCKET-ADDRESS>
+                                <SHORT-NAME>PhysicalChannel_SD_ANY</SHORT-NAME>
+                                <APPLICATION-ENDPOINT>
+                                  <SHORT-NAME>PhysicalChannel_SD_ANY</SHORT-NAME>
+                                  <NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/PhysicalChannel_ANY_NE</NETWORK-ENDPOINT-REF>
+                                  <TP-CONFIGURATION>
+                                    <UDP-TP>
+                                      <UDP-TP-PORT>
+                                        <PORT-NUMBER>0</PORT-NUMBER>
+                                      </UDP-TP-PORT>
+                                    </UDP-TP>
+                                  </TP-CONFIGURATION>
+                                </APPLICATION-ENDPOINT>
+                              </SOCKET-ADDRESS>
+                              <SOCKET-ADDRESS>
+                                <SHORT-NAME>CltCalc_UDP</SHORT-NAME>
+                                <APPLICATION-ENDPOINT>
+                                  <SHORT-NAME>CltCalc_UDP</SHORT-NAME>
+                                  <NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/CONSUMER_CONSUMER_Ethernet_Connector_0_Endpoint</NETWORK-ENDPOINT-REF>
+                                  <TP-CONFIGURATION>
+                                    <UDP-TP>
+                                      <UDP-TP-PORT>
+                                        <PORT-NUMBER>40014</PORT-NUMBER>
+                                      </UDP-TP-PORT>
+                                    </UDP-TP>
+                                  </TP-CONFIGURATION>
+                                </APPLICATION-ENDPOINT>
+                                <CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/System/EcuInstance/CONSUMER/CONSUMER_Ethernet_Connector_0</CONNECTOR-REF>
+                              </SOCKET-ADDRESS>
+                            </SOCKET-ADDRESSS>
+                          </SO-AD-CONFIG>
+                        </ETHERNET-PHYSICAL-CHANNEL>
+                      </PHYSICAL-CHANNELS>
+                    </ETHERNET-CLUSTER-CONDITIONAL>
+                  </ETHERNET-CLUSTER-VARIANTS>
+                </ETHERNET-CLUSTER>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>Pdu</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ISignalIPdu</SHORT-NAME>
+              <ELEMENTS>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>SvcTelemetry_tpMsg_PDU</SHORT-NAME>
+                  <LENGTH>3008</LENGTH>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_SvcTelemetry_tpMsg_ISignal</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/SvcTelemetry_tpMsg_ISignal</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                      <TRANSFER-PROPERTY>TRIGGERED</TRANSFER-PROPERTY>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                </I-SIGNAL-I-PDU>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>SvcTelemetry_ev_Notifier_PDU</SHORT-NAME>
+                  <LENGTH>11</LENGTH>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_SvcTelemetry_ev_Notifier_ISignal</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/SvcTelemetry_ev_Notifier_ISignal</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                      <TRANSFER-PROPERTY>TRIGGERED</TRANSFER-PROPERTY>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                </I-SIGNAL-I-PDU>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>SvcCalc_Calc_Call_PDU</SHORT-NAME>
+                  <LENGTH>12</LENGTH>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_SvcCalc_Calc_Call_ISignal</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/SvcCalc_Calc_Call_ISignal</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                      <TRANSFER-PROPERTY>TRIGGERED</TRANSFER-PROPERTY>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                </I-SIGNAL-I-PDU>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>SvcCalc_Calc_Return_PDU</SHORT-NAME>
+                  <LENGTH>10</LENGTH>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_SvcCalc_Calc_Return_ISignal</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/SvcCalc_Calc_Return_ISignal</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                      <TRANSFER-PROPERTY>TRIGGERED</TRANSFER-PROPERTY>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                </I-SIGNAL-I-PDU>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>SvcCalc_ping_PDU</SHORT-NAME>
+                  <LENGTH>8</LENGTH>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_SvcCalc_ping_ISignal</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/SvcCalc_ping_ISignal</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                      <TRANSFER-PROPERTY>TRIGGERED</TRANSFER-PROPERTY>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                </I-SIGNAL-I-PDU>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>GeneralPurposePdu</SHORT-NAME>
+              <ELEMENTS>
+                <GENERAL-PURPOSE-PDU>
+                  <SHORT-NAME>CONSUMER_SD_Tx_PDU</SHORT-NAME>
+                  <CATEGORY>SD</CATEGORY>
+                  <LENGTH>1472</LENGTH>
+                </GENERAL-PURPOSE-PDU>
+                <GENERAL-PURPOSE-PDU>
+                  <SHORT-NAME>CONSUMER_SD_Rx_PDU</SHORT-NAME>
+                  <CATEGORY>SD</CATEGORY>
+                  <LENGTH>1472</LENGTH>
+                </GENERAL-PURPOSE-PDU>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>Signal</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ISignal</SHORT-NAME>
+              <ELEMENTS>
+                <I-SIGNAL>
+                  <SHORT-NAME>SvcTelemetry_tpMsg_ISignal</SHORT-NAME>
+                  <DATA-TRANSFORMATIONS>
+                    <DATA-TRANSFORMATION-REF-CONDITIONAL>
+                      <DATA-TRANSFORMATION-REF DEST="DATA-TRANSFORMATION">/System/DataTransformation/SomeipTransformationSet/SomeipTransformation_V1</DATA-TRANSFORMATION-REF>
+                    </DATA-TRANSFORMATION-REF-CONDITIONAL>
+                  </DATA-TRANSFORMATIONS>
+                  <DATA-TYPE-POLICY>TRANSFORMING-I-SIGNAL</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>ARRAY</I-SIGNAL-TYPE>
+                  <LENGTH>24064</LENGTH>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/SvcTelemetry_tpMsg_SystemSignal</SYSTEM-SIGNAL-REF>
+                  <TRANSFORMATION-I-SIGNAL-PROPSS>
+                    <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                      <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                        <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                          <TRANSFORMER-REF DEST="TRANSFORMATION-TECHNOLOGY">/System/DataTransformation/SomeipTransformationSet/SomeipTransformer_V1</TRANSFORMER-REF>
+                          <INTERFACE-VERSION>1</INTERFACE-VERSION>
+                          <MESSAGE-TYPE>NOTIFICATION</MESSAGE-TYPE>
+                        </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                      </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                    </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                  </TRANSFORMATION-I-SIGNAL-PROPSS>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>SvcTelemetry_ev_Notifier_ISignal</SHORT-NAME>
+                  <DATA-TRANSFORMATIONS>
+                    <DATA-TRANSFORMATION-REF-CONDITIONAL>
+                      <DATA-TRANSFORMATION-REF DEST="DATA-TRANSFORMATION">/System/DataTransformation/SomeipTransformationSet/SomeipTransformation_V1</DATA-TRANSFORMATION-REF>
+                    </DATA-TRANSFORMATION-REF-CONDITIONAL>
+                  </DATA-TRANSFORMATIONS>
+                  <DATA-TYPE-POLICY>TRANSFORMING-I-SIGNAL</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>ARRAY</I-SIGNAL-TYPE>
+                  <LENGTH>88</LENGTH>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/SvcTelemetry_ev_Notifier_SystemSignal</SYSTEM-SIGNAL-REF>
+                  <TRANSFORMATION-I-SIGNAL-PROPSS>
+                    <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                      <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                        <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                          <TRANSFORMER-REF DEST="TRANSFORMATION-TECHNOLOGY">/System/DataTransformation/SomeipTransformationSet/SomeipTransformer_V1</TRANSFORMER-REF>
+                          <INTERFACE-VERSION>1</INTERFACE-VERSION>
+                          <MESSAGE-TYPE>NOTIFICATION</MESSAGE-TYPE>
+                        </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                      </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                    </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                  </TRANSFORMATION-I-SIGNAL-PROPSS>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>SvcCalc_Calc_Call_ISignal</SHORT-NAME>
+                  <DATA-TRANSFORMATIONS>
+                    <DATA-TRANSFORMATION-REF-CONDITIONAL>
+                      <DATA-TRANSFORMATION-REF DEST="DATA-TRANSFORMATION">/System/DataTransformation/SomeipTransformationSet/SomeipTransformation_V1</DATA-TRANSFORMATION-REF>
+                    </DATA-TRANSFORMATION-REF-CONDITIONAL>
+                  </DATA-TRANSFORMATIONS>
+                  <DATA-TYPE-POLICY>TRANSFORMING-I-SIGNAL</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>ARRAY</I-SIGNAL-TYPE>
+                  <LENGTH>96</LENGTH>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/SvcCalc_Calc_Call_SystemSignal</SYSTEM-SIGNAL-REF>
+                  <TRANSFORMATION-I-SIGNAL-PROPSS>
+                    <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                      <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                        <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                          <TRANSFORMER-REF DEST="TRANSFORMATION-TECHNOLOGY">/System/DataTransformation/SomeipTransformationSet/SomeipTransformer_V1</TRANSFORMER-REF>
+                          <INTERFACE-VERSION>1</INTERFACE-VERSION>
+                          <MESSAGE-TYPE>REQUEST</MESSAGE-TYPE>
+                        </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                      </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                    </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                  </TRANSFORMATION-I-SIGNAL-PROPSS>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>SvcCalc_Calc_Return_ISignal</SHORT-NAME>
+                  <DATA-TRANSFORMATIONS>
+                    <DATA-TRANSFORMATION-REF-CONDITIONAL>
+                      <DATA-TRANSFORMATION-REF DEST="DATA-TRANSFORMATION">/System/DataTransformation/SomeipTransformationSet/SomeipTransformation_V1</DATA-TRANSFORMATION-REF>
+                    </DATA-TRANSFORMATION-REF-CONDITIONAL>
+                  </DATA-TRANSFORMATIONS>
+                  <DATA-TYPE-POLICY>TRANSFORMING-I-SIGNAL</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>ARRAY</I-SIGNAL-TYPE>
+                  <LENGTH>80</LENGTH>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/SvcCalc_Calc_Return_SystemSignal</SYSTEM-SIGNAL-REF>
+                  <TRANSFORMATION-I-SIGNAL-PROPSS>
+                    <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                      <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                        <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                          <TRANSFORMER-REF DEST="TRANSFORMATION-TECHNOLOGY">/System/DataTransformation/SomeipTransformationSet/SomeipTransformer_V1</TRANSFORMER-REF>
+                          <INTERFACE-VERSION>1</INTERFACE-VERSION>
+                          <MESSAGE-TYPE>RESPONSE</MESSAGE-TYPE>
+                        </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                      </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                    </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                  </TRANSFORMATION-I-SIGNAL-PROPSS>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>SvcCalc_ping_ISignal</SHORT-NAME>
+                  <DATA-TRANSFORMATIONS>
+                    <DATA-TRANSFORMATION-REF-CONDITIONAL>
+                      <DATA-TRANSFORMATION-REF DEST="DATA-TRANSFORMATION">/System/DataTransformation/SomeipTransformationSet/SomeipTransformation_V1</DATA-TRANSFORMATION-REF>
+                    </DATA-TRANSFORMATION-REF-CONDITIONAL>
+                  </DATA-TRANSFORMATIONS>
+                  <DATA-TYPE-POLICY>TRANSFORMING-I-SIGNAL</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>ARRAY</I-SIGNAL-TYPE>
+                  <LENGTH>64</LENGTH>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/SvcCalc_ping_SystemSignal</SYSTEM-SIGNAL-REF>
+                  <TRANSFORMATION-I-SIGNAL-PROPSS>
+                    <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                      <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                        <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                          <TRANSFORMER-REF DEST="TRANSFORMATION-TECHNOLOGY">/System/DataTransformation/SomeipTransformationSet/SomeipTransformer_V1</TRANSFORMER-REF>
+                          <INTERFACE-VERSION>1</INTERFACE-VERSION>
+                          <MESSAGE-TYPE>REQUEST-NO-RETURN</MESSAGE-TYPE>
+                        </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                      </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                    </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                  </TRANSFORMATION-I-SIGNAL-PROPSS>
+                </I-SIGNAL>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>SystemSignal</SHORT-NAME>
+              <ELEMENTS>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>SvcTelemetry_tpMsg_SystemSignal</SHORT-NAME>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>SvcTelemetry_ev_Notifier_SystemSignal</SHORT-NAME>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>SvcCalc_Calc_Call_SystemSignal</SHORT-NAME>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>SvcCalc_Calc_Return_SystemSignal</SHORT-NAME>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>SvcCalc_ping_SystemSignal</SHORT-NAME>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>DataTransformation</SHORT-NAME>
+          <ELEMENTS>
+            <DATA-TRANSFORMATION-SET>
+              <SHORT-NAME>SomeipTransformationSet</SHORT-NAME>
+              <DATA-TRANSFORMATIONS>
+                <DATA-TRANSFORMATION>
+                  <SHORT-NAME>SomeipTransformation_V1</SHORT-NAME>
+                  <TRANSFORMER-CHAIN-REFS>
+                    <TRANSFORMER-CHAIN-REF DEST="TRANSFORMATION-TECHNOLOGY">/System/DataTransformation/SomeipTransformationSet/SomeipTransformer_V1</TRANSFORMER-CHAIN-REF>
+                  </TRANSFORMER-CHAIN-REFS>
+                </DATA-TRANSFORMATION>
+              </DATA-TRANSFORMATIONS>
+              <TRANSFORMATION-TECHNOLOGYS>
+                <TRANSFORMATION-TECHNOLOGY>
+                  <SHORT-NAME>SomeipTransformer_V1</SHORT-NAME>
+                  <BUFFER-PROPERTIES>
+                    <HEADER-LENGTH>64</HEADER-LENGTH>
+                    <IN-PLACE>false</IN-PLACE>
+                  </BUFFER-PROPERTIES>
+                  <PROTOCOL>SOMEIP</PROTOCOL>
+                  <TRANSFORMATION-DESCRIPTIONS>
+                    <SOMEIP-TRANSFORMATION-DESCRIPTION>
+                      <BYTE-ORDER>MOST-SIGNIFICANT-BYTE-FIRST</BYTE-ORDER>
+                      <INTERFACE-VERSION>1</INTERFACE-VERSION>
+                    </SOMEIP-TRANSFORMATION-DESCRIPTION>
+                  </TRANSFORMATION-DESCRIPTIONS>
+                  <TRANSFORMER-CLASS>SERIALIZER</TRANSFORMER-CLASS>
+                  <VERSION>1.0.0</VERSION>
+                </TRANSFORMATION-TECHNOLOGY>
+              </TRANSFORMATION-TECHNOLOGYS>
+            </DATA-TRANSFORMATION-SET>
+          </ELEMENTS>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>Service</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Deployment</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>SOMEIP</SHORT-NAME>
+                  <ELEMENTS>
+                    <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                      <SHORT-NAME>SvcTelemetry</SHORT-NAME>
+                      <EVENT-DEPLOYMENTS>
+                        <SOMEIP-EVENT-DEPLOYMENT>
+                          <SHORT-NAME>tpMsg</SHORT-NAME>
+                          <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterface/Service/SvcTelemetry/tpMsg</EVENT-REF>
+                          <EVENT-ID>2</EVENT-ID>
+                          <MAXIMUM-SEGMENT-LENGTH>1392</MAXIMUM-SEGMENT-LENGTH>
+                          <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                        </SOMEIP-EVENT-DEPLOYMENT>
+                      </EVENT-DEPLOYMENTS>
+                      <FIELD-DEPLOYMENTS>
+                        <SOMEIP-FIELD-DEPLOYMENT>
+                          <SHORT-NAME>ev</SHORT-NAME>
+                          <FIELD-REF DEST="FIELD">/PortInterface/Service/SvcTelemetry/ev</FIELD-REF>
+                          <NOTIFIER>
+                            <SHORT-NAME>Notification_ev</SHORT-NAME>
+                            <EVENT-ID>1</EVENT-ID>
+                            <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                          </NOTIFIER>
+                        </SOMEIP-FIELD-DEPLOYMENT>
+                      </FIELD-DEPLOYMENTS>
+                      <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/PortInterface/Service/SvcTelemetry</SERVICE-INTERFACE-REF>
+                      <EVENT-GROUPS>
+                        <SOMEIP-EVENT-GROUP>
+                          <SHORT-NAME>Eh0</SHORT-NAME>
+                          <EVENT-GROUP-ID>16</EVENT-GROUP-ID>
+                          <EVENT-REFS>
+                            <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/System/Service/Deployment/SOMEIP/SvcTelemetry/tpMsg</EVENT-REF>
+                            <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/System/Service/Deployment/SOMEIP/SvcTelemetry/ev/Notification_ev</EVENT-REF>
+                          </EVENT-REFS>
+                        </SOMEIP-EVENT-GROUP>
+                      </EVENT-GROUPS>
+                      <SERVICE-INTERFACE-ID>4660</SERVICE-INTERFACE-ID>
+                      <SERVICE-INTERFACE-VERSION>
+                        <MAJOR-VERSION>1</MAJOR-VERSION>
+                        <MINOR-VERSION>2</MINOR-VERSION>
+                      </SERVICE-INTERFACE-VERSION>
+                    </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                    <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                      <SHORT-NAME>SvcCalc</SHORT-NAME>
+                      <METHOD-DEPLOYMENTS>
+                        <SOMEIP-METHOD-DEPLOYMENT>
+                          <SHORT-NAME>Calc</SHORT-NAME>
+                          <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/PortInterface/Service/SvcCalc/Calc</METHOD-REF>
+                          <METHOD-ID>1</METHOD-ID>
+                          <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                        </SOMEIP-METHOD-DEPLOYMENT>
+                        <SOMEIP-METHOD-DEPLOYMENT>
+                          <SHORT-NAME>ping</SHORT-NAME>
+                          <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/PortInterface/Service/SvcCalc/ping</METHOD-REF>
+                          <METHOD-ID>2</METHOD-ID>
+                          <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                        </SOMEIP-METHOD-DEPLOYMENT>
+                      </METHOD-DEPLOYMENTS>
+                      <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/PortInterface/Service/SvcCalc</SERVICE-INTERFACE-REF>
+                      <SERVICE-INTERFACE-ID>4661</SERVICE-INTERFACE-ID>
+                      <SERVICE-INTERFACE-VERSION>
+                        <MAJOR-VERSION>1</MAJOR-VERSION>
+                        <MINOR-VERSION>0</MINOR-VERSION>
+                      </SERVICE-INTERFACE-VERSION>
+                    </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>Instance</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>SOMEIP</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>Consumer</SHORT-NAME>
+                      <ELEMENTS>
+                        <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                          <SHORT-NAME>CltTelemetry</SHORT-NAME>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/System/Service/Deployment/SOMEIP/SvcTelemetry</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                          <REQUIRED-EVENT-GROUPS>
+                            <SOMEIP-REQUIRED-EVENT-GROUP>
+                              <SHORT-NAME>Eh0</SHORT-NAME>
+                              <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/System/Service/Deployment/SOMEIP/SvcTelemetry/Eh0</EVENT-GROUP-REF>
+                              <SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/System/Service/Instance/SOMEIP/EventgroupTimingConfig/Client/SdEventgroupConfig_CltTelemetry_Eh0</SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                            </SOMEIP-REQUIRED-EVENT-GROUP>
+                          </REQUIRED-EVENT-GROUPS>
+                          <REQUIRED-MINOR-VERSION>ANY</REQUIRED-MINOR-VERSION>
+                          <REQUIRED-SERVICE-INSTANCE-ID>1</REQUIRED-SERVICE-INSTANCE-ID>
+                          <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/System/Service/Instance/SOMEIP/SdClientConfig/SdClientConfig_CltTelemetry</SD-CLIENT-CONFIG-REF>
+                          <VERSION-DRIVEN-FIND-BEHAVIOR>EXACT-OR-ANY-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                        </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                        <REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                          <SHORT-NAME>CltCalc</SHORT-NAME>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/System/Service/Deployment/SOMEIP/SvcCalc</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                          <REQUIRED-MINOR-VERSION>ANY</REQUIRED-MINOR-VERSION>
+                          <REQUIRED-SERVICE-INSTANCE-ID>1</REQUIRED-SERVICE-INSTANCE-ID>
+                          <SD-CLIENT-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/System/Service/Instance/SOMEIP/SdClientConfig/SdClientConfig_CltCalc</SD-CLIENT-CONFIG-REF>
+                          <VERSION-DRIVEN-FIND-BEHAVIOR>EXACT-OR-ANY-MINOR-VERSION</VERSION-DRIVEN-FIND-BEHAVIOR>
+                        </REQUIRED-SOMEIP-SERVICE-INSTANCE>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>SdClientConfig</SHORT-NAME>
+                      <ELEMENTS>
+                        <SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+                          <SHORT-NAME>SdClientConfig_CltTelemetry</SHORT-NAME>
+                          <INITIAL-FIND-BEHAVIOR>
+                            <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                            <INITIAL-DELAY-MIN-VALUE>0.01</INITIAL-DELAY-MIN-VALUE>
+                            <INITIAL-REPETITIONS-BASE-DELAY>0.2</INITIAL-REPETITIONS-BASE-DELAY>
+                            <INITIAL-REPETITIONS-MAX>3</INITIAL-REPETITIONS-MAX>
+                          </INITIAL-FIND-BEHAVIOR>
+                          <SERVICE-FIND-TIME-TO-LIVE>16777215</SERVICE-FIND-TIME-TO-LIVE>
+                        </SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+                        <SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+                          <SHORT-NAME>SdClientConfig_CltCalc</SHORT-NAME>
+                          <INITIAL-FIND-BEHAVIOR>
+                            <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                            <INITIAL-DELAY-MIN-VALUE>0.01</INITIAL-DELAY-MIN-VALUE>
+                            <INITIAL-REPETITIONS-BASE-DELAY>0.2</INITIAL-REPETITIONS-BASE-DELAY>
+                            <INITIAL-REPETITIONS-MAX>3</INITIAL-REPETITIONS-MAX>
+                          </INITIAL-FIND-BEHAVIOR>
+                          <SERVICE-FIND-TIME-TO-LIVE>16777215</SERVICE-FIND-TIME-TO-LIVE>
+                        </SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>EventgroupTimingConfig</SHORT-NAME>
+                      <AR-PACKAGES>
+                        <AR-PACKAGE>
+                          <SHORT-NAME>Client</SHORT-NAME>
+                          <ELEMENTS>
+                            <SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG>
+                              <SHORT-NAME>SdEventgroupConfig_CltTelemetry_Eh0</SHORT-NAME>
+                              <REQUEST-RESPONSE-DELAY>
+                                <MAX-VALUE>0</MAX-VALUE>
+                                <MIN-VALUE>0</MIN-VALUE>
+                              </REQUEST-RESPONSE-DELAY>
+                              <SUBSCRIBE-EVENTGROUP-RETRY-DELAY>0.5</SUBSCRIBE-EVENTGROUP-RETRY-DELAY>
+                              <SUBSCRIBE-EVENTGROUP-RETRY-MAX>3</SUBSCRIBE-EVENTGROUP-RETRY-MAX>
+                              <TIME-TO-LIVE>16777215</TIME-TO-LIVE>
+                            </SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG>
+                          </ELEMENTS>
+                        </AR-PACKAGE>
+                      </AR-PACKAGES>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>CpServiceInstance</SHORT-NAME>
+              <ELEMENTS>
+                <SERVICE-INSTANCE-COLLECTION-SET>
+                  <SHORT-NAME>CONSUMER_ServiceInstances</SHORT-NAME>
+                  <SERVICE-INSTANCES>
+                    <CONSUMED-SERVICE-INSTANCE>
+                      <SHORT-NAME>CltTelemetry</SHORT-NAME>
+                      <MAJOR-VERSION>1</MAJOR-VERSION>
+                      <CONSUMED-EVENT-GROUPS>
+                        <CONSUMED-EVENT-GROUP>
+                          <SHORT-NAME>Eh0</SHORT-NAME>
+                          <EVENT-GROUP-IDENTIFIER>16</EVENT-GROUP-IDENTIFIER>
+                          <PDU-ACTIVATION-ROUTING-GROUPS>
+                            <PDU-ACTIVATION-ROUTING-GROUP>
+                              <SHORT-NAME>CltTelemetry_Eh0_RG</SHORT-NAME>
+                              <EVENT-GROUP-CONTROL-TYPE>ACTIVATION-AND-TRIGGER-UNICAST</EVENT-GROUP-CONTROL-TYPE>
+                              <I-PDU-IDENTIFIER-UDP-REFS>
+                                <I-PDU-IDENTIFIER-UDP-REF DEST="SO-CON-I-PDU-IDENTIFIER">/System/Service/CpPduIdentifier/PhysicalChannel_PduIdentifierSet/SvcTelemetry_tpMsg_PDU_PduId</I-PDU-IDENTIFIER-UDP-REF>
+                                <I-PDU-IDENTIFIER-UDP-REF DEST="SO-CON-I-PDU-IDENTIFIER">/System/Service/CpPduIdentifier/PhysicalChannel_PduIdentifierSet/SvcTelemetry_ev_Notifier_PDU_PduId</I-PDU-IDENTIFIER-UDP-REF>
+                              </I-PDU-IDENTIFIER-UDP-REFS>
+                            </PDU-ACTIVATION-ROUTING-GROUP>
+                          </PDU-ACTIVATION-ROUTING-GROUPS>
+                          <SD-CLIENT-TIMER-CONFIGS>
+                            <SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF-CONDITIONAL>
+                              <SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG">/System/Service/CpSdConfig/Client/CltTelemetry_Eh0_SdClientEgTiming</SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF>
+                            </SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG-REF-CONDITIONAL>
+                          </SD-CLIENT-TIMER-CONFIGS>
+                        </CONSUMED-EVENT-GROUP>
+                      </CONSUMED-EVENT-GROUPS>
+                      <INSTANCE-IDENTIFIER>1</INSTANCE-IDENTIFIER>
+                      <LOCAL-UNICAST-ADDRESSS>
+                        <APPLICATION-ENDPOINT-REF-CONDITIONAL>
+                          <APPLICATION-ENDPOINT-REF DEST="APPLICATION-ENDPOINT">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/CltTelemetry_UDP/CltTelemetry_UDP</APPLICATION-ENDPOINT-REF>
+                        </APPLICATION-ENDPOINT-REF-CONDITIONAL>
+                      </LOCAL-UNICAST-ADDRESSS>
+                      <MINOR-VERSION>2</MINOR-VERSION>
+                      <SD-CLIENT-TIMER-CONFIGS>
+                        <SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG-REF-CONDITIONAL>
+                          <SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/System/Service/CpSdConfig/Client/CltTelemetry_SdClientConfig</SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG-REF>
+                        </SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG-REF-CONDITIONAL>
+                      </SD-CLIENT-TIMER-CONFIGS>
+                      <SERVICE-IDENTIFIER>4660</SERVICE-IDENTIFIER>
+                    </CONSUMED-SERVICE-INSTANCE>
+                    <CONSUMED-SERVICE-INSTANCE>
+                      <SHORT-NAME>CltCalc</SHORT-NAME>
+                      <MAJOR-VERSION>1</MAJOR-VERSION>
+                      <METHOD-ACTIVATION-ROUTING-GROUPS>
+                        <PDU-ACTIVATION-ROUTING-GROUP>
+                          <SHORT-NAME>CltCalc_MethodRG</SHORT-NAME>
+                          <I-PDU-IDENTIFIER-UDP-REFS>
+                            <I-PDU-IDENTIFIER-UDP-REF DEST="SO-CON-I-PDU-IDENTIFIER">/System/Service/CpPduIdentifier/PhysicalChannel_PduIdentifierSet/SvcCalc_Calc_Call_PDU_PduId</I-PDU-IDENTIFIER-UDP-REF>
+                            <I-PDU-IDENTIFIER-UDP-REF DEST="SO-CON-I-PDU-IDENTIFIER">/System/Service/CpPduIdentifier/PhysicalChannel_PduIdentifierSet/SvcCalc_Calc_Return_PDU_PduId</I-PDU-IDENTIFIER-UDP-REF>
+                            <I-PDU-IDENTIFIER-UDP-REF DEST="SO-CON-I-PDU-IDENTIFIER">/System/Service/CpPduIdentifier/PhysicalChannel_PduIdentifierSet/SvcCalc_ping_PDU_PduId</I-PDU-IDENTIFIER-UDP-REF>
+                          </I-PDU-IDENTIFIER-UDP-REFS>
+                        </PDU-ACTIVATION-ROUTING-GROUP>
+                      </METHOD-ACTIVATION-ROUTING-GROUPS>
+                      <INSTANCE-IDENTIFIER>1</INSTANCE-IDENTIFIER>
+                      <LOCAL-UNICAST-ADDRESSS>
+                        <APPLICATION-ENDPOINT-REF-CONDITIONAL>
+                          <APPLICATION-ENDPOINT-REF DEST="APPLICATION-ENDPOINT">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/CltCalc_UDP/CltCalc_UDP</APPLICATION-ENDPOINT-REF>
+                        </APPLICATION-ENDPOINT-REF-CONDITIONAL>
+                      </LOCAL-UNICAST-ADDRESSS>
+                      <MINOR-VERSION>0</MINOR-VERSION>
+                      <SD-CLIENT-TIMER-CONFIGS>
+                        <SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG-REF-CONDITIONAL>
+                          <SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG-REF DEST="SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG">/System/Service/CpSdConfig/Client/CltTelemetry_SdClientConfig</SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG-REF>
+                        </SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG-REF-CONDITIONAL>
+                      </SD-CLIENT-TIMER-CONFIGS>
+                      <SERVICE-IDENTIFIER>4661</SERVICE-IDENTIFIER>
+                    </CONSUMED-SERVICE-INSTANCE>
+                  </SERVICE-INSTANCES>
+                </SERVICE-INSTANCE-COLLECTION-SET>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>CpServiceGroup</SHORT-NAME>
+              <ELEMENTS>
+                <CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP>
+                  <SHORT-NAME>CONSUMER_ServiceGroup</SHORT-NAME>
+                  <CONSUMED-SERVICE-INSTANCES>
+                    <CONSUMED-SERVICE-INSTANCE-REF-CONDITIONAL>
+                      <CONSUMED-SERVICE-INSTANCE-REF DEST="CONSUMED-SERVICE-INSTANCE">/System/Service/CpServiceInstance/CONSUMER_ServiceInstances/CltTelemetry</CONSUMED-SERVICE-INSTANCE-REF>
+                    </CONSUMED-SERVICE-INSTANCE-REF-CONDITIONAL>
+                    <CONSUMED-SERVICE-INSTANCE-REF-CONDITIONAL>
+                      <CONSUMED-SERVICE-INSTANCE-REF DEST="CONSUMED-SERVICE-INSTANCE">/System/Service/CpServiceInstance/CONSUMER_ServiceInstances/CltCalc</CONSUMED-SERVICE-INSTANCE-REF>
+                    </CONSUMED-SERVICE-INSTANCE-REF-CONDITIONAL>
+                  </CONSUMED-SERVICE-INSTANCES>
+                </CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>CpSdConfig</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Client</SHORT-NAME>
+                  <ELEMENTS>
+                    <SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+                      <SHORT-NAME>CltTelemetry_SdClientConfig</SHORT-NAME>
+                      <INITIAL-FIND-BEHAVIOR>
+                        <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                        <INITIAL-DELAY-MIN-VALUE>0.01</INITIAL-DELAY-MIN-VALUE>
+                        <INITIAL-REPETITIONS-BASE-DELAY>0.2</INITIAL-REPETITIONS-BASE-DELAY>
+                        <INITIAL-REPETITIONS-MAX>3</INITIAL-REPETITIONS-MAX>
+                      </INITIAL-FIND-BEHAVIOR>
+                      <SERVICE-FIND-TIME-TO-LIVE>16777215</SERVICE-FIND-TIME-TO-LIVE>
+                    </SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG>
+                    <SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG>
+                      <SHORT-NAME>CltTelemetry_Eh0_SdClientEgTiming</SHORT-NAME>
+                      <REQUEST-RESPONSE-DELAY>
+                        <MAX-VALUE>0</MAX-VALUE>
+                        <MIN-VALUE>0</MIN-VALUE>
+                      </REQUEST-RESPONSE-DELAY>
+                      <SUBSCRIBE-EVENTGROUP-RETRY-DELAY>0.5</SUBSCRIBE-EVENTGROUP-RETRY-DELAY>
+                      <SUBSCRIBE-EVENTGROUP-RETRY-MAX>3</SUBSCRIBE-EVENTGROUP-RETRY-MAX>
+                      <TIME-TO-LIVE>16777215</TIME-TO-LIVE>
+                    </SOMEIP-SD-CLIENT-EVENT-GROUP-TIMING-CONFIG>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>CpPduIdentifier</SHORT-NAME>
+              <ELEMENTS>
+                <SOCKET-CONNECTION-IPDU-IDENTIFIER-SET>
+                  <SHORT-NAME>PhysicalChannel_PduIdentifierSet</SHORT-NAME>
+                  <I-PDU-IDENTIFIERS>
+                    <SO-CON-I-PDU-IDENTIFIER>
+                      <SHORT-NAME>SvcTelemetry_tpMsg_PDU_PduId</SHORT-NAME>
+                      <HEADER-ID>305430530</HEADER-ID>
+                      <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/PT_SvcTelemetry_tpMsg_PDU</PDU-TRIGGERING-REF>
+                    </SO-CON-I-PDU-IDENTIFIER>
+                    <SO-CON-I-PDU-IDENTIFIER>
+                      <SHORT-NAME>SvcTelemetry_ev_Notifier_PDU_PduId</SHORT-NAME>
+                      <HEADER-ID>305430529</HEADER-ID>
+                      <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/PT_SvcTelemetry_ev_Notifier_PDU</PDU-TRIGGERING-REF>
+                    </SO-CON-I-PDU-IDENTIFIER>
+                    <SO-CON-I-PDU-IDENTIFIER>
+                      <SHORT-NAME>SvcCalc_Calc_Call_PDU_PduId</SHORT-NAME>
+                      <HEADER-ID>305463297</HEADER-ID>
+                      <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/PT_SvcCalc_Calc_Call_PDU</PDU-TRIGGERING-REF>
+                    </SO-CON-I-PDU-IDENTIFIER>
+                    <SO-CON-I-PDU-IDENTIFIER>
+                      <SHORT-NAME>SvcCalc_Calc_Return_PDU_PduId</SHORT-NAME>
+                      <HEADER-ID>305463297</HEADER-ID>
+                      <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/PT_SvcCalc_Calc_Return_PDU</PDU-TRIGGERING-REF>
+                    </SO-CON-I-PDU-IDENTIFIER>
+                    <SO-CON-I-PDU-IDENTIFIER>
+                      <SHORT-NAME>SvcCalc_ping_PDU_PduId</SHORT-NAME>
+                      <HEADER-ID>305463298</HEADER-ID>
+                      <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/PT_SvcCalc_ping_PDU</PDU-TRIGGERING-REF>
+                    </SO-CON-I-PDU-IDENTIFIER>
+                    <SO-CON-I-PDU-IDENTIFIER>
+                      <SHORT-NAME>CONSUMER_SD_Tx_PDU_PduId</SHORT-NAME>
+                      <HEADER-ID>4294934784</HEADER-ID>
+                      <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/PT_CONSUMER_SD_Tx_PDU</PDU-TRIGGERING-REF>
+                    </SO-CON-I-PDU-IDENTIFIER>
+                    <SO-CON-I-PDU-IDENTIFIER>
+                      <SHORT-NAME>CONSUMER_SD_Rx_PDU_PduId</SHORT-NAME>
+                      <HEADER-ID>4294934784</HEADER-ID>
+                      <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Ethernet/EthNet/PhysicalChannel/PT_CONSUMER_SD_Rx_PDU</PDU-TRIGGERING-REF>
+                    </SO-CON-I-PDU-IDENTIFIER>
+                  </I-PDU-IDENTIFIERS>
+                </SOCKET-CONNECTION-IPDU-IDENTIFIER-SET>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>CpServiceCollection</SHORT-NAME>
+              <ELEMENTS>
+                <COLLECTION>
+                  <SHORT-NAME>SvcTelemetry_ev_Field</SHORT-NAME>
+                  <CATEGORY>SET</CATEGORY>
+                  <COLLECTION-SEMANTICS>SO_SERVICE_FIELD</COLLECTION-SEMANTICS>
+                  <ELEMENT-REFS>
+                    <ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterface/SenderReceiver/SvcTelemetry_SR/ev</ELEMENT-REF>
+                  </ELEMENT-REFS>
+                </COLLECTION>
+                <COLLECTION>
+                  <SHORT-NAME>SvcTelemetry</SHORT-NAME>
+                  <CATEGORY>SET</CATEGORY>
+                  <COLLECTION-SEMANTICS>SO_SERVICE_INTERFACE</COLLECTION-SEMANTICS>
+                  <ELEMENT-REFS>
+                    <ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterface/SenderReceiver/SvcTelemetry_SR/tpMsg</ELEMENT-REF>
+                    <ELEMENT-REF DEST="COLLECTION">/System/Service/CpServiceCollection/SvcTelemetry_ev_Field</ELEMENT-REF>
+                  </ELEMENT-REFS>
+                </COLLECTION>
+                <COLLECTION>
+                  <SHORT-NAME>SvcCalc_FireAndForget</SHORT-NAME>
+                  <CATEGORY>SET</CATEGORY>
+                  <COLLECTION-SEMANTICS>SO_SERVICE_FIRE_AND_FORGET_METHODS</COLLECTION-SEMANTICS>
+                  <ELEMENT-REFS>
+                    <ELEMENT-REF DEST="CLIENT-SERVER-OPERATION">/PortInterface/ClientServer/SvcCalc_CS/ping</ELEMENT-REF>
+                  </ELEMENT-REFS>
+                </COLLECTION>
+                <COLLECTION>
+                  <SHORT-NAME>SvcCalc</SHORT-NAME>
+                  <CATEGORY>SET</CATEGORY>
+                  <COLLECTION-SEMANTICS>SO_SERVICE_INTERFACE</COLLECTION-SEMANTICS>
+                  <ELEMENT-REFS>
+                    <ELEMENT-REF DEST="CLIENT-SERVER-OPERATION">/PortInterface/ClientServer/SvcCalc_CS/Calc</ELEMENT-REF>
+                    <ELEMENT-REF DEST="COLLECTION">/System/Service/CpServiceCollection/SvcCalc_FireAndForget</ELEMENT-REF>
+                  </ELEMENT-REFS>
+                </COLLECTION>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

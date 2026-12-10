@@ -1,0 +1,716 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "BswM",
+    "definition": "BswM",
+    "ecu": "WEST_ZONE",
+    "containers": [
+      {
+        "definition": "BswMGeneral",
+        "name": "BswMGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMEcuMEnabled",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMCanSMEnabled",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMComMEnabled",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMDcmEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMEthSMEnabled",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMLinSMEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMLinTPEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMNvMEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMNmEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMEthIfEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMSoAdEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMSdEnabled",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMGenericRequestEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMSdControlEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMVersionInfoApi",
+            "value": false
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": []
+      },
+      {
+        "definition": "BswMConfig",
+        "name": "BswMConfig",
+        "conf-param-values": [],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "BswMConfig/BswMArbitration",
+            "name": "BswMArbitration",
+            "conf-param-values": [],
+            "conf-refer-values": [],
+            "containers": [
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort",
+                "name": "EthSMState_EthernetCluster_Backbone",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMRequestProcessing",
+                    "value": "BSWM_DEFERRED"
+                  }
+                ],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource",
+                    "name": "BswMModeRequestSource",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource/BswMEthSMIndication",
+                        "name": "BswMEthSMIndication",
+                        "conf-param-values": [],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource/BswMEthSMIndication/BswMEthSMChannelRef",
+                            "value": "ComM/ComMConfigSet/EthernetCluster_Backbone"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort",
+                "name": "EcuMCurrentState",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMRequestProcessing",
+                    "value": "BSWM_DEFERRED"
+                  }
+                ],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource",
+                    "name": "BswMModeRequestSource",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource/BswMEcuMIndication",
+                        "name": "BswMEcuMIndication",
+                        "conf-param-values": [],
+                        "conf-refer-values": [],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMModeCondition",
+                "name": "CondEthSMOnline_EthernetCluster_Backbone",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionType",
+                    "value": "BSWM_EQUALS"
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionMode",
+                    "value": "BswM/BswMConfig/BswMArbitration/EthSMState_EthernetCluster_Backbone"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionValue",
+                    "name": "BswMConditionValue",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionValue/BswMBswMode",
+                        "name": "BswMBswMode",
+                        "conf-param-values": [
+                          {
+                            "type": "string",
+                            "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionValue/BswMBswMode/BswMBswRequestedMode",
+                            "value": "ETHSM_STATE_ONLINE"
+                          }
+                        ],
+                        "conf-refer-values": [],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMModeCondition",
+                "name": "CondEcuMStartup",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionType",
+                    "value": "BSWM_EQUALS"
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionMode",
+                    "value": "BswM/BswMConfig/BswMArbitration/EcuMCurrentState"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionValue",
+                    "name": "BswMConditionValue",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionValue/BswMBswMode",
+                        "name": "BswMBswMode",
+                        "conf-param-values": [
+                          {
+                            "type": "string",
+                            "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionValue/BswMBswMode/BswMBswRequestedMode",
+                            "value": "ECUM_STATE_STARTUP"
+                          }
+                        ],
+                        "conf-refer-values": [],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMLogicalExpression",
+                "name": "ExprEthSMOnline_EthernetCluster_Backbone",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMLogicalExpression/BswMArgumentRef",
+                    "value": "BswM/BswMConfig/BswMArbitration/CondEthSMOnline_EthernetCluster_Backbone"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMLogicalExpression",
+                "name": "ExprEcuMStartup",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMLogicalExpression/BswMArgumentRef",
+                    "value": "BswM/BswMConfig/BswMArbitration/CondEcuMStartup"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMRule",
+                "name": "RuleEthSMOnline_EthernetCluster_Backbone",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMRuleInitState",
+                    "value": "BSWM_FALSE"
+                  },
+                  {
+                    "type": "boolean",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMNestedExecutionOnly",
+                    "value": false
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMRuleExpressionRef",
+                    "value": "BswM/BswMConfig/BswMArbitration/ExprEthSMOnline_EthernetCluster_Backbone"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMRuleTrueActionList",
+                    "value": "BswM/BswMConfig/BswMModeControl/AlEthSMOnline_EthernetCluster_Backbone"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMRule",
+                "name": "RuleEcuMStartup",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMRuleInitState",
+                    "value": "BSWM_FALSE"
+                  },
+                  {
+                    "type": "boolean",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMNestedExecutionOnly",
+                    "value": false
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMRuleExpressionRef",
+                    "value": "BswM/BswMConfig/BswMArbitration/ExprEcuMStartup"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMRuleTrueActionList",
+                    "value": "BswM/BswMConfig/BswMModeControl/AlEcuMStartup"
+                  }
+                ],
+                "containers": []
+              }
+            ]
+          },
+          {
+            "definition": "BswMConfig/BswMModeControl",
+            "name": "BswMModeControl",
+            "conf-param-values": [],
+            "conf-refer-values": [],
+            "containers": [
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "Act_SdAvailable_Provider_Door_FL",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest",
+                        "name": "BswMSdServerServiceModeRequest",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerServiceState",
+                            "value": "BSWM_SD_SERVER_SERVICE_AVAILABLE"
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerMethodsRef",
+                            "value": "Sd/SdConfig/EthernetCluster_Backbone/Provider_Door_FL"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "Act_SdAvailable_Provider_Steering",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest",
+                        "name": "BswMSdServerServiceModeRequest",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerServiceState",
+                            "value": "BSWM_SD_SERVER_SERVICE_AVAILABLE"
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerMethodsRef",
+                            "value": "Sd/SdConfig/EthernetCluster_Backbone/Provider_Steering"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "Act_DriverInit_ComStack",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMEcuMDriverInitListBswM",
+                        "name": "BswMEcuMDriverInitListBswM",
+                        "conf-param-values": [],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMEcuMDriverInitListBswM/BswMEcuMDriverInitListBswMRef",
+                            "value": "EcuM/EcuMConfiguration/EcuMFlexConfiguration/ComStack"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "Act_RteStart",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMRteStart",
+                        "name": "BswMRteStart",
+                        "conf-param-values": [],
+                        "conf-refer-values": [],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "Act_AllowCom_CanCluster_West",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMComMAllowCom",
+                        "name": "BswMComMAllowCom",
+                        "conf-param-values": [
+                          {
+                            "type": "boolean",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMComMAllowCom/BswMComAllowed",
+                            "value": true
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMComMAllowCom/BswMComMAllowChannelRef",
+                            "value": "ComM/ComMConfigSet/CanCluster_West"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "Act_AllowCom_EthernetCluster_Backbone",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMComMAllowCom",
+                        "name": "BswMComMAllowCom",
+                        "conf-param-values": [
+                          {
+                            "type": "boolean",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMComMAllowCom/BswMComAllowed",
+                            "value": true
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMComMAllowCom/BswMComMAllowChannelRef",
+                            "value": "ComM/ComMConfigSet/EthernetCluster_Backbone"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMActionList",
+                "name": "AlEthSMOnline_EthernetCluster_Backbone",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListExecution",
+                    "value": "BSWM_TRIGGER"
+                  }
+                ],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item_Act_SdAvailable_Provider_Door_FL",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 0
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/Act_SdAvailable_Provider_Door_FL"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item_Act_SdAvailable_Provider_Steering",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 1
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/Act_SdAvailable_Provider_Steering"
+                      }
+                    ],
+                    "containers": []
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMActionList",
+                "name": "AlEcuMStartup",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListExecution",
+                    "value": "BSWM_TRIGGER"
+                  }
+                ],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item_Act_DriverInit_ComStack",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 0
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/Act_DriverInit_ComStack"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item_Act_RteStart",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 1
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/Act_RteStart"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item_AllowCom_CanCluster_West",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 2
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/Act_AllowCom_CanCluster_West"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item_AllowCom_EthernetCluster_Backbone",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 3
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/Act_AllowCom_EthernetCluster_Backbone"
+                      }
+                    ],
+                    "containers": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

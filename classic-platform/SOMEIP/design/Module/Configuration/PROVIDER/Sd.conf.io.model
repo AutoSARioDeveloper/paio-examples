@@ -1,0 +1,329 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "Sd",
+    "definition": "Sd",
+    "ecu": "PROVIDER",
+    "containers": [
+      {
+        "definition": "SdConfig",
+        "name": "SdConfig",
+        "containers": [
+          {
+            "definition": "SdConfig/SdInstance",
+            "name": "EthNet",
+            "containers": [
+              {
+                "definition": "SdConfig/SdInstance/SdInstanceTxPdu",
+                "name": "SdInstanceTxPdu",
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdInstanceTxPdu/SdTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PROVIDER_SD_Tx_PDU"
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdInstanceUnicastRxPdu",
+                "name": "SdInstanceUnicastRxPdu",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdInstanceUnicastRxPdu/SdRxPduId",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdInstanceUnicastRxPdu/SdRxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PROVIDER_SD_Rx_PDU"
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdInstanceMulticastRxPdu",
+                "name": "SdInstanceMulticastRxPdu",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdInstanceMulticastRxPdu/SdRxPduId",
+                    "value": 1
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdInstanceMulticastRxPdu/SdRxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PROVIDER_SD_Rx_PDU_Multicast"
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdServerTimer",
+                "name": "SrvTelemetry_SdServerConfig",
+                "conf-param-values": [
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerInitialOfferDelayMax",
+                    "value": 0.1
+                  },
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerInitialOfferDelayMin",
+                    "value": 0.01
+                  },
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerInitialOfferRepetitionBaseDelay",
+                    "value": 0.2
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerInitialOfferRepetitionsMax",
+                    "value": 3
+                  },
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerOfferCyclicDelay",
+                    "value": 0.5
+                  },
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerRequestResponseMaxDelay",
+                    "value": 0
+                  },
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerRequestResponseMinDelay",
+                    "value": 0
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerTTL",
+                    "value": 16777215
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdServerService",
+                "name": "SrvCalc",
+                "conf-param-values": [
+                  {
+                    "type": "boolean",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceAutoAvailable",
+                    "value": false
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceHandleId",
+                    "value": 0
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceId",
+                    "value": 4661
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceInstanceId",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMajorVersion",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMinorVersion",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceTimerRef",
+                    "value": "Sd/SdConfig/EthNet/SrvTelemetry_SdServerConfig"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceUdpRef",
+                    "value": "SoAd/SoAdConfig/SrvCalc_UDP"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods",
+                    "name": "SdProvidedMethods",
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdProvidedMethods/SdServerServiceActivationRef",
+                        "value": "SoAd/SoAdConfig/SrvCalc_MethodRG"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdServerService",
+                "name": "SrvTelemetry",
+                "conf-param-values": [
+                  {
+                    "type": "boolean",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceAutoAvailable",
+                    "value": false
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceHandleId",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceId",
+                    "value": 4660
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceInstanceId",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMajorVersion",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceMinorVersion",
+                    "value": 2
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceTimerRef",
+                    "value": "Sd/SdConfig/EthNet/SrvTelemetry_SdServerConfig"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdServerService/SdServerServiceUdpRef",
+                    "value": "SoAd/SoAdConfig/SrvTelemetry_UDP"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler",
+                    "name": "Eh0",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerEventGroupId",
+                        "value": 16
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerHandleId",
+                        "value": 0
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerMulticastThreshold",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerTimerRef",
+                        "value": "Sd/SdConfig/EthNet/SrvTelemetry_Eh0_SdServerEgTiming"
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp",
+                        "name": "SdEventHandlerUdp",
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp/SdEventActivationRef",
+                            "value": "SoAd/SoAdConfig/SrvTelemetry_Eh0_RG"
+                          },
+                          {
+                            "type": "reference",
+                            "definition": "SdConfig/SdInstance/SdServerService/SdEventHandler/SdEventHandlerUdp/SdEventTriggeringRef",
+                            "value": "SoAd/SoAdConfig/SrvTelemetry_Eh0_RG"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdServerTimer",
+                "name": "SrvTelemetry_Eh0_SdServerEgTiming",
+                "conf-param-values": [
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerRequestResponseMaxDelay",
+                    "value": 0
+                  },
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerRequestResponseMinDelay",
+                    "value": 0
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdServerTimer/SdServerTimerTTL",
+                    "value": 16777215
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "SdGeneral",
+        "name": "SdGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "SdGeneral/SdDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "SdGeneral/SdEnableAclPolicyCheck",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "SdGeneral/SdSetRemAddrOfClientRxMulticastSoCon",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "SdGeneral/SdSubscribeEventgroupRetryEnable",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "SdGeneral/SdVersionInfoApi",
+            "value": false
+          },
+          {
+            "type": "float",
+            "definition": "SdGeneral/SdMainFunctionCycleTime",
+            "value": 0.02
+          }
+        ]
+      }
+    ]
+  }
+}

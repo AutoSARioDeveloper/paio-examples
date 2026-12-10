@@ -1,0 +1,118 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "name": "SystemModel",
+    "created": "2026-10-04T14:22:23.818Z",
+    "modified": "2026-10-04T14:22:23.818Z"
+  },
+  "system": {
+    "name": "SOMEIP",
+    "version": "1.0.0",
+    "description": "",
+    "root-sw-composition": "SOMEIP",
+    "ecus": [
+      {
+        "name": "CONSUMER",
+        "type": "ecu"
+      },
+      {
+        "name": "PROVIDER",
+        "type": "ecu"
+      }
+    ],
+    "system-mapping": {
+      "swc-ecu-mappings": [
+        {
+          "swc": "CONSUMER",
+          "ecu": "CONSUMER"
+        },
+        {
+          "swc": "PROVIDER",
+          "ecu": "PROVIDER"
+        }
+      ],
+      "data-mappings": [
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "CONSUMER",
+          "port-name": "RpTele",
+          "data-element-name": "tpMsg",
+          "signal-name": "SvcTelemetry_tpMsg_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/CONSUMER",
+          "data-type": "PrteTpMsgT"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "CONSUMER",
+          "port-name": "RpTele",
+          "data-element-name": "ev",
+          "signal-name": "SvcTelemetry_ev_Notifier_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/CONSUMER",
+          "data-type": "PrteEvT"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "CONSUMER",
+          "port-name": "RpCalc",
+          "data-element-name": "Calc",
+          "signal-name": "SvcCalc_Calc_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/CONSUMER",
+          "call-signal-name": "SvcCalc_Calc_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "CONSUMER",
+          "port-name": "RpCalc",
+          "data-element-name": "ping",
+          "signal-name": "",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/CONSUMER",
+          "call-signal-name": "SvcCalc_ping_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "PROVIDER",
+          "port-name": "PpTele",
+          "data-element-name": "tpMsg",
+          "signal-name": "SvcTelemetry_tpMsg_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/PROVIDER",
+          "data-type": "PrteTpMsgT"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "PROVIDER",
+          "port-name": "PpTele",
+          "data-element-name": "ev",
+          "signal-name": "SvcTelemetry_ev_Notifier_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/PROVIDER",
+          "data-type": "PrteEvT"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "PROVIDER",
+          "port-name": "PpCalc",
+          "data-element-name": "Calc",
+          "signal-name": "SvcCalc_Calc_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/PROVIDER",
+          "call-signal-name": "SvcCalc_Calc_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "PROVIDER",
+          "port-name": "PpCalc",
+          "data-element-name": "ping",
+          "signal-name": "",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/PROVIDER",
+          "call-signal-name": "SvcCalc_ping_ISignal"
+        }
+      ]
+    }
+  }
+}

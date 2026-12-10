@@ -1,0 +1,128 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "LinSM",
+    "definition": "LinSM",
+    "ecu": "BCM",
+    "containers": [
+      {
+        "definition": "LinSMGeneral",
+        "name": "LinSMGeneral",
+        "conf-param-values": [
+          {
+            "type": "float",
+            "definition": "LinSMGeneral/LinSMMainProcessingPeriod",
+            "value": 0.01
+          },
+          {
+            "type": "boolean",
+            "definition": "LinSMGeneral/LinSMDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LinSMGeneral/LinSMVersionInfoApi",
+            "value": false
+          }
+        ]
+      },
+      {
+        "definition": "LinSMConfigSet",
+        "name": "LinSMConfigSet",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "LinSMConfigSet/LinSMOverwritePendingScheduleRequest",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "LinSMConfigSet/LinSMModeRequestRepetitionMax",
+            "value": 3
+          }
+        ],
+        "containers": [
+          {
+            "definition": "LinSMConfigSet/LinSMChannel",
+            "name": "LinBody",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "LinSMConfigSet/LinSMChannel/LinSMNodeType",
+                "value": "MASTER"
+              },
+              {
+                "type": "float",
+                "definition": "LinSMConfigSet/LinSMChannel/LinSMConfirmationTimeout",
+                "value": 0.2
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "LinSMConfigSet/LinSMChannel/LinSMComMNetworkHandleRef",
+                "value": "ComM/ComMConfigSet/LinBody"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "LinSMConfigSet/LinSMChannel/LinSMSchedule",
+                "name": "NormalTable",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "LinSMConfigSet/LinSMChannel/LinSMSchedule/LinSMScheduleIndex",
+                    "value": 1
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "LinSMConfigSet/LinSMChannel/LinSMSchedule/LinSMScheduleIndexRef",
+                    "value": "LinIf/LinIfGlobalConfig/LinBody/NormalTable"
+                  }
+                ]
+              },
+              {
+                "definition": "LinSMConfigSet/LinSMChannel/LinSMSchedule",
+                "name": "MasterRequestTable",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "LinSMConfigSet/LinSMChannel/LinSMSchedule/LinSMScheduleIndex",
+                    "value": 3
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "LinSMConfigSet/LinSMChannel/LinSMSchedule/LinSMScheduleIndexRef",
+                    "value": "LinIf/LinIfGlobalConfig/LinBody/MasterRequestTable"
+                  }
+                ]
+              },
+              {
+                "definition": "LinSMConfigSet/LinSMChannel/LinSMSchedule",
+                "name": "SlaveResponseTable",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "LinSMConfigSet/LinSMChannel/LinSMSchedule/LinSMScheduleIndex",
+                    "value": 4
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "LinSMConfigSet/LinSMChannel/LinSMSchedule/LinSMScheduleIndexRef",
+                    "value": "LinIf/LinIfGlobalConfig/LinBody/SlaveResponseTable"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

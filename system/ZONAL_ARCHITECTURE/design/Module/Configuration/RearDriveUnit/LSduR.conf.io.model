@@ -1,0 +1,280 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "LSduR",
+    "definition": "LSduR",
+    "ecu": "RearDriveUnit",
+    "containers": [
+      {
+        "definition": "LSduRConfig",
+        "name": "LSduRConfig",
+        "containers": [
+          {
+            "definition": "LSduRConfig/LSduRPath",
+            "name": "PduRduCommand",
+            "containers": [
+              {
+                "definition": "LSduRConfig/LSduRPath/LSduRPathSourcePdu",
+                "name": "PduRduCommand",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "LSduRConfig/LSduRPath/LSduRPathSourcePdu/LSduRPathSourcePduId",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "LSduRConfig/LSduRPath/LSduRPathSourcePdu/LSduRPathSourcePduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduRduCommand"
+                  }
+                ]
+              },
+              {
+                "definition": "LSduRConfig/LSduRPath/LSduRPathDestinationPdu",
+                "name": "PduRduCommand_ToPduR",
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "LSduRConfig/LSduRPath/LSduRPathDestinationPdu/LSduRPathDestinationPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduRduCommand"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "LSduRConfig/LSduRPath",
+            "name": "PduRduStatus",
+            "containers": [
+              {
+                "definition": "LSduRConfig/LSduRPath/LSduRPathSourcePdu",
+                "name": "PduRduStatus",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "LSduRConfig/LSduRPath/LSduRPathSourcePdu/LSduRPathSourcePduId",
+                    "value": 1
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "LSduRConfig/LSduRPath/LSduRPathSourcePdu/LSduRPathSourcePduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduRduStatus"
+                  }
+                ]
+              },
+              {
+                "definition": "LSduRConfig/LSduRPath/LSduRPathDestinationPdu",
+                "name": "PduRduStatus_ToCanIf",
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "LSduRConfig/LSduRPath/LSduRPathDestinationPdu/LSduRPathDestinationPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduRduStatus"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "LSduRConfig/LSduRPath",
+            "name": "PduRduThermal",
+            "containers": [
+              {
+                "definition": "LSduRConfig/LSduRPath/LSduRPathSourcePdu",
+                "name": "PduRduThermal",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "LSduRConfig/LSduRPath/LSduRPathSourcePdu/LSduRPathSourcePduId",
+                    "value": 2
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "LSduRConfig/LSduRPath/LSduRPathSourcePdu/LSduRPathSourcePduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduRduThermal"
+                  }
+                ]
+              },
+              {
+                "definition": "LSduRConfig/LSduRPath/LSduRPathDestinationPdu",
+                "name": "PduRduThermal_ToCanIf",
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "LSduRConfig/LSduRPath/LSduRPathDestinationPdu/LSduRPathDestinationPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduRduThermal"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "LSduRConfig/LSduRPath",
+            "name": "PduSzVehicleState",
+            "containers": [
+              {
+                "definition": "LSduRConfig/LSduRPath/LSduRPathSourcePdu",
+                "name": "PduSzVehicleState",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "LSduRConfig/LSduRPath/LSduRPathSourcePdu/LSduRPathSourcePduId",
+                    "value": 3
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "LSduRConfig/LSduRPath/LSduRPathSourcePdu/LSduRPathSourcePduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduSzVehicleState"
+                  }
+                ]
+              },
+              {
+                "definition": "LSduRConfig/LSduRPath/LSduRPathDestinationPdu",
+                "name": "PduSzVehicleState_ToPduR",
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "LSduRConfig/LSduRPath/LSduRPathDestinationPdu/LSduRPathDestinationPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduSzVehicleState"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "LSduRGeneral",
+        "name": "LSduRGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "LSduRGeneral/LSduRDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRGeneral/LSduRMetaDataSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRGeneral/LSduRVersionInfoApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRGeneral/LSduRZeroCostOperation",
+            "value": false
+          }
+        ]
+      },
+      {
+        "definition": "LSduRBswModules",
+        "name": "CanIf",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRLowerModule",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRProvideTxBuffer",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRReleaseRxBuffer",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRRxIndication",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRTransmit",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRTxConfirmation",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRUpperModule",
+            "value": false
+          }
+        ],
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "LSduRBswModules/LSduRBswModuleRef",
+            "value": "EcucConfigVal/RearDriveUnit/CanIf",
+            "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+          }
+        ]
+      },
+      {
+        "definition": "LSduRBswModules",
+        "name": "PduR",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRLowerModule",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRProvideTxBuffer",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRReleaseRxBuffer",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRRxIndication",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRTransmit",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRTxConfirmation",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRUpperModule",
+            "value": true
+          }
+        ],
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "LSduRBswModules/LSduRBswModuleRef",
+            "value": "EcucConfigVal/RearDriveUnit/PduR",
+            "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+          }
+        ]
+      }
+    ]
+  }
+}

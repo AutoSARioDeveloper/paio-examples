@@ -1,0 +1,234 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "EcuM",
+  "type": "bsw-service",
+  "owner-node": "SENDER",
+  "ports": [
+    {
+      "name": "currentMode",
+      "direction": "provided",
+      "port-interface": "EcuM_CurrentMode",
+      "port-interface-category": "mode-switch",
+      "com-specs": [
+        {
+          "type": "mode-switch-sender",
+          "mode-group": "EcuM_CurrentMode/currentMode",
+          "enhanced-mode-api": false,
+          "queue-length": 1
+        }
+      ]
+    },
+    {
+      "name": "StateRequest_VecuMaster",
+      "direction": "provided",
+      "port-interface": "EcuM_StateRequest",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "ShutdownTarget_VecuMaster",
+      "direction": "provided",
+      "port-interface": "EcuM_ShutdownTarget",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "BootTarget_VecuMaster",
+      "direction": "provided",
+      "port-interface": "EcuM_BootTarget",
+      "port-interface-category": "client-server"
+    }
+  ],
+  "internal-behavior": {
+    "name": "EcuMBehavior",
+    "runnable-entities": [
+      {
+        "name": "EcuM_MainFunction",
+        "symbol": "EcuM_MainFunction",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "mode-switch-point",
+            "name": "MspCurrentMode",
+            "p-port-prototype": "currentMode",
+            "mode-group": "currentMode"
+          }
+        ]
+      },
+      {
+        "name": "EcuMSrvRequestRUN",
+        "symbol": "EcuM_RequestRUN",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "EcuMSrvReleaseRUN",
+        "symbol": "EcuM_ReleaseRUN",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "EcuMSrvRequestPOSTRUN",
+        "symbol": "EcuM_RequestPOST_RUN",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "EcuMSrvReleasePOSTRUN",
+        "symbol": "EcuM_ReleasePOST_RUN",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "EcuMSrvGetLastShutdownTarget",
+        "symbol": "EcuM_GetLastShutdownTarget",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "EcuMSrvGetShutdownCause",
+        "symbol": "EcuM_GetShutdownCause",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "EcuMSrvGetShutdownTarget",
+        "symbol": "EcuM_GetShutdownTarget",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "EcuMSrvSelectShutdownCause",
+        "symbol": "EcuM_SelectShutdownCause",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "EcuMSrvSelectShutdownTarget",
+        "symbol": "EcuM_SelectShutdownTarget",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "EcuMSrvGetBootTarget",
+        "symbol": "EcuM_GetBootTarget",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "EcuMSrvSelectBootTarget",
+        "symbol": "EcuM_SelectBootTarget",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "operation-invoked-event",
+        "name": "EcuMRequestRUNEvent_VecuMaster",
+        "start-on-event": "EcuMSrvRequestRUN",
+        "p-port-prototype": "StateRequest_VecuMaster",
+        "data-element": "RequestRUN"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "EcuMReleaseRUNEvent_VecuMaster",
+        "start-on-event": "EcuMSrvReleaseRUN",
+        "p-port-prototype": "StateRequest_VecuMaster",
+        "data-element": "ReleaseRUN"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "EcuMRequestPOSTRUNEvent_VecuMaster",
+        "start-on-event": "EcuMSrvRequestPOSTRUN",
+        "p-port-prototype": "StateRequest_VecuMaster",
+        "data-element": "RequestPOSTRUN"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "EcuMReleasePOSTRUNEvent_VecuMaster",
+        "start-on-event": "EcuMSrvReleasePOSTRUN",
+        "p-port-prototype": "StateRequest_VecuMaster",
+        "data-element": "ReleasePOSTRUN"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "EcuMGetLastShutdownTargetEvent_VecuMaster",
+        "start-on-event": "EcuMSrvGetLastShutdownTarget",
+        "p-port-prototype": "ShutdownTarget_VecuMaster",
+        "data-element": "GetLastShutdownTarget"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "EcuMGetShutdownCauseEvent_VecuMaster",
+        "start-on-event": "EcuMSrvGetShutdownCause",
+        "p-port-prototype": "ShutdownTarget_VecuMaster",
+        "data-element": "GetShutdownCause"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "EcuMGetShutdownTargetEvent_VecuMaster",
+        "start-on-event": "EcuMSrvGetShutdownTarget",
+        "p-port-prototype": "ShutdownTarget_VecuMaster",
+        "data-element": "GetShutdownTarget"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "EcuMSelectShutdownCauseEvent_VecuMaster",
+        "start-on-event": "EcuMSrvSelectShutdownCause",
+        "p-port-prototype": "ShutdownTarget_VecuMaster",
+        "data-element": "SelectShutdownCause"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "EcuMSelectShutdownTargetEvent_VecuMaster",
+        "start-on-event": "EcuMSrvSelectShutdownTarget",
+        "p-port-prototype": "ShutdownTarget_VecuMaster",
+        "data-element": "SelectShutdownTarget"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "EcuMGetBootTargetEvent_VecuMaster",
+        "start-on-event": "EcuMSrvGetBootTarget",
+        "p-port-prototype": "BootTarget_VecuMaster",
+        "data-element": "GetBootTarget"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "EcuMSelectBootTargetEvent_VecuMaster",
+        "start-on-event": "EcuMSrvSelectBootTarget",
+        "p-port-prototype": "BootTarget_VecuMaster",
+        "data-element": "SelectBootTarget"
+      }
+    ],
+    "port-api-options": [
+      {
+        "port": "StateRequest_VecuMaster",
+        "port-arg-values": [
+          {
+            "value": {
+              "kind": "numerical",
+              "value": 0
+            },
+            "value-type-ref": "EcuM_UserType"
+          }
+        ]
+      }
+    ]
+  },
+  "implementation": {
+    "sw-version": "1.0.0",
+    "vendor-id": 79
+  }
+}

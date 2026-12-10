@@ -1,0 +1,1156 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "EastZone",
+  "type": "composition",
+  "description": "ECU composition of the EastZone controller: one software component per service it provides.",
+  "ports": [
+    {
+      "name": "CabinDoorStatus",
+      "direction": "provided",
+      "port-interface": "CabinDoor_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "CabinDoor_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "CabinDoorCommand",
+      "direction": "provided",
+      "port-interface": "CabinDoor_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetIsOpen",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetIsLocked",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetPosition",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetSwitch",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetWindowIsOpen",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetWindowPosition",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetWindowSwitch",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetShadeIsOpen",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetShadePosition",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetShadeSwitch",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "BodyMirrorStatus",
+      "direction": "provided",
+      "port-interface": "BodyMirror_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BodyMirror_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BodyMirrorCommand",
+      "direction": "provided",
+      "port-interface": "BodyMirror_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BodyMirror_CS/SetTilt",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyMirror_CS/SetYaw",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyMirror_CS/SetIsHeatingOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyMirror_CS/SetIsLocked",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyMirror_CS/SetIsFolded",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "BodyLightsStatus",
+      "direction": "provided",
+      "port-interface": "BodyLights_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BodyLights_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BodyLightsCommand",
+      "direction": "provided",
+      "port-interface": "BodyLights_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetLightSwitch",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetIsHighBeamSwitchOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetBeamIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetRunningIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetBackupIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetParkingIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetFogIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetLicensePlateIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetBrakeIsActive",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetHazardIsSignaling",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetDirectionIndicatorIsSignaling",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "BodyWindshieldStatus",
+      "direction": "provided",
+      "port-interface": "BodyWindshield_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BodyWindshield_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BodyWindshieldCommand",
+      "direction": "provided",
+      "port-interface": "BodyWindshield_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BodyWindshield_CS/SetIsHeatingOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyWindshield_CS/SetWipingMode",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyWindshield_CS/SetWipingIntensity",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyWindshield_CS/SetWiperSystemMode",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyWindshield_CS/SetWiperSystemFrequency",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyWindshield_CS/SetWiperSystemTargetPosition",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyWindshield_CS/SetWiperSystemActualPosition",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "BodyTrunkStatus",
+      "direction": "provided",
+      "port-interface": "BodyTrunk_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BodyTrunk_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BodyTrunkCommand",
+      "direction": "provided",
+      "port-interface": "BodyTrunk_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BodyTrunk_CS/SetIsOpen",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyTrunk_CS/SetPosition",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyTrunk_CS/SetSwitch",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyTrunk_CS/SetIsLocked",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyTrunk_CS/SetIsLightOn",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "RainLightSensorStatus",
+      "direction": "provided",
+      "port-interface": "RainLightSensor_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "RainLightSensor_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "CabinLightStatus",
+      "direction": "provided",
+      "port-interface": "CabinLight_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "CabinLight_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "CabinLightCommand",
+      "direction": "provided",
+      "port-interface": "CabinLight_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetIsDomeOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetIsGloveBoxOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetInteractiveLightBarIsLightOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetInteractiveLightBarIntensity",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetInteractiveLightBarColor",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetInteractiveLightBarEffect",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetSpotlightIsLightOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetSpotlightIntensity",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetSpotlightColor",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetAmbientLightIsLightOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetAmbientLightIntensity",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetAmbientLightColor",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "CabinSunroofStatus",
+      "direction": "provided",
+      "port-interface": "CabinSunroof_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "CabinSunroof_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "CabinSunroofCommand",
+      "direction": "provided",
+      "port-interface": "CabinSunroof_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "CabinSunroof_CS/SetSwitch",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinSunroof_CS/SetShadeIsOpen",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinSunroof_CS/SetShadePosition",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinSunroof_CS/SetShadeSwitch",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "CabinRearviewMirrorStatus",
+      "direction": "provided",
+      "port-interface": "CabinRearviewMirror_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "CabinRearviewMirror_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "CabinRearviewMirrorCommand",
+      "direction": "provided",
+      "port-interface": "CabinRearviewMirror_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "CabinRearviewMirror_CS/SetDimmingLevel",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "ZonePowerOptimizeStatus",
+      "direction": "provided",
+      "port-interface": "ZonePowerOptimize_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "ZonePowerOptimize_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "ZonePowerOptimizeCommand",
+      "direction": "provided",
+      "port-interface": "ZonePowerOptimize_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "ZonePowerOptimize_CS/SetPowerOptimizeLevel",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "ZonePowerOptimize_CS/SetIsAutoPowerOptimize",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "TractionBatteryStatus",
+      "direction": "provided",
+      "port-interface": "TractionBattery_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "TractionBattery_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "TractionBatteryCommand",
+      "direction": "provided",
+      "port-interface": "TractionBattery_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "TractionBattery_CS/SetHighVoltage",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "TractionBattery_CS/NominalVoltage_Get",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "TractionBattery_CS/GrossCapacity_Get",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "TractionBattery_CS/MaxVoltage_Get",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "BatteryChargingStatus",
+      "direction": "provided",
+      "port-interface": "BatteryCharging_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BatteryCharging_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BatteryChargingCommand",
+      "direction": "provided",
+      "port-interface": "BatteryCharging_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BatteryCharging_CS/SetStartStopCharging",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BatteryCharging_CS/SetChargeLimit",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BatteryCharging_CS/SetIsFlapOpen",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BatteryCharging_CS/SetIsChargingCableLocked",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "EzVehicleState",
+      "direction": "provided",
+      "port-interface": "IfVehicleState",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "BmsCommand",
+      "direction": "provided",
+      "port-interface": "IfBmsCommand",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "ChgPortCommand",
+      "direction": "provided",
+      "port-interface": "IfChgPortCommand",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "ChgSessionCommand",
+      "direction": "provided",
+      "port-interface": "IfChgSessionCommand",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "BmsHv",
+      "direction": "required",
+      "port-interface": "IfBmsHv",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "BmsPack",
+      "direction": "required",
+      "port-interface": "IfBmsPack",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "BmsCell",
+      "direction": "required",
+      "port-interface": "IfBmsCell",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "ChgPort",
+      "direction": "required",
+      "port-interface": "IfChgPort",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "ChgSession",
+      "direction": "required",
+      "port-interface": "IfChgSession",
+      "port-interface-category": "sender-receiver"
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "EastZoneDoor",
+      "swc-ref": "Application/EastZoneDoor"
+    },
+    {
+      "name": "EastZoneMirror",
+      "swc-ref": "Application/EastZoneMirror"
+    },
+    {
+      "name": "EastZoneExteriorLight",
+      "swc-ref": "Application/EastZoneExteriorLight"
+    },
+    {
+      "name": "EastZoneWindshield",
+      "swc-ref": "Application/EastZoneWindshield"
+    },
+    {
+      "name": "EastZoneTrunk",
+      "swc-ref": "Application/EastZoneTrunk"
+    },
+    {
+      "name": "EastZoneRainLightSensor",
+      "swc-ref": "Application/EastZoneRainLightSensor"
+    },
+    {
+      "name": "EastZoneInteriorLight",
+      "swc-ref": "Application/EastZoneInteriorLight"
+    },
+    {
+      "name": "EastZoneSunroof",
+      "swc-ref": "Application/EastZoneSunroof"
+    },
+    {
+      "name": "EastZoneRearviewMirror",
+      "swc-ref": "Application/EastZoneRearviewMirror"
+    },
+    {
+      "name": "EastZonePowerManager",
+      "swc-ref": "Application/EastZonePowerManager"
+    },
+    {
+      "name": "EastZoneTractionBattery",
+      "swc-ref": "Application/EastZoneTractionBattery"
+    },
+    {
+      "name": "EastZoneCharging",
+      "swc-ref": "Application/EastZoneCharging"
+    },
+    {
+      "name": "PRTE",
+      "swc-ref": "Composition/PRTE_EastZone"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Delegation_CabinDoorStatus_EastZoneDoor",
+      "category": "delegation",
+      "outer-port": "CabinDoorStatus",
+      "inner": {
+        "prototype": "EastZoneDoor",
+        "port": "CabinDoorStatus"
+      }
+    },
+    {
+      "name": "Delegation_CabinDoorCommand_EastZoneDoor",
+      "category": "delegation",
+      "outer-port": "CabinDoorCommand",
+      "inner": {
+        "prototype": "EastZoneDoor",
+        "port": "CabinDoorCommand"
+      }
+    },
+    {
+      "name": "Delegation_BodyMirrorStatus_EastZoneMirror",
+      "category": "delegation",
+      "outer-port": "BodyMirrorStatus",
+      "inner": {
+        "prototype": "EastZoneMirror",
+        "port": "BodyMirrorStatus"
+      }
+    },
+    {
+      "name": "Delegation_BodyMirrorCommand_EastZoneMirror",
+      "category": "delegation",
+      "outer-port": "BodyMirrorCommand",
+      "inner": {
+        "prototype": "EastZoneMirror",
+        "port": "BodyMirrorCommand"
+      }
+    },
+    {
+      "name": "Delegation_BodyLightsStatus_EastZoneExteriorLight",
+      "category": "delegation",
+      "outer-port": "BodyLightsStatus",
+      "inner": {
+        "prototype": "EastZoneExteriorLight",
+        "port": "BodyLightsStatus"
+      }
+    },
+    {
+      "name": "Delegation_BodyLightsCommand_EastZoneExteriorLight",
+      "category": "delegation",
+      "outer-port": "BodyLightsCommand",
+      "inner": {
+        "prototype": "EastZoneExteriorLight",
+        "port": "BodyLightsCommand"
+      }
+    },
+    {
+      "name": "Delegation_BodyWindshieldStatus_EastZoneWindshield",
+      "category": "delegation",
+      "outer-port": "BodyWindshieldStatus",
+      "inner": {
+        "prototype": "EastZoneWindshield",
+        "port": "BodyWindshieldStatus"
+      }
+    },
+    {
+      "name": "Delegation_BodyWindshieldCommand_EastZoneWindshield",
+      "category": "delegation",
+      "outer-port": "BodyWindshieldCommand",
+      "inner": {
+        "prototype": "EastZoneWindshield",
+        "port": "BodyWindshieldCommand"
+      }
+    },
+    {
+      "name": "Delegation_BodyTrunkStatus_EastZoneTrunk",
+      "category": "delegation",
+      "outer-port": "BodyTrunkStatus",
+      "inner": {
+        "prototype": "EastZoneTrunk",
+        "port": "BodyTrunkStatus"
+      }
+    },
+    {
+      "name": "Delegation_BodyTrunkCommand_EastZoneTrunk",
+      "category": "delegation",
+      "outer-port": "BodyTrunkCommand",
+      "inner": {
+        "prototype": "EastZoneTrunk",
+        "port": "BodyTrunkCommand"
+      }
+    },
+    {
+      "name": "Delegation_RainLightSensorStatus_EastZoneRainLightSensor",
+      "category": "delegation",
+      "outer-port": "RainLightSensorStatus",
+      "inner": {
+        "prototype": "EastZoneRainLightSensor",
+        "port": "RainLightSensorStatus"
+      }
+    },
+    {
+      "name": "Delegation_CabinLightStatus_EastZoneInteriorLight",
+      "category": "delegation",
+      "outer-port": "CabinLightStatus",
+      "inner": {
+        "prototype": "EastZoneInteriorLight",
+        "port": "CabinLightStatus"
+      }
+    },
+    {
+      "name": "Delegation_CabinLightCommand_EastZoneInteriorLight",
+      "category": "delegation",
+      "outer-port": "CabinLightCommand",
+      "inner": {
+        "prototype": "EastZoneInteriorLight",
+        "port": "CabinLightCommand"
+      }
+    },
+    {
+      "name": "Delegation_CabinSunroofStatus_EastZoneSunroof",
+      "category": "delegation",
+      "outer-port": "CabinSunroofStatus",
+      "inner": {
+        "prototype": "EastZoneSunroof",
+        "port": "CabinSunroofStatus"
+      }
+    },
+    {
+      "name": "Delegation_CabinSunroofCommand_EastZoneSunroof",
+      "category": "delegation",
+      "outer-port": "CabinSunroofCommand",
+      "inner": {
+        "prototype": "EastZoneSunroof",
+        "port": "CabinSunroofCommand"
+      }
+    },
+    {
+      "name": "Delegation_CabinRearviewMirrorStatus_EastZoneRearviewMirror",
+      "category": "delegation",
+      "outer-port": "CabinRearviewMirrorStatus",
+      "inner": {
+        "prototype": "EastZoneRearviewMirror",
+        "port": "CabinRearviewMirrorStatus"
+      }
+    },
+    {
+      "name": "Delegation_CabinRearviewMirrorCommand_EastZoneRearviewMirror",
+      "category": "delegation",
+      "outer-port": "CabinRearviewMirrorCommand",
+      "inner": {
+        "prototype": "EastZoneRearviewMirror",
+        "port": "CabinRearviewMirrorCommand"
+      }
+    },
+    {
+      "name": "Delegation_ZonePowerOptimizeStatus_EastZonePowerManager",
+      "category": "delegation",
+      "outer-port": "ZonePowerOptimizeStatus",
+      "inner": {
+        "prototype": "EastZonePowerManager",
+        "port": "ZonePowerOptimizeStatus"
+      }
+    },
+    {
+      "name": "Delegation_ZonePowerOptimizeCommand_EastZonePowerManager",
+      "category": "delegation",
+      "outer-port": "ZonePowerOptimizeCommand",
+      "inner": {
+        "prototype": "EastZonePowerManager",
+        "port": "ZonePowerOptimizeCommand"
+      }
+    },
+    {
+      "name": "Delegation_TractionBatteryStatus_EastZoneTractionBattery",
+      "category": "delegation",
+      "outer-port": "TractionBatteryStatus",
+      "inner": {
+        "prototype": "EastZoneTractionBattery",
+        "port": "TractionBatteryStatus"
+      }
+    },
+    {
+      "name": "Delegation_TractionBatteryCommand_EastZoneTractionBattery",
+      "category": "delegation",
+      "outer-port": "TractionBatteryCommand",
+      "inner": {
+        "prototype": "EastZoneTractionBattery",
+        "port": "TractionBatteryCommand"
+      }
+    },
+    {
+      "name": "Delegation_BatteryChargingStatus_EastZoneCharging",
+      "category": "delegation",
+      "outer-port": "BatteryChargingStatus",
+      "inner": {
+        "prototype": "EastZoneCharging",
+        "port": "BatteryChargingStatus"
+      }
+    },
+    {
+      "name": "Delegation_BatteryChargingCommand_EastZoneCharging",
+      "category": "delegation",
+      "outer-port": "BatteryChargingCommand",
+      "inner": {
+        "prototype": "EastZoneCharging",
+        "port": "BatteryChargingCommand"
+      }
+    },
+    {
+      "name": "Assembly_EastZonePowerManager_ScenarioClock_EastZoneDoor_ScenarioClock",
+      "category": "assembly",
+      "provider": {
+        "prototype": "EastZonePowerManager",
+        "port": "ScenarioClock"
+      },
+      "requester": {
+        "prototype": "EastZoneDoor",
+        "port": "ScenarioClock"
+      }
+    },
+    {
+      "name": "Assembly_EastZonePowerManager_ScenarioClock_EastZoneWindshield_ScenarioClock",
+      "category": "assembly",
+      "provider": {
+        "prototype": "EastZonePowerManager",
+        "port": "ScenarioClock"
+      },
+      "requester": {
+        "prototype": "EastZoneWindshield",
+        "port": "ScenarioClock"
+      }
+    },
+    {
+      "name": "Assembly_EastZonePowerManager_ScenarioClock_EastZoneRainLightSensor_ScenarioClock",
+      "category": "assembly",
+      "provider": {
+        "prototype": "EastZonePowerManager",
+        "port": "ScenarioClock"
+      },
+      "requester": {
+        "prototype": "EastZoneRainLightSensor",
+        "port": "ScenarioClock"
+      }
+    },
+    {
+      "name": "Assembly_EastZoneRainLightSensor_AmbientLight_EastZoneInteriorLight_AmbientLight",
+      "category": "assembly",
+      "provider": {
+        "prototype": "EastZoneRainLightSensor",
+        "port": "AmbientLight"
+      },
+      "requester": {
+        "prototype": "EastZoneInteriorLight",
+        "port": "AmbientLight"
+      }
+    },
+    {
+      "name": "Delegation_EzVehicleState_EastZonePowerManager",
+      "category": "delegation",
+      "outer-port": "EzVehicleState",
+      "inner": {
+        "prototype": "EastZonePowerManager",
+        "port": "EzVehicleState"
+      }
+    },
+    {
+      "name": "Delegation_BmsCommand_EastZoneTractionBattery",
+      "category": "delegation",
+      "outer-port": "BmsCommand",
+      "inner": {
+        "prototype": "EastZoneTractionBattery",
+        "port": "BmsCommand"
+      }
+    },
+    {
+      "name": "Delegation_ChgPortCommand_EastZoneCharging",
+      "category": "delegation",
+      "outer-port": "ChgPortCommand",
+      "inner": {
+        "prototype": "EastZoneCharging",
+        "port": "ChgPortCommand"
+      }
+    },
+    {
+      "name": "Delegation_ChgSessionCommand_EastZoneCharging",
+      "category": "delegation",
+      "outer-port": "ChgSessionCommand",
+      "inner": {
+        "prototype": "EastZoneCharging",
+        "port": "ChgSessionCommand"
+      }
+    },
+    {
+      "name": "Delegation_BmsHv_EastZoneTractionBattery",
+      "category": "delegation",
+      "outer-port": "BmsHv",
+      "inner": {
+        "prototype": "EastZoneTractionBattery",
+        "port": "BmsHv"
+      }
+    },
+    {
+      "name": "Delegation_BmsPack_EastZoneTractionBattery",
+      "category": "delegation",
+      "outer-port": "BmsPack",
+      "inner": {
+        "prototype": "EastZoneTractionBattery",
+        "port": "BmsPack"
+      }
+    },
+    {
+      "name": "Delegation_BmsCell_EastZoneTractionBattery",
+      "category": "delegation",
+      "outer-port": "BmsCell",
+      "inner": {
+        "prototype": "EastZoneTractionBattery",
+        "port": "BmsCell"
+      }
+    },
+    {
+      "name": "Delegation_ChgPort_EastZoneCharging",
+      "category": "delegation",
+      "outer-port": "ChgPort",
+      "inner": {
+        "prototype": "EastZoneCharging",
+        "port": "ChgPort"
+      }
+    },
+    {
+      "name": "Delegation_ChgSession_EastZoneCharging",
+      "category": "delegation",
+      "outer-port": "ChgSession",
+      "inner": {
+        "prototype": "EastZoneCharging",
+        "port": "ChgSession"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_EastZoneDoor_EastZoneDoor_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_EastZoneDoor"
+      },
+      "requester": {
+        "prototype": "EastZoneDoor",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_EastZoneMirror_EastZoneMirror_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_EastZoneMirror"
+      },
+      "requester": {
+        "prototype": "EastZoneMirror",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_EastZoneExteriorLight_EastZoneExteriorLight_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_EastZoneExteriorLight"
+      },
+      "requester": {
+        "prototype": "EastZoneExteriorLight",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_EastZoneWindshield_EastZoneWindshield_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_EastZoneWindshield"
+      },
+      "requester": {
+        "prototype": "EastZoneWindshield",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_EastZoneTrunk_EastZoneTrunk_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_EastZoneTrunk"
+      },
+      "requester": {
+        "prototype": "EastZoneTrunk",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_EastZoneRainLightSensor_EastZoneRainLightSensor_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_EastZoneRainLightSensor"
+      },
+      "requester": {
+        "prototype": "EastZoneRainLightSensor",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_EastZoneInteriorLight_EastZoneInteriorLight_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_EastZoneInteriorLight"
+      },
+      "requester": {
+        "prototype": "EastZoneInteriorLight",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_EastZoneSunroof_EastZoneSunroof_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_EastZoneSunroof"
+      },
+      "requester": {
+        "prototype": "EastZoneSunroof",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_EastZoneRearviewMirror_EastZoneRearviewMirror_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_EastZoneRearviewMirror"
+      },
+      "requester": {
+        "prototype": "EastZoneRearviewMirror",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_EastZonePowerManager_EastZonePowerManager_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_EastZonePowerManager"
+      },
+      "requester": {
+        "prototype": "EastZonePowerManager",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_EastZoneTractionBattery_EastZoneTractionBattery_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_EastZoneTractionBattery"
+      },
+      "requester": {
+        "prototype": "EastZoneTractionBattery",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_EastZoneCharging_EastZoneCharging_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_EastZoneCharging"
+      },
+      "requester": {
+        "prototype": "EastZoneCharging",
+        "port": "RpDltLog"
+      }
+    }
+  ]
+}

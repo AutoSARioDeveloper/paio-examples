@@ -1,0 +1,153 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "PRTE_BCM",
+  "type": "composition",
+  "description": "PRTE service component composition of BCM (PRTE Base Set)",
+  "ports": [
+    {
+      "name": "UR_UsrBswM",
+      "direction": "provided",
+      "port-interface": "ComM_UserRequest",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "UM_UsrBswM",
+      "direction": "provided",
+      "port-interface": "ComM_CurrentMode",
+      "port-interface-category": "mode-switch"
+    },
+    {
+      "name": "SwcMessageService_SwcLightManager",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "SwcMessageService_SwcNodeMonitor",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "currentMode",
+      "direction": "provided",
+      "port-interface": "EcuM_CurrentMode",
+      "port-interface-category": "mode-switch"
+    },
+    {
+      "name": "StateRequest_VecuMaster",
+      "direction": "provided",
+      "port-interface": "EcuM_StateRequest",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "ShutdownTarget_VecuMaster",
+      "direction": "provided",
+      "port-interface": "EcuM_ShutdownTarget",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "BootTarget_VecuMaster",
+      "direction": "provided",
+      "port-interface": "EcuM_BootTarget",
+      "port-interface-category": "client-server"
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "BswM",
+      "swc-ref": "Service/BCM/BswM"
+    },
+    {
+      "name": "ComM",
+      "swc-ref": "Service/BCM/ComM"
+    },
+    {
+      "name": "Det",
+      "swc-ref": "Service/BCM/Det"
+    },
+    {
+      "name": "Dlt",
+      "swc-ref": "Service/BCM/Dlt"
+    },
+    {
+      "name": "EcuM",
+      "swc-ref": "Service/BCM/EcuM"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Deleg_ComM_UR_UsrBswM",
+      "category": "delegation",
+      "outer-port": "UR_UsrBswM",
+      "inner": {
+        "prototype": "ComM",
+        "port": "UR_UsrBswM"
+      }
+    },
+    {
+      "name": "Deleg_ComM_UM_UsrBswM",
+      "category": "delegation",
+      "outer-port": "UM_UsrBswM",
+      "inner": {
+        "prototype": "ComM",
+        "port": "UM_UsrBswM"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_SwcLightManager",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_SwcLightManager",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_SwcLightManager"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_SwcNodeMonitor",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_SwcNodeMonitor",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_SwcNodeMonitor"
+      }
+    },
+    {
+      "name": "Deleg_EcuM_currentMode",
+      "category": "delegation",
+      "outer-port": "currentMode",
+      "inner": {
+        "prototype": "EcuM",
+        "port": "currentMode"
+      }
+    },
+    {
+      "name": "Deleg_EcuM_StateRequest_VecuMaster",
+      "category": "delegation",
+      "outer-port": "StateRequest_VecuMaster",
+      "inner": {
+        "prototype": "EcuM",
+        "port": "StateRequest_VecuMaster"
+      }
+    },
+    {
+      "name": "Deleg_EcuM_ShutdownTarget_VecuMaster",
+      "category": "delegation",
+      "outer-port": "ShutdownTarget_VecuMaster",
+      "inner": {
+        "prototype": "EcuM",
+        "port": "ShutdownTarget_VecuMaster"
+      }
+    },
+    {
+      "name": "Deleg_EcuM_BootTarget_VecuMaster",
+      "category": "delegation",
+      "outer-port": "BootTarget_VecuMaster",
+      "inner": {
+        "prototype": "EcuM",
+        "port": "BootTarget_VecuMaster"
+      }
+    }
+  ]
+}

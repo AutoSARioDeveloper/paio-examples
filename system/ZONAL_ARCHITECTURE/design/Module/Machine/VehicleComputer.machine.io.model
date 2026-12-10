@@ -1,0 +1,313 @@
+{
+  "$schema": "https://autosar.io/schemas/machine.schema.json",
+  "version": "1.0.0",
+  "name": "VehicleComputer",
+  "hpc-ref": "VehicleComputer",
+  "processor": {
+    "name": "CPU",
+    "cores": [
+      {
+        "name": "Core0",
+        "core-id": 0
+      }
+    ]
+  },
+  "os": "POSIX",
+  "trusted-platform-executable-launch-behavior": "NO-TRUSTED-PLATFORM-SUPPORT",
+  "function-groups": [
+    {
+      "name": "MachineFG",
+      "mode-group": {
+        "state-machine": {
+          "name": "MachineState",
+          "initial-mode": "Off",
+          "mode-declarations": [
+            {
+              "name": "Off",
+              "x": 240,
+              "y": 15
+            },
+            {
+              "name": "Startup",
+              "x": 240,
+              "y": 335
+            },
+            {
+              "name": "Shutdown",
+              "x": 51,
+              "y": 121
+            },
+            {
+              "name": "Restart",
+              "x": 64,
+              "y": 278
+            },
+            {
+              "name": "Verify",
+              "x": 400,
+              "y": 175
+            }
+          ],
+          "mode-transitions": [
+            {
+              "entered-mode": "Off",
+              "exited-mode": "Verify"
+            },
+            {
+              "entered-mode": "Startup",
+              "exited-mode": "Off"
+            },
+            {
+              "entered-mode": "Shutdown",
+              "exited-mode": "Startup"
+            },
+            {
+              "entered-mode": "Restart",
+              "exited-mode": "Startup"
+            },
+            {
+              "entered-mode": "Off",
+              "exited-mode": "Shutdown"
+            },
+            {
+              "entered-mode": "Verify",
+              "exited-mode": "Startup"
+            },
+            {
+              "entered-mode": "Off",
+              "exited-mode": "Startup"
+            },
+            {
+              "entered-mode": "Off",
+              "exited-mode": "Restart"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "UserFG",
+      "mode-group": {
+        "state-machine": {
+          "name": "UserSpaceFG",
+          "initial-mode": "Off",
+          "mode-declarations": [
+            {
+              "name": "Off",
+              "x": 300,
+              "y": 200,
+              "value": 0
+            },
+            {
+              "name": "On",
+              "value": 1,
+              "x": 330,
+              "y": 280
+            }
+          ],
+          "mode-transitions": [
+            {
+              "entered-mode": "On",
+              "exited-mode": "Off"
+            },
+            {
+              "entered-mode": "Off",
+              "exited-mode": "On"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "module-instantiations": [
+    {
+      "type": "log-and-trace",
+      "name": "LOG",
+      "dlt-ecu": {
+        "ecu-id": "HPC"
+      }
+    },
+    {
+      "type": "cm",
+      "name": "CM",
+      "local-com-access-control-enabled": false,
+      "remote-access-control-enabled": false,
+      "ipc": {
+        "connector": "IPC",
+        "provided-instances": [
+          "Provider_StateMachineService",
+          "Provider_StateMachineNotification"
+        ],
+        "required-instances": [
+          "Consumer_StateMachineNotification",
+          "Consumer_StateMachineService"
+        ]
+      }
+    },
+    {
+      "type": "nm",
+      "name": "NM",
+      "enabled": false
+    },
+    {
+      "type": "time-sync",
+      "name": "TIME_SYNC",
+      "enabled": false
+    },
+    {
+      "type": "crypto",
+      "name": "CRYPTO",
+      "enabled": false
+    },
+    {
+      "type": "state-management",
+      "name": "SM",
+      "notifications": [
+        {
+          "name": "Controller_Notification",
+          "category": "controller",
+          "state-machine": {
+            "name": "Controller",
+            "initial-mode": "Off",
+            "mode-declarations": [
+              {
+                "name": "Off",
+                "x": 366,
+                "y": 181,
+                "value": 0
+              },
+              {
+                "name": "On",
+                "x": 384,
+                "y": 298,
+                "value": 1
+              }
+            ],
+            "mode-transitions": []
+          },
+          "notification-port": {
+            "context-root-sw-composition-prototype-ref": "PARA",
+            "target-p-port-prototype-ref": "Controller_Notification_StateNotify",
+            "context-executable-ref": "SM"
+          }
+        }
+      ],
+      "max-action-list-duration": 5,
+      "action-lists": [
+        {
+          "name": "ActionList_Off",
+          "affected-state": {
+            "state-machine-ref": "Controller",
+            "state-ref": "Off"
+          },
+          "action-items": [
+            {
+              "type": "set-function-group-state",
+              "name": "SetFG_0",
+              "set-function-group-state": {
+                "context-function-group-ref": "UserFG",
+                "target-state-ref": "Off"
+              },
+              "r-port-prototype": {
+                "context-root-sw-composition-prototype-ref": "PARA",
+                "context-executable-ref": "SM",
+                "target-r-port-prototype-ref": "UserFG_StateClient"
+              }
+            }
+          ],
+          "max-action-list-duration": 5
+        },
+        {
+          "name": "ActionList_On",
+          "affected-state": {
+            "state-machine-ref": "Controller",
+            "state-ref": "On"
+          },
+          "action-items": [
+            {
+              "type": "set-function-group-state",
+              "name": "SetFG_0",
+              "set-function-group-state": {
+                "context-function-group-ref": "UserFG",
+                "target-state-ref": "On"
+              },
+              "r-port-prototype": {
+                "context-root-sw-composition-prototype-ref": "PARA",
+                "context-executable-ref": "SM",
+                "target-r-port-prototype-ref": "UserFG_StateClient"
+              }
+            }
+          ],
+          "max-action-list-duration": 5
+        }
+      ],
+      "request-triggers": [
+        {
+          "name": "Request_Trigger_UserFG",
+          "rules": [
+            {
+              "formula": {
+                "op": "and",
+                "parts": [
+                  {
+                    "type": "trigger-rule",
+                    "rule": {
+                      "compare-type": "is-equal",
+                      "compare-value": {
+                        "kind": "numerical",
+                        "value": 1001
+                      },
+                      "assumed-current-state": {
+                        "state-machine-ref": "Controller",
+                        "state-ref": "Off"
+                      }
+                    }
+                  }
+                ]
+              },
+              "next-state": {
+                "state-machine-ref": "Controller",
+                "state-ref": "On"
+              }
+            },
+            {
+              "formula": {
+                "op": "and",
+                "parts": [
+                  {
+                    "type": "trigger-rule",
+                    "rule": {
+                      "compare-type": "is-equal",
+                      "compare-value": {
+                        "kind": "numerical",
+                        "value": 1000
+                      },
+                      "assumed-current-state": {
+                        "state-machine-ref": "Controller",
+                        "state-ref": "On"
+                      }
+                    }
+                  }
+                ]
+              },
+              "next-state": {
+                "state-machine-ref": "Controller",
+                "state-ref": "Off"
+              }
+            }
+          ],
+          "state-machine-ref": "Controller",
+          "state-request-port": {
+            "context-root-sw-composition-prototype-ref": "AA",
+            "context-executable-ref": "ModeController",
+            "target-r-port-prototype-ref": "SMServiceRPort"
+          }
+        }
+      ]
+    },
+    {
+      "type": "phm",
+      "name": "PHM"
+    }
+  ]
+}

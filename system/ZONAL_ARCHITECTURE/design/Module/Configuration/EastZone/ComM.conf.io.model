@@ -1,0 +1,242 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "ComM",
+    "definition": "ComM",
+    "ecu": "EastZone",
+    "containers": [
+      {
+        "definition": "ComMGeneral",
+        "name": "ComMGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "ComMGeneral/ComMSynchronousWakeUp",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "ComMGeneral/ComMDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "ComMGeneral/ComMVersionInfoApi",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "ComMGeneral/ComMDynamicPncToChannelMappingSupport",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "ComMGeneral/ComMEcuGroupClassification",
+            "value": 3
+          },
+          {
+            "type": "boolean",
+            "definition": "ComMGeneral/ComMModeLimitationEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "ComMGeneral/ComMPncSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "ComMGeneral/ComMResetAfterForcingNoComm",
+            "value": false
+          },
+          {
+            "type": "float",
+            "definition": "ComMGeneral/ComMTMinFullComModeDuration",
+            "value": 5
+          },
+          {
+            "type": "boolean",
+            "definition": "ComMGeneral/ComMWakeupInhibitionEnabled",
+            "value": false
+          }
+        ]
+      },
+      {
+        "definition": "ComMConfigSet",
+        "name": "ComMConfigSet",
+        "containers": [
+          {
+            "definition": "ComMConfigSet/ComMChannel",
+            "name": "EastZoneCan",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "ComMConfigSet/ComMChannel/ComMBusType",
+                "value": "COMM_BUS_TYPE_CAN"
+              },
+              {
+                "type": "float",
+                "definition": "ComMConfigSet/ComMChannel/ComMMainFunctionPeriod",
+                "value": 0.01
+              },
+              {
+                "type": "boolean",
+                "definition": "ComMConfigSet/ComMChannel/ComMNoWakeUpInhibitionNvmStorage",
+                "value": false
+              },
+              {
+                "type": "integer",
+                "definition": "ComMConfigSet/ComMChannel/ComMChannelId",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "ComMConfigSet/ComMChannel/ComMFullCommRequestNotificationEnabled",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "ComMConfigSet/ComMChannel/ComMNoCom",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "ComMConfigSet/ComMChannel/ComMNoWakeup",
+                "value": false
+              }
+            ],
+            "containers": [
+              {
+                "definition": "ComMConfigSet/ComMChannel/ComMUserPerChannel",
+                "name": "EastZoneCanUserBswM",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "ComMConfigSet/ComMChannel/ComMUserPerChannel/ComMUserChannel",
+                    "value": "ComM/ComMConfigSet/UsrBswM"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "ComMConfigSet/ComMChannel/ComMNetworkManagement",
+                "name": "ComMNetworkManagement",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "ComMConfigSet/ComMChannel/ComMNetworkManagement/ComMNmVariant",
+                    "value": "NONE"
+                  },
+                  {
+                    "type": "boolean",
+                    "definition": "ComMConfigSet/ComMChannel/ComMNetworkManagement/ComMPncNmRequest",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "ComMConfigSet/ComMChannel",
+            "name": "ZonalBackbone",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "ComMConfigSet/ComMChannel/ComMBusType",
+                "value": "COMM_BUS_TYPE_ETH"
+              },
+              {
+                "type": "float",
+                "definition": "ComMConfigSet/ComMChannel/ComMMainFunctionPeriod",
+                "value": 0.01
+              },
+              {
+                "type": "boolean",
+                "definition": "ComMConfigSet/ComMChannel/ComMNoWakeUpInhibitionNvmStorage",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "ComMConfigSet/ComMChannel/ComMWakeupSleepRequestEnabled",
+                "value": false
+              },
+              {
+                "type": "integer",
+                "definition": "ComMConfigSet/ComMChannel/ComMChannelId",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "ComMConfigSet/ComMChannel/ComMFullCommRequestNotificationEnabled",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "ComMConfigSet/ComMChannel/ComMNoCom",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "ComMConfigSet/ComMChannel/ComMNoWakeup",
+                "value": false
+              }
+            ],
+            "containers": [
+              {
+                "definition": "ComMConfigSet/ComMChannel/ComMUserPerChannel",
+                "name": "ZonalBackboneUserBswM",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "ComMConfigSet/ComMChannel/ComMUserPerChannel/ComMUserChannel",
+                    "value": "ComM/ComMConfigSet/UsrBswM"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "ComMConfigSet/ComMChannel/ComMNetworkManagement",
+                "name": "ComMNetworkManagement",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "ComMConfigSet/ComMChannel/ComMNetworkManagement/ComMNmVariant",
+                    "value": "NONE"
+                  },
+                  {
+                    "type": "boolean",
+                    "definition": "ComMConfigSet/ComMChannel/ComMNetworkManagement/ComMPncNmRequest",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "ComMConfigSet/ComMUser",
+            "name": "UsrBswM",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComMConfigSet/ComMUser/ComMUserIdentifier",
+                "value": 0
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          }
+        ],
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "ComMConfigSet/ComMEcuGroupClassificationNvMStorage",
+            "value": false
+          }
+        ],
+        "conf-refer-values": []
+      }
+    ]
+  }
+}

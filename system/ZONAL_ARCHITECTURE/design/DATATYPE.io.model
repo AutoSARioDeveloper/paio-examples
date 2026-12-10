@@ -1,0 +1,3471 @@
+{
+  "$schema": "https://autosar.io/schemas/datatype.schema.json",
+  "version": "2.0.0",
+  "type": "PAIO-datatype",
+  "created-at": "2026-11-30T09:00:00.000Z",
+  "modified-at": "2026-12-06T17:55:33.560Z",
+  "metadata": {
+    "name": "DataTypes",
+    "description": "COVESA VSS 6.1 types of the zonal architecture example (body; powertrain, energy and chassis with the CAAM SDV API v3.0 where VSS has no signal)"
+  },
+  "data-types": {
+    "data-type": [
+      {
+        "short-name": "FunctionGroupNameType",
+        "category": "STRING",
+        "max-size": 128,
+        "name-space": "ara::sm"
+      },
+      {
+        "short-name": "FunctionGroupListType",
+        "category": "DYNAMIC_ARRAY",
+        "array-size": 1,
+        "type-reference-ref": "FunctionGroupNameType",
+        "name-space": "ara::sm"
+      },
+      {
+        "short-name": "TransitionRequestType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint32",
+        "factor": "1",
+        "offset": "0",
+        "name-space": "ara::sm"
+      },
+      {
+        "short-name": "StateMachineStateNameType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint32",
+        "factor": "1",
+        "offset": "0",
+        "name-space": "ara::sm"
+      },
+      {
+        "short-name": "UpdateAllowedType",
+        "category": "ENUMERATION",
+        "enumeration-literals": [
+          {
+            "name": "kUpdateAllowed",
+            "value": 0
+          },
+          {
+            "name": "kUpdateNotAllowed",
+            "value": 1
+          }
+        ],
+        "type-reference-ref": "uint32",
+        "name-space": "ara::sm"
+      },
+      {
+        "short-name": "UpdateStatusType",
+        "category": "ENUMERATION",
+        "enumeration-literals": [
+          {
+            "name": "kIdle",
+            "value": 0
+          },
+          {
+            "name": "kRejected",
+            "value": 1
+          },
+          {
+            "name": "kSuccessful",
+            "value": 2
+          },
+          {
+            "name": "kFailed",
+            "value": 3
+          }
+        ],
+        "type-reference-ref": "uint32",
+        "name-space": "ara::sm"
+      },
+      {
+        "short-name": "UCMIdentifierType",
+        "category": "STRING",
+        "max-size": 128,
+        "name-space": "ara::ucm",
+        "desc": "UCM Module Instantiation Identifier."
+      },
+      {
+        "short-name": "StrongRevisionLabelString",
+        "category": "STRING",
+        "max-size": 128,
+        "name-space": "ara::ucm",
+        "desc": "Primitive type representing SoftwareCluster (SoftwarePackage) version."
+      },
+      {
+        "short-name": "UCMIdentifierAndVersionType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "sub-elements": [
+          {
+            "short-name": "id",
+            "type-ref": "UCMIdentifierType"
+          },
+          {
+            "short-name": "version",
+            "type-ref": "StrongRevisionLabelString"
+          }
+        ],
+        "desc": "Represents UCM Module Instantion number and version of UCM."
+      },
+      {
+        "short-name": "TransferIdType",
+        "category": "FIXED_ARRAY",
+        "type-reference-ref": "uint8",
+        "array-size": 16,
+        "desc": "Represents a handle identifier used to reference a particular transfer request.",
+        "name-space": "ara::ucm"
+      },
+      {
+        "short-name": "SwPackageNameType",
+        "category": "STRING",
+        "max-size": 128,
+        "name-space": "ara::ucm",
+        "desc": "SoftwarePackage shortName attribute inherited from referrable metaClass."
+      },
+      {
+        "short-name": "ProcessingStateType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::ucm",
+        "enumeration-literals": [
+          {
+            "name": "kReady",
+            "value": 0
+          },
+          {
+            "name": "kProcessing",
+            "value": 1
+          },
+          {
+            "name": "kProcessed",
+            "value": 2
+          },
+          {
+            "name": "kProcessingFailed",
+            "value": 3
+          }
+        ],
+        "desc": "Represents the processing state of a Software Package on the Platform."
+      },
+      {
+        "short-name": "UCMTransferStateType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::ucm",
+        "enumeration-literals": [
+          {
+            "name": "kTransferring",
+            "value": 0
+          },
+          {
+            "name": "kTransferred",
+            "value": 1
+          }
+        ],
+        "desc": "Represents the transfer state of a Software Package on the Platform."
+      },
+      {
+        "short-name": "SwClusterNameType",
+        "category": "STRING",
+        "max-size": 128,
+        "name-space": "ara::ucm",
+        "desc": "SoftwareCluster shortName attribute inherited from referrable metaClass."
+      },
+      {
+        "short-name": "SwNameVersionType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "sub-elements": [
+          {
+            "short-name": "swClusterName",
+            "type-ref": "SwClusterNameType"
+          },
+          {
+            "short-name": "version",
+            "type-ref": "StrongRevisionLabelString"
+          }
+        ],
+        "desc": "Represents the information of a Software Package (Software Cluster) name and version."
+      },
+      {
+        "short-name": "ProgressInformationType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "sub-elements": [
+          {
+            "short-name": "currentStatus",
+            "type-ref": "UpdateStatusType"
+          },
+          {
+            "short-name": "progress",
+            "type-ref": "uint8"
+          },
+          {
+            "short-name": "estimatedDuration",
+            "type-ref": "uint32"
+          }
+        ],
+        "desc": "Provides progress information of the work done in current Package Management global state. The progress will be set to a value representing the progress between 0% and 100% (0x00 ... 0x64). The estimatedDuration will be set in seconds, where 0 determines that no estimation is available if the progress is not equal to 100%. The currentStatus will be set to the current state of the Package Management state machine."
+      },
+      {
+        "short-name": "ByteVectorType",
+        "category": "DYNAMIC_ARRAY",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::ucm",
+        "desc": "Byte vector representing raw data."
+      },
+      {
+        "short-name": "SwPackageStateType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "sub-elements": [
+          {
+            "short-name": "transferState",
+            "type-ref": "UCMTransferStateType"
+          },
+          {
+            "short-name": "processingState",
+            "type-ref": "ProcessingStateType"
+          }
+        ],
+        "desc": "Represents the current status of a software package on the platform."
+      },
+      {
+        "short-name": "SwPackageInfoType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "sub-elements": [
+          {
+            "short-name": "swClusterName",
+            "type-ref": "SwClusterNameType"
+          },
+          {
+            "short-name": "swPackageName",
+            "type-ref": "SwPackageNameType"
+          },
+          {
+            "short-name": "version",
+            "type-ref": "StrongRevisionLabelString"
+          },
+          {
+            "short-name": "transferId",
+            "type-ref": "TransferIdType"
+          },
+          {
+            "short-name": "consecutiveBytesReceived",
+            "type-ref": "uint64"
+          },
+          {
+            "short-name": "consecutiveBlocksReceived",
+            "type-ref": "uint64"
+          },
+          {
+            "short-name": "state",
+            "type-ref": "SwPackageStateType"
+          }
+        ],
+        "desc": "Represents the information of a Software Package."
+      },
+      {
+        "short-name": "SwPackageInfoVectorType",
+        "category": "DYNAMIC_ARRAY",
+        "type-reference-ref": "SwPackageInfoType",
+        "name-space": "ara::ucm",
+        "desc": "Represents a dynamic size array of Software Packages."
+      },
+      {
+        "short-name": "SwClusterStateType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::ucm",
+        "enumeration-literals": [
+          {
+            "name": "kPresent",
+            "value": 0
+          },
+          {
+            "name": "kAdded",
+            "value": 1
+          },
+          {
+            "name": "kUpdating",
+            "value": 2
+          },
+          {
+            "name": "kRemoved",
+            "value": 3
+          }
+        ],
+        "desc": "Represents the state of a SoftwareCluster on the adaptive platform."
+      },
+      {
+        "short-name": "SwClusterInfoType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "sub-elements": [
+          {
+            "short-name": "name",
+            "type-ref": "SwClusterNameType"
+          },
+          {
+            "short-name": "version",
+            "type-ref": "StrongRevisionLabelString"
+          },
+          {
+            "short-name": "state",
+            "type-ref": "SwClusterStateType"
+          },
+          {
+            "short-name": "size",
+            "type-ref": "uint64"
+          }
+        ],
+        "desc": "Represents the information of a SoftwareCluster."
+      },
+      {
+        "short-name": "SwClusterInfoVectorType",
+        "category": "DYNAMIC_ARRAY",
+        "type-reference-ref": "SwClusterInfoType",
+        "name-space": "ara::ucm",
+        "desc": "Represents a dynamic size array of SoftwareClusters."
+      },
+      {
+        "short-name": "CurrentStatusType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "sub-elements": [
+          {
+            "short-name": "updateState",
+            "type-ref": "UpdateStatusType"
+          },
+          {
+            "short-name": "runningState",
+            "type-ref": "RunningStateType"
+          }
+        ],
+        "desc": "Represents the current status as a combination of the update state and the associated running state."
+      },
+      {
+        "short-name": "RunningStateType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::ucm",
+        "enumeration-literals": [
+          {
+            "name": "kRunning",
+            "value": 0
+          },
+          {
+            "name": "kSuspended",
+            "value": 1
+          }
+        ],
+        "desc": "Represents the running status of a update state."
+      },
+      {
+        "short-name": "UpdateStateType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::ucm",
+        "enumeration-literals": [
+          {
+            "name": "kPreparing",
+            "value": 2
+          },
+          {
+            "name": "kActivating",
+            "value": 3
+          },
+          {
+            "name": "kActivated",
+            "value": 4
+          },
+          {
+            "name": "kRollingBack",
+            "value": 5
+          },
+          {
+            "name": "kRolledBack",
+            "value": 6
+          },
+          {
+            "name": "kCleaningUp",
+            "value": 7
+          },
+          {
+            "name": "kVerifying",
+            "value": 8
+          },
+          {
+            "name": "kRollingBackFailed",
+            "value": 9
+          }
+        ],
+        "desc": "Represents the state of UCM."
+      },
+      {
+        "short-name": "ActionType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "enumeration-literals": [
+          {
+            "name": "kUpdate",
+            "value": 0
+          },
+          {
+            "name": "kInstall",
+            "value": 1
+          },
+          {
+            "name": "kRemove",
+            "value": 2
+          },
+          {
+            "name": "kUpdateConfiguration",
+            "value": 3
+          }
+        ],
+        "desc": "Represents the UCM action.",
+        "name-space": "ara::ucm"
+      },
+      {
+        "short-name": "ResultType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "desc": "Represents the result of UCM action.",
+        "name-space": "ara::ucm",
+        "enumeration-literals": [
+          {
+            "name": "kActivated",
+            "value": 0
+          },
+          {
+            "name": "kActivatedAndRolledBack",
+            "value": 1
+          },
+          {
+            "name": "kVerificationFailed",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "short-name": "HistoryType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "desc": "Time refers to the verification time of the software cluster (when UCM Subordinate enters kVerifying). UCM shall get time from Time Sync Functional Cluster via UcmToTimeBaseResourceMapping.timeBaseResource",
+        "sub-elements": [
+          {
+            "short-name": "time",
+            "type-ref": "uint64"
+          },
+          {
+            "short-name": "swClusterName",
+            "type-ref": "SwClusterNameType"
+          },
+          {
+            "short-name": "version",
+            "type-ref": "StrongRevisionLabelString"
+          },
+          {
+            "short-name": "action",
+            "type-ref": "ActionType"
+          },
+          {
+            "short-name": "resolution",
+            "type-ref": "ResultType"
+          },
+          {
+            "short-name": "failureError",
+            "type-ref": "uint64"
+          }
+        ]
+      },
+      {
+        "short-name": "HistoryVectorType",
+        "category": "DYNAMIC_ARRAY",
+        "type-reference-ref": "HistoryType",
+        "name-space": "ara::ucm",
+        "desc": "Represents a list of UCM actions."
+      },
+      {
+        "short-name": "SwClusterManifestInfoType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "sub-elements": [
+          {
+            "short-name": "swClusterName",
+            "type-ref": "SwClusterNameType"
+          },
+          {
+            "short-name": "version",
+            "type-ref": "StrongRevisionLabelString"
+          },
+          {
+            "short-name": "typeApproval",
+            "type-ref": "UCMStringType"
+          },
+          {
+            "short-name": "license",
+            "type-ref": "UCMStringType"
+          },
+          {
+            "short-name": "releaseNotes",
+            "type-ref": "UCMStringType"
+          },
+          {
+            "short-name": "dependencyModel",
+            "type-ref": "DependencyVectorType"
+          }
+        ],
+        "desc": "Represents the manifest information of a Software Cluster."
+      },
+      {
+        "short-name": "UCMStringType",
+        "category": "STRING",
+        "max-size": 128,
+        "name-space": "ara::ucm"
+      },
+      {
+        "short-name": "DependencyType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "sub-elements": [
+          {
+            "short-name": "dependencyRole",
+            "type-ref": "DependencyRoleType"
+          },
+          {
+            "short-name": "category",
+            "type-ref": "UCMStringType"
+          },
+          {
+            "short-name": "logicalOperator",
+            "type-ref": "LogicalOperationType"
+          },
+          {
+            "short-name": "compareCondition",
+            "type-ref": "DependencyCompareConditionType"
+          }
+        ],
+        "desc": "Represents dependencies between Software Clusters."
+      },
+      {
+        "short-name": "DependencyRoleType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::ucm",
+        "enumeration-literals": [
+          {
+            "name": "kDependOn",
+            "value": 0
+          },
+          {
+            "name": "kConflictsTo",
+            "value": 1
+          }
+        ],
+        "desc": "Represents the logical operation to be applied between dependencies of Software Clusters."
+      },
+      {
+        "short-name": "LogicalOperationType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::ucm",
+        "enumeration-literals": [
+          {
+            "name": "kLogicalAnd",
+            "value": 0
+          },
+          {
+            "name": "kLogicalOr",
+            "value": 1
+          }
+        ],
+        "desc": "Represents the logical operation to be applied between dependencies of Software Clusters."
+      },
+      {
+        "short-name": "DependencyOperatorType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::ucm",
+        "enumeration-literals": [
+          {
+            "name": "kGreaterThan",
+            "value": 0
+          },
+          {
+            "name": "kEqual",
+            "value": 1
+          },
+          {
+            "name": "kLessThan",
+            "value": 2
+          },
+          {
+            "name": "kGreaterThanOrEqual",
+            "value": 3
+          },
+          {
+            "name": "kLessThanOrEqual",
+            "value": 4
+          }
+        ],
+        "desc": "Represents the dependency operator to be applied between versions of Software Cluster."
+      },
+      {
+        "short-name": "DependencyCompareConditionType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "sub-elements": [
+          {
+            "short-name": "targetSwCluster",
+            "type-ref": "SwNameVersionType"
+          },
+          {
+            "short-name": "dependencyOperator",
+            "type-ref": "DependencyOperatorType"
+          },
+          {
+            "short-name": "considerBuildNumber",
+            "type-ref": "boolean"
+          }
+        ],
+        "desc": "operator to be applied to target Software Cluster’s version."
+      },
+      {
+        "short-name": "DependencyVectorType",
+        "category": "DYNAMIC_ARRAY",
+        "type-reference-ref": "DependencyType",
+        "desc": "Represents a vector of dependencies between Software Clusters.",
+        "name-space": "ara::ucm"
+      },
+      {
+        "short-name": "CampaignHistoryType",
+        "category": "STRUCTURE",
+        "name-space": "ara::vucm",
+        "sub-elements": [
+          {
+            "short-name": "campaignResult",
+            "type-ref": "CampaignResultType"
+          },
+          {
+            "short-name": "historyVector",
+            "type-ref": "UCMHistoryVectorType"
+          },
+          {
+            "short-name": "repository",
+            "type-ref": "UriString"
+          }
+        ],
+        "desc": "Campaign history"
+      },
+      {
+        "short-name": "UriString",
+        "category": "STRING",
+        "max-size": 256,
+        "name-space": "para::type",
+        "desc": "String for URI representation"
+      },
+      {
+        "short-name": "CampaignHistoryVectorType",
+        "category": "DYNAMIC_ARRAY",
+        "name-space": "ara::vucm",
+        "desc": "Represents a list of Campaign history",
+        "type-reference-ref": "CampaignHistoryType"
+      },
+      {
+        "short-name": "CampaignResultType",
+        "category": "STRUCTURE",
+        "name-space": "ara::vucm",
+        "sub-elements": [
+          {
+            "short-name": "campaignResolution",
+            "type-ref": "VUCMResolutionVectorType"
+          },
+          {
+            "short-name": "UCMStepError",
+            "type-ref": "UCMStepErrorVectorType"
+          },
+          {
+            "short-name": "campaignStartTime",
+            "type-ref": "uint64"
+          },
+          {
+            "short-name": "campaignResolutionTime",
+            "type-ref": "uint64"
+          },
+          {
+            "short-name": "driverNotified",
+            "type-ref": "boolean"
+          }
+        ],
+        "desc": "Campaign Resolution. UCM gets time from Time Sync Functional Cluster via UcmToTimeBaseResourceMapping.timeBaseResource"
+      },
+      {
+        "short-name": "VUCMResolutionVectorType",
+        "category": "DYNAMIC_ARRAY",
+        "name-space": "ara::vucm",
+        "desc": "Vector of V-UCM errors",
+        "type-reference-ref": "VUCMResolutionType"
+      },
+      {
+        "short-name": "VUCMResolutionType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::vucm",
+        "enumeration-literals": [
+          {
+            "name": "kSuccess",
+            "value": 0
+          },
+          {
+            "name": "kUCMError",
+            "value": 1
+          },
+          {
+            "name": "kInvalidVehiclePackageManifest",
+            "value": 2
+          },
+          {
+            "name": "kUCMNotAvailableOnTheNetwork",
+            "value": 3
+          },
+          {
+            "name": "kVehicleStateManagerCommunicationError",
+            "value": 4
+          },
+          {
+            "name": "kVehicleDriverInterfaceCommunicationError",
+            "value": 5
+          },
+          {
+            "name": "kCampaignCancelled",
+            "value": 6
+          },
+          {
+            "name": "kUnsupportedSafetyCondition",
+            "value": 7
+          },
+          {
+            "name": "kRollingBackFailed",
+            "value": 8
+          }
+        ],
+        "desc": "Campaign resolution"
+      },
+      {
+        "short-name": "UCMStepErrorVectorType",
+        "category": "DYNAMIC_ARRAY",
+        "name-space": "ara::vucm",
+        "desc": "Vector of UCM’s errors",
+        "type-reference-ref": "UCMStepErrorType"
+      },
+      {
+        "short-name": "UCMStepErrorType",
+        "desc": "UCM Error",
+        "category": "STRUCTURE",
+        "name-space": "ara::vucm",
+        "sub-elements": [
+          {
+            "short-name": "ucmId",
+            "type-ref": "UCMIdentifierType"
+          },
+          {
+            "short-name": "softwarePackageStep",
+            "type-ref": "SoftwarePackageStepType"
+          },
+          {
+            "short-name": "returnedError",
+            "type-ref": "uint8"
+          }
+        ]
+      },
+      {
+        "short-name": "SoftwarePackageStepType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::vucm",
+        "enumeration-literals": [
+          {
+            "name": "kTransfer",
+            "value": 0
+          },
+          {
+            "name": "kProcess",
+            "value": 1
+          },
+          {
+            "name": "kActivate",
+            "value": 2
+          }
+        ],
+        "desc": "UCM Software Package step at which error occurred"
+      },
+      {
+        "short-name": "UCMHistoryType",
+        "category": "STRUCTURE",
+        "name-space": "ara::vucm",
+        "sub-elements": [
+          {
+            "short-name": "ucmId",
+            "type-ref": "UCMIdentifierType"
+          },
+          {
+            "short-name": "historyVector",
+            "type-ref": "HistoryVectorType"
+          }
+        ],
+        "desc": "History of an UCM"
+      },
+      {
+        "short-name": "UCMHistoryVectorType",
+        "desc": "Vector of UCM sub histories",
+        "category": "DYNAMIC_ARRAY",
+        "type-reference-ref": "UCMHistoryType",
+        "name-space": "ara::vucm"
+      },
+      {
+        "short-name": "CampaignStateType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "desc": "Represents the status of Campaign.",
+        "name-space": "ara::vucm",
+        "enumeration-literals": [
+          {
+            "name": "kIdle",
+            "value": 0
+          },
+          {
+            "name": "kSyncing",
+            "value": 1
+          },
+          {
+            "name": "kVehiclePackageTransferring",
+            "value": 2
+          },
+          {
+            "name": "kSoftwarePackage_Transferring",
+            "value": 3
+          },
+          {
+            "name": "kProcessing",
+            "value": 4
+          },
+          {
+            "name": "kActivating",
+            "value": 5
+          },
+          {
+            "name": "kVehicleChecking",
+            "value": 6
+          },
+          {
+            "name": "kCancelling",
+            "value": 7
+          },
+          {
+            "name": "kRollingBackFailed",
+            "value": 8
+          }
+        ]
+      },
+      {
+        "short-name": "CampaignStateProgressInfoType",
+        "category": "STRUCTURE",
+        "name-space": "ara::vucm",
+        "desc": "Provides state and progress information of the work done in current campaign. The progress is set to a value representing the progress between 0% and 100% (0x00 ... 0x64). The estimatedDuration is set in seconds, where 0 determines that no estimation is available if the progress in not equal to 100%. The campaignState is set to the current state of the V-UCM state machine.",
+        "sub-elements": [
+          {
+            "short-name": "campaignState",
+            "type-ref": "CampaignStateType"
+          },
+          {
+            "short-name": "progress",
+            "type-ref": "uint8"
+          },
+          {
+            "short-name": "estimatedDuration",
+            "type-ref": "uint32"
+          }
+        ]
+      },
+      {
+        "short-name": "VUCMTransferStateType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::vucm",
+        "enumeration-literals": [
+          {
+            "name": "kIdle",
+            "value": 0
+          },
+          {
+            "name": "kSyncing",
+            "value": 1
+          },
+          {
+            "name": "kTransferring",
+            "value": 2
+          },
+          {
+            "name": "kUpdating",
+            "value": 3
+          },
+          {
+            "name": "kCancelling",
+            "value": 4
+          },
+          {
+            "name": "kRollingBackFailed",
+            "value": 5
+          }
+        ],
+        "desc": "Represents the state of an update from OTA Client perspective."
+      },
+      {
+        "short-name": "SafetyConditionType",
+        "category": "STRING",
+        "max-size": 256,
+        "name-space": "ara::vucm",
+        "desc": "The type of the Safety Conditions."
+      },
+      {
+        "short-name": "VehicleConditionCollectionType",
+        "category": "DYNAMIC_ARRAY",
+        "desc": "Represents a dynamic size array of vehicle safety conditions.",
+        "name-space": "ara::vucm",
+        "type-reference-ref": "VehicleConditionType"
+      },
+      {
+        "short-name": "VehicleConditionType",
+        "category": "STRUCTURE",
+        "name-space": "ara::vucm",
+        "sub-elements": [
+          {
+            "short-name": "condition",
+            "type-ref": "SafetyConditionType"
+          },
+          {
+            "short-name": "state",
+            "type-ref": "SafetyStateType"
+          }
+        ],
+        "desc": "Safety state of one safety condition."
+      },
+      {
+        "short-name": "SafetyStateType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::vucm",
+        "enumeration-literals": [
+          {
+            "name": "Safe",
+            "value": 0
+          },
+          {
+            "name": "NotSafe",
+            "value": 1
+          },
+          {
+            "name": "NotSupported",
+            "value": 2
+          }
+        ],
+        "desc": "Represents the vehicle safety state."
+      },
+      {
+        "short-name": "SwNameVersionVectorType",
+        "category": "DYNAMIC_ARRAY",
+        "type-reference-ref": "SwNameVersionType",
+        "name-space": "ara::vucm",
+        "desc": "Represents a dynamic size array of Software Name and Version."
+      },
+      {
+        "short-name": "VehicleUCMInfo",
+        "category": "STRUCTURE",
+        "name-space": "ara::vucm",
+        "sub-elements": [
+          {
+            "short-name": "vehicleUCMVersion",
+            "type-ref": "StrongRevisionLabelString"
+          },
+          {
+            "short-name": "ucmsInfoVector",
+            "type-ref": "UCMIdentifierAndVersionType"
+          }
+        ],
+        "desc": "Represents version information of Vehicle UCM and a dynamic size array of UCM subordinates Identifer and Version."
+      },
+      {
+        "short-name": "UCMIdentifiersAndVersionsType",
+        "category": "DYNAMIC_ARRAY",
+        "desc": "Represents a vector of UCM Module Instantiation numbers and versions of UCMs.",
+        "name-space": "ara::vucm",
+        "type-reference-ref": "UCMIdentifierAndVersionType"
+      },
+      {
+        "short-name": "SwPackageDescType",
+        "desc": "Contains general information related to SoftwarePackage that can be used by Human Interface.",
+        "category": "STRUCTURE",
+        "name-space": "ara::vucm",
+        "sub-elements": [
+          {
+            "short-name": "swDesc",
+            "type-ref": "SwNameVersionType"
+          },
+          {
+            "short-name": "packageAction",
+            "type-ref": "ActionType"
+          },
+          {
+            "short-name": "duration",
+            "type-ref": "uint32"
+          },
+          {
+            "short-name": "typeApproval",
+            "type-ref": "UCMStringType"
+          },
+          {
+            "short-name": "license",
+            "type-ref": "UCMStringType"
+          },
+          {
+            "short-name": "releaseNotes",
+            "type-ref": "UCMStringType"
+          },
+          {
+            "short-name": "size",
+            "type-ref": "uint64"
+          }
+        ]
+      },
+      {
+        "short-name": "SwPackageDescVectorType",
+        "category": "DYNAMIC_ARRAY",
+        "type-reference-ref": "SwPackageDescType",
+        "name-space": "ara::vucm",
+        "desc": "Represents a dynamic size array of SwPackageDescType."
+      },
+      {
+        "short-name": "VehiclePackageDescriptionType",
+        "category": "STRUCTURE",
+        "name-space": "ara::vucm",
+        "sub-elements": [
+          {
+            "short-name": "estimatedDurationOfCampaign",
+            "type-ref": "uint64"
+          },
+          {
+            "short-name": "purposeOfUpdate",
+            "type-ref": "UCMStringType"
+          },
+          {
+            "short-name": "swPackageDesc",
+            "type-ref": "SwPackageDescVectorType"
+          }
+        ],
+        "desc": "Contains the general information from the Vehicle Package that can be used by Human Interface."
+      },
+      {
+        "short-name": "ComM_InhibitionStatusType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "ComM_ModeType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "NetworkHandleType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "ComM_UserHandleType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "BswM_ModeGroupType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dcm_OpStatusType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dcm_NegativeResponseCodeType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dcm_DataArrayType",
+        "category": "FIXED_ARRAY",
+        "array-size": 4095,
+        "type-reference-ref": "uint8",
+        "sub-elements": [
+          {
+            "short-name": "element",
+            "array-size": 4095,
+            "array-size-semantics": "VARIABLE-SIZE",
+            "type-ref": "uint8"
+          }
+        ]
+      },
+      {
+        "short-name": "Dcm_LengthType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dcm_AttemptCounterType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dem_DTCFormatType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dem_DTCOriginType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dem_DTCValueType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint32",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dem_ClientIdType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dem_EventIdType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dem_EventStatusType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dem_DebounceResetStatusType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Det_ModuleIdType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Det_InstanceIdType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Det_ApiIdType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Det_ErrorIdType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dlt_ApplicationIDType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint32",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dlt_ContextIDType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint32",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dlt_SessionIDType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint32",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dlt_MessageArgumentCount",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dlt_DescriptionLengthType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dlt_MessageDataLengthType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dlt_MessageLogLevelType",
+        "category": "ENUMERATION",
+        "enumeration-literals": [
+          {
+            "name": "Off",
+            "value": 0,
+            "symbol": "DLT_LOG_OFF"
+          },
+          {
+            "name": "Fatal",
+            "value": 1,
+            "symbol": "DLT_LOG_FATAL"
+          },
+          {
+            "name": "Error",
+            "value": 2,
+            "symbol": "DLT_LOG_ERROR"
+          },
+          {
+            "name": "Warning",
+            "value": 3,
+            "symbol": "DLT_LOG_WARN"
+          },
+          {
+            "name": "Info",
+            "value": 4,
+            "symbol": "DLT_LOG_INFO"
+          },
+          {
+            "name": "Debug",
+            "value": 5,
+            "symbol": "DLT_LOG_DEBUG"
+          },
+          {
+            "name": "Verbose",
+            "value": 6,
+            "symbol": "DLT_LOG_VERBOSE"
+          }
+        ],
+        "type-reference-ref": "uint8",
+        "compu-method-name": "Dlt_MessageLogLevelType_Cm"
+      },
+      {
+        "short-name": "Dlt_MessageOptionsType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dlt_MessageTraceType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dlt_MessageLogInfoType",
+        "category": "STRUCTURE",
+        "sub-elements": [
+          {
+            "short-name": "argCount",
+            "type-ref": "Dlt_MessageArgumentCount"
+          },
+          {
+            "short-name": "logLevel",
+            "type-ref": "Dlt_MessageLogLevelType"
+          },
+          {
+            "short-name": "options",
+            "type-ref": "Dlt_MessageOptionsType"
+          },
+          {
+            "short-name": "contextId",
+            "type-ref": "Dlt_ContextIDType"
+          },
+          {
+            "short-name": "appId",
+            "type-ref": "Dlt_ApplicationIDType"
+          }
+        ]
+      },
+      {
+        "short-name": "Dlt_ConstCharPtrType",
+        "desc": "Pointer to one constant NUL-terminated message tag, the inner pointer of the messageTags array (SWS_Dlt_91010 const char pointer, byte carrier uint8)",
+        "category": "POINTER",
+        "sw-pointer-target": {
+          "target-category": "TYPE_REFERENCE",
+          "sw-impl-policy": "CONST",
+          "type-ref": "uint8"
+        }
+      },
+      {
+        "short-name": "Dlt_MessageAttributesType",
+        "category": "STRUCTURE",
+        "sub-elements": [
+          {
+            "short-name": "withPrivacyLevel",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "privacyLevel",
+            "type-ref": "uint8"
+          },
+          {
+            "short-name": "messageTags",
+            "category": "DATA_REFERENCE",
+            "sw-pointer-target": {
+              "target-category": "TYPE_REFERENCE",
+              "sw-impl-policy": "CONST",
+              "type-ref": "Dlt_ConstCharPtrType"
+            }
+          }
+        ]
+      },
+      {
+        "short-name": "Dlt_MessageTraceInfoType",
+        "category": "STRUCTURE",
+        "sub-elements": [
+          {
+            "short-name": "traceInfo",
+            "type-ref": "Dlt_MessageTraceType"
+          },
+          {
+            "short-name": "options",
+            "type-ref": "Dlt_MessageOptionsType"
+          },
+          {
+            "short-name": "contextId",
+            "type-ref": "Dlt_ContextIDType"
+          },
+          {
+            "short-name": "appId",
+            "type-ref": "Dlt_ApplicationIDType"
+          }
+        ]
+      },
+      {
+        "short-name": "Dlt_MessagePayloadType",
+        "category": "FIXED_ARRAY",
+        "array-size": 255,
+        "type-reference-ref": "uint8",
+        "array-element-name": "data"
+      },
+      {
+        "short-name": "Dlt_DescriptionType",
+        "category": "FIXED_ARRAY",
+        "array-size": 32,
+        "type-reference-ref": "uint8",
+        "array-element-name": "data"
+      },
+      {
+        "short-name": "EcuM_BootTargetType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "EcuM_ShutdownCauseType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "EcuM_ShutdownModeType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "EcuM_ShutdownTargetType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "EcuM_TimeType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint32",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "EcuM_UserType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "NvM_BlockIdType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "NvM_RequestResultType",
+        "category": "ENUMERATION",
+        "enumeration-literals": [
+          {
+            "name": "Ok",
+            "value": 0,
+            "symbol": "NVM_REQ_OK"
+          },
+          {
+            "name": "NotOk",
+            "value": 1,
+            "symbol": "NVM_REQ_NOT_OK"
+          },
+          {
+            "name": "Pending",
+            "value": 2,
+            "symbol": "NVM_REQ_PENDING"
+          },
+          {
+            "name": "IntegrityFailed",
+            "value": 3,
+            "symbol": "NVM_REQ_INTEGRITY_FAILED"
+          },
+          {
+            "name": "BlockSkipped",
+            "value": 4,
+            "symbol": "NVM_REQ_BLOCK_SKIPPED"
+          },
+          {
+            "name": "NvInvalidated",
+            "value": 5,
+            "symbol": "NVM_REQ_NV_INVALIDATED"
+          },
+          {
+            "name": "Canceled",
+            "value": 6,
+            "symbol": "NVM_REQ_CANCELED"
+          },
+          {
+            "name": "RestoredDefaults",
+            "value": 8,
+            "symbol": "NVM_REQ_RESTORED_DEFAULTS"
+          }
+        ],
+        "type-reference-ref": "uint8",
+        "compu-method-name": "NvM_RequestResultType_Cm"
+      },
+      {
+        "short-name": "NvM_DataIndexType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "NvM_InitBlockRequestType",
+        "category": "ENUMERATION",
+        "enumeration-literals": [
+          {
+            "name": "InitReadBlock",
+            "value": 0,
+            "symbol": "NVM_INIT_READ_BLOCK"
+          },
+          {
+            "name": "InitRestoreBlockDefaults",
+            "value": 1,
+            "symbol": "NVM_INIT_RESTORE_BLOCK_DEFAULTS"
+          },
+          {
+            "name": "InitReadAllBlock",
+            "value": 2,
+            "symbol": "NVM_INIT_READ_ALL_BLOCK"
+          },
+          {
+            "name": "InitFirstInitAll",
+            "value": 3,
+            "symbol": "NVM_INIT_FIRST_INIT_ALL"
+          }
+        ],
+        "type-reference-ref": "uint8",
+        "compu-method-name": "NvM_InitBlockRequestType_Cm"
+      },
+      {
+        "short-name": "NvM_BlockRequestType",
+        "category": "ENUMERATION",
+        "enumeration-literals": [
+          {
+            "name": "ReadBlock",
+            "value": 0,
+            "symbol": "NVM_READ_BLOCK"
+          },
+          {
+            "name": "WriteBlock",
+            "value": 1,
+            "symbol": "NVM_WRITE_BLOCK"
+          },
+          {
+            "name": "RestoreBlockDefaults",
+            "value": 2,
+            "symbol": "NVM_RESTORE_BLOCK_DEFAULTS"
+          },
+          {
+            "name": "EraseNvBlock",
+            "value": 3,
+            "symbol": "NVM_ERASE_NV_BLOCK"
+          },
+          {
+            "name": "InvalidateNvBlock",
+            "value": 4,
+            "symbol": "NVM_INVALIDATE_NV_BLOCK"
+          },
+          {
+            "name": "ReadAllBlock",
+            "value": 5,
+            "symbol": "NVM_READ_ALL_BLOCK"
+          }
+        ],
+        "type-reference-ref": "uint8",
+        "compu-method-name": "NvM_BlockRequestType_Cm"
+      },
+      {
+        "short-name": "NvM_BooleanFlagType",
+        "category": "ALIAS",
+        "type-reference-ref": "boolean",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "WdgM_SupervisedEntityIdType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "WdgM_CheckpointIdType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "WdgM_ModeType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "WdgM_LocalStatusType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "WdgM_GlobalStatusType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "MovableItemSwitchType",
+        "desc": "Switch controlling a sliding item (window, door, shade, trunk, hood): VSS include/MovableItem.vspec Switch.",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::bcm",
+        "enumeration-literals": [
+          {
+            "name": "INACTIVE",
+            "value": 0,
+            "symbol": "MovableItemSwitch_INACTIVE"
+          },
+          {
+            "name": "CLOSE",
+            "value": 1,
+            "symbol": "MovableItemSwitch_CLOSE"
+          },
+          {
+            "name": "OPEN",
+            "value": 2,
+            "symbol": "MovableItemSwitch_OPEN"
+          },
+          {
+            "name": "ONE_SHOT_CLOSE",
+            "value": 3,
+            "symbol": "MovableItemSwitch_ONE_SHOT_CLOSE"
+          },
+          {
+            "name": "ONE_SHOT_OPEN",
+            "value": 4,
+            "symbol": "MovableItemSwitch_ONE_SHOT_OPEN"
+          }
+        ]
+      },
+      {
+        "short-name": "SunroofSwitchType",
+        "desc": "Sunroof switch: VSS Cabin.Sunroof.Switch.",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::bcm",
+        "enumeration-literals": [
+          {
+            "name": "INACTIVE",
+            "value": 0,
+            "symbol": "SunroofSwitch_INACTIVE"
+          },
+          {
+            "name": "CLOSE",
+            "value": 1,
+            "symbol": "SunroofSwitch_CLOSE"
+          },
+          {
+            "name": "OPEN",
+            "value": 2,
+            "symbol": "SunroofSwitch_OPEN"
+          },
+          {
+            "name": "ONE_SHOT_CLOSE",
+            "value": 3,
+            "symbol": "SunroofSwitch_ONE_SHOT_CLOSE"
+          },
+          {
+            "name": "ONE_SHOT_OPEN",
+            "value": 4,
+            "symbol": "SunroofSwitch_ONE_SHOT_OPEN"
+          },
+          {
+            "name": "TILT_UP",
+            "value": 5,
+            "symbol": "SunroofSwitch_TILT_UP"
+          },
+          {
+            "name": "TILT_DOWN",
+            "value": 6,
+            "symbol": "SunroofSwitch_TILT_DOWN"
+          }
+        ]
+      },
+      {
+        "short-name": "LightSwitchType",
+        "desc": "Main light switch: VSS Body.Lights.LightSwitch.",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::bcm",
+        "enumeration-literals": [
+          {
+            "name": "OFF",
+            "value": 0,
+            "symbol": "LightSwitch_OFF"
+          },
+          {
+            "name": "POSITION",
+            "value": 1,
+            "symbol": "LightSwitch_POSITION"
+          },
+          {
+            "name": "DAYTIME_RUNNING_LIGHTS",
+            "value": 2,
+            "symbol": "LightSwitch_DAYTIME_RUNNING_LIGHTS"
+          },
+          {
+            "name": "AUTO",
+            "value": 3,
+            "symbol": "LightSwitch_AUTO"
+          },
+          {
+            "name": "BEAM",
+            "value": 4,
+            "symbol": "LightSwitch_BEAM"
+          }
+        ]
+      },
+      {
+        "short-name": "BrakeLightActiveType",
+        "desc": "Brake light state: VSS Body.Lights.Brake.IsActive.",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::bcm",
+        "enumeration-literals": [
+          {
+            "name": "INACTIVE",
+            "value": 0,
+            "symbol": "BrakeLightActive_INACTIVE"
+          },
+          {
+            "name": "ACTIVE",
+            "value": 1,
+            "symbol": "BrakeLightActive_ACTIVE"
+          },
+          {
+            "name": "ADAPTIVE",
+            "value": 2,
+            "symbol": "BrakeLightActive_ADAPTIVE"
+          }
+        ]
+      },
+      {
+        "short-name": "WipingModeType",
+        "desc": "Wiper mode requested by the driver: VSS Windshield.Wiping.Mode.",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::bcm",
+        "enumeration-literals": [
+          {
+            "name": "OFF",
+            "value": 0,
+            "symbol": "WipingMode_OFF"
+          },
+          {
+            "name": "SLOW",
+            "value": 1,
+            "symbol": "WipingMode_SLOW"
+          },
+          {
+            "name": "MEDIUM",
+            "value": 2,
+            "symbol": "WipingMode_MEDIUM"
+          },
+          {
+            "name": "FAST",
+            "value": 3,
+            "symbol": "WipingMode_FAST"
+          },
+          {
+            "name": "INTERVAL",
+            "value": 4,
+            "symbol": "WipingMode_INTERVAL"
+          },
+          {
+            "name": "RAIN_SENSOR",
+            "value": 5,
+            "symbol": "WipingMode_RAIN_SENSOR"
+          }
+        ]
+      },
+      {
+        "short-name": "WiperSystemModeType",
+        "desc": "Requested mode of the wiper system: VSS Windshield.Wiping.System.Mode.",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::bcm",
+        "enumeration-literals": [
+          {
+            "name": "STOP_HOLD",
+            "value": 0,
+            "symbol": "WiperSystemMode_STOP_HOLD"
+          },
+          {
+            "name": "WIPE",
+            "value": 1,
+            "symbol": "WiperSystemMode_WIPE"
+          },
+          {
+            "name": "PLANT_MODE",
+            "value": 2,
+            "symbol": "WiperSystemMode_PLANT_MODE"
+          },
+          {
+            "name": "EMERGENCY_STOP",
+            "value": 3,
+            "symbol": "WiperSystemMode_EMERGENCY_STOP"
+          }
+        ]
+      },
+      {
+        "short-name": "ConvertibleStatusType",
+        "desc": "Roof status on convertible vehicles: VSS Cabin.Convertible.Status.",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::bcm",
+        "enumeration-literals": [
+          {
+            "name": "UNDEFINED",
+            "value": 0,
+            "symbol": "ConvertibleStatus_UNDEFINED"
+          },
+          {
+            "name": "CLOSED",
+            "value": 1,
+            "symbol": "ConvertibleStatus_CLOSED"
+          },
+          {
+            "name": "OPEN",
+            "value": 2,
+            "symbol": "ConvertibleStatus_OPEN"
+          },
+          {
+            "name": "CLOSING",
+            "value": 3,
+            "symbol": "ConvertibleStatus_CLOSING"
+          },
+          {
+            "name": "OPENING",
+            "value": 4,
+            "symbol": "ConvertibleStatus_OPENING"
+          },
+          {
+            "name": "STALLED",
+            "value": 5,
+            "symbol": "ConvertibleStatus_STALLED"
+          }
+        ]
+      },
+      {
+        "short-name": "DriverPositionType",
+        "desc": "Position of the driver seat in row 1: VSS Cabin.DriverPosition.",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::bcm",
+        "enumeration-literals": [
+          {
+            "name": "LEFT",
+            "value": 0,
+            "symbol": "DriverPosition_LEFT"
+          },
+          {
+            "name": "MIDDLE",
+            "value": 1,
+            "symbol": "DriverPosition_MIDDLE"
+          },
+          {
+            "name": "RIGHT",
+            "value": 2,
+            "symbol": "DriverPosition_RIGHT"
+          }
+        ]
+      },
+      {
+        "short-name": "LightBarEffectType",
+        "desc": "Effect of the interactive light bar. VSS Cabin.Light.InteractiveLightBar.Effect is a string whose allowed values are OEM-specific (its comment asks for an overlay); this example defines them.",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::bcm",
+        "enumeration-literals": [
+          {
+            "name": "NONE",
+            "value": 0,
+            "symbol": "LightBarEffect_NONE"
+          },
+          {
+            "name": "STATIC",
+            "value": 1,
+            "symbol": "LightBarEffect_STATIC"
+          },
+          {
+            "name": "BREATHING",
+            "value": 2,
+            "symbol": "LightBarEffect_BREATHING"
+          },
+          {
+            "name": "WAVE",
+            "value": 3,
+            "symbol": "LightBarEffect_WAVE"
+          },
+          {
+            "name": "WELCOME",
+            "value": 4,
+            "symbol": "LightBarEffect_WELCOME"
+          }
+        ]
+      },
+      {
+        "short-name": "DoorRowType",
+        "desc": "Door row of the zone side: VSS Cabin.Door instance Row[1,2].",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::bcm",
+        "enumeration-literals": [
+          {
+            "name": "ROW1",
+            "value": 0,
+            "symbol": "DoorRow_ROW1"
+          },
+          {
+            "name": "ROW2",
+            "value": 1,
+            "symbol": "DoorRow_ROW2"
+          }
+        ]
+      },
+      {
+        "short-name": "BeamType",
+        "desc": "Beam light: VSS Body.Lights.Beam instance.",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::bcm",
+        "enumeration-literals": [
+          {
+            "name": "LOW",
+            "value": 0,
+            "symbol": "Beam_LOW"
+          },
+          {
+            "name": "HIGH",
+            "value": 1,
+            "symbol": "Beam_HIGH"
+          }
+        ]
+      },
+      {
+        "short-name": "FogType",
+        "desc": "Fog light: VSS Body.Lights.Fog instance (VSS order Rear, Front).",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::bcm",
+        "enumeration-literals": [
+          {
+            "name": "REAR",
+            "value": 0,
+            "symbol": "Fog_REAR"
+          },
+          {
+            "name": "FRONT",
+            "value": 1,
+            "symbol": "Fog_FRONT"
+          }
+        ]
+      },
+      {
+        "short-name": "DirectionIndicatorType",
+        "desc": "Direction indicator: VSS Body.Lights.DirectionIndicator instance.",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::bcm",
+        "enumeration-literals": [
+          {
+            "name": "LEFT",
+            "value": 0,
+            "symbol": "DirectionIndicator_LEFT"
+          },
+          {
+            "name": "RIGHT",
+            "value": 1,
+            "symbol": "DirectionIndicator_RIGHT"
+          }
+        ]
+      },
+      {
+        "short-name": "SpotlightRowType",
+        "desc": "Spotlight row of the zone side: VSS Cabin.Light.Spotlight instance Row[1,4].",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::bcm",
+        "enumeration-literals": [
+          {
+            "name": "ROW1",
+            "value": 0,
+            "symbol": "SpotlightRow_ROW1"
+          },
+          {
+            "name": "ROW2",
+            "value": 1,
+            "symbol": "SpotlightRow_ROW2"
+          },
+          {
+            "name": "ROW3",
+            "value": 2,
+            "symbol": "SpotlightRow_ROW3"
+          },
+          {
+            "name": "ROW4",
+            "value": 3,
+            "symbol": "SpotlightRow_ROW4"
+          }
+        ]
+      },
+      {
+        "short-name": "AmbientLightRowType",
+        "desc": "Ambient light row of the zone side: VSS Cabin.Light.AmbientLight instance Row[1,2].",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::bcm",
+        "enumeration-literals": [
+          {
+            "name": "ROW1",
+            "value": 0,
+            "symbol": "AmbientLightRow_ROW1"
+          },
+          {
+            "name": "ROW2",
+            "value": 1,
+            "symbol": "AmbientLightRow_ROW2"
+          }
+        ]
+      },
+      {
+        "short-name": "PowerOptimizeBranchType",
+        "desc": "VSS branch a power optimization request is for.",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::bcm",
+        "enumeration-literals": [
+          {
+            "name": "BODY",
+            "value": 0,
+            "symbol": "PowerOptimizeBranch_BODY"
+          },
+          {
+            "name": "CABIN",
+            "value": 1,
+            "symbol": "PowerOptimizeBranch_CABIN"
+          }
+        ]
+      },
+      {
+        "short-name": "CommandResultType",
+        "desc": "Result of a Set method: whether the zone took the requested VSS target value.",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::bcm",
+        "enumeration-literals": [
+          {
+            "name": "ACCEPTED",
+            "value": 0,
+            "symbol": "CommandResult_ACCEPTED",
+            "description": "The target is taken; the status event shows the value as it changes."
+          },
+          {
+            "name": "REJECTED",
+            "value": 1,
+            "symbol": "CommandResult_REJECTED",
+            "description": "The zone refuses the target in its present state."
+          },
+          {
+            "name": "NOT_SUPPORTED",
+            "value": 2,
+            "symbol": "CommandResult_NOT_SUPPORTED",
+            "description": "The zone hosts no actuator for this target."
+          },
+          {
+            "name": "OUT_OF_RANGE",
+            "value": 3,
+            "symbol": "CommandResult_OUT_OF_RANGE",
+            "description": "The value is outside the VSS range of the signal."
+          }
+        ]
+      },
+      {
+        "short-name": "RgbColor",
+        "desc": "Light colour. VSS Cabin.Light.*.Color is the string \"#RRGGBB\" (3-byte RGB preceded by \"#\"); the service carries its three bytes.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "Red",
+            "type-ref": "uint8"
+          },
+          {
+            "short-name": "Green",
+            "type-ref": "uint8"
+          },
+          {
+            "short-name": "Blue",
+            "type-ref": "uint8"
+          }
+        ]
+      },
+      {
+        "short-name": "MovableItemStatus",
+        "desc": "Status of a sliding item: VSS include/MovableItem.vspec.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "IsOpen",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "Position",
+            "type-ref": "uint8"
+          },
+          {
+            "short-name": "SwitchState",
+            "type-ref": "MovableItemSwitchType"
+          }
+        ]
+      },
+      {
+        "short-name": "DoorStatus",
+        "desc": "Status of one door with its window and shade: VSS Cabin.Door.<row>.<side> (SingleDoor.vspec, LockableMovableItem).",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "IsOpen",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "IsLocked",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "Position",
+            "type-ref": "uint8"
+          },
+          {
+            "short-name": "SwitchState",
+            "type-ref": "MovableItemSwitchType"
+          },
+          {
+            "short-name": "IsChildLockActive",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "Window",
+            "type-ref": "MovableItemStatus"
+          },
+          {
+            "short-name": "Shade",
+            "type-ref": "MovableItemStatus"
+          }
+        ]
+      },
+      {
+        "short-name": "CabinDoorStatus",
+        "desc": "The two doors of a zone side: VSS Cabin.Door.Row1.<side> and Cabin.Door.Row2.<side>.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "Row1",
+            "type-ref": "DoorStatus"
+          },
+          {
+            "short-name": "Row2",
+            "type-ref": "DoorStatus"
+          }
+        ]
+      },
+      {
+        "short-name": "MirrorStatus",
+        "desc": "Status of one exterior mirror: VSS Body.Mirrors.<side> (ExteriorMirrors.vspec; Pan is deprecated since VSS 6.0 and left out).",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "Tilt",
+            "type-ref": "sint8"
+          },
+          {
+            "short-name": "Yaw",
+            "type-ref": "sint8"
+          },
+          {
+            "short-name": "IsHeatingOn",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "IsLocked",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "IsFolded",
+            "type-ref": "boolean"
+          }
+        ]
+      },
+      {
+        "short-name": "StaticLightStatus",
+        "desc": "A static light: VSS Body/StaticLights.vspec.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "IsOn",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "IsDefect",
+            "type-ref": "boolean"
+          }
+        ]
+      },
+      {
+        "short-name": "SignalingLightStatus",
+        "desc": "A signaling light: VSS Body/SignalingLights.vspec.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "IsSignaling",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "IsDefect",
+            "type-ref": "boolean"
+          }
+        ]
+      },
+      {
+        "short-name": "BrakeLightStatus",
+        "desc": "The brake light: VSS Body/BrakeLights.vspec.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "IsActive",
+            "type-ref": "BrakeLightActiveType"
+          },
+          {
+            "short-name": "IsDefect",
+            "type-ref": "boolean"
+          }
+        ]
+      },
+      {
+        "short-name": "BeamStatus",
+        "desc": "Beam lights: VSS Body.Lights.Beam instances Low, High.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "Low",
+            "type-ref": "StaticLightStatus"
+          },
+          {
+            "short-name": "High",
+            "type-ref": "StaticLightStatus"
+          }
+        ]
+      },
+      {
+        "short-name": "FogStatus",
+        "desc": "Fog lights: VSS Body.Lights.Fog instances Rear, Front.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "Rear",
+            "type-ref": "StaticLightStatus"
+          },
+          {
+            "short-name": "Front",
+            "type-ref": "StaticLightStatus"
+          }
+        ]
+      },
+      {
+        "short-name": "DirectionIndicatorStatus",
+        "desc": "Direction indicators: VSS Body.Lights.DirectionIndicator instances Left, Right.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "Left",
+            "type-ref": "SignalingLightStatus"
+          },
+          {
+            "short-name": "Right",
+            "type-ref": "SignalingLightStatus"
+          }
+        ]
+      },
+      {
+        "short-name": "LightsStatus",
+        "desc": "Exterior lights: VSS Body.Lights. A zone reports the lamps it drives and the switches it reads; a lamp or a switch the zone does not host reads off.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "LightSwitch",
+            "type-ref": "LightSwitchType"
+          },
+          {
+            "short-name": "IsHighBeamSwitchOn",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "Beam",
+            "type-ref": "BeamStatus"
+          },
+          {
+            "short-name": "Running",
+            "type-ref": "StaticLightStatus"
+          },
+          {
+            "short-name": "Backup",
+            "type-ref": "StaticLightStatus"
+          },
+          {
+            "short-name": "Parking",
+            "type-ref": "StaticLightStatus"
+          },
+          {
+            "short-name": "Fog",
+            "type-ref": "FogStatus"
+          },
+          {
+            "short-name": "LicensePlate",
+            "type-ref": "StaticLightStatus"
+          },
+          {
+            "short-name": "Brake",
+            "type-ref": "BrakeLightStatus"
+          },
+          {
+            "short-name": "Hazard",
+            "type-ref": "SignalingLightStatus"
+          },
+          {
+            "short-name": "DirectionIndicator",
+            "type-ref": "DirectionIndicatorStatus"
+          }
+        ]
+      },
+      {
+        "short-name": "WiperSystemStatus",
+        "desc": "The wiper system: VSS Windshield.Wiping.System (WiperSystem.vspec).",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "Mode",
+            "type-ref": "WiperSystemModeType"
+          },
+          {
+            "short-name": "Frequency",
+            "type-ref": "uint8"
+          },
+          {
+            "short-name": "TargetPosition",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "ActualPosition",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "DriveCurrent",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "IsWiping",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "IsEndingWipeCycle",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "IsWiperError",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "IsPositionReached",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "IsBlocked",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "IsOverheated",
+            "type-ref": "boolean"
+          }
+        ]
+      },
+      {
+        "short-name": "WipingStatus",
+        "desc": "Windshield wiping: VSS Windshield.Wiping.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "Mode",
+            "type-ref": "WipingModeType"
+          },
+          {
+            "short-name": "Intensity",
+            "type-ref": "uint8"
+          },
+          {
+            "short-name": "WiperWear",
+            "type-ref": "uint8"
+          },
+          {
+            "short-name": "IsWipersWorn",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "System",
+            "type-ref": "WiperSystemStatus"
+          }
+        ]
+      },
+      {
+        "short-name": "WasherFluidStatus",
+        "desc": "Washer fluid: VSS Windshield.WasherFluid.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "IsLevelLow",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "Level",
+            "type-ref": "uint8"
+          }
+        ]
+      },
+      {
+        "short-name": "WindshieldStatus",
+        "desc": "One windshield: VSS Body.Windshield.<Front|Rear>.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "IsHeatingOn",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "Wiping",
+            "type-ref": "WipingStatus"
+          },
+          {
+            "short-name": "WasherFluid",
+            "type-ref": "WasherFluidStatus"
+          }
+        ]
+      },
+      {
+        "short-name": "TrunkStatus",
+        "desc": "One trunk: VSS Body.Trunk.<Front|Rear> (LockableMovableItem + IsLightOn).",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "IsOpen",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "IsLocked",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "Position",
+            "type-ref": "uint8"
+          },
+          {
+            "short-name": "SwitchState",
+            "type-ref": "MovableItemSwitchType"
+          },
+          {
+            "short-name": "IsLightOn",
+            "type-ref": "boolean"
+          }
+        ]
+      },
+      {
+        "short-name": "HornStatus",
+        "desc": "The horn: VSS Body.Horn.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "IsActive",
+            "type-ref": "boolean"
+          }
+        ]
+      },
+      {
+        "short-name": "RaindetectionStatus",
+        "desc": "Rain sensor: VSS Body.Raindetection.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "Intensity",
+            "type-ref": "uint8"
+          }
+        ]
+      },
+      {
+        "short-name": "ExteriorLightStatus",
+        "desc": "Exterior light sensor: VSS Exterior.LightIntensity (the light sensor of the rain and light sensor module).",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "LightIntensity",
+            "type-ref": "float32"
+          }
+        ]
+      },
+      {
+        "short-name": "RainLightSensorStatus",
+        "desc": "The rain and light sensor module at the top of the front windshield.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "Raindetection",
+            "type-ref": "RaindetectionStatus"
+          },
+          {
+            "short-name": "Exterior",
+            "type-ref": "ExteriorLightStatus"
+          }
+        ]
+      },
+      {
+        "short-name": "RearMainSpoilerStatus",
+        "desc": "The rear spoiler: VSS Body.RearMainSpoilerPosition.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "RearMainSpoilerPosition",
+            "type-ref": "float32"
+          }
+        ]
+      },
+      {
+        "short-name": "ConfigurableLightStatus",
+        "desc": "A configurable interior light: VSS Cabin/SingleConfigurableLight.vspec.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "IsLightOn",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "Intensity",
+            "type-ref": "uint8"
+          },
+          {
+            "short-name": "Color",
+            "type-ref": "RgbColor"
+          }
+        ]
+      },
+      {
+        "short-name": "InteractiveLightBarStatus",
+        "desc": "The interactive light bar: VSS Cabin.Light.InteractiveLightBar.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "IsLightOn",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "Intensity",
+            "type-ref": "uint8"
+          },
+          {
+            "short-name": "Color",
+            "type-ref": "RgbColor"
+          },
+          {
+            "short-name": "Effect",
+            "type-ref": "LightBarEffectType"
+          }
+        ]
+      },
+      {
+        "short-name": "SpotlightRows",
+        "desc": "The spotlights of a zone side: VSS Cabin.Light.Spotlight.Row[1,4].<side>.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "Row1",
+            "type-ref": "ConfigurableLightStatus"
+          },
+          {
+            "short-name": "Row2",
+            "type-ref": "ConfigurableLightStatus"
+          },
+          {
+            "short-name": "Row3",
+            "type-ref": "ConfigurableLightStatus"
+          },
+          {
+            "short-name": "Row4",
+            "type-ref": "ConfigurableLightStatus"
+          }
+        ]
+      },
+      {
+        "short-name": "AmbientLightRows",
+        "desc": "The ambient lights of a zone side: VSS Cabin.Light.AmbientLight.Row[1,2].<side>.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "Row1",
+            "type-ref": "ConfigurableLightStatus"
+          },
+          {
+            "short-name": "Row2",
+            "type-ref": "ConfigurableLightStatus"
+          }
+        ]
+      },
+      {
+        "short-name": "CabinLightStatus",
+        "desc": "Interior lights: VSS Cabin.Light. A zone reports the lights it drives (its side's spotlights and ambient lights, and on the East zone the dome, glove box and light bar lights and the cabin light sensor); the others read off.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "IsDomeOn",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "IsGloveBoxOn",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "PerceivedAmbientLight",
+            "type-ref": "uint8"
+          },
+          {
+            "short-name": "InteractiveLightBar",
+            "type-ref": "InteractiveLightBarStatus"
+          },
+          {
+            "short-name": "Spotlight",
+            "type-ref": "SpotlightRows"
+          },
+          {
+            "short-name": "AmbientLight",
+            "type-ref": "AmbientLightRows"
+          }
+        ]
+      },
+      {
+        "short-name": "SunroofStatus",
+        "desc": "The sunroof and its shade: VSS Cabin.Sunroof.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "Position",
+            "type-ref": "sint8"
+          },
+          {
+            "short-name": "SwitchState",
+            "type-ref": "SunroofSwitchType"
+          },
+          {
+            "short-name": "Shade",
+            "type-ref": "MovableItemStatus"
+          }
+        ]
+      },
+      {
+        "short-name": "RearviewMirrorStatus",
+        "desc": "The rear-view mirror: VSS Cabin.RearviewMirror.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "DimmingLevel",
+            "type-ref": "uint8"
+          }
+        ]
+      },
+      {
+        "short-name": "ConvertibleStatus",
+        "desc": "The convertible roof: VSS Cabin.Convertible.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "Status",
+            "type-ref": "ConvertibleStatusType"
+          }
+        ]
+      },
+      {
+        "short-name": "WindowChildLockStatus",
+        "desc": "The window child lock: VSS Cabin.IsWindowChildLockEngaged.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "IsWindowChildLockEngaged",
+            "type-ref": "boolean"
+          }
+        ]
+      },
+      {
+        "short-name": "PowerOptimizeStatus",
+        "desc": "Power optimization of a VSS branch: VSS include/PowerOptimize.vspec.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "PowerOptimizeLevel",
+            "type-ref": "uint8"
+          },
+          {
+            "short-name": "IsAutoPowerOptimize",
+            "type-ref": "boolean"
+          }
+        ]
+      },
+      {
+        "short-name": "ZonePowerOptimizeStatus",
+        "desc": "Power optimization the zone applies to its Body and Cabin loads: VSS Body.PowerOptimize*, Cabin.PowerOptimize*.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::bcm",
+        "sub-elements": [
+          {
+            "short-name": "Body",
+            "type-ref": "PowerOptimizeStatus"
+          },
+          {
+            "short-name": "Cabin",
+            "type-ref": "PowerOptimizeStatus"
+          }
+        ]
+      },
+      {
+        "short-name": "BodyTypeText",
+        "desc": "VSS Body.BodyType (string): body type code as defined by ISO 3779, carried as 32 ASCII bytes padded with zero bytes, so that the Classic zone and the Adaptive Vehicle Computer serialize it alike (a fixed-length array, no length field).",
+        "category": "FIXED_ARRAY",
+        "array-size": 32,
+        "type-reference-ref": "uint8",
+        "array-element-name": "element",
+        "name-space": "zonal::bcm"
+      },
+      {
+        "short-name": "SeatPosCountArray",
+        "desc": "VSS Cabin.SeatPosCount: number of seats across each row from the front to the rear (one element per row, Cabin.SeatRowCount rows).",
+        "category": "FIXED_ARRAY",
+        "array-size": 2,
+        "type-reference-ref": "uint8",
+        "array-element-name": "element",
+        "name-space": "zonal::bcm"
+      },
+      {
+        "short-name": "MotorModeType",
+        "desc": "Operating mode of a traction motor and its inverter: CAAM SDV API v3.0 VCS_MotBaseStatus.motMode (VSS has no motor mode).",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::vehicle",
+        "enumeration-literals": [
+          {
+            "name": "NOT_INITIALIZED",
+            "value": 0,
+            "symbol": "MotorMode_NOT_INITIALIZED",
+            "description": "Not initialized."
+          },
+          {
+            "name": "PRECHARGE",
+            "value": 1,
+            "symbol": "MotorMode_PRECHARGE",
+            "description": "Precharge."
+          },
+          {
+            "name": "STANDBY",
+            "value": 2,
+            "symbol": "MotorMode_STANDBY",
+            "description": "Standby (low voltage)."
+          },
+          {
+            "name": "HV_STANDBY",
+            "value": 3,
+            "symbol": "MotorMode_HV_STANDBY",
+            "description": "Standby with the high voltage on."
+          },
+          {
+            "name": "TORQUE_CONTROL",
+            "value": 4,
+            "symbol": "MotorMode_TORQUE_CONTROL",
+            "description": "Torque control."
+          },
+          {
+            "name": "SPEED_CONTROL",
+            "value": 5,
+            "symbol": "MotorMode_SPEED_CONTROL",
+            "description": "Speed control."
+          },
+          {
+            "name": "SHUT_DOWN",
+            "value": 6,
+            "symbol": "MotorMode_SHUT_DOWN",
+            "description": "Shut down (high voltage off)."
+          },
+          {
+            "name": "POWER_DOWN",
+            "value": 7,
+            "symbol": "MotorMode_POWER_DOWN",
+            "description": "Power down (low voltage off)."
+          },
+          {
+            "name": "CALIBRATION",
+            "value": 8,
+            "symbol": "MotorMode_CALIBRATION",
+            "description": "Calibration."
+          },
+          {
+            "name": "FAULT",
+            "value": 9,
+            "symbol": "MotorMode_FAULT",
+            "description": "Fault."
+          },
+          {
+            "name": "ACTIVE_SHORT_CIRCUIT",
+            "value": 10,
+            "symbol": "MotorMode_ACTIVE_SHORT_CIRCUIT",
+            "description": "Active short circuit (ASC)."
+          },
+          {
+            "name": "DISCHARGE",
+            "value": 11,
+            "symbol": "MotorMode_DISCHARGE",
+            "description": "Active discharge."
+          },
+          {
+            "name": "VOLTAGE_CONTROL",
+            "value": 12,
+            "symbol": "MotorMode_VOLTAGE_CONTROL",
+            "description": "DC link voltage control (UdcCtl)."
+          },
+          {
+            "name": "OFFSET_CALIBRATION",
+            "value": 13,
+            "symbol": "MotorMode_OFFSET_CALIBRATION",
+            "description": "Rotor offset angle self-test (alOffsetCal)."
+          },
+          {
+            "name": "CHARGE_BUCK",
+            "value": 14,
+            "symbol": "MotorMode_CHARGE_BUCK",
+            "description": "Charging in buck mode (ChrgBuck)."
+          },
+          {
+            "name": "PRECHARGE_BOOST",
+            "value": 15,
+            "symbol": "MotorMode_PRECHARGE_BOOST",
+            "description": "Boost precharge (PreChrgBoost)."
+          },
+          {
+            "name": "SUPERCHARGE_BOOST",
+            "value": 16,
+            "symbol": "MotorMode_SUPERCHARGE_BOOST",
+            "description": "Boost fast charging (SupChrgBoost)."
+          },
+          {
+            "name": "CHARGE_READY",
+            "value": 17,
+            "symbol": "MotorMode_CHARGE_READY",
+            "description": "Ready to charge (ChrgReady)."
+          },
+          {
+            "name": "CHARGE_DISCHARGE",
+            "value": 18,
+            "symbol": "MotorMode_CHARGE_DISCHARGE",
+            "description": "Charge discharge (ChrgDischarge)."
+          },
+          {
+            "name": "CHARGE_FAILURE",
+            "value": 19,
+            "symbol": "MotorMode_CHARGE_FAILURE",
+            "description": "Charging failed (ChrgFailure)."
+          },
+          {
+            "name": "AUX_HEAT",
+            "value": 20,
+            "symbol": "MotorMode_AUX_HEAT",
+            "description": "Auxiliary heating (AuxHeat)."
+          }
+        ]
+      },
+      {
+        "short-name": "HighVoltageStatusType",
+        "desc": "High voltage state of the traction battery: CAAM SDV API v3.0 EMS_HvStatus (VSS has the two contactors, IsPowerConnected and IsGroundConnected).",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::vehicle",
+        "enumeration-literals": [
+          {
+            "name": "INIT",
+            "value": 0,
+            "symbol": "HighVoltageStatus_INIT",
+            "description": "Initial state."
+          },
+          {
+            "name": "OFF",
+            "value": 1,
+            "symbol": "HighVoltageStatus_OFF",
+            "description": "High voltage off."
+          },
+          {
+            "name": "ON",
+            "value": 2,
+            "symbol": "HighVoltageStatus_ON",
+            "description": "High voltage on."
+          },
+          {
+            "name": "SAFE_OFF",
+            "value": 3,
+            "symbol": "HighVoltageStatus_SAFE_OFF",
+            "description": "High voltage off in the safe state."
+          },
+          {
+            "name": "PRE_ON",
+            "value": 4,
+            "symbol": "HighVoltageStatus_PRE_ON",
+            "description": "Precharging."
+          },
+          {
+            "name": "PRE_OFF",
+            "value": 5,
+            "symbol": "HighVoltageStatus_PRE_OFF",
+            "description": "Actively discharging."
+          },
+          {
+            "name": "INVALID",
+            "value": 255,
+            "symbol": "HighVoltageStatus_INVALID",
+            "description": "Invalid."
+          }
+        ]
+      },
+      {
+        "short-name": "ChargingIndicatorType",
+        "desc": "Charging indication: CAAM SDV API v3.0 EMS_ChargingIndicator (VSS has IsCharging only).",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::vehicle",
+        "enumeration-literals": [
+          {
+            "name": "STOP",
+            "value": 0,
+            "symbol": "ChargingIndicator_STOP",
+            "description": "Stop indication."
+          },
+          {
+            "name": "NO_CONNECT",
+            "value": 1,
+            "symbol": "ChargingIndicator_NO_CONNECT",
+            "description": "The charging flap is open, no connector is plugged in."
+          },
+          {
+            "name": "SEMI_CONNECT",
+            "value": 2,
+            "symbol": "ChargingIndicator_SEMI_CONNECT",
+            "description": "The connector is half connected."
+          },
+          {
+            "name": "FULL_CONNECT",
+            "value": 3,
+            "symbol": "ChargingIndicator_FULL_CONNECT",
+            "description": "The connector is connected."
+          },
+          {
+            "name": "PREPARE",
+            "value": 4,
+            "symbol": "ChargingIndicator_PREPARE",
+            "description": "About to charge (handshake with the station, battery preheating)."
+          },
+          {
+            "name": "SLOW_CHARGING",
+            "value": 5,
+            "symbol": "ChargingIndicator_SLOW_CHARGING",
+            "description": "Slow charging."
+          },
+          {
+            "name": "FAST_CHARGING",
+            "value": 6,
+            "symbol": "ChargingIndicator_FAST_CHARGING",
+            "description": "Fast charging."
+          },
+          {
+            "name": "CHARGE_END",
+            "value": 7,
+            "symbol": "ChargingIndicator_CHARGE_END",
+            "description": "Charging completed, charging stopped."
+          },
+          {
+            "name": "ENDING",
+            "value": 8,
+            "symbol": "ChargingIndicator_ENDING",
+            "description": "Post-processing after charging (battery thermal keeping)."
+          },
+          {
+            "name": "FAILURE",
+            "value": 9,
+            "symbol": "ChargingIndicator_FAILURE",
+            "description": "Charging fault, charging stopped."
+          },
+          {
+            "name": "INVALID",
+            "value": 255,
+            "symbol": "ChargingIndicator_INVALID",
+            "description": "Invalid."
+          }
+        ]
+      },
+      {
+        "short-name": "ParkingBrakeStateType",
+        "desc": "State of the parking brake actuators (the calipers): CAAM SDV API v3.0 VCS_EPB.status (VSS has IsEngaged only).",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::vehicle",
+        "enumeration-literals": [
+          {
+            "name": "UNDEFINED",
+            "value": 0,
+            "symbol": "ParkingBrakeState_UNDEFINED",
+            "description": "Unknown state."
+          },
+          {
+            "name": "CLOSED",
+            "value": 1,
+            "symbol": "ParkingBrakeState_CLOSED",
+            "description": "The calipers are clamped."
+          },
+          {
+            "name": "CLOSING",
+            "value": 2,
+            "symbol": "ParkingBrakeState_CLOSING",
+            "description": "The calipers are clamping."
+          },
+          {
+            "name": "RELEASED",
+            "value": 3,
+            "symbol": "ParkingBrakeState_RELEASED",
+            "description": "The calipers are released."
+          },
+          {
+            "name": "RELEASING",
+            "value": 4,
+            "symbol": "ParkingBrakeState_RELEASING",
+            "description": "The calipers are releasing."
+          },
+          {
+            "name": "INVALID",
+            "value": 255,
+            "symbol": "ParkingBrakeState_INVALID",
+            "description": "Invalid."
+          }
+        ]
+      },
+      {
+        "short-name": "StartStopChargingType",
+        "desc": "Start or stop the charging process: VSS Charging.StartStopCharging.",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "zonal::vehicle",
+        "enumeration-literals": [
+          {
+            "name": "START",
+            "value": 0,
+            "symbol": "StartStopCharging_START"
+          },
+          {
+            "name": "STOP",
+            "value": 1,
+            "symbol": "StartStopCharging_STOP"
+          }
+        ]
+      },
+      {
+        "short-name": "DriveMotorStatus",
+        "desc": "One traction motor and its inverter: VSS Powertrain.ElectricMotor.<instance>, with the CAAM VCS_MotBaseStatus mode and torque limits.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::vehicle",
+        "sub-elements": [
+          {
+            "short-name": "Mode",
+            "type-ref": "MotorModeType"
+          },
+          {
+            "short-name": "Speed",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "Torque",
+            "type-ref": "sint16"
+          },
+          {
+            "short-name": "Power",
+            "type-ref": "sint16"
+          },
+          {
+            "short-name": "Temperature",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "CoolantTemperature",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "MaxTorqueAvailable",
+            "type-ref": "sint16"
+          },
+          {
+            "short-name": "MinTorqueAvailable",
+            "type-ref": "sint16"
+          }
+        ]
+      },
+      {
+        "short-name": "BatteryTemperatureStatus",
+        "desc": "Temperatures of the traction battery cells: VSS Powertrain.TractionBattery.Temperature.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::vehicle",
+        "sub-elements": [
+          {
+            "short-name": "Average",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "Min",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "Max",
+            "type-ref": "float32"
+          }
+        ]
+      },
+      {
+        "short-name": "CellVoltageStatus",
+        "desc": "Cell voltages of the traction battery: VSS Powertrain.TractionBattery.CellVoltage.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::vehicle",
+        "sub-elements": [
+          {
+            "short-name": "Min",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "Max",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "IdMin",
+            "type-ref": "uint16"
+          },
+          {
+            "short-name": "IdMax",
+            "type-ref": "uint16"
+          }
+        ]
+      },
+      {
+        "short-name": "TractionBatteryStatus",
+        "desc": "The traction battery: VSS Powertrain.TractionBattery, with the CAAM EMS high voltage state and power limits.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::vehicle",
+        "sub-elements": [
+          {
+            "short-name": "HighVoltageStatus",
+            "type-ref": "HighVoltageStatusType"
+          },
+          {
+            "short-name": "IsPowerConnected",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "IsGroundConnected",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "StateOfCharge",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "StateOfChargeDisplayed",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "StateOfHealth",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "CurrentVoltage",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "CurrentCurrent",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "CurrentPower",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "Temperature",
+            "type-ref": "BatteryTemperatureStatus"
+          },
+          {
+            "short-name": "CellVoltage",
+            "type-ref": "CellVoltageStatus"
+          },
+          {
+            "short-name": "MaxChargePower",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "MaxDischargePower",
+            "type-ref": "float32"
+          }
+        ]
+      },
+      {
+        "short-name": "ChargingPortStatus",
+        "desc": "The charging port: VSS Powertrain.TractionBattery.Charging.ChargingPort.<instance>.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::vehicle",
+        "sub-elements": [
+          {
+            "short-name": "IsFlapOpen",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "IsChargingCableConnected",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "IsChargingCableLocked",
+            "type-ref": "boolean"
+          }
+        ]
+      },
+      {
+        "short-name": "BatteryChargingStatus",
+        "desc": "The charging of the traction battery: VSS Powertrain.TractionBattery.Charging, with the CAAM charging indication.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::vehicle",
+        "sub-elements": [
+          {
+            "short-name": "IsCharging",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "Indicator",
+            "type-ref": "ChargingIndicatorType"
+          },
+          {
+            "short-name": "ChargeCurrentDc",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "ChargeVoltageDc",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "MaximumChargingCurrentDc",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "ChargeLimit",
+            "type-ref": "uint8"
+          },
+          {
+            "short-name": "TimeToComplete",
+            "type-ref": "uint32"
+          },
+          {
+            "short-name": "Port",
+            "type-ref": "ChargingPortStatus"
+          }
+        ]
+      },
+      {
+        "short-name": "SteeringSystemStatus",
+        "desc": "The electric power steering: VSS Chassis.SteeringWheel.Angle, with the CAAM VCS_SteerWhl torques.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::vehicle",
+        "sub-elements": [
+          {
+            "short-name": "Angle",
+            "type-ref": "sint16"
+          },
+          {
+            "short-name": "AngleSpeed",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "DriverTorque",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "OverlayTorque",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "IsOverlayActive",
+            "type-ref": "boolean"
+          }
+        ]
+      },
+      {
+        "short-name": "AdasFunctionStatus",
+        "desc": "One driver assistance function of the brake system: VSS ADAS.ABS, ADAS.ESC or ADAS.TCS.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::vehicle",
+        "sub-elements": [
+          {
+            "short-name": "IsEnabled",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "IsEngaged",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "IsError",
+            "type-ref": "boolean"
+          }
+        ]
+      },
+      {
+        "short-name": "WheelSpeedStatus",
+        "desc": "Speeds of the four wheels: VSS Chassis.Axle.Row[1,2].Wheel.[Left,Right].Speed.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::vehicle",
+        "sub-elements": [
+          {
+            "short-name": "FrontLeft",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "FrontRight",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "RearLeft",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "RearRight",
+            "type-ref": "float32"
+          }
+        ]
+      },
+      {
+        "short-name": "BrakeSystemStatus",
+        "desc": "The brake system: vehicle and wheel speeds, the brake pedal and the ABS, ESC and TCS functions (VSS Speed, Chassis.Brake, Chassis.Axle, ADAS), with the CAAM master cylinder pressure.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::vehicle",
+        "sub-elements": [
+          {
+            "short-name": "VehicleSpeed",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "WheelSpeed",
+            "type-ref": "WheelSpeedStatus"
+          },
+          {
+            "short-name": "PedalPosition",
+            "type-ref": "uint8"
+          },
+          {
+            "short-name": "IsDriverEmergencyBrakingDetected",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "MasterCylinderPressure",
+            "type-ref": "float32"
+          },
+          {
+            "short-name": "Abs",
+            "type-ref": "AdasFunctionStatus"
+          },
+          {
+            "short-name": "Esc",
+            "type-ref": "AdasFunctionStatus"
+          },
+          {
+            "short-name": "Tcs",
+            "type-ref": "AdasFunctionStatus"
+          }
+        ]
+      },
+      {
+        "short-name": "ParkingBrakeStatus",
+        "desc": "The electric parking brake: VSS Chassis.ParkingBrake, with the CAAM VCS_EPB actuator state.",
+        "category": "STRUCTURE",
+        "name-space": "zonal::vehicle",
+        "sub-elements": [
+          {
+            "short-name": "IsEngaged",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "IsAutoApplyEnabled",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "ActuatorState",
+            "type-ref": "ParkingBrakeStateType"
+          }
+        ]
+      }
+    ],
+    "units": []
+  }
+}

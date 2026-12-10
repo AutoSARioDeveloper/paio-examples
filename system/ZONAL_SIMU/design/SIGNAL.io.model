@@ -1,0 +1,257 @@
+{
+  "$schema": "https://autosar.io/schemas/signal.schema.json",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "Signal Dictionary",
+    "created": "2026-12-09T04:21:36.713Z",
+    "modified": "2026-12-10T01:01:34.931Z"
+  },
+  "signals": {
+    "signals": [
+      {
+        "name": "EPS_SteeringAngle",
+        "bit-length": 16,
+        "type": "primitive",
+        "init-value": 0,
+        "factor": 1,
+        "offset": 0,
+        "min": -7800,
+        "max": 7800,
+        "value-type": {
+          "base-type": "signed"
+        }
+      },
+      {
+        "name": "EPS_Status",
+        "bit-length": 8,
+        "type": "primitive",
+        "init-value": 0,
+        "factor": 1,
+        "offset": 0,
+        "min": 0,
+        "max": 1,
+        "value-type": {
+          "base-type": "unsigned"
+        }
+      },
+      {
+        "name": "Door_LockStatus_ISignal",
+        "system-signal-name": "Door_LockStatus_SystemSignal",
+        "bit-length": 72,
+        "type": "array",
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:Door:LockStatus:event"
+      },
+      {
+        "name": "Door_Open_Call_ISignal",
+        "system-signal-name": "Door_Open_Call_SystemSignal",
+        "bit-length": 72,
+        "type": "array",
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:Door:Open:methodCall"
+      },
+      {
+        "name": "Door_Open_Return_ISignal",
+        "system-signal-name": "Door_Open_Return_SystemSignal",
+        "bit-length": 72,
+        "type": "array",
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:Door:Open:methodReturn"
+      },
+      {
+        "name": "Door_Close_Call_ISignal",
+        "system-signal-name": "Door_Close_Call_SystemSignal",
+        "bit-length": 72,
+        "type": "array",
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:Door:Close:methodCall"
+      },
+      {
+        "name": "Door_Close_Return_ISignal",
+        "system-signal-name": "Door_Close_Return_SystemSignal",
+        "bit-length": 72,
+        "type": "array",
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:Door:Close:methodReturn"
+      },
+      {
+        "name": "Steering_SteeringAngle_ISignal",
+        "system-signal-name": "Steering_SteeringAngle_SystemSignal",
+        "bit-length": 80,
+        "type": "array",
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:Steering:SteeringAngle:event"
+      },
+      {
+        "name": "Steering_EpsStatus_ISignal",
+        "system-signal-name": "Steering_EpsStatus_SystemSignal",
+        "bit-length": 72,
+        "type": "array",
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:Steering:EpsStatus:event"
+      }
+    ],
+    "text-tables": [],
+    "pdus": [
+      {
+        "name": "CanFrame_0x101_Pdu",
+        "length": 8,
+        "unused-bit-pattern": 0,
+        "signals": [
+          {
+            "signal": "EPS_SteeringAngle",
+            "start-bit-position": 0,
+            "byte-order": "little-endian"
+          },
+          {
+            "signal": "EPS_Status",
+            "start-bit-position": 16,
+            "byte-order": "little-endian"
+          }
+        ]
+      },
+      {
+        "name": "Door_LockStatus_PDU",
+        "length": 9,
+        "signals": [
+          {
+            "signal": "Door_LockStatus_ISignal",
+            "start-bit-position": 0,
+            "byte-order": "little-endian",
+            "transfer-property": "triggered"
+          }
+        ],
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:Door:LockStatus:event"
+      },
+      {
+        "name": "Door_Open_Call_PDU",
+        "length": 9,
+        "signals": [
+          {
+            "signal": "Door_Open_Call_ISignal",
+            "start-bit-position": 0,
+            "byte-order": "little-endian",
+            "transfer-property": "triggered"
+          }
+        ],
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:Door:Open:methodCall"
+      },
+      {
+        "name": "Door_Open_Return_PDU",
+        "length": 9,
+        "signals": [
+          {
+            "signal": "Door_Open_Return_ISignal",
+            "start-bit-position": 0,
+            "byte-order": "little-endian",
+            "transfer-property": "triggered"
+          }
+        ],
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:Door:Open:methodReturn"
+      },
+      {
+        "name": "Door_Close_Call_PDU",
+        "length": 9,
+        "signals": [
+          {
+            "signal": "Door_Close_Call_ISignal",
+            "start-bit-position": 0,
+            "byte-order": "little-endian",
+            "transfer-property": "triggered"
+          }
+        ],
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:Door:Close:methodCall"
+      },
+      {
+        "name": "Door_Close_Return_PDU",
+        "length": 9,
+        "signals": [
+          {
+            "signal": "Door_Close_Return_ISignal",
+            "start-bit-position": 0,
+            "byte-order": "little-endian",
+            "transfer-property": "triggered"
+          }
+        ],
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:Door:Close:methodReturn"
+      },
+      {
+        "name": "Steering_SteeringAngle_PDU",
+        "length": 10,
+        "signals": [
+          {
+            "signal": "Steering_SteeringAngle_ISignal",
+            "start-bit-position": 0,
+            "byte-order": "little-endian",
+            "transfer-property": "triggered"
+          }
+        ],
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:Steering:SteeringAngle:event"
+      },
+      {
+        "name": "Steering_EpsStatus_PDU",
+        "length": 9,
+        "signals": [
+          {
+            "signal": "Steering_EpsStatus_ISignal",
+            "start-bit-position": 0,
+            "byte-order": "little-endian",
+            "transfer-property": "triggered"
+          }
+        ],
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:Steering:EpsStatus:event"
+      }
+    ],
+    "can-frames": [
+      {
+        "frame-type": "can-frame",
+        "name": "CanFrame_0x101",
+        "id": 257,
+        "dlc": 8,
+        "addressing-mode": "standard",
+        "pdu": "CanFrame_0x101_Pdu"
+      }
+    ],
+    "lin-frames": [],
+    "flexray-frames": [],
+    "ethernet-frames": [],
+    "signal-groups": [],
+    "general-purpose-pdus": [
+      {
+        "name": "WEST_ZONE_SD_Tx_PDU",
+        "length": 1472,
+        "category": "SD",
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:sd:WEST_ZONE_SD_Tx_PDU"
+      },
+      {
+        "name": "WEST_ZONE_SD_Rx_PDU",
+        "length": 1472,
+        "category": "SD",
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:sd:WEST_ZONE_SD_Rx_PDU"
+      },
+      {
+        "name": "EAST_ZONE_SD_Tx_PDU",
+        "length": 1472,
+        "category": "SD",
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:sd:EAST_ZONE_SD_Tx_PDU"
+      },
+      {
+        "name": "EAST_ZONE_SD_Rx_PDU",
+        "length": 1472,
+        "category": "SD",
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:sd:EAST_ZONE_SD_Rx_PDU"
+      }
+    ]
+  }
+}

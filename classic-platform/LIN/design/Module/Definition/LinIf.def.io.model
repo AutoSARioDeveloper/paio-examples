@@ -1,0 +1,1401 @@
+{
+  "module": {
+    "name": "LinIf",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "LinIfGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the general parameters of LIN Interface module.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "LinIfBusMirroringSupported",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "States if Bus Mirroring is enabled in the LIN Interface or not. The reason for this parameter is to reduce the size of LIN Interface if the Bus Mirroring is not used.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "LinIfDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.\n\n* true: detection and notification is enabled. * false: detection and notification is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "LinIfMultipleDriversSupported",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "States if multiple drivers are supported by the LIN Interface or not. The reason for this parameter is to reduce the size of LIN Interface if multiple drivers are not used.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "LinIfMultipleTrcvDriverSupported",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "States if multiple transceiver drivers are supported by the LIN Interface or not. The reason for this parameter is to reduce the size of LIN Interface if multiple transceiver drivers are not used.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "LinIfNcOptionalRequestSupported",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "States if the node configuration commands Assign NAD and Conditional Change NAD are supported.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "string",
+            "name": "LinIfPublicCddHeaderFile",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "Defines header files for callback functions which shall be included in case of CDDs. Range of characters is 1.. 32.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min-length": 1,
+            "max-length": 32
+          },
+          {
+            "type": "function-name",
+            "name": "LinIfResponseErrorSignalChangedCallout",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter contains the name of the callout function that is called after a response error signal change.\n\nOnly applicable for LIN slave nodes.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "function-name",
+            "name": "LinIfSaveConfigurationCallout",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter contains the name of the callout function that is called when a save configuration node configuration command is processed by this slave node. The service is only supported when this parameter is configured.\n\nOnly applicable for LIN slave nodes.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "LinIfTpSupported",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "States if the TP is included in the LIN Interface or not. The reason for this parameter is to reduce the size of LIN Interface if the TP is not used.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "LinIfTrcvDriverSupported",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "States if transceiver driver support is included in the LIN Interface or not. The reason for this parameter is to reduce the size of LIN Interface if transceiver drivers are not used.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "LinIfVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the LinIf_GetVersionInfo function ON or OFF.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "LinIfGlobalConfig",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the global configuration parameters of the LinIf.",
+        "origin": "AUTOSAR_ECUC",
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "LinIfChannel",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "Describes each LIN channel the LinIf is connected to.",
+            "origin": "AUTOSAR_ECUC",
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "float",
+                "name": "LinIfBusIdleTimeoutPeriod",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Bus idle timeout in seconds.\n\nAccording to the LIN protocol specification, the bus idle timeout period shall be in range [4, 10] seconds.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0.1,
+                "min-interval-type": "CLOSED",
+                "max": 3600,
+                "max-interval-type": "CLOSED",
+                "default": 4
+              },
+              {
+                "type": "enum",
+                "name": "LinIfGotoSleepConfirmationUL",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter defines the upper layer (UL) module to which the confirmation of the goto-sleep command shall be sent.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "CDD",
+                  "LIN_SM"
+                ],
+                "literals": [
+                  {
+                    "name": "CDD",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "LIN_SM",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "enum",
+                "name": "LinIfGotoSleepIndicationUL",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This parameter defines the upper layer (UL) module to which the indication of the goto-sleep command shall be sent.\n\nOnly used for LIN Slave nodes, ignored for master nodes.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "CDD",
+                  "LIN_SM"
+                ],
+                "literals": [
+                  {
+                    "name": "CDD",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "LIN_SM",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "float",
+                "name": "LinIfMainFunctionPeriod",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Defines the interval of calls to main functions per channel in seconds.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "OPEN",
+                "max": 3600,
+                "max-interval-type": "OPEN"
+              },
+              {
+                "type": "integer",
+                "name": "LinIfMaxFrameCnt",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Maximum number of Frames. This parameter is needed only in case of post-build loadable implementation using static memory allocation.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              },
+              {
+                "type": "boolean",
+                "name": "LinIfScheduleChangeNextTimeBase",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Enables/disables the switch to a new schedule table at the start of the next time base after status check.\n\nTrue: LinIf selects a new schedule table in next main function. Only applicable for LIN Master nodes.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "enum",
+                "name": "LinIfScheduleRequestConfirmationUL",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This parameter defines the upper layer (UL) module to which the confirmation of the successfully performed schedule table change shall be sent.\n\nOnly applicable to LIN master nodes.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "CDD",
+                  "LIN_SM"
+                ],
+                "literals": [
+                  {
+                    "name": "CDD",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "LIN_SM",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "enum",
+                "name": "LinIfWakeupConfirmationUL",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter defines the upper layer (UL) module to which the confirmation of the wake-up shall be sent.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "CDD",
+                  "LIN_SM"
+                ],
+                "literals": [
+                  {
+                    "name": "CDD",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "LIN_SM",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              }
+            ],
+            "refers": [
+              {
+                "type": "foreign-reference",
+                "name": "LinIfCddRef",
+                "destination": "ECUC-MODULE-CONFIGURATION-VALUES",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Reference to the CDD module description. This parameter is only required when LinIfWakeupConfirmationUL, LinIfScheduleRequestConfirmationUL, LinIfGotoSleepConfirmationUL and/or LinIfGotoSleepIndicationUL is set to CDD.",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "ECUC-MODULE-CONFIGURATION-VALUES"
+              },
+              {
+                "type": "reference",
+                "name": "LinIfChannelRef",
+                "destination": "Lin/LinGlobalConfig/LinChannel",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to the channel definition in the LIN driver.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "LinIfComMNetworkHandleRef",
+                "destination": "ComM/ComMConfigSet/ComMChannel",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Unique handle to identify one LIN network. Reference to one of the network handles configured for the ComM.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "LinIfFrame",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "Generic container for all types of LIN frames.",
+                "origin": "AUTOSAR_ECUC",
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "enum",
+                    "name": "LinIfChecksumType",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Type of checksum that the frame is using.\n\nThis parameter is optional because in case of sporadic frames it should not be set.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "CLASSIC",
+                      "ENHANCED"
+                    ],
+                    "literals": [
+                      {
+                        "name": "CLASSIC",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "ENHANCED",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "name": "LinIfFrameId",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "ID of the LIN frame. The Protected ID including parity is calculated by the generation tool.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 63
+                  },
+                  {
+                    "type": "integer",
+                    "name": "LinIfFrameIndex",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "PID index of the frame. This index is used in the AssignFrameIdentifierRange node configuration service to identify the frame(s) to which a new PID shall be assigned.\n\nIt corresponds to the order of the frames in the configurable frames list in the node attributes section of the LDF / NCF of the slave node. Only relevant for LIN slave nodes.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 63
+                  },
+                  {
+                    "type": "enum",
+                    "name": "LinIfFrameType",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "This parameter defines the type of frame (e.g. sporadic frame).\n\nFor master nodes, all frame types are permitted. A sporadic slot may be used by a set of unconditional frames in the role of substitution frames. For slave nodes, only following types are permitted: Uncondtional, MRF, SRF, Event-triggered. An event-triggered slot may be used by a set of unconditional frames in the role of substitution frames.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "ASSIGN",
+                      "ASSIGN_FRAME_ID_RANGE",
+                      "ASSIGN_NAD",
+                      "CONDITIONAL",
+                      "EVENT_TRIGGERED",
+                      "FREE",
+                      "MRF",
+                      "SAVE_CONFIGURATION",
+                      "SPORADIC",
+                      "SRF",
+                      "UNASSIGN",
+                      "UNCONDITIONAL"
+                    ],
+                    "literals": [
+                      {
+                        "name": "ASSIGN",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "ASSIGN_FRAME_ID_RANGE",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "ASSIGN_NAD",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "CONDITIONAL",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "EVENT_TRIGGERED",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "FREE",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "MRF",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "SAVE_CONFIGURATION",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "SPORADIC",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "SRF",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "UNASSIGN",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "UNCONDITIONAL",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "LinIfFixedFrameSdu",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "In case this is a fixed frame this is the SDU (response).\n\nThis container represents an eight byte array. The Byte order shall be MSB first. Only applicable to LIN master nodes.",
+                    "origin": "AUTOSAR_ECUC",
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "type": "param-def-container",
+                        "name": "LinIfFixedFrameSduByte",
+                        "mult-min": 8,
+                        "mult-max": 8,
+                        "description": "This container represents a byte within the 8 byte array.",
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "integer",
+                            "name": "LinIfFixedFrameSduBytePos",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Index of the Byte in the SDU (response) 8 byte array.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "max": 7
+                          },
+                          {
+                            "type": "integer",
+                            "name": "LinIfFixedFrameSduByteVal",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Byte value in the SDU (response) 8-byte array.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "max": 255
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "choice-container",
+                    "name": "LinIfPduDirection",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Direction of the frame",
+                    "origin": "AUTOSAR_ECUC",
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "type": "param-def-container",
+                        "name": "LinIfInternalPdu",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Represents a Diagnostic or Configuration frame : no Message ID (no PduId).\n\nOnly applicable to LIN master nodes.",
+                        "origin": "AUTOSAR_ECUC",
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "LinIfRxPdu",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "represents a received PDU/frame",
+                        "origin": "AUTOSAR_ECUC",
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "LinIfRxPduRef",
+                            "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Reference to the PDU that is received in this frame.",
+                            "origin": "AUTOSAR_ECUC",
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "LinIfSlaveToSlavePdu",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Represents a slave-to-slave PDU/frame. Master does only send the header but doesn't receive the response.\n\nOnly relevant for master nodes.",
+                        "origin": "AUTOSAR_ECUC",
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "LinIfTxPdu",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "represents a transmitted PDU/frame",
+                        "origin": "AUTOSAR_ECUC",
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "params": [
+                          {
+                            "type": "integer",
+                            "name": "LinIfTxPduId",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Identifier of the Pdu for the upper layer.",
+                            "origin": "AUTOSAR_ECUC",
+                            "with-auto": true,
+                            "symbolic-name-value": true,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "max": 65535
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "LinIfTxPduRef",
+                            "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Reference to the PDU that is transmitted in this frame.",
+                            "origin": "AUTOSAR_ECUC",
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "LinIfSubstitutionFrames",
+                    "mult-min": 0,
+                    "mult-max": 255,
+                    "description": "List of sporadic frames that can be sent in a sporadic frame slot (master node) or list of unconditional frames that can be sent in an event-triggered frame slot (slave node).",
+                    "origin": "AUTOSAR_ECUC",
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "LinIfFramePriority",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Priority of sporadic frame in a master node or of event-triggered frame in slave node.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "LinIfSubstitutionFrameRef",
+                        "destination": "LinIf/LinIfGlobalConfig/LinIfChannel/LinIfFrame",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Reference to an unconditional Frame that is used as sporadic frame in a master node or event-triggered frame in a slave node.",
+                        "origin": "AUTOSAR_ECUC",
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "choice-container",
+                "name": "LinIfNodeType",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This container defines the LIN node type of this channel.",
+                "origin": "AUTOSAR_ECUC",
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "LinIfMaster",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Each Master can only be connected to one physical channel. This could be compared to the Node parameter in a LDF file.",
+                    "origin": "AUTOSAR_ECUC",
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "float",
+                        "name": "LinIfJitter",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "The jitter specifies the differences between the maximum and minimum delay from time base tick to the header sending start point in seconds.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "min-interval-type": "CLOSED",
+                        "max": 0.255,
+                        "max-interval-type": "CLOSED"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "LinIfSlave",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Describes all parameters which are only relevant for a LIN Slave node.",
+                    "origin": "AUTOSAR_ECUC",
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "enum",
+                        "name": "LinIfLinProtocolVersion",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Defines the LIN protocol version of the slave node.\n\nThis information is relevant for the LIN conformance test execution.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "literal": [
+                          "ISO17987",
+                          "LIN13",
+                          "LIN20",
+                          "LIN21",
+                          "LIN22"
+                        ],
+                        "literals": [
+                          {
+                            "name": "ISO17987",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "LIN13",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "LIN20",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "LIN21",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "LIN22",
+                            "origin": "AUTOSAR_ECUC"
+                          }
+                        ]
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "LinIfResponseErrorSignal",
+                        "destination": "Com/ComConfig/ComSignal",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Reference to the response_error signal.\n\nMandatory for all LIN 2.x and ISO LIN slave nodes, not relevant for LIN 1.3 slave nodes.",
+                        "origin": "AUTOSAR_ECUC",
+                        "requires-symbolic-name-value": true,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "type": "param-def-container",
+                        "name": "LinIfNodeConfigurationIdentification",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This container is mandatory for all LIN 2.x and ISO17987 LIN slave nodes, and ignored for LIN 1.3 slave nodes and all master nodes,",
+                        "origin": "AUTOSAR_ECUC",
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "params": [
+                          {
+                            "type": "integer",
+                            "name": "LinIfConfiguredNAD",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Slave node configured NAD.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 1,
+                            "max": 125
+                          },
+                          {
+                            "type": "integer",
+                            "name": "LinIfFunctionId",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "LIN function Id.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "max": 65535
+                          },
+                          {
+                            "type": "integer",
+                            "name": "LinIfInitialNAD",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Slave node initial NAD.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 1,
+                            "max": 125
+                          },
+                          {
+                            "type": "float",
+                            "name": "LinIfNasTimeout",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "N_As timeout in seconds.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "min-interval-type": "CLOSED",
+                            "max": 1,
+                            "max-interval-type": "CLOSED"
+                          },
+                          {
+                            "type": "integer",
+                            "name": "LinIfSupplierId",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "LIN consortium or ISO LIN supplier Id.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "max": 32767
+                          },
+                          {
+                            "type": "integer",
+                            "name": "LinIfVariantId",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "LIN variant Id.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "max": 255
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "LinIfScheduleTable",
+                "mult-min": 0,
+                "mult-max": 255,
+                "description": "Describes a schedule table. Each LinIfChannel may have several schedule tables. Each schedule table can only be connected to one channel.\n\nMandatory for LIN Master nodes. The SHORT-NAME of the LinIfScheduleTable container represents the symbolic name of the schedule table.",
+                "origin": "AUTOSAR_ECUC",
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "enum",
+                    "name": "LinIfResumePosition",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Defines where a RUN_CONTINUOUS schedule table shall proceed in case it has been interrupted by a RUN_ONCE table.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "CONTINUE_AT_IT_POINT",
+                      "START_FROM_BEGINNING"
+                    ],
+                    "literals": [
+                      {
+                        "name": "CONTINUE_AT_IT_POINT",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "START_FROM_BEGINNING",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "name": "LinIfRunMode",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The schedule table can be executed in two different modes.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "RUN_CONTINUOUS",
+                      "RUN_ONCE"
+                    ],
+                    "literals": [
+                      {
+                        "name": "RUN_CONTINUOUS",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "RUN_ONCE",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "name": "LinIfScheduleTableIndex",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "This is the unique index used by upper layers to identify a schedule. Note that the NULL_SCHEDULE for each channel must have index 0.",
+                    "origin": "AUTOSAR_ECUC",
+                    "with-auto": true,
+                    "symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "LinIfEntry",
+                    "mult-min": 0,
+                    "mult-max": 256,
+                    "description": "Describes an entry in the schedule table (also known as Frame Slot).",
+                    "origin": "AUTOSAR_ECUC",
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "float",
+                        "name": "LinIfDelay",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Delay to next entry in schedule table in seconds.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "min-interval-type": "CLOSED",
+                        "max": 0.255,
+                        "max-interval-type": "CLOSED"
+                      },
+                      {
+                        "type": "integer",
+                        "name": "LinIfEntryIndex",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Position of the Frame Entry in the Schedule Table. The first entry index in the schedule table is 0.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "LinIfCollisionResolvingRef",
+                        "destination": "LinIf/LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Reference to the schedule table, which resolves the collision. This parameter is only used if the referenced frames are event triggered frames.",
+                        "origin": "AUTOSAR_ECUC",
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "reference",
+                        "name": "LinIfFrameRef",
+                        "destination": "LinIf/LinIfGlobalConfig/LinIfChannel/LinIfFrame",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Reference to the frames that belong to this schedule table entry.",
+                        "origin": "AUTOSAR_ECUC",
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "LinIfTransceiverDrvConfig",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This container contains the configuration parameters of each underlying LIN Transceiver Driver.",
+                "origin": "AUTOSAR_ECUC",
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "LinIfTrcvIdRef",
+                    "destination": "LinTrcv/LinTrcvChannel",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Logical handle of the underlying LIN transceiver to be served by the LIN Interface.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the LinIf (LIN Interface) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

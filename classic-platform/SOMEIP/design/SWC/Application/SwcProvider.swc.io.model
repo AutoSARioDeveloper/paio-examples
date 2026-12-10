@@ -1,0 +1,235 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "SwcProvider",
+  "type": "application",
+  "ports": [
+    {
+      "name": "PpTele",
+      "direction": "provided",
+      "port-interface": "SvcTelemetry_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "SvcTelemetry_SR/tpMsg"
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "SvcTelemetry_SR/ev"
+        }
+      ]
+    },
+    {
+      "name": "PpCalc",
+      "direction": "provided",
+      "port-interface": "SvcCalc_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "SvcCalc_CS/Calc",
+          "queue-length": 1
+        },
+        {
+          "type": "server",
+          "operation": "SvcCalc_CS/ping",
+          "queue-length": 1
+        }
+      ]
+    },
+    {
+      "name": "UR_UsrNode",
+      "direction": "required",
+      "port-interface": "ComM_UserRequest",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "ComM_UserRequest/RequestComMode",
+          "e2e-call-response-timeout": 0
+        }
+      ]
+    },
+    {
+      "name": "UM_UsrNode",
+      "direction": "required",
+      "port-interface": "ComM_CurrentMode",
+      "port-interface-category": "mode-switch",
+      "com-specs": [
+        {
+          "type": "mode-switch-receiver",
+          "mode-group": "ComM_CurrentMode/currentMode",
+          "enhanced-mode-api": false,
+          "supports-async-mode-switch": false
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage",
+          "e2e-call-response-timeout": 0
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "SwcProvider_Init",
+        "symbol": "SwcProvider_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_UR_UsrNode_RequestComMode",
+            "data-element": "RequestComMode",
+            "r-port-prototype": "UR_UsrNode",
+            "timeout": 0
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ],
+        "position": {
+          "x": 300.7403425148306,
+          "y": 67.2596574851694
+        },
+        "size": {
+          "width": 200,
+          "height": 32
+        }
+      },
+      {
+        "name": "SwcProvider_Step",
+        "symbol": "SwcProvider_Step",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_PpTele_ev",
+            "data-element": "ev",
+            "p-port-prototype": "PpTele"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_PpTele_tpMsg",
+            "data-element": "tpMsg",
+            "p-port-prototype": "PpTele"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ],
+        "position": {
+          "x": 147.34966465043777,
+          "y": 193.92274011864484
+        },
+        "size": {
+          "width": 200,
+          "height": 32
+        }
+      },
+      {
+        "name": "SwcProvider_Calc",
+        "symbol": "SwcProvider_Calc",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [],
+        "position": {
+          "x": 65.91198801907119,
+          "y": 50.97212215889608
+        },
+        "size": {
+          "width": 200,
+          "height": 32
+        }
+      },
+      {
+        "name": "SwcProvider_ping",
+        "symbol": "SwcProvider_ping",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [],
+        "position": {
+          "x": 74.79609819703845,
+          "y": 117.63520479237152
+        },
+        "size": {
+          "width": 200,
+          "height": 32
+        }
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "SwcProviderInitEvent",
+        "start-on-event": "SwcProvider_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "SwcProviderStepTiming",
+        "start-on-event": "SwcProvider_Step",
+        "period": 0.1,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_SwcProvider_Calc_PpCalc_Calc",
+        "start-on-event": "SwcProvider_Calc",
+        "p-port-prototype": "PpCalc",
+        "data-element": "Calc"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_SwcProvider_ping_PpCalc_ping",
+        "start-on-event": "SwcProvider_ping",
+        "p-port-prototype": "PpCalc",
+        "data-element": "ping"
+      }
+    ],
+    "canvas-size": {
+      "width": 540,
+      "height": 300
+    },
+    "port-positions": {
+      "PpTele": {
+        "x": 0,
+        "y": 183.24890538559575
+      },
+      "PpCalc": {
+        "x": 0,
+        "y": 40
+      },
+      "UR_UsrNode": {
+        "x": 540,
+        "y": 40
+      },
+      "UM_UsrNode": {
+        "x": 0,
+        "y": 245.80047665465548
+      },
+      "RpDltLog": {
+        "x": 540,
+        "y": 233.21465390253516
+      }
+    }
+  }
+}

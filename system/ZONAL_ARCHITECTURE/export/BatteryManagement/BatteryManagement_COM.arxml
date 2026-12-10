@@ -1,0 +1,2731 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00054.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>System</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>EcuInstance</SHORT-NAME>
+          <ELEMENTS>
+            <ECU-INSTANCE>
+              <SHORT-NAME>BatteryManagement</SHORT-NAME>
+              <DESC>
+                <L-2 L="EN">Battery management: the cell monitoring, the state estimation and the contactors of the traction battery. traction battery under the floor.</L-2>
+              </DESC>
+              <COMM-CONTROLLERS>
+                <CAN-COMMUNICATION-CONTROLLER>
+                  <SHORT-NAME>BatteryManagement_Can_Controller</SHORT-NAME>
+                  <CAN-COMMUNICATION-CONTROLLER-VARIANTS>
+                    <CAN-COMMUNICATION-CONTROLLER-CONDITIONAL>
+                      <CAN-CONTROLLER-ATTRIBUTES>
+                        <CAN-CONTROLLER-CONFIGURATION-REQUIREMENTS>
+                          <CAN-CONTROLLER-FD-ATTRIBUTES>
+                            <TX-BIT-RATE-SWITCH>true</TX-BIT-RATE-SWITCH>
+                          </CAN-CONTROLLER-FD-ATTRIBUTES>
+                        </CAN-CONTROLLER-CONFIGURATION-REQUIREMENTS>
+                      </CAN-CONTROLLER-ATTRIBUTES>
+                    </CAN-COMMUNICATION-CONTROLLER-CONDITIONAL>
+                  </CAN-COMMUNICATION-CONTROLLER-VARIANTS>
+                </CAN-COMMUNICATION-CONTROLLER>
+              </COMM-CONTROLLERS>
+              <CONNECTORS>
+                <CAN-COMMUNICATION-CONNECTOR>
+                  <SHORT-NAME>BatteryManagement_Can_Connector</SHORT-NAME>
+                  <COMM-CONTROLLER-REF DEST="CAN-COMMUNICATION-CONTROLLER">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Controller</COMM-CONTROLLER-REF>
+                  <ECU-COMM-PORT-INSTANCES>
+                    <FRAME-PORT>
+                      <SHORT-NAME>FramePort_Out</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                    </FRAME-PORT>
+                    <FRAME-PORT>
+                      <SHORT-NAME>FramePort_In</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                    </FRAME-PORT>
+                    <I-PDU-PORT>
+                      <SHORT-NAME>IPduPort_Out</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                    </I-PDU-PORT>
+                    <I-PDU-PORT>
+                      <SHORT-NAME>IPduPort_In</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                    </I-PDU-PORT>
+                    <I-SIGNAL-PORT>
+                      <SHORT-NAME>SignalPort_Out</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                    </I-SIGNAL-PORT>
+                    <I-SIGNAL-PORT>
+                      <SHORT-NAME>SignalPort_In</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                    </I-SIGNAL-PORT>
+                  </ECU-COMM-PORT-INSTANCES>
+                </CAN-COMMUNICATION-CONNECTOR>
+              </CONNECTORS>
+              <SLEEP-MODE-SUPPORTED>false</SLEEP-MODE-SUPPORTED>
+              <WAKE-UP-OVER-BUS-SUPPORTED>false</WAKE-UP-OVER-BUS-SUPPORTED>
+            </ECU-INSTANCE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>CommunicationCluster</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Can</SHORT-NAME>
+              <ELEMENTS>
+                <CAN-CLUSTER>
+                  <SHORT-NAME>EastZoneCan</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">CAN FD bus of the EastZone: the zone and its edge ECUs (BatteryManagement, ChargeControl).</L-2>
+                  </DESC>
+                  <CAN-CLUSTER-VARIANTS>
+                    <CAN-CLUSTER-CONDITIONAL>
+                      <BAUDRATE>500000</BAUDRATE>
+                      <PHYSICAL-CHANNELS>
+                        <CAN-PHYSICAL-CHANNEL>
+                          <SHORT-NAME>EastZoneCanChannel</SHORT-NAME>
+                          <COMM-CONNECTORS>
+                            <COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                              <COMMUNICATION-CONNECTOR-REF DEST="CAN-COMMUNICATION-CONNECTOR">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector</COMMUNICATION-CONNECTOR-REF>
+                            </COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                          </COMM-CONNECTORS>
+                          <FRAME-TRIGGERINGS>
+                            <CAN-FRAME-TRIGGERING>
+                              <SHORT-NAME>FT_FrmBmsHv</SHORT-NAME>
+                              <FRAME-PORT-REFS>
+                                <FRAME-PORT-REF DEST="FRAME-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/FramePort_Out</FRAME-PORT-REF>
+                              </FRAME-PORT-REFS>
+                              <FRAME-REF DEST="CAN-FRAME">/System/Frame/Can/FrmBmsHv</FRAME-REF>
+                              <PDU-TRIGGERINGS>
+                                <PDU-TRIGGERING-REF-CONDITIONAL>
+                                  <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/PT_PduBmsHv</PDU-TRIGGERING-REF>
+                                </PDU-TRIGGERING-REF-CONDITIONAL>
+                              </PDU-TRIGGERINGS>
+                              <CAN-ADDRESSING-MODE>STANDARD</CAN-ADDRESSING-MODE>
+                              <IDENTIFIER>401</IDENTIFIER>
+                            </CAN-FRAME-TRIGGERING>
+                            <CAN-FRAME-TRIGGERING>
+                              <SHORT-NAME>FT_FrmBmsPack</SHORT-NAME>
+                              <FRAME-PORT-REFS>
+                                <FRAME-PORT-REF DEST="FRAME-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/FramePort_Out</FRAME-PORT-REF>
+                              </FRAME-PORT-REFS>
+                              <FRAME-REF DEST="CAN-FRAME">/System/Frame/Can/FrmBmsPack</FRAME-REF>
+                              <PDU-TRIGGERINGS>
+                                <PDU-TRIGGERING-REF-CONDITIONAL>
+                                  <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/PT_PduBmsPack</PDU-TRIGGERING-REF>
+                                </PDU-TRIGGERING-REF-CONDITIONAL>
+                              </PDU-TRIGGERINGS>
+                              <CAN-ADDRESSING-MODE>STANDARD</CAN-ADDRESSING-MODE>
+                              <CAN-FRAME-RX-BEHAVIOR>CAN-FD</CAN-FRAME-RX-BEHAVIOR>
+                              <CAN-FRAME-TX-BEHAVIOR>CAN-FD</CAN-FRAME-TX-BEHAVIOR>
+                              <IDENTIFIER>402</IDENTIFIER>
+                            </CAN-FRAME-TRIGGERING>
+                            <CAN-FRAME-TRIGGERING>
+                              <SHORT-NAME>FT_FrmBmsCell</SHORT-NAME>
+                              <FRAME-PORT-REFS>
+                                <FRAME-PORT-REF DEST="FRAME-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/FramePort_Out</FRAME-PORT-REF>
+                              </FRAME-PORT-REFS>
+                              <FRAME-REF DEST="CAN-FRAME">/System/Frame/Can/FrmBmsCell</FRAME-REF>
+                              <PDU-TRIGGERINGS>
+                                <PDU-TRIGGERING-REF-CONDITIONAL>
+                                  <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/PT_PduBmsCell</PDU-TRIGGERING-REF>
+                                </PDU-TRIGGERING-REF-CONDITIONAL>
+                              </PDU-TRIGGERINGS>
+                              <CAN-ADDRESSING-MODE>STANDARD</CAN-ADDRESSING-MODE>
+                              <CAN-FRAME-RX-BEHAVIOR>CAN-FD</CAN-FRAME-RX-BEHAVIOR>
+                              <CAN-FRAME-TX-BEHAVIOR>CAN-FD</CAN-FRAME-TX-BEHAVIOR>
+                              <IDENTIFIER>657</IDENTIFIER>
+                            </CAN-FRAME-TRIGGERING>
+                            <CAN-FRAME-TRIGGERING>
+                              <SHORT-NAME>FT_FrmEzVehicleState</SHORT-NAME>
+                              <FRAME-PORT-REFS>
+                                <FRAME-PORT-REF DEST="FRAME-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/FramePort_In</FRAME-PORT-REF>
+                              </FRAME-PORT-REFS>
+                              <FRAME-REF DEST="CAN-FRAME">/System/Frame/Can/FrmEzVehicleState</FRAME-REF>
+                              <PDU-TRIGGERINGS>
+                                <PDU-TRIGGERING-REF-CONDITIONAL>
+                                  <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/PT_PduEzVehicleState</PDU-TRIGGERING-REF>
+                                </PDU-TRIGGERING-REF-CONDITIONAL>
+                              </PDU-TRIGGERINGS>
+                              <CAN-ADDRESSING-MODE>STANDARD</CAN-ADDRESSING-MODE>
+                              <IDENTIFIER>785</IDENTIFIER>
+                            </CAN-FRAME-TRIGGERING>
+                            <CAN-FRAME-TRIGGERING>
+                              <SHORT-NAME>FT_FrmBmsCommand</SHORT-NAME>
+                              <FRAME-PORT-REFS>
+                                <FRAME-PORT-REF DEST="FRAME-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/FramePort_In</FRAME-PORT-REF>
+                              </FRAME-PORT-REFS>
+                              <FRAME-REF DEST="CAN-FRAME">/System/Frame/Can/FrmBmsCommand</FRAME-REF>
+                              <PDU-TRIGGERINGS>
+                                <PDU-TRIGGERING-REF-CONDITIONAL>
+                                  <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/PT_PduBmsCommand</PDU-TRIGGERING-REF>
+                                </PDU-TRIGGERING-REF-CONDITIONAL>
+                              </PDU-TRIGGERINGS>
+                              <CAN-ADDRESSING-MODE>STANDARD</CAN-ADDRESSING-MODE>
+                              <IDENTIFIER>273</IDENTIFIER>
+                            </CAN-FRAME-TRIGGERING>
+                            <CAN-FRAME-TRIGGERING>
+                              <SHORT-NAME>FT_FrmChgSession</SHORT-NAME>
+                              <FRAME-PORT-REFS>
+                                <FRAME-PORT-REF DEST="FRAME-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/FramePort_In</FRAME-PORT-REF>
+                              </FRAME-PORT-REFS>
+                              <FRAME-REF DEST="CAN-FRAME">/System/Frame/Can/FrmChgSession</FRAME-REF>
+                              <PDU-TRIGGERINGS>
+                                <PDU-TRIGGERING-REF-CONDITIONAL>
+                                  <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/PT_PduChgSession</PDU-TRIGGERING-REF>
+                                </PDU-TRIGGERING-REF-CONDITIONAL>
+                              </PDU-TRIGGERINGS>
+                              <CAN-ADDRESSING-MODE>STANDARD</CAN-ADDRESSING-MODE>
+                              <CAN-FRAME-RX-BEHAVIOR>CAN-FD</CAN-FRAME-RX-BEHAVIOR>
+                              <CAN-FRAME-TX-BEHAVIOR>CAN-FD</CAN-FRAME-TX-BEHAVIOR>
+                              <IDENTIFIER>404</IDENTIFIER>
+                            </CAN-FRAME-TRIGGERING>
+                          </FRAME-TRIGGERINGS>
+                          <I-SIGNAL-TRIGGERINGS>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsHv_HighVoltageStatus</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsHv_HighVoltageStatus</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsHv_PositiveContactorClosed</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsHv_PositiveContactorClosed</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsHv_NegativeContactorClosed</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsHv_NegativeContactorClosed</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsHv_PrechargeContactorClosed</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsHv_PrechargeContactorClosed</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsHv_DcLinkVoltage</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsHv_DcLinkVoltage</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsPack_StateOfCharge</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsPack_StateOfCharge</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsPack_StateOfChargeDisplayed</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsPack_StateOfChargeDisplayed</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsPack_StateOfHealth</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsPack_StateOfHealth</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsPack_PackVoltage</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsPack_PackVoltage</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsPack_PackCurrent</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsPack_PackCurrent</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsPack_MaxChargePower</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsPack_MaxChargePower</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsPack_MaxDischargePower</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsPack_MaxDischargePower</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsPack_MaxChargeCurrent</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsPack_MaxChargeCurrent</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsPack_MaxChargeVoltage</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsPack_MaxChargeVoltage</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsPack_ChargeAllowed</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsPack_ChargeAllowed</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsCell_CellVoltageMin</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsCell_CellVoltageMin</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsCell_CellVoltageMax</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsCell_CellVoltageMax</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsCell_CellIdMin</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsCell_CellIdMin</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsCell_CellIdMax</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsCell_CellIdMax</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsCell_TemperatureMin</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsCell_TemperatureMin</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsCell_TemperatureMax</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsCell_TemperatureMax</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsCell_TemperatureAverage</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsCell_TemperatureAverage</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_EzVehicleState_ScenarioTimeMs</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/EzVehicleState_ScenarioTimeMs</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_EzVehicleState_PowerOptimizeLevel</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/EzVehicleState_PowerOptimizeLevel</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_BmsCommand_HighVoltageRequest</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsCommand_HighVoltageRequest</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_ChgSession_Indicator</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/ChgSession_Indicator</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_ChgSession_Charging</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/ChgSession_Charging</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_ChgSession_ChargeCurrent</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/ChgSession_ChargeCurrent</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_ChgSession_ChargeVoltage</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/ChgSession_ChargeVoltage</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_ChgSession_StationMaxCurrent</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/ChgSession_StationMaxCurrent</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_ChgSession_TimeToComplete</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/ChgSession_TimeToComplete</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_ChgSession_ChargeLimit</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/ChgSession_ChargeLimit</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                          </I-SIGNAL-TRIGGERINGS>
+                          <PDU-TRIGGERINGS>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_PduBmsHv</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/IPduPort_Out</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduBmsHv</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsHv_HighVoltageStatus</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsHv_PositiveContactorClosed</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsHv_NegativeContactorClosed</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsHv_PrechargeContactorClosed</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsHv_DcLinkVoltage</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_PduBmsPack</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/IPduPort_Out</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduBmsPack</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsPack_StateOfCharge</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsPack_StateOfChargeDisplayed</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsPack_StateOfHealth</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsPack_PackVoltage</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsPack_PackCurrent</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsPack_MaxChargePower</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsPack_MaxDischargePower</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsPack_MaxChargeCurrent</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsPack_MaxChargeVoltage</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsPack_ChargeAllowed</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_PduBmsCell</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/IPduPort_Out</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduBmsCell</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsCell_CellVoltageMin</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsCell_CellVoltageMax</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsCell_CellIdMin</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsCell_CellIdMax</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsCell_TemperatureMin</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsCell_TemperatureMax</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsCell_TemperatureAverage</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_PduEzVehicleState</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/IPduPort_In</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduEzVehicleState</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_EzVehicleState_ScenarioTimeMs</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_EzVehicleState_PowerOptimizeLevel</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_PduBmsCommand</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/IPduPort_In</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduBmsCommand</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_BmsCommand_HighVoltageRequest</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_PduChgSession</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/BatteryManagement/BatteryManagement_Can_Connector/IPduPort_In</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduChgSession</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_ChgSession_Indicator</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_ChgSession_Charging</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_ChgSession_ChargeCurrent</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_ChgSession_ChargeVoltage</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_ChgSession_StationMaxCurrent</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_ChgSession_TimeToComplete</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/EastZoneCan/EastZoneCanChannel/ST_ChgSession_ChargeLimit</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                          </PDU-TRIGGERINGS>
+                        </CAN-PHYSICAL-CHANNEL>
+                      </PHYSICAL-CHANNELS>
+                      <BUS-OFF-RECOVERY>
+                        <BOR-COUNTER-L-1-TO-L-2>2</BOR-COUNTER-L-1-TO-L-2>
+                        <BOR-TIME-L-1>0.1</BOR-TIME-L-1>
+                        <BOR-TIME-L-2>0.2</BOR-TIME-L-2>
+                        <BOR-TIME-TX-ENSURED>0.1</BOR-TIME-TX-ENSURED>
+                        <MAIN-FUNCTION-PERIOD>0.01</MAIN-FUNCTION-PERIOD>
+                      </BUS-OFF-RECOVERY>
+                      <CAN-FD-BAUDRATE>2000000</CAN-FD-BAUDRATE>
+                    </CAN-CLUSTER-CONDITIONAL>
+                  </CAN-CLUSTER-VARIANTS>
+                </CAN-CLUSTER>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>Frame</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Can</SHORT-NAME>
+              <ELEMENTS>
+                <CAN-FRAME>
+                  <SHORT-NAME>FrmEzVehicleState</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Scenario time and power optimization level the East zone gives the ECUs of its bus.</L-2>
+                  </DESC>
+                  <FRAME-LENGTH>8</FRAME-LENGTH>
+                  <PDU-TO-FRAME-MAPPINGS>
+                    <PDU-TO-FRAME-MAPPING>
+                      <SHORT-NAME>PduToFrm_PduEzVehicleState</SHORT-NAME>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduEzVehicleState</PDU-REF>
+                      <START-POSITION>0</START-POSITION>
+                    </PDU-TO-FRAME-MAPPING>
+                  </PDU-TO-FRAME-MAPPINGS>
+                </CAN-FRAME>
+                <CAN-FRAME>
+                  <SHORT-NAME>FrmBmsCommand</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">High voltage request of the traction battery (TractionBattery SetHighVoltage).</L-2>
+                  </DESC>
+                  <FRAME-LENGTH>8</FRAME-LENGTH>
+                  <PDU-TO-FRAME-MAPPINGS>
+                    <PDU-TO-FRAME-MAPPING>
+                      <SHORT-NAME>PduToFrm_PduBmsCommand</SHORT-NAME>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduBmsCommand</PDU-REF>
+                      <START-POSITION>0</START-POSITION>
+                    </PDU-TO-FRAME-MAPPING>
+                  </PDU-TO-FRAME-MAPPINGS>
+                </CAN-FRAME>
+                <CAN-FRAME>
+                  <SHORT-NAME>FrmBmsHv</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">High voltage state and the contactors of the traction battery.</L-2>
+                  </DESC>
+                  <FRAME-LENGTH>8</FRAME-LENGTH>
+                  <PDU-TO-FRAME-MAPPINGS>
+                    <PDU-TO-FRAME-MAPPING>
+                      <SHORT-NAME>PduToFrm_PduBmsHv</SHORT-NAME>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduBmsHv</PDU-REF>
+                      <START-POSITION>0</START-POSITION>
+                    </PDU-TO-FRAME-MAPPING>
+                  </PDU-TO-FRAME-MAPPINGS>
+                </CAN-FRAME>
+                <CAN-FRAME>
+                  <SHORT-NAME>FrmBmsPack</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">State of charge, voltage, current and power limits of the traction battery (a CAN FD frame of 20 bytes).</L-2>
+                  </DESC>
+                  <FRAME-LENGTH>20</FRAME-LENGTH>
+                  <PDU-TO-FRAME-MAPPINGS>
+                    <PDU-TO-FRAME-MAPPING>
+                      <SHORT-NAME>PduToFrm_PduBmsPack</SHORT-NAME>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduBmsPack</PDU-REF>
+                      <START-POSITION>0</START-POSITION>
+                    </PDU-TO-FRAME-MAPPING>
+                  </PDU-TO-FRAME-MAPPINGS>
+                </CAN-FRAME>
+                <CAN-FRAME>
+                  <SHORT-NAME>FrmBmsCell</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Cell voltages and temperatures of the traction battery (a CAN FD frame of 12 bytes).</L-2>
+                  </DESC>
+                  <FRAME-LENGTH>12</FRAME-LENGTH>
+                  <PDU-TO-FRAME-MAPPINGS>
+                    <PDU-TO-FRAME-MAPPING>
+                      <SHORT-NAME>PduToFrm_PduBmsCell</SHORT-NAME>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduBmsCell</PDU-REF>
+                      <START-POSITION>0</START-POSITION>
+                    </PDU-TO-FRAME-MAPPING>
+                  </PDU-TO-FRAME-MAPPINGS>
+                </CAN-FRAME>
+                <CAN-FRAME>
+                  <SHORT-NAME>FrmChgSession</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">State, current, voltage and remaining time of the charging session (a CAN FD frame of 12 bytes).</L-2>
+                  </DESC>
+                  <FRAME-LENGTH>12</FRAME-LENGTH>
+                  <PDU-TO-FRAME-MAPPINGS>
+                    <PDU-TO-FRAME-MAPPING>
+                      <SHORT-NAME>PduToFrm_PduChgSession</SHORT-NAME>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduChgSession</PDU-REF>
+                      <START-POSITION>0</START-POSITION>
+                    </PDU-TO-FRAME-MAPPING>
+                  </PDU-TO-FRAME-MAPPINGS>
+                </CAN-FRAME>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>Pdu</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ISignalIPdu</SHORT-NAME>
+              <ELEMENTS>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>PduEzVehicleState</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Scenario time and power optimization level the East zone gives the ECUs of its bus.</L-2>
+                  </DESC>
+                  <LENGTH>8</LENGTH>
+                  <I-PDU-TIMING-SPECIFICATIONS>
+                    <I-PDU-TIMING>
+                      <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                          <CYCLIC-TIMING>
+                            <TIME-PERIOD>
+                              <VALUE>0.1</VALUE>
+                            </TIME-PERIOD>
+                          </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                      </TRANSMISSION-MODE-DECLARATION>
+                    </I-PDU-TIMING>
+                  </I-PDU-TIMING-SPECIFICATIONS>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_EzVehicleState_ScenarioTimeMs</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/EzVehicleState_ScenarioTimeMs</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_EzVehicleState_PowerOptimizeLevel</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/EzVehicleState_PowerOptimizeLevel</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>32</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                  <UNUSED-BIT-PATTERN>0</UNUSED-BIT-PATTERN>
+                </I-SIGNAL-I-PDU>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>PduBmsCommand</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">High voltage request of the traction battery (TractionBattery SetHighVoltage).</L-2>
+                  </DESC>
+                  <LENGTH>8</LENGTH>
+                  <I-PDU-TIMING-SPECIFICATIONS>
+                    <I-PDU-TIMING>
+                      <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                          <CYCLIC-TIMING>
+                            <TIME-PERIOD>
+                              <VALUE>0.02</VALUE>
+                            </TIME-PERIOD>
+                          </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                      </TRANSMISSION-MODE-DECLARATION>
+                    </I-PDU-TIMING>
+                  </I-PDU-TIMING-SPECIFICATIONS>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsCommand_HighVoltageRequest</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsCommand_HighVoltageRequest</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                  <UNUSED-BIT-PATTERN>0</UNUSED-BIT-PATTERN>
+                </I-SIGNAL-I-PDU>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>PduBmsHv</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">High voltage state and the contactors of the traction battery.</L-2>
+                  </DESC>
+                  <LENGTH>8</LENGTH>
+                  <I-PDU-TIMING-SPECIFICATIONS>
+                    <I-PDU-TIMING>
+                      <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                          <CYCLIC-TIMING>
+                            <TIME-PERIOD>
+                              <VALUE>0.02</VALUE>
+                            </TIME-PERIOD>
+                          </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                      </TRANSMISSION-MODE-DECLARATION>
+                    </I-PDU-TIMING>
+                  </I-PDU-TIMING-SPECIFICATIONS>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsHv_HighVoltageStatus</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsHv_HighVoltageStatus</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsHv_PositiveContactorClosed</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsHv_PositiveContactorClosed</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>8</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsHv_NegativeContactorClosed</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsHv_NegativeContactorClosed</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>9</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsHv_PrechargeContactorClosed</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsHv_PrechargeContactorClosed</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>10</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsHv_DcLinkVoltage</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsHv_DcLinkVoltage</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>16</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                  <UNUSED-BIT-PATTERN>0</UNUSED-BIT-PATTERN>
+                </I-SIGNAL-I-PDU>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>PduBmsPack</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">State of charge, voltage, current and power limits of the traction battery (a CAN FD frame of 20 bytes).</L-2>
+                  </DESC>
+                  <LENGTH>20</LENGTH>
+                  <I-PDU-TIMING-SPECIFICATIONS>
+                    <I-PDU-TIMING>
+                      <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                          <CYCLIC-TIMING>
+                            <TIME-PERIOD>
+                              <VALUE>0.02</VALUE>
+                            </TIME-PERIOD>
+                          </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                      </TRANSMISSION-MODE-DECLARATION>
+                    </I-PDU-TIMING>
+                  </I-PDU-TIMING-SPECIFICATIONS>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsPack_StateOfCharge</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsPack_StateOfCharge</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsPack_StateOfChargeDisplayed</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsPack_StateOfChargeDisplayed</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>16</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsPack_StateOfHealth</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsPack_StateOfHealth</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>32</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsPack_PackVoltage</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsPack_PackVoltage</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>40</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsPack_PackCurrent</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsPack_PackCurrent</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>56</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsPack_MaxChargePower</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsPack_MaxChargePower</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>72</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsPack_MaxDischargePower</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsPack_MaxDischargePower</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>88</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsPack_MaxChargeCurrent</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsPack_MaxChargeCurrent</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>104</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsPack_MaxChargeVoltage</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsPack_MaxChargeVoltage</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>120</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsPack_ChargeAllowed</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsPack_ChargeAllowed</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>136</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                  <UNUSED-BIT-PATTERN>0</UNUSED-BIT-PATTERN>
+                </I-SIGNAL-I-PDU>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>PduBmsCell</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Cell voltages and temperatures of the traction battery (a CAN FD frame of 12 bytes).</L-2>
+                  </DESC>
+                  <LENGTH>12</LENGTH>
+                  <I-PDU-TIMING-SPECIFICATIONS>
+                    <I-PDU-TIMING>
+                      <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                          <CYCLIC-TIMING>
+                            <TIME-PERIOD>
+                              <VALUE>0.1</VALUE>
+                            </TIME-PERIOD>
+                          </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                      </TRANSMISSION-MODE-DECLARATION>
+                    </I-PDU-TIMING>
+                  </I-PDU-TIMING-SPECIFICATIONS>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsCell_CellVoltageMin</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsCell_CellVoltageMin</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsCell_CellVoltageMax</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsCell_CellVoltageMax</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>16</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsCell_CellIdMin</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsCell_CellIdMin</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>32</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsCell_CellIdMax</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsCell_CellIdMax</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>40</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsCell_TemperatureMin</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsCell_TemperatureMin</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>48</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsCell_TemperatureMax</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsCell_TemperatureMax</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>56</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_BmsCell_TemperatureAverage</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/BmsCell_TemperatureAverage</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>64</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                  <UNUSED-BIT-PATTERN>0</UNUSED-BIT-PATTERN>
+                </I-SIGNAL-I-PDU>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>PduChgSession</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">State, current, voltage and remaining time of the charging session (a CAN FD frame of 12 bytes).</L-2>
+                  </DESC>
+                  <LENGTH>12</LENGTH>
+                  <I-PDU-TIMING-SPECIFICATIONS>
+                    <I-PDU-TIMING>
+                      <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                          <CYCLIC-TIMING>
+                            <TIME-PERIOD>
+                              <VALUE>0.1</VALUE>
+                            </TIME-PERIOD>
+                          </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                      </TRANSMISSION-MODE-DECLARATION>
+                    </I-PDU-TIMING>
+                  </I-PDU-TIMING-SPECIFICATIONS>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_ChgSession_Indicator</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/ChgSession_Indicator</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_ChgSession_Charging</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/ChgSession_Charging</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>8</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_ChgSession_ChargeCurrent</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/ChgSession_ChargeCurrent</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>16</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_ChgSession_ChargeVoltage</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/ChgSession_ChargeVoltage</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>32</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_ChgSession_StationMaxCurrent</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/ChgSession_StationMaxCurrent</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>48</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_ChgSession_TimeToComplete</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/ChgSession_TimeToComplete</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>64</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_ChgSession_ChargeLimit</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/ChgSession_ChargeLimit</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>80</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                  <UNUSED-BIT-PATTERN>0</UNUSED-BIT-PATTERN>
+                </I-SIGNAL-I-PDU>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>Signal</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ISignal</SHORT-NAME>
+              <ELEMENTS>
+                <I-SIGNAL>
+                  <SHORT-NAME>EzVehicleState_ScenarioTimeMs</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Milliseconds since the scenario started on the EastZone (0 before it starts): the clock every edge ECU of the bus simulates its sensors and actuators with.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>32</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint32</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/EzVehicleState_ScenarioTimeMs</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>EzVehicleState_PowerOptimizeLevel</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Power optimization level of the EastZone (VSS 0..10).</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>8</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint8</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/EzVehicleState_PowerOptimizeLevel</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsCommand_HighVoltageRequest</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">True: connect the battery to the high voltage bus (startHV); false: disconnect it (stopHV).</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>1</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/boolean</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsCommand_HighVoltageRequest</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsHv_HighVoltageStatus</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">High voltage state (CAAM EMS_HvStatus values).</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>8</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint8</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsHv_HighVoltageStatus</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsHv_PositiveContactorClosed</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">True: the positive contactor is closed.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>1</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/boolean</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsHv_PositiveContactorClosed</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsHv_NegativeContactorClosed</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">True: the negative contactor is closed.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>1</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/boolean</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsHv_NegativeContactorClosed</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsHv_PrechargeContactorClosed</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">True: the precharge contactor is closed.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>1</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/boolean</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsHv_PrechargeContactorClosed</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsHv_DcLinkVoltage</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Voltage of the high voltage bus behind the contactors, 0.1 V per bit.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsHv_DcLinkVoltage</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsPack_StateOfCharge</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Physical state of charge, 0.01 percent per bit.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsPack_StateOfCharge</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsPack_StateOfChargeDisplayed</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">State of charge shown to the driver, 0.01 percent per bit.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsPack_StateOfChargeDisplayed</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsPack_StateOfHealth</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">State of health, 0.5 percent per bit.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>8</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint8</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsPack_StateOfHealth</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsPack_PackVoltage</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Voltage of the battery, 0.1 V per bit.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsPack_PackVoltage</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsPack_PackCurrent</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Current into the battery, 0.1 A per bit (positive: charging, negative: driving, VSS sign).</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/sint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsPack_PackCurrent</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsPack_MaxChargePower</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Power the battery takes now (charging and regeneration), 0.1 kW per bit.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsPack_MaxChargePower</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsPack_MaxDischargePower</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Power the battery gives now, 0.1 kW per bit.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsPack_MaxDischargePower</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsPack_MaxChargeCurrent</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Charging current the battery takes now, 0.1 A per bit.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsPack_MaxChargeCurrent</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsPack_MaxChargeVoltage</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Largest charging voltage, 0.1 V per bit.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsPack_MaxChargeVoltage</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsPack_ChargeAllowed</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">True: the high voltage is on and the battery takes charging current.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>1</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/boolean</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsPack_ChargeAllowed</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsCell_CellVoltageMin</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Lowest cell voltage, 1 mV per bit.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsCell_CellVoltageMin</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsCell_CellVoltageMax</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Highest cell voltage, 1 mV per bit.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsCell_CellVoltageMax</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsCell_CellIdMin</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Number of the cell with the lowest voltage (1..96).</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>8</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint8</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsCell_CellIdMin</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsCell_CellIdMax</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Number of the cell with the highest voltage (1..96).</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>8</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint8</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsCell_CellIdMax</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsCell_TemperatureMin</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Lowest cell temperature, 0.5 degree Celsius per bit, offset -40.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>80</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>8</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint8</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsCell_TemperatureMin</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsCell_TemperatureMax</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Highest cell temperature, 0.5 degree Celsius per bit, offset -40.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>80</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>8</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint8</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsCell_TemperatureMax</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>BmsCell_TemperatureAverage</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Average cell temperature, 0.5 degree Celsius per bit, offset -40.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>80</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>8</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint8</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/BmsCell_TemperatureAverage</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>ChgSession_Indicator</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Charging indication (CAAM EMS_ChargingIndicator values).</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>8</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint8</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/ChgSession_Indicator</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>ChgSession_Charging</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">True: the station charges the battery.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>1</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/boolean</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/ChgSession_Charging</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>ChgSession_ChargeCurrent</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">DC charging current, 0.1 A per bit.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/ChgSession_ChargeCurrent</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>ChgSession_ChargeVoltage</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">DC charging voltage, 0.1 V per bit.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/ChgSession_ChargeVoltage</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>ChgSession_StationMaxCurrent</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Largest DC current the charging station delivers, 0.1 A per bit.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/ChgSession_StationMaxCurrent</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>ChgSession_TimeToComplete</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Seconds until the charge limit is reached (0 when no session charges).</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/ChgSession_TimeToComplete</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>ChgSession_ChargeLimit</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Charge limit of the session, percent.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>80</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>8</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint8</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/ChgSession_ChargeLimit</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>SystemSignal</SHORT-NAME>
+              <ELEMENTS>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>EzVehicleState_ScenarioTimeMs</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Milliseconds since the scenario started on the EastZone (0 before it starts): the clock every edge ECU of the bus simulates its sensors and actuators with.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_EzVehicleState_ScenarioTimeMs</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>EzVehicleState_PowerOptimizeLevel</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Power optimization level of the EastZone (VSS 0..10).</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsCommand_HighVoltageRequest</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">True: connect the battery to the high voltage bus (startHV); false: disconnect it (stopHV).</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsHv_HighVoltageStatus</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">High voltage state (CAAM EMS_HvStatus values).</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_TextTable/TT_HighVoltageStatus</COMPU-METHOD-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsHv_PositiveContactorClosed</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">True: the positive contactor is closed.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsHv_NegativeContactorClosed</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">True: the negative contactor is closed.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsHv_PrechargeContactorClosed</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">True: the precharge contactor is closed.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsHv_DcLinkVoltage</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Voltage of the high voltage bus behind the contactors, 0.1 V per bit.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_BmsHv_DcLinkVoltage</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_BmsHv_DcLinkVoltage</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsPack_StateOfCharge</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Physical state of charge, 0.01 percent per bit.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_BmsPack_StateOfCharge</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_BmsPack_StateOfCharge</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsPack_StateOfChargeDisplayed</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">State of charge shown to the driver, 0.01 percent per bit.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_BmsPack_StateOfChargeDisplayed</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_BmsPack_StateOfChargeDisplayed</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsPack_StateOfHealth</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">State of health, 0.5 percent per bit.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_BmsPack_StateOfHealth</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_BmsPack_StateOfHealth</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsPack_PackVoltage</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Voltage of the battery, 0.1 V per bit.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_BmsPack_PackVoltage</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_BmsPack_PackVoltage</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsPack_PackCurrent</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Current into the battery, 0.1 A per bit (positive: charging, negative: driving, VSS sign).</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_BmsPack_PackCurrent</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_BmsPack_PackCurrent</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsPack_MaxChargePower</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Power the battery takes now (charging and regeneration), 0.1 kW per bit.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_BmsPack_MaxChargePower</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_BmsPack_MaxChargePower</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsPack_MaxDischargePower</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Power the battery gives now, 0.1 kW per bit.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_BmsPack_MaxDischargePower</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_BmsPack_MaxDischargePower</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsPack_MaxChargeCurrent</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Charging current the battery takes now, 0.1 A per bit.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_BmsPack_MaxChargeCurrent</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_BmsPack_MaxChargeCurrent</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsPack_MaxChargeVoltage</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Largest charging voltage, 0.1 V per bit.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_BmsPack_MaxChargeVoltage</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_BmsPack_MaxChargeVoltage</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsPack_ChargeAllowed</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">True: the high voltage is on and the battery takes charging current.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsCell_CellVoltageMin</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Lowest cell voltage, 1 mV per bit.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_BmsCell_CellVoltageMin</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_BmsCell_CellVoltageMin</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsCell_CellVoltageMax</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Highest cell voltage, 1 mV per bit.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_BmsCell_CellVoltageMax</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_BmsCell_CellVoltageMax</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsCell_CellIdMin</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Number of the cell with the lowest voltage (1..96).</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsCell_CellIdMax</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Number of the cell with the highest voltage (1..96).</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsCell_TemperatureMin</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Lowest cell temperature, 0.5 degree Celsius per bit, offset -40.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_BmsCell_TemperatureMin</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_BmsCell_TemperatureMin</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsCell_TemperatureMax</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Highest cell temperature, 0.5 degree Celsius per bit, offset -40.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_BmsCell_TemperatureMax</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_BmsCell_TemperatureMax</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>BmsCell_TemperatureAverage</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Average cell temperature, 0.5 degree Celsius per bit, offset -40.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_BmsCell_TemperatureAverage</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_BmsCell_TemperatureAverage</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>ChgSession_Indicator</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Charging indication (CAAM EMS_ChargingIndicator values).</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_TextTable/TT_ChargingIndicator</COMPU-METHOD-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>ChgSession_Charging</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">True: the station charges the battery.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>ChgSession_ChargeCurrent</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">DC charging current, 0.1 A per bit.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_ChgSession_ChargeCurrent</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_ChgSession_ChargeCurrent</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>ChgSession_ChargeVoltage</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">DC charging voltage, 0.1 V per bit.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_ChgSession_ChargeVoltage</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_ChgSession_ChargeVoltage</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>ChgSession_StationMaxCurrent</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Largest DC current the charging station delivers, 0.1 A per bit.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_ChgSession_StationMaxCurrent</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_ChgSession_StationMaxCurrent</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>ChgSession_TimeToComplete</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Seconds until the charge limit is reached (0 when no session charges).</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_ChgSession_TimeToComplete</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>ChgSession_ChargeLimit</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Charge limit of the session, percent.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_ChgSession_ChargeLimit</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>SG_CompuMethod</SHORT-NAME>
+              <ELEMENTS>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_BmsHv_DcLinkVoltage</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>0.1</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_BmsPack_StateOfCharge</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>0.01</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_BmsPack_StateOfChargeDisplayed</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>0.01</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_BmsPack_StateOfHealth</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>0.5</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_BmsPack_PackVoltage</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>0.1</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_BmsPack_PackCurrent</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>0.1</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_BmsPack_MaxChargePower</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>0.1</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_BmsPack_MaxDischargePower</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>0.1</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_BmsPack_MaxChargeCurrent</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>0.1</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_BmsPack_MaxChargeVoltage</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>0.1</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_BmsCell_CellVoltageMin</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>0.001</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_BmsCell_CellVoltageMax</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>0.001</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_BmsCell_TemperatureMin</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>-40</V>
+                            <V>0.5</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_BmsCell_TemperatureMax</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>-40</V>
+                            <V>0.5</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_BmsCell_TemperatureAverage</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>-40</V>
+                            <V>0.5</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_ChgSession_ChargeCurrent</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>0.1</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_ChgSession_ChargeVoltage</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>0.1</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_ChgSession_StationMaxCurrent</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>0.1</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>SG_TextTable</SHORT-NAME>
+              <ELEMENTS>
+                <COMPU-METHOD>
+                  <SHORT-NAME>TT_HighVoltageStatus</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">High voltage states: CAAM EMS_HvStatus.</L-2>
+                  </DESC>
+                  <CATEGORY>TEXTTABLE</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>INIT</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">1</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">1</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>OFF</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">2</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">2</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>ON</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">3</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">3</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>SAFE_OFF</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">4</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">4</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>PRE_ON</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">5</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">5</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>PRE_OFF</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">255</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">255</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>INVALID</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>TT_ChargingIndicator</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Charging indications: CAAM EMS_ChargingIndicator.</L-2>
+                  </DESC>
+                  <CATEGORY>TEXTTABLE</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>STOP</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">1</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">1</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>NO_CONNECT</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">2</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">2</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>SEMI_CONNECT</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">3</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">3</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>FULL_CONNECT</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">4</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">4</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>PREPARE</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">5</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">5</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>SLOW_CHARGING</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">6</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">6</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>FAST_CHARGING</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">7</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">7</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>CHARGE_END</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">8</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">8</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>ENDING</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">9</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">9</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>FAILURE</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">255</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">255</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>INVALID</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>SG_Unit</SHORT-NAME>
+              <ELEMENTS>
+                <UNIT>
+                  <SHORT-NAME>SG_EzVehicleState_ScenarioTimeMs</SHORT-NAME>
+                  <DISPLAY-NAME>ms</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_BmsHv_DcLinkVoltage</SHORT-NAME>
+                  <DISPLAY-NAME>V</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_BmsPack_StateOfCharge</SHORT-NAME>
+                  <DISPLAY-NAME>percent</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_BmsPack_StateOfChargeDisplayed</SHORT-NAME>
+                  <DISPLAY-NAME>percent</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_BmsPack_StateOfHealth</SHORT-NAME>
+                  <DISPLAY-NAME>percent</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_BmsPack_PackVoltage</SHORT-NAME>
+                  <DISPLAY-NAME>V</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_BmsPack_PackCurrent</SHORT-NAME>
+                  <DISPLAY-NAME>A</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_BmsPack_MaxChargePower</SHORT-NAME>
+                  <DISPLAY-NAME>kW</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_BmsPack_MaxDischargePower</SHORT-NAME>
+                  <DISPLAY-NAME>kW</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_BmsPack_MaxChargeCurrent</SHORT-NAME>
+                  <DISPLAY-NAME>A</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_BmsPack_MaxChargeVoltage</SHORT-NAME>
+                  <DISPLAY-NAME>V</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_BmsCell_CellVoltageMin</SHORT-NAME>
+                  <DISPLAY-NAME>V</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_BmsCell_CellVoltageMax</SHORT-NAME>
+                  <DISPLAY-NAME>V</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_BmsCell_TemperatureMin</SHORT-NAME>
+                  <DISPLAY-NAME>Celsius</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_BmsCell_TemperatureMax</SHORT-NAME>
+                  <DISPLAY-NAME>Celsius</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_BmsCell_TemperatureAverage</SHORT-NAME>
+                  <DISPLAY-NAME>Celsius</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_ChgSession_ChargeCurrent</SHORT-NAME>
+                  <DISPLAY-NAME>A</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_ChgSession_ChargeVoltage</SHORT-NAME>
+                  <DISPLAY-NAME>V</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_ChgSession_StationMaxCurrent</SHORT-NAME>
+                  <DISPLAY-NAME>A</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_ChgSession_TimeToComplete</SHORT-NAME>
+                  <DISPLAY-NAME>s</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_ChgSession_ChargeLimit</SHORT-NAME>
+                  <DISPLAY-NAME>percent</DISPLAY-NAME>
+                </UNIT>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

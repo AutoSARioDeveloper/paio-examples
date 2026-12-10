@@ -1,0 +1,207 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "VehicleMotionController",
+  "type": "adaptive-application",
+  "description": "Vehicle motion control: the drive unit modes and the torque split of the two drive units (driver demand, traction control, regenerative braking with the brake pedal and the battery limits), the parking brake and the lane keeping overlay torque; it readies the drive units only while no charging cable is plugged in.",
+  "ports": [
+    {
+      "name": "DriveMotorWestZone",
+      "direction": "required",
+      "port-interface": "DriveMotor",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "DriveMotorSouthZone",
+      "direction": "required",
+      "port-interface": "DriveMotor",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "TractionBatteryEastZone",
+      "direction": "required",
+      "port-interface": "TractionBattery",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BatteryChargingEastZone",
+      "direction": "required",
+      "port-interface": "BatteryCharging",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "SteeringSystemWestZone",
+      "direction": "required",
+      "port-interface": "SteeringSystem",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BrakeSystemWestZone",
+      "direction": "required",
+      "port-interface": "BrakeSystem",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "ParkingBrakeSouthZone",
+      "direction": "required",
+      "port-interface": "ParkingBrake",
+      "port-interface-category": "service"
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [],
+    "rte-events": []
+  },
+  "executable": {
+    "name": "VehicleMotionController",
+    "root-swc-prototype": "AA",
+    "version": "1.0.0",
+    "category": "APPLICATION_LEVEL",
+    "reporting-behavior": "REPORTS-EXECUTION-STATE"
+  },
+  "processes": [
+    {
+      "name": "VehicleMotionController",
+      "startup-configs": [
+        {
+          "function-group-states": [
+            {
+              "function-group": "UserFG",
+              "state": "On"
+            }
+          ],
+          "resource-group": {
+            "cpu-usage": 0,
+            "mem-usage": 0
+          },
+          "scheduling-policy": "SCHED_OTHER",
+          "scheduling-priority": 0,
+          "enter-timeout": 1,
+          "exit-timeout": 1,
+          "execution-dependencies": []
+        }
+      ],
+      "log-config": {
+        "application-id": "VMOT",
+        "default-log-level": "INFO",
+        "log-mode": "CONSOLE",
+        "dlt-contexts": [],
+        "application-description": "Vehicle motion control: the drive unit modes and the torque split of the two drive units (driver demand, traction control, regenerative braking with the brake pedal and the battery limits), the parking brake and the lane keeping overlay torque; it readies the drive units only while no charging cable is plugged in."
+      }
+    }
+  ],
+  "service-instance-mappings": [
+    {
+      "name": "VehicleMotionController_AA_DriveMotorWestZone",
+      "port-ref": "DriveMotorWestZone",
+      "service-instance-ref": "DriveMotor_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 64,
+      "process-ref": "VehicleMotionController",
+      "position": {
+        "x": 60,
+        "y": 40
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "VehicleMotionController_AA_DriveMotorSouthZone",
+      "port-ref": "DriveMotorSouthZone",
+      "service-instance-ref": "DriveMotor_SouthZone_Client",
+      "instance-type": "someip",
+      "client-id": 65,
+      "process-ref": "VehicleMotionController",
+      "position": {
+        "x": 60,
+        "y": 84
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "VehicleMotionController_AA_TractionBatteryEastZone",
+      "port-ref": "TractionBatteryEastZone",
+      "service-instance-ref": "TractionBattery_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 66,
+      "process-ref": "VehicleMotionController",
+      "position": {
+        "x": 60,
+        "y": 128
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "VehicleMotionController_AA_BatteryChargingEastZone",
+      "port-ref": "BatteryChargingEastZone",
+      "service-instance-ref": "BatteryCharging_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 67,
+      "process-ref": "VehicleMotionController",
+      "position": {
+        "x": 60,
+        "y": 172
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "VehicleMotionController_AA_SteeringSystemWestZone",
+      "port-ref": "SteeringSystemWestZone",
+      "service-instance-ref": "SteeringSystem_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 68,
+      "process-ref": "VehicleMotionController",
+      "position": {
+        "x": 60,
+        "y": 216
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "VehicleMotionController_AA_BrakeSystemWestZone",
+      "port-ref": "BrakeSystemWestZone",
+      "service-instance-ref": "BrakeSystem_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 69,
+      "process-ref": "VehicleMotionController",
+      "position": {
+        "x": 60,
+        "y": 260
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "VehicleMotionController_AA_ParkingBrakeSouthZone",
+      "port-ref": "ParkingBrakeSouthZone",
+      "service-instance-ref": "ParkingBrake_SouthZone_Client",
+      "instance-type": "someip",
+      "client-id": 70,
+      "process-ref": "VehicleMotionController",
+      "position": {
+        "x": 60,
+        "y": 304
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    }
+  ]
+}

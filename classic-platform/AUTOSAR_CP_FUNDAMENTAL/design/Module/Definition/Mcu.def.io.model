@@ -1,0 +1,497 @@
+{
+  "module": {
+    "name": "Mcu",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "McuGeneralConfiguration",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the configuration (parameters) of the MCU driver.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "McuDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.\n\n* true: detection and notification is enabled. * false: detection and notification is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "McuGetRamStateApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Pre-processor switch to enable/disable the API Mcu_GetRamState.\n\n(e.g. If the H/W does not support the functionality, this parameter can be used to disable the Api).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "McuInitClock",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "If this parameter is set to FALSE, the clock initialization has to be disabled from the MCU driver. This concept applies when there are some write once clock registers and a bootloader is present. If this parameter is set to TRUE, the MCU driver is responsible of the clock initialization.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": true
+          },
+          {
+            "type": "boolean",
+            "name": "McuNoPll",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This parameter shall be set True, if the H/W does not have a PLL or the PLL circuitry is enabled after the power on without S/W intervention. In this case MCU_DistributePllClock has to be disabled and MCU_GetPllStatus has to return MCU_PLL_STATUS_UNDEFINED. Otherwise this parameters has to be set False",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": true
+          },
+          {
+            "type": "boolean",
+            "name": "McuPerformResetApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Pre-processor switch to enable / disable the use of the function Mcu_PerformReset()",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "McuVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Pre-processor switch to enable / disable the API to read out the modules version information.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "McuEcucPartitionRef",
+            "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Maps the MCU driver to zero or multiple ECUC partition to make the driver API available in this partition.",
+            "origin": "AUTOSAR_ECUC",
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "McuModuleConfiguration",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the configuration (parameters) of the MCU driver",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "enum",
+            "name": "McuClockSrcFailureNotification",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables/Disables clock failure notification. In case this feature is not supported by HW the setting should be disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "DISABLED",
+              "ENABLED"
+            ],
+            "literals": [
+              {
+                "name": "DISABLED",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "ENABLED",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          },
+          {
+            "type": "integer",
+            "name": "McuNumberOfMcuModes",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This parameter shall represent the number of Modes available for the MCU.\n\ncalculationFormula = Number of configured McuModeSettingConf",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 1,
+            "max": 255
+          },
+          {
+            "type": "integer",
+            "name": "McuRamSectors",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This parameter shall represent the number of RAM sectors available for the MCU.\n\ncalculationFormula = Number of configured McuRamSectorSettingConf",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 4294967295
+          },
+          {
+            "type": "integer",
+            "name": "McuResetSetting",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter relates to the MCU specific reset configuration. This applies to the function Mcu_PerformReset, which performs a microcontroller reset using the hardware feature of the microcontroller.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 1,
+            "max": 255
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "McuClockSettingConfig",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "This container contains the configuration (parameters) for the Clock settings of the MCU. Please see MCU031 for more information on the MCU clock settings.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "McuClockSettingId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The Id of this McuClockSettingConfig to be used as argument for the API call \"Mcu_InitClock\".",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "McuClockReferencePoint",
+                "mult-min": 1,
+                "mult-max": 255,
+                "description": "This container defines a reference point in the Mcu Clock tree. It defines the frequency which then can be used by other modules as an input value. Lower multiplicity is 1, as even in the simplest case (only one frequency is used), there is one frequency to be defined.",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "float",
+                    "name": "McuClockReferencePointFrequency",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "This is the frequency for the specific instance of the McuClockReferencePoint container. It shall be given in Hz.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 1000000000
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "McuDemEventParameterRefs",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error references.",
+            "origin": "AUTOSAR_ECUC",
+            "refers": [
+              {
+                "type": "reference",
+                "name": "MCU_E_CLOCK_FAILURE",
+                "destination": "Dem/DemConfigSet/DemEventParameter",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Reference to configured DEM event to report \"Clock source failure\".",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "McuModeSettingConf",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "This container contains the configuration (parameters) for the Mode setting of the MCU. Please see MCU035 for more information on the MCU mode settings.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "boolean",
+                "name": "McuLowPowerMode",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "POPCORNSAR porting attribute: the hardware-dependent content of this MCU mode setting. SWS_Mcu_00165 leaves the number of modes and their configuration to the MCU and to the configuration set of the MCU module, and McuModeSettingConf (ECUC_Mcu_00123) defines only the symbolic McuMode identifier (ECUC_Mcu_00176), so what a mode does is a vendor attribute of every real MCU driver (Mcu_ConfigType is a hardware-dependent structure, SWS_Mcu_00249). TRUE marks a CPU power-down mode: Mcu_SetMode then returns only after the wakeup was performed (SWS_Mcu_00147); an absent parameter marks a normal mode (no power-down), the generator writes TRUE only for an authored TRUE and the definition carries no default. On the virtual MCU the power-down is emulated as a wait of the process for an emulated wakeup interrupt (emulation-only realization); the real-target counterpart is the sleep or stop mode of the MCU's power controller that the real driver enters for this mode setting.",
+                "origin": "POPCORNSAR",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "integer",
+                "name": "McuMode",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The parameter represents the MCU Mode settings.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "McuRamSectorSettingConf",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "This container contains the configuration (parameters) for the RAM Sector setting. Please see MCU030 for more information on RAM sec-tor settings.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "McuRamDefaultValue",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter shall represent the Data pre-setting to be initialized",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              },
+              {
+                "type": "integer",
+                "name": "McuRamSectionBaseAddress",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter shall represent the MCU RAM section base address",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 4294967295
+              },
+              {
+                "type": "integer",
+                "name": "McuRamSectionSize",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter represents the MCU RAM Section size in bytes.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 4294967295
+              },
+              {
+                "type": "integer",
+                "name": "McuRamSectionWriteSize",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter shall define the size in bytes of data which can be written into RAM at once.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 4294967295,
+                "default": 8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "McuPublishedInformation",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "Container holding all MCU specific published information parameters",
+        "origin": "AUTOSAR_ECUC",
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "McuResetReasonConf",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "This container contains the configuration for the different type of reset reason that can be retrieved from Mcu_GetResetReason Api.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "McuResetReason",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The parameter represents the different type of reset that a Micro supports. This parameter is referenced by the parameter EcuMResetReason in the ECU State manager module.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PUBLISHED-INFORMATION",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the Mcu (Microcontroller Unit) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

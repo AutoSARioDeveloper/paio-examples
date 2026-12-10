@@ -1,0 +1,13 @@
+{
+  "name": "PARA vECU: HPC",
+  "image": "pars.popcornsar.com/para-trial/para-r2511-rs:PARA_vECU_26.12.08_x64",
+  "containerUser": "root",
+  "remoteUser": "root",
+  "workspaceMount": "source=paio-workspace-AUTOSAR_AP_FUNDAMENTAL-fd064968,target=/workspace,type=volume",
+  "workspaceFolder": "/workspace",
+  // NET_ADMIN and /dev/net/tun let the PARA vECU create the tap / bridge interfaces its SOME/IP and DDS examples use; a plain Docker Desktop host grants them fine.
+  "runArgs": [
+    "--cap-add=NET_ADMIN",
+    "--device=/dev/net/tun"
+  ]
+}

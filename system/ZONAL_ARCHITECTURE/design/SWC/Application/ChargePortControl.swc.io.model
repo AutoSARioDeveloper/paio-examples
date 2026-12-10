@@ -1,0 +1,261 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "ChargePortControl",
+  "type": "application",
+  "description": "Charging flap, cable detection and cable lock of the rear right charging port. (ChargeControl, rear right charging port).",
+  "ports": [
+    {
+      "name": "ChgPort",
+      "direction": "provided",
+      "port-interface": "IfChgPort",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfChgPort/FlapOpen",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfChgPort/CableConnected",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfChgPort/CableLocked",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "EzVehicleState",
+      "direction": "required",
+      "port-interface": "IfVehicleState",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfVehicleState/ScenarioTimeMs",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfVehicleState/PowerOptimizeLevel",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "ChgPortCommand",
+      "direction": "required",
+      "port-interface": "IfChgPortCommand",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfChgPortCommand/FlapOpenRequest",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfChgPortCommand/CableLockRequest",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "ChargePortState",
+      "direction": "provided",
+      "port-interface": "ChargePortState",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "ChargePortState/FlapOpen",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "ChargePortState/CableConnected",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "ChargePortState/CableLocked",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "ChargePortControl_Init",
+        "symbol": "ChargePortControl_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "ChargePortControl_Main",
+        "symbol": "ChargePortControl_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_EzVehicleState_ScenarioTimeMs",
+            "data-element": "ScenarioTimeMs",
+            "r-port-prototype": "EzVehicleState"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_EzVehicleState_PowerOptimizeLevel",
+            "data-element": "PowerOptimizeLevel",
+            "r-port-prototype": "EzVehicleState"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ChgPortCommand_FlapOpenRequest",
+            "data-element": "FlapOpenRequest",
+            "r-port-prototype": "ChgPortCommand"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ChgPortCommand_CableLockRequest",
+            "data-element": "CableLockRequest",
+            "r-port-prototype": "ChgPortCommand"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_ChgPort_FlapOpen",
+            "data-element": "FlapOpen",
+            "p-port-prototype": "ChgPort"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_ChgPort_CableConnected",
+            "data-element": "CableConnected",
+            "p-port-prototype": "ChgPort"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_ChgPort_CableLocked",
+            "data-element": "CableLocked",
+            "p-port-prototype": "ChgPort"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_ChargePortState_FlapOpen",
+            "data-element": "FlapOpen",
+            "p-port-prototype": "ChargePortState"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_ChargePortState_CableConnected",
+            "data-element": "CableConnected",
+            "p-port-prototype": "ChargePortState"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_ChargePortState_CableLocked",
+            "data-element": "CableLocked",
+            "p-port-prototype": "ChargePortState"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "ChargePortControlInitEvent",
+        "start-on-event": "ChargePortControl_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "ChargePortControlMainTiming",
+        "start-on-event": "ChargePortControl_Main",
+        "period": 0.01,
+        "offset": 0
+      }
+    ]
+  }
+}

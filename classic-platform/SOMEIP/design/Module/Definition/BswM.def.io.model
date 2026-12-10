@@ -1,0 +1,3348 @@
+{
+  "module": {
+    "name": "BswM",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "BswMConfig",
+        "mult-min": 1,
+        "mult-max": 255,
+        "origin": "AUTOSAR_ECUC",
+        "refers": [
+          {
+            "type": "reference",
+            "name": "BswMPartitionRef",
+            "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 0,
+            "origin": "AUTOSAR_ECUC"
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "BswMArbitration",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "BswMEventRequestPort",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "enum",
+                    "name": "BswMEventRequestProcessing",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "BSWM_DEFERRED",
+                      "BSWM_IMMEDIATE"
+                    ],
+                    "literals": [
+                      {
+                        "name": "BSWM_DEFERRED",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "BSWM_IMMEDIATE",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "choice-container",
+                    "name": "BswMEventRequestSource",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "containers": [
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMComMInitiateReset",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMDcmApplicationUpdatedIndication",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMModeSwitchErrorEvent",
+                        "mult-min": 0,
+                        "mult-max": 0,
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMNmCarWakeUpIndication",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This is an indication of a CarWakeup from the Nm.",
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMNmChannelRef",
+                            "destination": "ComM/ComMConfigSet/ComMChannel",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "This is a reference to the channel handle that the indication corresponds to.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMPartitionRestarted",
+                        "mult-min": 0,
+                        "mult-max": 0,
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMSwitchAckNotification",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-multiplicity": false,
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMSwitchPortRef",
+                            "destination": "BswM/BswMConfig/BswMModeControl/BswMSwitchPort",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "BswMLogicalExpression",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "Each argument can either be a mode condition or a sub-expression to allow definition of more complex logical expressions. There may be an unlimited number of arguments in each logical expression. Note that the order of evaluation of the expressions is not defined.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "enum",
+                    "name": "BswMLogicalOperator",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "BSWM_AND",
+                      "BSWM_NAND",
+                      "BSWM_NOT",
+                      "BSWM_OR",
+                      "BSWM_XOR"
+                    ],
+                    "literals": [
+                      {
+                        "name": "BSWM_AND",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "BSWM_NAND",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "BSWM_NOT",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "BSWM_OR",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "BSWM_XOR",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "choice-reference",
+                    "name": "BswMArgumentRef",
+                    "destination": "BswM/BswMConfig/BswMArbitration/BswMLogicalExpression, BswM/BswMConfig/BswMArbitration/BswMModeCondition",
+                    "dests": [
+                      "ECUC-PARAM-CONF-CONTAINER-DEF",
+                      "ECUC-PARAM-CONF-CONTAINER-DEF"
+                    ],
+                    "mult-min": 1,
+                    "mult-max": 65535,
+                    "description": "In case the BswMLogicalExpression.BswMLogicalOperator equals BSWM_NAND only two operands are supported. In case the BswMLogicalExpression.BswMLogicalOperator equals BSWM_NOT only one operand is supported.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "destinations": [
+                      "BswM/BswMConfig/BswMArbitration/BswMLogicalExpression",
+                      "BswM/BswMConfig/BswMArbitration/BswMModeCondition"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "BswMModeCondition",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "enum",
+                    "name": "BswMConditionType",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "For BSWM_EQUALS and BSWM_EQUALS_NOT, the BswMModeRequestPort port referenced by BswMConditionMode is compared with the value configured in BswMConditionValue for equality or not-equality. For BSWM_EVENT_IS_SET and BSWM_EVENT_IS_CLEARED, the BswMEventRequestPort port referenced by BswMConditionMode is checked for being set or cleared (not-set).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "BSWM_EQUALS",
+                      "BSWM_EQUALS_NOT",
+                      "BSWM_EVENT_IS_CLEARED",
+                      "BSWM_EVENT_IS_SET"
+                    ],
+                    "literals": [
+                      {
+                        "name": "BSWM_EQUALS",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "BSWM_EQUALS_NOT",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "BSWM_EVENT_IS_CLEARED",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "BSWM_EVENT_IS_SET",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "choice-reference",
+                    "name": "BswMConditionMode",
+                    "destination": "BswM/BswMConfig/BswMArbitration/BswMEventRequestPort, BswM/BswMConfig/BswMArbitration/BswMModeRequestPort",
+                    "dests": [
+                      "ECUC-PARAM-CONF-CONTAINER-DEF",
+                      "ECUC-PARAM-CONF-CONTAINER-DEF"
+                    ],
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "destinations": [
+                      "BswM/BswMConfig/BswMArbitration/BswMEventRequestPort",
+                      "BswM/BswMConfig/BswMArbitration/BswMModeRequestPort"
+                    ]
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "choice-container",
+                    "name": "BswMConditionValue",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "containers": [
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMBswMode",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "string",
+                            "name": "BswMBswRequestedMode",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMCompuScaleModeValue",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This container contains parameters used to define a mode value.",
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "string",
+                            "name": "BswMCompuConstText",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "The value of this parameter shall match the VT member of a CompuConst defined within the referenced CompuMethod (BswMCompuMethodRef). The interval value of the corresponding CompuScale shall be used as the mode request value.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "foreign-reference",
+                            "name": "BswMCompuMethodRef",
+                            "destination": "COMPU-METHOD",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "This is a foreign reference to the CompuMethod used for mode requests.",
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "destination-type": "COMPU-METHOD"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMModeDeclaration",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "The mode is defined by a mode declaration when it corresponds to a mode request or mode indication interface; the compare value is the value the RTE gives that mode declaration (SWS_Rte_03859 for EXPLICIT_ORDER, SWS_Rte_02568 for ALPHABETIC_ORDER).",
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "foreign-reference",
+                            "name": "BswMModeValueRef",
+                            "destination": "MODE-DECLARATION",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Foreign reference to the Mode Declaration used for the mode requests corresponding to this condition.",
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "destination-type": "MODE-DECLARATION"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "BswMModeRequestPort",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "There are different types of mode requests: 1. Mode requests from the SW-C:s 2. Mode Requests from other BSW modules such as the DCM. 3. State/mode indications from the RTE or other BSW modules such as the bus specific State Managers. Note that the BswM treats all request and indications in the exact same way.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "enum",
+                    "name": "BswMRequestProcessing",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "BSWM_DEFERRED",
+                      "BSWM_IMMEDIATE"
+                    ],
+                    "literals": [
+                      {
+                        "name": "BSWM_DEFERRED",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "BSWM_IMMEDIATE",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "BswMModeInitValue",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "params": [
+                      {
+                        "type": "string",
+                        "name": "BswMBswModeInitValue",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMCompuScaleModeValue",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This container contains parameters used to define a mode value.",
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "string",
+                            "name": "BswMCompuConstText",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "The value of this parameter shall match the VT member of a CompuConst defined within the referenced CompuMethod (BswMCompuMethodRef). The interval value of the corresponding CompuScale shall be used as the mode request value.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "foreign-reference",
+                            "name": "BswMCompuMethodRef",
+                            "destination": "COMPU-METHOD",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "This is a foreign reference to the CompuMethod used for mode requests.",
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "destination-type": "COMPU-METHOD"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "choice-container",
+                    "name": "BswMModeRequestSource",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "containers": [
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMBswModeNotification",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "foreign-reference",
+                            "name": "BswMBswModeDeclarationGroupPrototypeRef",
+                            "destination": "MODE-DECLARATION-GROUP-PROTOTYPE",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "destination-type": "MODE-DECLARATION-GROUP-PROTOTYPE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMCanSMIndication",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMCanSMChannelRef",
+                            "destination": "ComM/ComMConfigSet/ComMChannel",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMComMIndication",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMComMChannelRef",
+                            "destination": "ComM/ComMConfigSet/ComMChannel",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMComMPncRequest",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This is a request for the current communication mode of a Partial Network Cluster in the Communication Manager.",
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMComMPncRef",
+                            "destination": "ComM/ComMConfigSet/ComMPnc",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "This is a reference to the Communication Manager PNC handle of the Partial Network Cluster the request corresponds to.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMDcmComModeRequest",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMDcmComMChannelRef",
+                            "destination": "ComM/ComMConfigSet/ComMChannel",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMEcuMIndication",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMEcuMRUNRequestIndication",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "enum",
+                            "name": "BswMEcuMRUNRequestProtocolPort",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "literal": [
+                              "BSWM_ECUM_STATE_POST_RUN",
+                              "BSWM_ECUM_STATE_RUN"
+                            ],
+                            "literals": [
+                              {
+                                "name": "BSWM_ECUM_STATE_POST_RUN",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "BSWM_ECUM_STATE_RUN",
+                                "origin": "AUTOSAR_ECUC"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMEcuMWakeupSource",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMEcuMWakeupSrcRef",
+                            "destination": "EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMEthIfPortGroupLinkStateChg",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This is an indication from the EthIf if the link state of a Ethernet interface switch port group has changed.",
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMEthIfSwitchPortGroupRef",
+                            "destination": "EthIf/EthIfConfigSet/EthIfSwitchPortGroup",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "This is a reference to the Ethernet Interface Switch Port Group that the indication corresponds to.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMEthSMIndication",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMEthSMChannelRef",
+                            "destination": "ComM/ComMConfigSet/ComMChannel",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMFrSMIndication",
+                        "mult-min": 0,
+                        "mult-max": 0,
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMGenericRequest",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "integer",
+                            "name": "BswMModeRequesterId",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "max": 65535
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMJ1939DcmBroadcastStatus",
+                        "mult-min": 0,
+                        "mult-max": 0,
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMJ1939NmIndication",
+                        "mult-min": 0,
+                        "mult-max": 0,
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMLinSMIndication",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This is an indication of the current state of the LIN State Manager.",
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMLinSMChannelRef",
+                            "destination": "ComM/ComMConfigSet/ComMChannel",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "This is a reference to the LIN channel handle that the mode request corresponds to.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMLinScheduleIndication",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This is an indication of the currently active LIN Schedule Table for a specific LIN Interface.",
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMLinSMChannelRef",
+                            "destination": "ComM/ComMConfigSet/ComMChannel",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "This is a reference to the LIN channel handle that the mode request corresponds to.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMLinTpModeRequest",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This is a LinTp mode request from the LinIf. This port corresponds to a call of the BswM_LinTp_RequestMode API.",
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMLinTpChannelRef",
+                            "destination": "ComM/ComMConfigSet/ComMChannel",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "This is a reference to the LIN Interface Channel that the mode request corresponds to.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMNmStateChangeNotification",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This is a notification from the Nm module that its state has changed.",
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMNmChannelRef",
+                            "destination": "ComM/ComMConfigSet/ComMChannel",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "This is a reference to the channel handle that this notification corresponds to.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMNvMJobModeIndication",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Indicates the current status of a multi block job. The job is identified via BswMNvmService; possible indication values are those of NvM_RequestResultType.",
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "enum",
+                            "name": "BswMNvmService",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Identifies the Nvm job associated with the mode request.",
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "literal": [
+                              "NvmCancelWriteAll",
+                              "NvmFirstInitAll",
+                              "NvmReadAll",
+                              "NvmValidateAll",
+                              "NvmWriteAll"
+                            ],
+                            "literals": [
+                              {
+                                "name": "NvmCancelWriteAll",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "NvmFirstInitAll",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "NvmReadAll",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "NvmValidateAll",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "NvmWriteAll",
+                                "origin": "AUTOSAR_ECUC"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMNvMRequest",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Via this Mode Request Source the NvM indicates the current status of the specified block. Possible values are those of NvM_RequestResultType.",
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMNvMBlockRef",
+                            "destination": "NvM/NvMBlockDescriptor",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "This is a reference to the NvM Block Descriptor that the request corresponds to.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMSdClientServiceCurrentState",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Used by Service Discovery module to indicate current state of the Client Service (available/down).",
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMSdClientMethodsRef",
+                            "destination": "Sd/SdConfig/SdInstance/SdClientService",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "This is a reference to a client service in the Sd module.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMSdConsumedEventGroupCurrentState",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Used by Service Discovery to indicate current status of the EventHandler (requested/released).",
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMSdConsumedEventGroupRef",
+                            "destination": "Sd/SdConfig/SdInstance/SdClientService/SdConsumedEventGroup",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "This is a reference to an eventGroup that is defined within a client service in the Sd module.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMSdEventHandlerCurrentState",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Used by Service Discovery to indicate current status of the EventHandler (requested/released).",
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMSdEventHandlerRef",
+                            "destination": "Sd/SdConfig/SdInstance/SdServerService/SdEventHandler",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "This is a reference to an event handler that is defined within a server service in the Sd module.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMSoAdSoConModeChg",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This is an indication of the current state of the SoAd.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-multiplicity": false,
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMSoAdSocketConnectionRef",
+                            "destination": "SoAd/SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "This is a reference to the SoAdSocketConnection that the mode request corresponds to.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMSwcModeNotification",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "foreign-reference",
+                            "name": "BswMSwcModeNotificationModeDeclarationGroupPrototypeRef",
+                            "destination": "MODE-DECLARATION-GROUP-PROTOTYPE",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "destination-type": "MODE-DECLARATION-GROUP-PROTOTYPE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMSwcModeRequest",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "foreign-reference",
+                            "name": "BswMSwcModeRequestVariableDataPrototypeRef",
+                            "destination": "VARIABLE-DATA-PROTOTYPE",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "destination-type": "VARIABLE-DATA-PROTOTYPE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMTimer",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "* BSWM_TIMER_STOPPED (intial) (The timer has been stopped by an action) * BSWM_TIMER_STARTED (The timer has been started by an action) * BSWM_TIMER_EXPIRED (The timer has expired)",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "BswMRule",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": true,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "boolean",
+                    "name": "BswMNestedExecutionOnly",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "false: an Independent rule, i.e. to be evaluated each time applicable (both as standalone Rule driven by its own BswMModeRequestSource and when referenced by another Rule). true: a Subordinated rule, to be evaluated ONLY as a result of being referenced in one or more Action Lists.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "default": false
+                  },
+                  {
+                    "type": "enum",
+                    "name": "BswMRuleInitState",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Action lists are executed when the result of a rule evaluation have changed since the last evaluation. This parameter defines the \"previous evaluation result\" of a rule to be used after initialization of the BswM. If this parameter is set to BSWM_UNDEFINED, the evaluation result is always treated as changed at the first evaluation of the rule after initialization. If this parameter is set to BSWM_TRUE, the evaluation result is treated as changed if the rule is evaluated to false. If this parameter is set to BSWM_FALSE, the evaluation result is treated as changed if the rule is evaluated to true.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "BSWM_FALSE",
+                      "BSWM_TRUE",
+                      "BSWM_UNDEFINED"
+                    ],
+                    "literals": [
+                      {
+                        "name": "BSWM_FALSE",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "BSWM_TRUE",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "BSWM_UNDEFINED",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "BswMRuleExpressionRef",
+                    "destination": "BswM/BswMConfig/BswMArbitration/BswMLogicalExpression",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "BswMRuleFalseActionList",
+                    "destination": "BswM/BswMConfig/BswMModeControl/BswMActionList",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": true,
+                    "post-build-variant-multiplicity": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "BswMRuleTrueActionList",
+                    "destination": "BswM/BswMConfig/BswMModeControl/BswMActionList",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": true,
+                    "post-build-variant-multiplicity": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "BswMDataTypeMappingSets",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "A collection of references to DataTypeMappingSets. The code generation does not read this collection: an ApplicationDataType is resolved through every loaded DataTypeMappingSet.",
+            "origin": "AUTOSAR_ECUC",
+            "refers": [
+              {
+                "type": "foreign-reference",
+                "name": "BswMDataTypeMappingSetRef",
+                "destination": "DATA-TYPE-MAPPING-SET",
+                "mult-min": 1,
+                "mult-max": 65535,
+                "description": "Reference to a DataTypeMappingSet.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "DATA-TYPE-MAPPING-SET"
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "BswMModeControl",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "BswMAction",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "choice-container",
+                    "name": "BswMAvailableActions",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "containers": [
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMClearEventRequest",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMClearEventRequestPortRef",
+                            "destination": "BswM/BswMConfig/BswMArbitration/BswMEventRequestPort",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMComMAllowCom",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "boolean",
+                            "name": "BswMComAllowed",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMComMAllowChannelRef",
+                            "destination": "ComM/ComMConfigSet/ComMChannel",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMComMModeLimitation",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Parameters of the limitation of the communication mode of a ComM channel. ComM_LimitChannelToNoComMode is called when this action is configured.",
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "boolean",
+                            "name": "BswMComMLimitMode",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Corresponds to the parameter \"Status\" of the function ComM_LimitChannelToNoComMode.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMComMLimitChannelRef",
+                            "destination": "ComM/ComMConfigSet/ComMChannel",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Corresponds to the parameter \"Channel\" of the function ComM_LimitChannelToNoComMode.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMComMModeSwitch",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "enum",
+                            "name": "BswMComMRequestedMode",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "literal": [
+                              "BSWM_COMM_FULL_COMMUNICATION",
+                              "BSWM_COMM_NO_COMMUNICATION"
+                            ],
+                            "literals": [
+                              {
+                                "name": "BSWM_COMM_FULL_COMMUNICATION",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "BSWM_COMM_NO_COMMUNICATION",
+                                "origin": "AUTOSAR_ECUC"
+                              }
+                            ]
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMComMUserRef",
+                            "destination": "ComM/ComMConfigSet/ComMUser",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMCoreHaltMode",
+                        "mult-min": 0,
+                        "mult-max": 0,
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMDeadlineMonitoringControl",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This container includes all parameters related to enabling and disabling of deadline monitoring for one or several PDUs in COM.",
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMDisabledDMPduGroupRef",
+                            "destination": "Com/ComConfig/ComIPduGroup",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 0,
+                            "mult-max": 65535,
+                            "description": "This is a reference to a PDU Group for which the Deadline Monitoring should be disabled.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "reference",
+                            "name": "BswMEnabledDMPduGroupRef",
+                            "destination": "Com/ComConfig/ComIPduGroup",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 0,
+                            "mult-max": 65535,
+                            "description": "This is a reference to a PDU Group for which the Deadline Monitoring should be enabled.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMEcuMDriverInitListBswM",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMEcuMDriverInitListBswMRef",
+                            "destination": "EcuM/EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMEcuMGoDownHaltPoll",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMEcuMUserIdRef",
+                            "destination": "EcuM/EcuMConfiguration/EcuMFlexConfiguration/EcuMFlexUserConfig",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMEcuMSelectShutdownTarget",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "enum",
+                            "name": "BswMEcuMShutdownTarget",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "literal": [
+                              "BSWM_ECUM_SHUTDOWN_TARGET_OFF",
+                              "BSWM_ECUM_SHUTDOWN_TARGET_RESET",
+                              "BSWM_ECUM_SHUTDOWN_TARGET_SLEEP"
+                            ],
+                            "literals": [
+                              {
+                                "name": "BSWM_ECUM_SHUTDOWN_TARGET_OFF",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "BSWM_ECUM_SHUTDOWN_TARGET_RESET",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "BSWM_ECUM_SHUTDOWN_TARGET_SLEEP",
+                                "origin": "AUTOSAR_ECUC"
+                              }
+                            ]
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMEcuMResetModeRef",
+                            "destination": "EcuM/EcuMConfiguration/EcuMFlexConfiguration/EcuMResetMode",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "reference",
+                            "name": "BswMEcuMSleepModeRef",
+                            "destination": "EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMSleepMode",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMEcuMStateSwitch",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "enum",
+                            "name": "BswMEcuMState",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "literal": [
+                              "BSWM_ECUM_STATE_POST_RUN",
+                              "BSWM_ECUM_STATE_RUN",
+                              "BSWM_ECUM_STATE_SHUTDOWN",
+                              "BSWM_ECUM_STATE_SLEEP",
+                              "BSWM_ECUM_STATE_STARTUP"
+                            ],
+                            "literals": [
+                              {
+                                "name": "BSWM_ECUM_STATE_POST_RUN",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "BSWM_ECUM_STATE_RUN",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "BSWM_ECUM_STATE_SHUTDOWN",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "BSWM_ECUM_STATE_SLEEP",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "BSWM_ECUM_STATE_STARTUP",
+                                "origin": "AUTOSAR_ECUC"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMEthIfStartAllPorts",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This container defines the action to call EthIf_StartAllPorts from BswM and thus to start all affected EthSwtPorts.",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMEthIfSwitchPortGroupRequestMode",
+                        "mult-min": 0,
+                        "mult-max": 0,
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMFrSMAllSlots",
+                        "mult-min": 0,
+                        "mult-max": 0,
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMIdsMBlockStateChangeRequest",
+                        "mult-min": 0,
+                        "mult-max": 0,
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMIdsMTransmissionStateChangeRequest",
+                        "mult-min": 0,
+                        "mult-max": 0,
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMJ1939DcmStateSwitch",
+                        "mult-min": 0,
+                        "mult-max": 0,
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMJ1939RmStateSwitch",
+                        "mult-min": 0,
+                        "mult-max": 0,
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMLinScheduleSwitch",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This container includes all parameters related to a switch of LIN schedule table. LinSM_ScheduleRequest is called when this action is configured.\n\nThe configuration for the \"network\" parameter can be accessed via the reference LinSMComMNetworkHandleRef contained in the parent container LinSMChannel of the container referenced by BswMLinScheduleRef.",
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMLinScheduleRef",
+                            "destination": "LinSM/LinSMConfigSet/LinSMChannel/LinSMSchedule",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "This is a reference to the LIN schedule table that the LIN SM shall change to.\n\nThis reference corresponds to the parameter \"schedule\" of the function LinSM_ScheduleRequest.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMNMControl",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Nm_EnableCommunication or Nm_DisableCommunication is called when this action is configured.",
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "enum",
+                            "name": "BswMNMAction",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Selects Nm_DisableCommunication or Nm_EnableCommunication.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "literal": [
+                              "BSWM_NM_DISABLE",
+                              "BSWM_NM_ENABLE"
+                            ],
+                            "literals": [
+                              {
+                                "name": "BSWM_NM_DISABLE",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "BSWM_NM_ENABLE",
+                                "origin": "AUTOSAR_ECUC"
+                              }
+                            ]
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMComMNetworkHandleRef",
+                            "destination": "ComM/ComMConfigSet/ComMChannel",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Corresponds to the parameter \"NetworkHandle\" of the functions Nm_EnableCommunication and Nm_DisableCommunication.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMPduGroupSwitch",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This container includes references to the PDU Groups that shall be enabled and disabled.",
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "boolean",
+                            "name": "BswMPduGroupSwitchReinit",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "This parameter defines if the data of the I-PDUs, shadow buffers of contained signal groups etc. are reinitialized when the PDU Group is started. This parameter corresponds to the parameter \"initialize\" of the function Com_IpduGroupStart.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "default": false
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMDisabledPduGroupRef",
+                            "destination": "Com/ComConfig/ComIPduGroup",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 0,
+                            "mult-max": 65535,
+                            "description": "This is a reference to a PDU Group that should be disabled. This reference corresponds to the parameter \"IpduGroupId\" of the function Com_IpduGroupStop.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "reference",
+                            "name": "BswMEnabledPduGroupRef",
+                            "destination": "Com/ComConfig/ComIPduGroup",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 0,
+                            "mult-max": 65535,
+                            "description": "This is a reference to a PDU Group that should be enabled. This reference corresponds to the parameter \"IpduGroupId\" of the function Com_IpduGroupStart.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMPduRouterControl",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Enabling and disabling of the routing of Routing Path Groups in the PDU Router. PduR_EnableRouting or PduR_DisableRouting is called when this action is configured.",
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "enum",
+                            "name": "BswMPduRouterAction",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Selects PduR_DisableRouting or PduR_EnableRouting.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "literal": [
+                              "BSWM_PDUR_DISABLE",
+                              "BSWM_PDUR_ENABLE"
+                            ],
+                            "literals": [
+                              {
+                                "name": "BSWM_PDUR_DISABLE",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "BSWM_PDUR_ENABLE",
+                                "origin": "AUTOSAR_ECUC"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "boolean",
+                            "name": "BswMPduRouterDisableInitBuffer",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "If BswMPduRouterAction is BSWM_PDUR_DISABLE and this parameter is true, PduR_DisableRouting is called with the parameter \"initialize\" set to true, otherwise with false.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMPduRoutingPathGroupRef",
+                            "destination": "PduR/PduRRoutingPaths/PduRRoutingPathGroup",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 65535,
+                            "description": "Corresponds to the parameter \"id\" of the functions PduR_EnableRouting and PduR_DisableRouting; one call per reference.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMRteModeRequest",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "A mode request the BswM sends to an SW-C acting as mode manager. Rte_Write is called when this action is configured.",
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "foreign-reference",
+                            "name": "BswMRequestedModeRef",
+                            "destination": "MODE-DECLARATION",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Foreign reference to the requested Mode Declaration.",
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "destination-type": "MODE-DECLARATION"
+                          },
+                          {
+                            "type": "reference",
+                            "name": "BswMRteModeRequestPortRef",
+                            "destination": "BswM/BswMConfig/BswMModeControl/BswMRteModeRequestPort",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Reference to a BswMRteModeRequestPort.",
+                            "origin": "AUTOSAR_ECUC",
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMRteStart",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMRteStop",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMRteSwitch",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMRteSwitchPortRef",
+                            "destination": "BswM/BswMConfig/BswMModeControl/BswMSwitchPort",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "foreign-reference",
+                            "name": "BswMSwitchedMode",
+                            "destination": "MODE-DECLARATION",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "destination-type": "MODE-DECLARATION"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMSchMSwitch",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMSchMSwitchPortRef",
+                            "destination": "BswM/BswMConfig/BswMModeControl/BswMSwitchPort",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "foreign-reference",
+                            "name": "BswMSchMSwitchedMode",
+                            "destination": "MODE-DECLARATION",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "destination-type": "MODE-DECLARATION"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMSdClientServiceModeRequest",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This container includes all parameters related to the selection of an client service of Sd. Sd_ClientServiceSetState is called when this action is configured.",
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "enum",
+                            "name": "BswMSdClientServiceState",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "This parameter specifies if the corresponding client service shall be released or requested.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "literal": [
+                              "BSWM_SD_CLIENT_SERVICE_RELEASED",
+                              "BSWM_SD_CLIENT_SERVICE_REQUESTED"
+                            ],
+                            "literals": [
+                              {
+                                "name": "BSWM_SD_CLIENT_SERVICE_RELEASED",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "BSWM_SD_CLIENT_SERVICE_REQUESTED",
+                                "origin": "AUTOSAR_ECUC"
+                              }
+                            ]
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMSdClientMethodsRef",
+                            "destination": "Sd/SdConfig/SdInstance/SdClientService",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "This is a reference to a client service in the Sd module.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMSdConsumedEventGroupModeRequest",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This container includes all parameters related to the selection of a consumed EventGroup of Sd. Sd_ConsumedEventGroupSetState is called when this action is configured.",
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "enum",
+                            "name": "BswMSdConsumedEventGroupState",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "This parameter specifies if the corresponding consumed event group shall be released or requested.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "literal": [
+                              "BSWM_SD_CONSUMED_EVENTGROUP_RELEASED",
+                              "BSWM_SD_CONSUMED_EVENTGROUP_REQUESTED"
+                            ],
+                            "literals": [
+                              {
+                                "name": "BSWM_SD_CONSUMED_EVENTGROUP_RELEASED",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "BSWM_SD_CONSUMED_EVENTGROUP_REQUESTED",
+                                "origin": "AUTOSAR_ECUC"
+                              }
+                            ]
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMSdConsumedEventGroupRef",
+                            "destination": "Sd/SdConfig/SdInstance/SdClientService/SdConsumedEventGroup",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "This is a reference to an eventGroup that is defined within a client service in the Sd module.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMSdServerServiceModeRequest",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This container includes all parameters related to the selection of a server service of Sd. Sd_ServerServiceSetState is called when this action is configured.",
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "enum",
+                            "name": "BswMSdServerServiceState",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "This parameter specifies if the corresponding server service shall be down or available.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "literal": [
+                              "BSWM_SD_SERVER_SERVICE_AVAILABLE",
+                              "BSWM_SD_SERVER_SERVICE_DOWN"
+                            ],
+                            "literals": [
+                              {
+                                "name": "BSWM_SD_SERVER_SERVICE_AVAILABLE",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "BSWM_SD_SERVER_SERVICE_DOWN",
+                                "origin": "AUTOSAR_ECUC"
+                              }
+                            ]
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMSdServerMethodsRef",
+                            "destination": "Sd/SdConfig/SdInstance/SdServerService",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "This is a reference to a server service in the Sd module.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMSdServiceGroupSwitch",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "This container includes references to the SdServiceGroups that shall be enabled and disabled.",
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMDisabledSdServiceGroupRef",
+                            "destination": "Sd/SdConfig/SdServiceGroup",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 0,
+                            "mult-max": 65535,
+                            "description": "This is a reference to a SdServiceGroup that should be disabled. This reference corresponds to the parameter \"ServiceGroupId\" of the function Sd_ServiceGroupStop.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "reference",
+                            "name": "BswMEnabledSdServiceGroupRef",
+                            "destination": "Sd/SdConfig/SdServiceGroup",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 0,
+                            "mult-max": 65535,
+                            "description": "This is a reference to a SdServiceGroup that should be enabled. This reference corresponds to the parameter \"ServiceGroupId\" of the function Sd_ServiceGroupStart.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMSetFirewallState",
+                        "mult-min": 0,
+                        "mult-max": 0,
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMSwitchIPduMode",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Switching of the transmission mode of an I-PDU. Com_SwitchIpduTxMode is called when this action is configured.",
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "boolean",
+                            "name": "BswMSwitchIPduModeValue",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Corresponds to the parameter \"Mode\" of the function Com_SwitchIpduTxMode.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMSwitchIPduModeRef",
+                            "destination": "Com/ComConfig/ComIPdu",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Corresponds to the parameter \"PduId\" of the function Com_SwitchIpduTxMode.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMTimerControl",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "enum",
+                            "name": "BswMTimerAction",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "literal": [
+                              "BSWM_TIMER_START",
+                              "BSWM_TIMER_STOP"
+                            ],
+                            "literals": [
+                              {
+                                "name": "BSWM_TIMER_START",
+                                "origin": "AUTOSAR_ECUC"
+                              },
+                              {
+                                "name": "BSWM_TIMER_STOP",
+                                "origin": "AUTOSAR_ECUC"
+                              }
+                            ],
+                            "default": "BSWM_TIMER_START"
+                          },
+                          {
+                            "type": "float",
+                            "name": "BswMTimerValue",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "The timer value in seconds the timer is started with. The range includes 0 as the configuration chapter of the SWS gives it, [0 .. INF] (ECUC_BswM_01061), where the standardized module definition gives ]0 .. INF[; the finite upper bound 3600 stands for INF and is included.",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "min-interval-type": "CLOSED",
+                            "max": 3600,
+                            "max-interval-type": "CLOSED"
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMTimerRef",
+                            "destination": "BswM/BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource/BswMTimer",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMTriggerIPduSend",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Triggering of an I-PDU to be sent by COM. Com_TriggerIPDUSend is called when this action is configured.",
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "BswMTriggeredIPduRef",
+                            "destination": "Com/ComConfig/ComIPdu",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 65535,
+                            "description": "Corresponds to the parameter \"PduId\" of the function Com_TriggerIPDUSend; one call per reference.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "BswMUserCallout",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "params": [
+                          {
+                            "type": "string",
+                            "name": "BswMUserCalloutFunction",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Example usage can be: Actions to initialize other BSW modules Action to call NvM_ReadAll() Action to call NvM_WriteAll()",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": false,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "BswMActionList",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": true,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "enum",
+                    "name": "BswMActionListExecution",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "BSWM_CONDITION",
+                      "BSWM_TRIGGER"
+                    ],
+                    "literals": [
+                      {
+                        "name": "BSWM_CONDITION",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "BSWM_TRIGGER",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "name": "BswMActionListPriority",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Highest priority action list will be executed first. Zero (0) is lowest priority, and 255 is highest priority.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255,
+                    "default": 0
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "BswMActionListItem",
+                    "mult-min": 1,
+                    "mult-max": 256,
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": true,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "boolean",
+                        "name": "BswMAbortOnFail",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": true,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "default": false
+                      },
+                      {
+                        "type": "integer",
+                        "name": "BswMActionListItemIndex",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": true,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      },
+                      {
+                        "type": "integer",
+                        "name": "BswMReportFailRuntimeErrorId",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": true,
+                        "post-build-variant-multiplicity": true,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 128,
+                        "max": 255,
+                        "default": 128
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "choice-reference",
+                        "name": "BswMActionListItemRef",
+                        "destination": "BswM/BswMConfig/BswMModeControl/BswMAction, BswM/BswMConfig/BswMModeControl/BswMActionList, BswM/BswMConfig/BswMArbitration/BswMRule",
+                        "dests": [
+                          "ECUC-PARAM-CONF-CONTAINER-DEF",
+                          "ECUC-PARAM-CONF-CONTAINER-DEF",
+                          "ECUC-PARAM-CONF-CONTAINER-DEF"
+                        ],
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": true,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "destinations": [
+                          "BswM/BswMConfig/BswMModeControl/BswMAction",
+                          "BswM/BswMConfig/BswMModeControl/BswMActionList",
+                          "BswM/BswMConfig/BswMArbitration/BswMRule"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "BswMRteModeRequestPort",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "A mode request port the BswM uses to send mode requests to an SW-C acting as mode manager; when a BswMRteModeRequest references it, the BswM service component carries the corresponding PPort.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "instance-reference",
+                    "name": "BswMRteModeRequestPortInterfaceRef",
+                    "destination": "VARIABLE-DATA-PROTOTYPE",
+                    "destination-context": "SW-COMPONENT-PROTOTYPE* PORT-PROTOTYPE",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Instance reference to the variable data prototype used for the mode request.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "destination-type": "VARIABLE-DATA-PROTOTYPE"
+                  },
+                  {
+                    "type": "foreign-reference",
+                    "name": "BswMRteModeRequestVariableDataPrototypeSRRef",
+                    "destination": "VARIABLE-DATA-PROTOTYPE",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Foreign reference to the VariableDataPrototype used for the mode request.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "destination-type": "VARIABLE-DATA-PROTOTYPE"
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "BswMSwitchPort",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "foreign-reference",
+                    "name": "BswMModeSwitchInterfaceRef",
+                    "destination": "",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "foreign-reference",
+                    "name": "BswMSchMModeDeclarationGroupRef",
+                    "destination": "MODE-DECLARATION-GROUP",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "destination-type": "MODE-DECLARATION-GROUP"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "BswMGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "BswMCanSMEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "BswMComMEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "BswMDcmEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "true: Enabled false: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "BswMDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "* true: detection and notification is enabled. * false: detection and notification is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "BswMEcuMEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "true: Enabled false: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "BswMEthIfEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "enable/disable EthIf module related BswM API. When true, publishes BswM_EthIf.h for the port-group link-state indication and compiles the EthIf_StartAllPorts action case (SWS_BswM_91001, SWS_BswM_00286).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "BswMEthSMEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "BswMFrSMEnabled",
+            "mult-min": 0,
+            "mult-max": 0,
+            "origin": "AUTOSAR_ECUC"
+          },
+          {
+            "type": "boolean",
+            "name": "BswMGenericRequestEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "true: Enabled false: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "BswMJ1939DcmEnabled",
+            "mult-min": 0,
+            "mult-max": 0,
+            "origin": "AUTOSAR_ECUC"
+          },
+          {
+            "type": "boolean",
+            "name": "BswMJ1939NmEnabled",
+            "mult-min": 0,
+            "mult-max": 0,
+            "origin": "AUTOSAR_ECUC"
+          },
+          {
+            "type": "boolean",
+            "name": "BswMLinSMEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "enable/disable LinSM module related BswM API:\n\ntrue: Enabled false: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "BswMLinTPEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "enable/disable LinTP module related BswM API:\n\ntrue: Enabled false: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "float",
+            "name": "BswMMainFunctionPeriod",
+            "mult-min": 0,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "min-interval-type": "OPEN",
+            "max": 3600,
+            "max-interval-type": "OPEN"
+          },
+          {
+            "type": "boolean",
+            "name": "BswMNmEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "enable/disable Nm module related BswM API. When true, publishes BswM_Nm.h for the Nm state-change notification and the CarWakeup indication (SWS_BswM_91002, SWS_BswM_00235).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "BswMNvMEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "enable/disable NvM module related BswM API. When true, publishes BswM_NvM.h for the multi-block job mode indication (SWS_BswM_00152).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "BswMSdControlEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "enable/disable ServiceDiscovery Control for Applications: true: Enabled false: Disabled. The control (the Sd mode request sources and Sd set-state actions of chapter 7.8) is authored in the BswM configuration and the application ports; the generator emits what is authored and does not read this switch.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "BswMSdEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "enable/disable Sd module related BswM API.\n\ntrue: Enabled false: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "BswMSoAdEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "enable/disable SoAd module related BswM API:\n\ntrue: Enabled false: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "BswMVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "true: Enabled false: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "BswMUserIncludeFiles",
+            "mult-min": 0,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "string",
+                "name": "BswMUserIncludeFile",
+                "mult-min": 1,
+                "mult-max": 255,
+                "description": "The value of this parameter shall be used as h-char-sequence or q-char-sequence according to ISO C99. The parameter value shall not represent a path.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

@@ -1,0 +1,151 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "EastZoneRainLightSensor",
+  "type": "application",
+  "description": "RainLightSensor of the EastZone (right side of the vehicle (passenger side)): rain and light sensor module.",
+  "ports": [
+    {
+      "name": "RainLightSensorStatus",
+      "direction": "provided",
+      "port-interface": "RainLightSensor_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "RainLightSensor_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "ScenarioClock",
+      "direction": "required",
+      "port-interface": "ScenarioClock",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "ScenarioClock/ElapsedMs",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "AmbientLight",
+      "direction": "provided",
+      "port-interface": "AmbientLight",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "AmbientLight/LightIntensity",
+          "init-value": {
+            "kind": "numerical",
+            "value": 80
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "EastZoneRainLightSensor_Init",
+        "symbol": "EastZoneRainLightSensor_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneRainLightSensor_Main",
+        "symbol": "EastZoneRainLightSensor_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ScenarioClock_ElapsedMs",
+            "data-element": "ElapsedMs",
+            "r-port-prototype": "ScenarioClock"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_RainLightSensorStatus_Status",
+            "data-element": "Status",
+            "p-port-prototype": "RainLightSensorStatus"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_AmbientLight_LightIntensity",
+            "data-element": "LightIntensity",
+            "p-port-prototype": "AmbientLight"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "EastZoneRainLightSensorInitEvent",
+        "start-on-event": "EastZoneRainLightSensor_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "EastZoneRainLightSensorMainTiming",
+        "start-on-event": "EastZoneRainLightSensor_Main",
+        "period": 0.01,
+        "offset": 0
+      }
+    ]
+  }
+}

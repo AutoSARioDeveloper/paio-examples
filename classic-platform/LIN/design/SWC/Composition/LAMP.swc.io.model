@@ -1,0 +1,123 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "LAMP",
+  "type": "composition",
+  "ports": [
+    {
+      "name": "RpLightCommand",
+      "direction": "required",
+      "port-interface": "IfLightCommand",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "RpDimRequest",
+      "direction": "required",
+      "port-interface": "IfLevel",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "PpLampBrightness",
+      "direction": "provided",
+      "port-interface": "IfLampBrightness",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "RpSelfTestRequest",
+      "direction": "required",
+      "port-interface": "IfCode",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "PpLampFault",
+      "direction": "provided",
+      "port-interface": "IfCode",
+      "port-interface-category": "sender-receiver"
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "SwcLampDriver",
+      "swc-ref": "Application/SwcLampDriver"
+    },
+    {
+      "name": "SwcLampSupervisor",
+      "swc-ref": "Application/SwcLampSupervisor"
+    },
+    {
+      "name": "PRTE",
+      "swc-ref": "Composition/PRTE_LAMP"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Delegation_RpLightCommand_SwcLampDriver",
+      "category": "delegation",
+      "outer-port": "RpLightCommand",
+      "inner": {
+        "prototype": "SwcLampDriver",
+        "port": "RpLightCommand"
+      }
+    },
+    {
+      "name": "Delegation_RpDimRequest_SwcLampDriver",
+      "category": "delegation",
+      "outer-port": "RpDimRequest",
+      "inner": {
+        "prototype": "SwcLampDriver",
+        "port": "RpDimRequest"
+      }
+    },
+    {
+      "name": "Delegation_PpLampBrightness_SwcLampDriver",
+      "category": "delegation",
+      "outer-port": "PpLampBrightness",
+      "inner": {
+        "prototype": "SwcLampDriver",
+        "port": "PpLampBrightness"
+      }
+    },
+    {
+      "name": "Delegation_RpSelfTestRequest_SwcLampSupervisor",
+      "category": "delegation",
+      "outer-port": "RpSelfTestRequest",
+      "inner": {
+        "prototype": "SwcLampSupervisor",
+        "port": "RpSelfTestRequest"
+      }
+    },
+    {
+      "name": "Delegation_PpLampFault_SwcLampSupervisor",
+      "category": "delegation",
+      "outer-port": "PpLampFault",
+      "inner": {
+        "prototype": "SwcLampSupervisor",
+        "port": "PpLampFault"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_SwcLampDriver_SwcLampDriver_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SwcLampDriver"
+      },
+      "requester": {
+        "prototype": "SwcLampDriver",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_SwcLampSupervisor_SwcLampSupervisor_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SwcLampSupervisor"
+      },
+      "requester": {
+        "prototype": "SwcLampSupervisor",
+        "port": "RpDltLog"
+      }
+    }
+  ]
+}

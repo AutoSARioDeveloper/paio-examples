@@ -1,0 +1,791 @@
+{
+  "module": {
+    "name": "Nm",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "NmChannelConfig",
+        "mult-min": 1,
+        "mult-max": 255,
+        "description": "This container contains the channel-specific configuration parameters of the NM Interface.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "NmActiveCoordinator",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter indicates whether an NM channel that is part of an Nm coordination cluster is coordinated actively (TRUE) or passively (FALSE). An actively coordinated channel is released by the coordinated shutdown and carries the NM coordinator sleep ready bit (SWS_Nm_00175, SWS_Nm_00176, SWS_Nm_00259); a passively coordinated channel forwards the received sleep ready bit to the active channels (SWS_Nm_00261, SWS_Nm_00271). The generator requires the parameter on every channel that carries an NmCoordClusterIndex and rejects a FALSE value on an NM_BUSNM_LOCALNM channel and, with NmCoordinatorSupportEnabled TRUE, more than one FALSE per cluster (ECUC_Nm_00236 dependency).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "NmChannelSleepMaster",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This parameter shall be set to indicate that the sleep of this network can be decided by the local node alone: the NM coordinator then considers the channel always ready to sleep and does not wait for Nm_RemoteSleepIndication of it (SWS_Nm_00228). The generator carries the authored value into the channel row and raises no diagnostic for a TRUE value on a channel without NmCoordClusterIndex, the case the dependency of this parameter (ECUC_Nm_00227) names.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "NmComUserDataSupport",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter indicates whether on a NM channel user data is accessed via Com signals or by SetUserData API. The generator requires, when NmUserDataEnabled is true and no channel sets this value, the bus NM ComUserDataSupport switch to be false, because the Nm dispatch of Nm_SetUserData calls the bus NM service (ECUC_Nm_00241, SWS_Nm_00138).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "integer",
+            "name": "NmCoordClusterIndex",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "The NM coordination cluster this channel belongs to; a channel without the parameter belongs to no cluster (SWS_Nm_00168). The coordination algorithm runs per cluster in Nm_MainFunction (SWS_Nm_00167, SWS_Nm_00171). The generator requires NmPassiveModeEnabled FALSE on a cluster channel (ECUC_Nm_00221 dependency) and derives the shutdown delay of the channel from NmGlobalCoordinatorTime and the bus NM timing (SWS_Nm_00175).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 255
+          },
+          {
+            "type": "boolean",
+            "name": "NmDynamicPncToChannelMappingEnabled",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Channel-specific parameter to enable the dynamic PNC-to-channel-mapping feature: Nm_PnLearningRequest dispatches to the bus NM of the channel (SWS_Nm_00503), a received learning bit is forwarded as ComM_Nm_PncLearningBitIndication (SWS_Nm_00504) and leaving the Repeat Message State is forwarded as ComM_Nm_RepeatMessageLeftIndication (SWS_Nm_00501). The generator requires NmDynamicPncToChannelMappingSupport TRUE (ECUC_Nm_00248 dependency).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "NmPassiveModeEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "integer",
+            "name": "NmPncBitVectorLength",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 63,
+            "default": 0
+          },
+          {
+            "type": "boolean",
+            "name": "NmPnEnabled",
+            "mult-min": 0,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "NmPnEraCalcEnabled",
+            "mult-min": 0,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "NmStateReportEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies whether the NMS (network management state) shall be set for this network: with TRUE and a configured NmStateReportSignalRef, Nm_StateChangeNotification sends the SWS_Nm_00509 transition value through Com_SendSignal (SWS_Nm_00249). The generator requires NmStateChangeIndEnabled TRUE and NmComUserDataSupport TRUE on the channel for a TRUE value (ECUC_Nm_00231 dependency).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "NmSynchronizingNetwork",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "If this parameter is TRUE, this network is the synchronizing network of its NM coordination cluster: the coordinated shutdown waits for Nm_SynchronizationPoint of this network (SWS_Nm_00172, SWS_Nm_00173). With NmCoordinatorSupportEnabled TRUE the generator rejects more than one TRUE per cluster, a TRUE value in a cluster with a passively coordinated channel (ECUC_Nm_00223 dependency) and a TRUE value on a CanNm or UdpNm channel, which never calls Nm_SynchronizationPoint (SWS_Nm_00172); a TRUE value on a channel without NmCoordClusterIndex raises no diagnostic.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "NmComMChannelRef",
+            "destination": "ComM/ComMConfigSet/ComMChannel",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "NmStateReportSignalRef",
+            "destination": "Com/ComConfig/ComSignal",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Reference to the Com signal the NMS is written to with Com_SendSignal on every SWS_Nm_00509 transition of this channel (SWS_Nm_00249); the generated configuration carries the ComSignal handle and binds Com_SendSignal. The generator reads the reference only with NmStateReportEnabled TRUE on the channel (ECUC_Nm_00232 dependency); otherwise no generated code depends on it and it raises no diagnostic.",
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ],
+        "containers": [
+          {
+            "type": "choice-container",
+            "name": "NmBusType",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "NmGenericBusNmConfig",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "The generic bus NM arm of the NmBusType choice: the channel is served by a bus NM whose API name prefix is NmGenericBusNmPrefix (SWS_Nm_00051, SWS_Nm_00119, SWS_Nm_00166). The generated Nm configuration declares the prefixed services and dispatches the channel to them through a function table; the one-shot scaffold src/Nm_Callbacks.c carries their empty bodies.",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "string",
+                    "name": "NmGenericBusNmPrefix",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The prefix which identifies the generic Bus Nm. This will be used to determine the API name to be called by Nm for the provided interfaces of the Bus Nm. This string will used for the module prefix before the \"_\" character in the API call name.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "float",
+                    "name": "NmGenericBusNmShutdownTime",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "This parameter shall be used to calculate shutdown delay time: it is the TSHUTDOWN_CHANNEL of the channel the generator subtracts from NmGlobalCoordinatorTime (SWS_Nm_00175 note).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "min-interval-type": "CLOSED",
+                    "max": 3600,
+                    "max-interval-type": "CLOSED"
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "NmStandardBusNmConfig",
+                "mult-min": 0,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "enum",
+                    "name": "NmStandardBusType",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "NM_BUSNM_CANNM",
+                      "NM_BUSNM_LOCALNM",
+                      "NM_BUSNM_UDPNM"
+                    ],
+                    "literals": [
+                      {
+                        "name": "NM_BUSNM_CANNM",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "NM_BUSNM_LOCALNM",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "NM_BUSNM_UDPNM",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "NmPnFilterMaskByte",
+            "mult-min": 0,
+            "mult-max": 63,
+            "description": "Information for the filter of the PNC bit vector.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "NmPnFilterMaskByteIndex",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Index of the filter mask byte. Specifies the position within the filter mask byte array.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 62
+              },
+              {
+                "type": "integer",
+                "name": "NmPnFilterMaskByteValue",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Parameter to configure the filter mask byte.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255,
+                "default": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "NmGlobalConfig",
+        "mult-min": 1,
+        "mult-max": 1,
+        "origin": "AUTOSAR_ECUC",
+        "refers": [
+          {
+            "type": "reference",
+            "name": "NmEcucPartitionRef",
+            "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 0,
+            "origin": "AUTOSAR_ECUC",
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "NmGlobalConstants",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "NmNumberOfChannels",
+                "mult-min": 1,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 255
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "NmGlobalFeatures",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "boolean",
+                "name": "NmBusSynchronizationEnabled",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Preprocessor switch for enabling bus synchronization support of the bus NMs: the coordinated shutdown calls the bus NM RequestBusSynchronization service right before NetworkRelease (SWS_Nm_00176). The generator requires a TRUE value while NmCoordinatorSupportEnabled is TRUE (ECUC_Nm_00208 dependency).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "function-name",
+                "name": "NmCarWakeUpCallout",
+                "mult-min": 0,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "NmCarWakeUpRxEnabled",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables or disables CWU detection. The generator requires this value true when a bus NM channel enables the Car Wakeup Rx evaluation, because the bus NM calls Nm_CarWakeUpIndication (ECUC_Nm_00235, SWS_Nm_00251).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "boolean",
+                "name": "NmComControlEnabled",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Pre-processor switch for enabling the Communication Control support. The generator requires the ComControlEnabled switch of every active bus NM in the project to equal this value and rejects a passive bus NM whose switch is TRUE while this value is FALSE, because the Nm dispatch of Nm_DisableCommunication calls the bus NM service (ECUC_Nm_00210, SWS_Nm_00134).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "NmCoordinatorSupportEnabled",
+                "mult-min": 1,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "boolean",
+                "name": "NmCoordinatorSyncSupport",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables/disables the coordinator synchronisation support. The generator rejects a bus NM whose CoordinatorSyncSupport switch is TRUE while this value is FALSE, because the bus NM then calls Nm_CoordReadyToSleepIndication, which Nm provides only with this switch (ECUC_Nm_00240, SWS_Nm_00255); no formula ties the two values otherwise.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "NmDynamicPncToChannelMappingSupport",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Precompile time switch to enable the dynamic PNC-to-channel-mapping handling: Nm_PnLearningRequest exists with it (SWS_Nm_00502). The generator requires NmStateChangeIndEnabled TRUE while this switch is TRUE (ECUC_Nm_00215 dependency).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "float",
+                "name": "NmGlobalCoordinatorTime",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This parameter defines the maximum shutdown time of the connected and coordinated NM clusters, nested connections included (SWS_Nm_00281): the shutdown delay timer of every actively coordinated channel is this time less the TSHUTDOWN_CHANNEL of the channel (SWS_Nm_00175), and a value of 0 makes every delay 0 (SWS_Nm_00284). The generator reads the value only with NmCoordinatorSupportEnabled TRUE (ECUC_Nm_00237 dependency) and then requires it not below the TSHUTDOWN_CHANNEL of any cluster channel; without the support switch an authored value raises no diagnostic.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "CLOSED",
+                "max": 3600,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "boolean",
+                "name": "NmPartialNetworkSupportEnabled",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Pre-processor switch for enabling the Nm partial network support. A channel may enable NmPnEnabled only when this switch is TRUE (ECUC_Nm_00254 dependency); the combined EIRA storage and the PNC reset timers exist with it (SWS_Nm_00328, SWS_Nm_00330).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "boolean",
+                "name": "NmPduRxIndicationEnabled",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Pre-processor switch for enabling the PDU Rx Indication. The generator requires the value to equal the PduRxIndicationEnabled switch of every bus NM in the project, because the bus NM calls Nm_PduRxIndication (ECUC_Nm_00214, SWS_Nm_00164).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "NmRemoteSleepIndEnabled",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Pre-processor switch for enabling Remote Sleep Indication support. This feature is required for a Gateway or Nm Coordinator functionality. The generator requires the RemoteSleepIndEnabled switch of every active bus NM in the project to equal this value and rejects a passive bus NM whose switch is TRUE while this value is FALSE, because the remote sleep indication services call each other (ECUC_Nm_00207, SWS_Nm_00150).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "NmStateChangeIndEnabled",
+                "mult-min": 1,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "NmSynchronizedPncShutdownEnabled",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Enables or disables support of synchronized PNC shutdown: Nm stores the requests of Nm_RequestSynchronizedPncShutdown per NM channel (SWS_Nm_00521), activates and deactivates the PN shutdown message transmission of the bus NM in Nm_MainFunction (SWS_Nm_00523, SWS_Nm_00524) and forwards a received PN shutdown message to ComM (SWS_Nm_00305). The generator requires NmPartialNetworkSupportEnabled TRUE (ECUC_Nm_00249 dependency).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "boolean",
+                "name": "NmUserDataEnabled",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Pre-processor switch for enabling User Data support. The generator requires, when this value is true, the user data switch of every bus NM in the project to be true, because the Nm dispatch of Nm_GetUserData calls the bus NM service (ECUC_Nm_00211, SWS_Nm_00140).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "NmGlobalProperties",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "float",
+                "name": "NmCycletimeMainFunction",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "The period between successive calls to the Main Function of the NM Interface in seconds. The generator requires this value when a NmChannelConfig has NmPnEnabled true and NmPnResetTime is configured, because the PNC request monitoring counts Nm_MainFunction ticks (ECUC_Nm_00205, SWS_Nm_00319).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "OPEN",
+                "max": 3600,
+                "max-interval-type": "OPEN"
+              },
+              {
+                "type": "boolean",
+                "name": "NmDevErrorDetect",
+                "mult-min": 1,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "integer",
+                "name": "NmPncBitVectorOffset",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Parameter to configure the offset in bytes of the PNC bit vector that contains the PNC requests, which is transmitted within NM PDU by the corresponding <Bus>Nm. The generator requires this value when a NmChannelConfig has NmPnEnabled true, the position of the PNC bit vector the bus NM extracts and ComM reads (ECUC_Nm_00252, SWS_CanNm_00502, SWS_ComM_00825).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 63,
+                "default": 0
+              },
+              {
+                "type": "boolean",
+                "name": "NmPnEiraCalcEnabled",
+                "mult-min": 0,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "float",
+                "name": "NmPnResetTime",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies the runtime of the reset time in seconds. This reset time is valid for the reset of PNC requests in the EIRA and in the ERA. The value shall be the same for every channel. Thus it is a global config parameter. The generator requires this value when a NmChannelConfig has NmPnEnabled true, the reset time of the PNC request monitoring (ECUC_Nm_00250, SWS_Nm_00319).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0.001,
+                "min-interval-type": "CLOSED",
+                "max": 65535,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "float",
+                "name": "NmPnShutdownMessageRetransmissionDuration",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies the duration of the retransmission phase of the PN shutdown message in seconds: the retransmission timer of an affected NM channel starts with it on Nm_RequestSynchronizedPncShutdown (SWS_Nm_00525), a successful transmission cancels it (SWS_Nm_00527) and its expiry drops the pending request with the runtime error NM_E_TRANSMISSION_OF_PN_SHUTDOWN_MESSAGE_FAILED (SWS_Nm_00532). The generator converts it into Nm_MainFunction ticks and requires, by the description and the dependency of this parameter (ECUC_Nm_00260), NmSynchronizedPncShutdownEnabled TRUE, a value not above NmPnResetTime and an integer multiple of NmCycletimeMainFunction.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0.001,
+                "min-interval-type": "CLOSED",
+                "max": 65.535,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "boolean",
+                "name": "NmVersionInfoApi",
+                "mult-min": 1,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the Nm (Generic Network Management Interface) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

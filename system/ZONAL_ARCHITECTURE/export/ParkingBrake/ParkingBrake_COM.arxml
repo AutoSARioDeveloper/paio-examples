@@ -1,0 +1,602 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00054.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>System</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>EcuInstance</SHORT-NAME>
+          <ELEMENTS>
+            <ECU-INSTANCE>
+              <SHORT-NAME>ParkingBrake</SHORT-NAME>
+              <DESC>
+                <L-2 L="EN">Electric parking brake: the actuators of the rear brake calipers. rear axle, brake calipers.</L-2>
+              </DESC>
+              <COMM-CONTROLLERS>
+                <CAN-COMMUNICATION-CONTROLLER>
+                  <SHORT-NAME>ParkingBrake_Can_Controller</SHORT-NAME>
+                  <CAN-COMMUNICATION-CONTROLLER-VARIANTS>
+                    <CAN-COMMUNICATION-CONTROLLER-CONDITIONAL>
+                      <CAN-CONTROLLER-ATTRIBUTES>
+                        <CAN-CONTROLLER-CONFIGURATION-REQUIREMENTS>
+                          <CAN-CONTROLLER-FD-ATTRIBUTES>
+                            <TX-BIT-RATE-SWITCH>true</TX-BIT-RATE-SWITCH>
+                          </CAN-CONTROLLER-FD-ATTRIBUTES>
+                        </CAN-CONTROLLER-CONFIGURATION-REQUIREMENTS>
+                      </CAN-CONTROLLER-ATTRIBUTES>
+                    </CAN-COMMUNICATION-CONTROLLER-CONDITIONAL>
+                  </CAN-COMMUNICATION-CONTROLLER-VARIANTS>
+                </CAN-COMMUNICATION-CONTROLLER>
+              </COMM-CONTROLLERS>
+              <CONNECTORS>
+                <CAN-COMMUNICATION-CONNECTOR>
+                  <SHORT-NAME>ParkingBrake_Can_Connector</SHORT-NAME>
+                  <COMM-CONTROLLER-REF DEST="CAN-COMMUNICATION-CONTROLLER">/System/EcuInstance/ParkingBrake/ParkingBrake_Can_Controller</COMM-CONTROLLER-REF>
+                  <ECU-COMM-PORT-INSTANCES>
+                    <FRAME-PORT>
+                      <SHORT-NAME>FramePort_Out</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                    </FRAME-PORT>
+                    <FRAME-PORT>
+                      <SHORT-NAME>FramePort_In</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                    </FRAME-PORT>
+                    <I-PDU-PORT>
+                      <SHORT-NAME>IPduPort_Out</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                    </I-PDU-PORT>
+                    <I-PDU-PORT>
+                      <SHORT-NAME>IPduPort_In</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                    </I-PDU-PORT>
+                    <I-SIGNAL-PORT>
+                      <SHORT-NAME>SignalPort_Out</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                    </I-SIGNAL-PORT>
+                    <I-SIGNAL-PORT>
+                      <SHORT-NAME>SignalPort_In</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                    </I-SIGNAL-PORT>
+                  </ECU-COMM-PORT-INSTANCES>
+                </CAN-COMMUNICATION-CONNECTOR>
+              </CONNECTORS>
+              <SLEEP-MODE-SUPPORTED>false</SLEEP-MODE-SUPPORTED>
+              <WAKE-UP-OVER-BUS-SUPPORTED>false</WAKE-UP-OVER-BUS-SUPPORTED>
+            </ECU-INSTANCE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>CommunicationCluster</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Can</SHORT-NAME>
+              <ELEMENTS>
+                <CAN-CLUSTER>
+                  <SHORT-NAME>SouthZoneCan</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">CAN FD bus of the SouthZone: the zone and its edge ECUs (RearDriveUnit, ParkingBrake).</L-2>
+                  </DESC>
+                  <CAN-CLUSTER-VARIANTS>
+                    <CAN-CLUSTER-CONDITIONAL>
+                      <BAUDRATE>500000</BAUDRATE>
+                      <PHYSICAL-CHANNELS>
+                        <CAN-PHYSICAL-CHANNEL>
+                          <SHORT-NAME>SouthZoneCanChannel</SHORT-NAME>
+                          <COMM-CONNECTORS>
+                            <COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                              <COMMUNICATION-CONNECTOR-REF DEST="CAN-COMMUNICATION-CONNECTOR">/System/EcuInstance/ParkingBrake/ParkingBrake_Can_Connector</COMMUNICATION-CONNECTOR-REF>
+                            </COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                          </COMM-CONNECTORS>
+                          <FRAME-TRIGGERINGS>
+                            <CAN-FRAME-TRIGGERING>
+                              <SHORT-NAME>FT_FrmEpbStatus</SHORT-NAME>
+                              <FRAME-PORT-REFS>
+                                <FRAME-PORT-REF DEST="FRAME-PORT">/System/EcuInstance/ParkingBrake/ParkingBrake_Can_Connector/FramePort_Out</FRAME-PORT-REF>
+                              </FRAME-PORT-REFS>
+                              <FRAME-REF DEST="CAN-FRAME">/System/Frame/Can/FrmEpbStatus</FRAME-REF>
+                              <PDU-TRIGGERINGS>
+                                <PDU-TRIGGERING-REF-CONDITIONAL>
+                                  <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/PT_PduEpbStatus</PDU-TRIGGERING-REF>
+                                </PDU-TRIGGERING-REF-CONDITIONAL>
+                              </PDU-TRIGGERINGS>
+                              <CAN-ADDRESSING-MODE>STANDARD</CAN-ADDRESSING-MODE>
+                              <IDENTIFIER>418</IDENTIFIER>
+                            </CAN-FRAME-TRIGGERING>
+                            <CAN-FRAME-TRIGGERING>
+                              <SHORT-NAME>FT_FrmEpbCommand</SHORT-NAME>
+                              <FRAME-PORT-REFS>
+                                <FRAME-PORT-REF DEST="FRAME-PORT">/System/EcuInstance/ParkingBrake/ParkingBrake_Can_Connector/FramePort_In</FRAME-PORT-REF>
+                              </FRAME-PORT-REFS>
+                              <FRAME-REF DEST="CAN-FRAME">/System/Frame/Can/FrmEpbCommand</FRAME-REF>
+                              <PDU-TRIGGERINGS>
+                                <PDU-TRIGGERING-REF-CONDITIONAL>
+                                  <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/PT_PduEpbCommand</PDU-TRIGGERING-REF>
+                                </PDU-TRIGGERING-REF-CONDITIONAL>
+                              </PDU-TRIGGERINGS>
+                              <CAN-ADDRESSING-MODE>STANDARD</CAN-ADDRESSING-MODE>
+                              <IDENTIFIER>290</IDENTIFIER>
+                            </CAN-FRAME-TRIGGERING>
+                          </FRAME-TRIGGERINGS>
+                          <I-SIGNAL-TRIGGERINGS>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_EpbStatus_ActuatorState</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/ParkingBrake/ParkingBrake_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/EpbStatus_ActuatorState</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_EpbStatus_Engaged</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/ParkingBrake/ParkingBrake_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/EpbStatus_Engaged</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_EpbStatus_AutoApplyEnabled</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/ParkingBrake/ParkingBrake_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/EpbStatus_AutoApplyEnabled</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_EpbCommand_SwitchRequest</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/ParkingBrake/ParkingBrake_Can_Connector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/EpbCommand_SwitchRequest</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_EpbCommand_AutoApplyEnable</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/ParkingBrake/ParkingBrake_Can_Connector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/EpbCommand_AutoApplyEnable</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                          </I-SIGNAL-TRIGGERINGS>
+                          <PDU-TRIGGERINGS>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_PduEpbStatus</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/ParkingBrake/ParkingBrake_Can_Connector/IPduPort_Out</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduEpbStatus</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/ST_EpbStatus_ActuatorState</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/ST_EpbStatus_Engaged</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/ST_EpbStatus_AutoApplyEnabled</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_PduEpbCommand</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/ParkingBrake/ParkingBrake_Can_Connector/IPduPort_In</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduEpbCommand</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/ST_EpbCommand_SwitchRequest</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/ST_EpbCommand_AutoApplyEnable</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                          </PDU-TRIGGERINGS>
+                        </CAN-PHYSICAL-CHANNEL>
+                      </PHYSICAL-CHANNELS>
+                      <BUS-OFF-RECOVERY>
+                        <BOR-COUNTER-L-1-TO-L-2>2</BOR-COUNTER-L-1-TO-L-2>
+                        <BOR-TIME-L-1>0.1</BOR-TIME-L-1>
+                        <BOR-TIME-L-2>0.2</BOR-TIME-L-2>
+                        <BOR-TIME-TX-ENSURED>0.1</BOR-TIME-TX-ENSURED>
+                        <MAIN-FUNCTION-PERIOD>0.01</MAIN-FUNCTION-PERIOD>
+                      </BUS-OFF-RECOVERY>
+                      <CAN-FD-BAUDRATE>2000000</CAN-FD-BAUDRATE>
+                    </CAN-CLUSTER-CONDITIONAL>
+                  </CAN-CLUSTER-VARIANTS>
+                </CAN-CLUSTER>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>Frame</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Can</SHORT-NAME>
+              <ELEMENTS>
+                <CAN-FRAME>
+                  <SHORT-NAME>FrmEpbCommand</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Apply and release requests of the parking brake (ParkingBrake SetIsEngaged, SetIsAutoApplyEnabled).</L-2>
+                  </DESC>
+                  <FRAME-LENGTH>8</FRAME-LENGTH>
+                  <PDU-TO-FRAME-MAPPINGS>
+                    <PDU-TO-FRAME-MAPPING>
+                      <SHORT-NAME>PduToFrm_PduEpbCommand</SHORT-NAME>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduEpbCommand</PDU-REF>
+                      <START-POSITION>0</START-POSITION>
+                    </PDU-TO-FRAME-MAPPING>
+                  </PDU-TO-FRAME-MAPPINGS>
+                </CAN-FRAME>
+                <CAN-FRAME>
+                  <SHORT-NAME>FrmEpbStatus</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">State of the parking brake.</L-2>
+                  </DESC>
+                  <FRAME-LENGTH>8</FRAME-LENGTH>
+                  <PDU-TO-FRAME-MAPPINGS>
+                    <PDU-TO-FRAME-MAPPING>
+                      <SHORT-NAME>PduToFrm_PduEpbStatus</SHORT-NAME>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduEpbStatus</PDU-REF>
+                      <START-POSITION>0</START-POSITION>
+                    </PDU-TO-FRAME-MAPPING>
+                  </PDU-TO-FRAME-MAPPINGS>
+                </CAN-FRAME>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>Pdu</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ISignalIPdu</SHORT-NAME>
+              <ELEMENTS>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>PduEpbCommand</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Apply and release requests of the parking brake (ParkingBrake SetIsEngaged, SetIsAutoApplyEnabled).</L-2>
+                  </DESC>
+                  <LENGTH>8</LENGTH>
+                  <I-PDU-TIMING-SPECIFICATIONS>
+                    <I-PDU-TIMING>
+                      <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                          <CYCLIC-TIMING>
+                            <TIME-PERIOD>
+                              <VALUE>0.02</VALUE>
+                            </TIME-PERIOD>
+                          </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                      </TRANSMISSION-MODE-DECLARATION>
+                    </I-PDU-TIMING>
+                  </I-PDU-TIMING-SPECIFICATIONS>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_EpbCommand_SwitchRequest</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/EpbCommand_SwitchRequest</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_EpbCommand_AutoApplyEnable</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/EpbCommand_AutoApplyEnable</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>2</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                  <UNUSED-BIT-PATTERN>0</UNUSED-BIT-PATTERN>
+                </I-SIGNAL-I-PDU>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>PduEpbStatus</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">State of the parking brake.</L-2>
+                  </DESC>
+                  <LENGTH>8</LENGTH>
+                  <I-PDU-TIMING-SPECIFICATIONS>
+                    <I-PDU-TIMING>
+                      <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                          <CYCLIC-TIMING>
+                            <TIME-PERIOD>
+                              <VALUE>0.02</VALUE>
+                            </TIME-PERIOD>
+                          </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                      </TRANSMISSION-MODE-DECLARATION>
+                    </I-PDU-TIMING>
+                  </I-PDU-TIMING-SPECIFICATIONS>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_EpbStatus_ActuatorState</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/EpbStatus_ActuatorState</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_EpbStatus_Engaged</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/EpbStatus_Engaged</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>8</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_EpbStatus_AutoApplyEnabled</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/EpbStatus_AutoApplyEnabled</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>9</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                  <UNUSED-BIT-PATTERN>0</UNUSED-BIT-PATTERN>
+                </I-SIGNAL-I-PDU>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>Signal</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ISignal</SHORT-NAME>
+              <ELEMENTS>
+                <I-SIGNAL>
+                  <SHORT-NAME>EpbCommand_SwitchRequest</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Request to the parking brake (CAAM VCS_EPBSwitch values: 0 neutral, 1 release, 2 apply).</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>2</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint8</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/EpbCommand_SwitchRequest</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>EpbCommand_AutoApplyEnable</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">True: the parking brake applies itself when the vehicle is parked.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>1</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>1</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/boolean</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/EpbCommand_AutoApplyEnable</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>EpbStatus_ActuatorState</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">State of the caliper actuators (CAAM VCS_EPB status values).</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>8</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint8</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/EpbStatus_ActuatorState</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>EpbStatus_Engaged</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">True: the parking brake is engaged.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>1</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/boolean</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/EpbStatus_Engaged</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>EpbStatus_AutoApplyEnabled</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">True: the parking brake applies itself when the vehicle is parked.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>1</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/boolean</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/EpbStatus_AutoApplyEnabled</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>SystemSignal</SHORT-NAME>
+              <ELEMENTS>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>EpbCommand_SwitchRequest</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Request to the parking brake (CAAM VCS_EPBSwitch values: 0 neutral, 1 release, 2 apply).</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_TextTable/TT_ParkingBrakeSwitch</COMPU-METHOD-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>EpbCommand_AutoApplyEnable</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">True: the parking brake applies itself when the vehicle is parked.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>EpbStatus_ActuatorState</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">State of the caliper actuators (CAAM VCS_EPB status values).</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_TextTable/TT_ParkingBrakeState</COMPU-METHOD-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>EpbStatus_Engaged</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">True: the parking brake is engaged.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>EpbStatus_AutoApplyEnabled</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">True: the parking brake applies itself when the vehicle is parked.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>SG_TextTable</SHORT-NAME>
+              <ELEMENTS>
+                <COMPU-METHOD>
+                  <SHORT-NAME>TT_ParkingBrakeState</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Parking brake actuator states: CAAM VCS_EPB status.</L-2>
+                  </DESC>
+                  <CATEGORY>TEXTTABLE</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>UNDEFINED</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">1</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">1</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>CLOSED</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">2</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">2</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>CLOSING</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">3</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">3</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>RELEASED</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">4</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">4</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>RELEASING</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">255</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">255</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>INVALID</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>TT_ParkingBrakeSwitch</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Parking brake requests: CAAM VCS_EPBSwitch.</L-2>
+                  </DESC>
+                  <CATEGORY>TEXTTABLE</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>NEUTRAL</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">1</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">1</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>RELEASE</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">2</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">2</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>APPLY</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

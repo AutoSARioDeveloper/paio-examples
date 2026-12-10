@@ -1,0 +1,359 @@
+{
+  "module": {
+    "name": "Xfrm",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "XfrmGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "Contains the general configuration parameters of the module.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "XfrmDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.\n\n* true: detection and notification is enabled. * false: detection and notification is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "integer",
+            "name": "XfrmInstanceId",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies the InstanceId of this module instance. If only one instance is present it shall have the Id 0.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 255
+          },
+          {
+            "type": "boolean",
+            "name": "XfrmVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Activate/Deactivate the version information API.\n\n* true: version information API activated * false: version information API deactivated",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "XfrmImplementationMapping",
+        "mult-min": 1,
+        "mult-max": 65535,
+        "description": "For each transformer (TransformationTechnology) in a transformer chain (DataTransformation) which is applied to an ISignal it is necessary to specify the BswModuleEntry which implements it. This is the container to hold these mappings.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "enum",
+            "name": "XfrmTransformerClassExtractProtocolHeaderFields",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Defines the transformerClass of the TransformationTechnology containing information in its protocol header that is required to distinguish between requests vs. responses and normal vs. error responses in C/S communication. Usually this shall be the TransformationTechnology with transformerClass equal to \"serializer\".\n\nSetting this parameter basically instructs the RTE to pass a pointer to the Mip_ExtractProtocolHeaderFields() function of the respective transformer as an additional argument to the called transformer function. E.g., if the serializing transformer in the transformer chain is SomeIpXf and this parameter is set to SERIALIZER, then SomeIpXf_ExtractProtocolHeaderFields() will be passed as additional argument.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "SAFETY",
+              "SECURITY",
+              "SERIALIZER"
+            ],
+            "literals": [
+              {
+                "name": "SAFETY",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "SECURITY",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "SERIALIZER",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          }
+        ],
+        "refers": [
+          {
+            "type": "foreign-reference",
+            "name": "XfrmCSTransactionHandleImplementationDataTypeRef",
+            "destination": "IMPLEMENTATION-DATA-TYPE",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Reference to the ImplementationDataType with category STRUCTURE which defines the type of the C/S transaction handle. Setting this parameter basically instructs the RTE to pass a reference to a variable of exactly this ImplementationDataType as an additional argument to the called transformer function.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "destination-type": "IMPLEMENTATION-DATA-TYPE"
+          },
+          {
+            "type": "foreign-reference",
+            "name": "XfrmInvTransformerBswModuleEntryRef",
+            "destination": "BSW-MODULE-ENTRY",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Reference to the BswModuleEntry which implements the referenced inverse transformer on the receiving/called side.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "destination-type": "BSW-MODULE-ENTRY"
+          },
+          {
+            "type": "foreign-reference",
+            "name": "XfrmTransformationTechnologyRef",
+            "destination": "TRANSFORMATION-TECHNOLOGY",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Reference to the TransformationTechnology in the DataTransformation of the system description for which the implementation (BswModuleEntry) shall be mapped.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "destination-type": "TRANSFORMATION-TECHNOLOGY"
+          },
+          {
+            "type": "foreign-reference",
+            "name": "XfrmTransformerBswModuleEntryRef",
+            "destination": "BSW-MODULE-ENTRY",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Reference to the BswModuleEntry which implements the referenced transformer on the sending/calling side.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "destination-type": "BSW-MODULE-ENTRY"
+          },
+          {
+            "type": "instance-reference",
+            "name": "XfrmVariableDataPrototypeInstanceRef",
+            "destination": "VARIABLE-DATA-PROTOTYPE",
+            "destination-context": "SW-COMPONENT-PROTOTYPE PORT-PROTOTYPE",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Instance Reference to a VariableDataPrototype in case a dedicated transformer BswModuleEntry is required per VariableDataPrototype access.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "destination-type": "VARIABLE-DATA-PROTOTYPE"
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "XfrmDemEventParameterRefs",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error references.",
+            "origin": "AUTOSAR_ECUC",
+            "refers": [
+              {
+                "type": "reference",
+                "name": "XFRM_E_MALFORMED_MESSAGE",
+                "destination": "Dem/DemConfigSet/DemEventParameter",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Reference to configured DEM event to report if malformed messages were received by the transformer.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "XfrmSignal",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Reference to the signal in the system description that transports the transformed data.",
+            "origin": "AUTOSAR_ECUC",
+            "containers": [
+              {
+                "type": "choice-container",
+                "name": "XfrmSignalChoice",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Choice whether an ISignal or an ISignalGroup shall be referenced.",
+                "origin": "AUTOSAR_ECUC",
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "XfrmISignalGroupRefChoice",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the ISignalGroup in the system description that transports the transformed data.",
+                    "origin": "AUTOSAR_ECUC",
+                    "refers": [
+                      {
+                        "type": "foreign-reference",
+                        "name": "XfrmISignalGroupRef",
+                        "destination": "I-SIGNAL-GROUP",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Reference to the ISignalGroup in the system description that transports the transformed data.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "destination-type": "I-SIGNAL-GROUP"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "XfrmISignalRefChoice",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the ISignal in the system description that transports the transformed data.",
+                    "origin": "AUTOSAR_ECUC",
+                    "refers": [
+                      {
+                        "type": "foreign-reference",
+                        "name": "XfrmISignalRef",
+                        "destination": "I-SIGNAL",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Reference to the ISignal in the system description that transports the transformed data.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "destination-type": "I-SIGNAL"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the Xfrm module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

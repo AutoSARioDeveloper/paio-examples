@@ -1,0 +1,63 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "ParkingBrake",
+  "type": "composition",
+  "description": "ECU composition of ParkingBrake on SouthZoneCan: Electric parking brake: the actuators of the rear brake calipers.",
+  "ports": [
+    {
+      "name": "EpbStatus",
+      "direction": "provided",
+      "port-interface": "IfEpbStatus",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "EpbCommand",
+      "direction": "required",
+      "port-interface": "IfEpbCommand",
+      "port-interface-category": "sender-receiver"
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "ParkingBrakeControl",
+      "swc-ref": "Application/ParkingBrakeControl"
+    },
+    {
+      "name": "PRTE",
+      "swc-ref": "Composition/PRTE_ParkingBrake"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Delegation_EpbStatus_ParkingBrakeControl",
+      "category": "delegation",
+      "outer-port": "EpbStatus",
+      "inner": {
+        "prototype": "ParkingBrakeControl",
+        "port": "EpbStatus"
+      }
+    },
+    {
+      "name": "Delegation_EpbCommand_ParkingBrakeControl",
+      "category": "delegation",
+      "outer-port": "EpbCommand",
+      "inner": {
+        "prototype": "ParkingBrakeControl",
+        "port": "EpbCommand"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_ParkingBrakeControl_ParkingBrakeControl_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_ParkingBrakeControl"
+      },
+      "requester": {
+        "prototype": "ParkingBrakeControl",
+        "port": "RpDltLog"
+      }
+    }
+  ]
+}

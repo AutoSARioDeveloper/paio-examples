@@ -1,0 +1,1001 @@
+{
+  "module": {
+    "name": "ComM",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "ComMConfigSet",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the configuration parameters and sub containers of the AUTOSAR ComM module.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "ComMEcuGroupClassificationNvMStorage",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "If this parameter is set to \"true\", the ComMEcuGroupClassification state shall be stored in the block pointed to by ComMGlobalNvMBlockDescriptor. A TRUE value requires ComMGlobalNvMBlockDescriptor to be configured (ECUC_ComM_00902 dependency); the state is then restored at ComM_Init (SWS_ComM_01104, SWS_ComM_01105).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "ComMChannel",
+            "mult-min": 1,
+            "mult-max": 256,
+            "description": "This container contains the configuration (parameters) of the bus channel(s). The channel parameters shall be harmonized within the whole communication stack.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "enum",
+                "name": "ComMBusType",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Identifies the bus type of the channel. The generator requires the CanSM configuration of the project for COMM_BUS_TYPE_CAN, the LinSM configuration for COMM_BUS_TYPE_LIN and the EthSM configuration for COMM_BUS_TYPE_ETH, the bus state manager ComM controls the channel through (ECUC_ComM_00567, SWS_ComM_00962); for COMM_BUS_TYPE_CDD the state manager API prefix is ComMCDDBusPrefix (SWS_ComM_00957) and the generated configuration binds the prefixed RequestComMode and GetCurrentComMode functions.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "COMM_BUS_TYPE_CAN",
+                  "COMM_BUS_TYPE_CDD",
+                  "COMM_BUS_TYPE_ETH",
+                  "COMM_BUS_TYPE_INTERNAL",
+                  "COMM_BUS_TYPE_LIN"
+                ],
+                "literals": [
+                  {
+                    "name": "COMM_BUS_TYPE_CAN",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "COMM_BUS_TYPE_CDD",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "COMM_BUS_TYPE_ETH",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "COMM_BUS_TYPE_INTERNAL",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "COMM_BUS_TYPE_LIN",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "name": "ComMCDDBusPrefix",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Prefix to be used for API calls to CDD. The generated ComM configuration declares and binds the functions Prefix_RequestComMode and Prefix_GetCurrentComMode of a COMM_BUS_TYPE_CDD channel (SWS_ComM_00957, SWS_ComM_00958, SWS_ComM_00963); the generator requires the prefix on a CDD channel and rejects it on any other bus type (ECUC_ComM_00888 dependency).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "integer",
+                "name": "ComMChannelId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Channel identification number of the corresponding channel.",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              },
+              {
+                "type": "boolean",
+                "name": "ComMDynamicPncToChannelMappingEnabled",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Channel-specific parameter to enable the dynamic PNC-to-channel-mapping feature: the channel takes part in the PNC learning phase (SWS_ComM_01026, SWS_ComM_01029), receives forwarded learning requests (SWS_ComM_01028) and its ERA updates the dynamic mapping during learning (SWS_ComM_01090, SWS_ComM_01091). The generator requires ComMDynamicPncToChannelMappingSupport TRUE and ComMNmVariant FULL on the channel (ECUC_ComM_00896 dependency).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "boolean",
+                "name": "ComMFullCommRequestNotificationEnabled",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Defines if the optional SenderReceiver Port of Interface ComM_CurrentChannelRequest will be provided for this channel.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "float",
+                "name": "ComMMainFunctionPeriod",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies the period in seconds that the MainFunction has to be triggered with.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "OPEN",
+                "max": 3600,
+                "max-interval-type": "OPEN",
+                "default": 0.02
+              },
+              {
+                "type": "boolean",
+                "name": "ComMNoCom",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Not allowed to change state of ComM channel to COMM_SILENT_COMMUNICATION or COMM_FULL_COMMUNICATION.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "boolean",
+                "name": "ComMNoWakeup",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Defines if an ECU is not allowed to wake-up the channel.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "boolean",
+                "name": "ComMNoWakeUpInhibitionNvmStorage",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "If this parameter is set to \"true\", the NoWakeUp inhibition state of the channel shall be stored (in some implementation specific way) in the block pointed to by ComMGlobalNvmBlockDescriptor. The generated non-volatile image carries one bit per channel; a TRUE value requires ComMGlobalNvMBlockDescriptor to be configured (ECUC_ComM_00789 dependency), and the channel's ComMNoWakeup state is then restored at ComM_Init (SWS_ComM_00157, SWS_ComM_01106).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "ComMPncEnabled",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Defines whether the partial networking is enabled for this ComMChannel.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "enum",
+                "name": "ComMPncGatewayType",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Identifies the Partial Network Gateway behaviour of a ComMChannel.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "COMM_GATEWAY_TYPE_ACTIVE",
+                  "COMM_GATEWAY_TYPE_PASSIVE"
+                ],
+                "literals": [
+                  {
+                    "name": "COMM_GATEWAY_TYPE_ACTIVE",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "COMM_GATEWAY_TYPE_PASSIVE",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ],
+                "default": "COMM_GATEWAY_TYPE_ACTIVE"
+              },
+              {
+                "type": "boolean",
+                "name": "ComMWakeupSleepRequestEnabled",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Used for communication channels where the corresponding hardware support wake-up and/or sleep request capability on the network, e.g. OA TC10 compatible PHYs for Ethernet.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "ComMChannelPartitionRef",
+                "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "Reference to EcucPartition, where the according ComMChannel is assigned to.",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "ComMManageReference",
+                "destination": "ComM/ComMConfigSet/ComMChannel",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 255,
+                "description": "Represents the reference between a ComMChannel with role managing channel and a ComMChannel with role managed channel.",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "ComMNetworkManagement",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This container contains the configuration parameters of the networkmanagement.",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "float",
+                    "name": "ComMNmLightTimeout",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Defines the timeout (in seconds) after COMM_FULL_COMMUNICATION sub-state COMM_FULL_COM_READY_SLEEP is left. The generator requires this value when ComMNmVariant is LIGHT, the timer started on entering COMM_FULL_COM_READY_SLEEP (ECUC_ComM_00606, SWS_ComM_00891).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "min-interval-type": "CLOSED",
+                    "max": 255,
+                    "max-interval-type": "CLOSED",
+                    "default": 10
+                  },
+                  {
+                    "type": "enum",
+                    "name": "ComMNmVariant",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Defines the functionality of the networkmanagement. The generator requires the Nm configuration of the project for FULL and PASSIVE, the NM interface ComM requests the channel through (ECUC_ComM_00568, SWS_ComM_00869).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "FULL",
+                      "LIGHT",
+                      "NONE",
+                      "PASSIVE",
+                      "SLAVE_ACTIVE",
+                      "SLAVE_PASSIVE"
+                    ],
+                    "literals": [
+                      {
+                        "name": "FULL",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "LIGHT",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "NONE",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "PASSIVE",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "SLAVE_ACTIVE",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "SLAVE_PASSIVE",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ],
+                    "default": "FULL"
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "ComMPncNmRequest",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "If this parameter equals true, then Nm shall be requested again by calling Nm_NetworkRequest under either the following conditions:",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "default": false
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "ComMUserPerChannel",
+                "mult-min": 0,
+                "mult-max": 255,
+                "description": "This container contains a list of identifiers that are needed to refer to a user in the system which is linked to a channel.",
+                "origin": "AUTOSAR_ECUC",
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "ComMUserChannel",
+                    "destination": "ComM/ComMConfigSet/ComMUser",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Reference to the ComMUser that corresponds to this channel user.",
+                    "origin": "AUTOSAR_ECUC",
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "ComMPnc",
+            "mult-min": 0,
+            "mult-max": 504,
+            "description": "This container contains the configuration of the partial network cluster (PNC).",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "ComMPncId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Partial network cluster identification number.",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 8,
+                "max": 511
+              },
+              {
+                "type": "boolean",
+                "name": "ComMPncWakeupSleepRequestEnabled",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Used for PNCs where a requested PNC shall report an active communication request towards the BswM: on the COMM_PNC_REQUESTED entry from COMM_PNC_NO_COMMUNICATION or COMM_PNC_PREPARE_SLEEP the BswM is notified with COMM_PNC_REQUESTED_WITH_WAKEUP_REQUEST instead of COMM_PNC_REQUESTED (SWS_ComM_01067).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "ComMChannelPerPnc",
+                "destination": "ComM/ComMConfigSet/ComMChannel",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 255,
+                "description": "Reference to the ComMChannel that is required for this PNC.",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "ComMChannelPerTxOnlyPnc",
+                "destination": "ComM/ComMConfigSet/ComMChannel",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 255,
+                "description": "Reference to the ComMChannel that is required for this PNC. This PNC is considered to be only transmitted on this channel as internal PNC request: the PNC state machine updates the channel's IRA but requests the channel only for a local user request (SWS_ComM_01073, SWS_ComM_01074, SWS_ComM_01078, SWS_ComM_01081). The generator rejects a channel referenced through both reference kinds (SWS_ComM_CONSTR_00005), a managed and managing channel pair referenced through different kinds (SWS_ComM_CONSTR_00006) and a TxOnly reference together with ComMDynamicPncToChannelMappingSupport (SWS_ComM_CONSTR_00004).",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "ComMPncEthIfSwitchPortGroupRef",
+                "destination": "EthIf/EthIfConfigSet/EthIfSwitchPortGroup",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "Reference to the PortGroups that correspond to this PNC. Note: This is only for documentation.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "ComMUserPerPnc",
+                "destination": "ComM/ComMConfigSet/ComMUser",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 255,
+                "description": "Reference to the ComMUsers that correspond to this PNC.",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "ComMUser",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "This container contains a list of identifiers that are needed to refer to a user in the system which is designated to request Communication modes.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "ComMUserIdentifier",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "An identifier that is needed to refer to a user in the system which is designated to request Communication Modes.",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65534
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "ComMUserEcucPartitionRef",
+                "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "Denotes in which \"EcucPartition\" the requester is executed.",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "ComMGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "General configuration parameters of the Communication Manager.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "ComM0PncVectorAvoidance",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter avoids sending of 0-PNC-Vectors in case ComMPncGatewayEnabled is enabled: in COMM_PNC_REQUESTED a ComMChannelPerPnc channel whose computed IRA carries no PNC bit is released and requested again as soon as a bit returns (SWS_ComM_01084). The generator carries the authored value into the configuration and raises no diagnostic when ComMPncGatewayEnabled is FALSE (ECUC_ComM_00892 dependency).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "ComMDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "ComMDirectUserMapping",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "If this parameter is set to true the configuration tool shall automatically create a ComMUser per ComMPnc and a ComMUser per ComMChannel. The instruction addresses the authoring tool, which creates the ComMUser containers in the value document; the generator reads the ComMUser containers as authored and does not read this switch.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "ComMDynamicPncToChannelMappingSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Precompile time switch to enable the dynamic PNC-to-channel-mapping handling: the services ComM_GetPncToChannelMapping, ComM_UpdatePncToChannelMapping, ComM_ResetPncToChannelMapping, ComM_PnLearningRequest and ComM_UpdatePncMembership exist with it (SWS_ComM_01034, SWS_ComM_01037, SWS_ComM_01041, SWS_ComM_01044, SWS_ComM_01047) and the generated configuration carries the static mapping default and the learning storage (SWS_ComM_01099, SWS_ComM_01100). The generator requires ComMPncSupport TRUE (ECUC_ComM_00895 dependency).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "integer",
+            "name": "ComMEcuGroupClassification",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Defines whether a mode inhibition affects the ECU or not.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 255,
+            "default": 3
+          },
+          {
+            "type": "boolean",
+            "name": "ComMModeLimitationEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "true if mode limitation functionality shall be enabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "ComMPncGatewayEnabled",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Enables or disables support of Partial Network Gateway.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "float",
+            "name": "ComMPncPrepareSleepTimer",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Time in seconds the PNC state machine shall wait in COMM_PNC_PREPARE_SLEEP. The generator requires this value when a ComMPnc container exists, the timer started on entering COMM_PNC_PREPARE_SLEEP (ECUC_ComM_00841, SWS_ComM_00952).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "min-interval-type": "CLOSED",
+            "max": 63,
+            "max-interval-type": "CLOSED"
+          },
+          {
+            "type": "boolean",
+            "name": "ComMPncSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables or disables support of partial networking.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "ComMResetAfterForcingNoComm",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "ComM shall perform a reset after entering \"No Communication\" mode because of an active mode limitation to \"No Communication\" mode.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "ComMSynchronizedPncShutdownEnabled",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Enables or disables support of synchronized PNC shutdown: the top-level coordinator requests the PN shutdown message through Nm_RequestSynchronizedPncShutdown on the release of a PNC (SWS_ComM_01083) and the intermediate coordinator forwards a received PN shutdown message immediately in ComM_Nm_ForwardSynchronizedPncShutdown (SWS_ComM_01082, SWS_ComM_01097). The generator requires ComMPncGatewayEnabled TRUE (ECUC_ComM_00897 dependency).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "ComMSynchronousWakeUp",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Wake up of one channel shall lead to a wake up of all channels if true.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": true
+          },
+          {
+            "type": "float",
+            "name": "ComMTMinFullComModeDuration",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Minimum time duration in seconds, spent in the COMM_FULL_COMMUNICATION sub-state COMM_FULL_COM_NETWORK_REQUESTED.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0.001,
+            "min-interval-type": "CLOSED",
+            "max": 65,
+            "max-interval-type": "CLOSED",
+            "default": 5
+          },
+          {
+            "type": "boolean",
+            "name": "ComMVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the possibility to read the version information with the service ComM_GetVersionInfo().",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "ComMWakeupInhibitionEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "true if wake up inhibition functionality enabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "ComMGlobalNvMBlockDescriptor",
+            "destination": "NvM/NvMBlockDescriptor",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Reference to NVRAM block containing the none volatile data. If this parameter is not configured it means that no NVRam is used at all. The generated configuration emits the permanent RAM block ComM_NvData with the five items of SWS_ComM_00103 in the fixed order ECU group classification (1 byte), inhibit counter (2 bytes), one ComMNoWakeup bit per channel, the PNC-to-channel mapping and the PNC membership (with ComMDynamicPncToChannelMappingSupport); the generator requires the NvMNvBlockLength of the referenced block to equal that image length. ComM_Init restores the items after the NvM_ReadAll of the ECU start-up (SWS_ComM_00864) and ComM_DeInit writes the block (SWS_ComM_00865).",
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the ComM (Communications Manager) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

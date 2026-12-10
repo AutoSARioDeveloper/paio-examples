@@ -1,0 +1,1375 @@
+{
+  "module": {
+    "name": "CanTp",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "CanTpConfig",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "Configuration parameters and sub containers of the AUTOSAR CanTp module.",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "multiplicity-config-classes": [
+          {
+            "class": "PRE-COMPILE",
+            "variant": "VARIANT-PRE-COMPILE"
+          }
+        ],
+        "params": [
+          {
+            "type": "float",
+            "name": "CanTpMainFunctionPeriod",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Cyclic call period of CanTp_MainFunction in seconds (drives every CanTp timeout tick derivation). SWS range ]0..INF[ replaced with the real bound [0.0001..3600] (checklist - no INF).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0.0001,
+            "max": 3600
+          },
+          {
+            "type": "integer",
+            "name": "CanTpMaxChannelCnt",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "DISABLED (upperMultiplicity 0): per its ECUC description the parameter exists only for post-build loadable implementations with static memory allocation - PRTE is pre-compile and derives the channel count from the CanTpChannel multiplicity.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": "18446744073709551615"
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "CanTpChannel",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "One CanTp connection channel (own buffer, timers and state machine); the channel count of the generated configuration is this container's multiplicity.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "CanTpRxNSdu",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "One CAN N-SDU received through this CanTpChannel. With CanTpGenericConnectionSupport the NORMALFIXED/MIXED29BIT N-SDUs are generic connections producing SOURCE_ADDRESS_16/TARGET_ADDRESS_16/ADDRESS_EXTENSION_8 meta data items.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "CanTpBs",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Sets the number of N-PDUs the CanTp receiver allows the sender to send, before waiting for an authorization to continue transmission of the following N-PDUs.For further details on this parameter value see ISO 15765-2 specification. The generator requires this value for an Rx N-SDU with CanTpRxTaType CANTP_PHYSICAL, the block size of every flow control (ECUC_CanTp_00276, SWS_CanTp_00067).",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  },
+                  {
+                    "type": "float",
+                    "name": "CanTpNar",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Value in seconds of the N_Ar timeout. N_Ar is the time for transmission of a CAN frame (any N_PDU) on the receiver side. SWS ]0..INF] replaced with [0.0001..60]. The generator requires this value for an N-SDU with CanTpRxTaType CANTP_PHYSICAL (SWS_CanTp_00164, ECUC_CanTp_00277); a CANTP_FUNCTIONAL N-SDU exchanges single frames only (SWS_CanTp_00092) and leaves it unconfigured.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0.0001,
+                    "max": 60
+                  },
+                  {
+                    "type": "float",
+                    "name": "CanTpNbr",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Value in seconds of the performance requirement for (N_Br + N_Ar). N_Br is the elapsed time between the receiving indication of a FF or CF or the transmit confirmation of a FC, until the transmit request of the next FC. SWS ]0..INF] replaced with [0.0001..60]. The generator requires this value for an N-SDU with CanTpRxTaType CANTP_PHYSICAL (SWS_CanTp_00164, ECUC_CanTp_00245); a CANTP_FUNCTIONAL N-SDU exchanges single frames only (SWS_CanTp_00092) and leaves it unconfigured.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0.0001,
+                    "max": 60
+                  },
+                  {
+                    "type": "float",
+                    "name": "CanTpNcr",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Value in seconds of the N_Cr timeout. N_Cr is the time until reception of the next Consecutive Frame N_PDU. SWS ]0..INF] replaced with [0.0001..60]. The generator requires this value for an N-SDU with CanTpRxTaType CANTP_PHYSICAL (SWS_CanTp_00164, ECUC_CanTp_00279); a CANTP_FUNCTIONAL N-SDU exchanges single frames only (SWS_CanTp_00092) and leaves it unconfigured.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0.0001,
+                    "max": 60
+                  },
+                  {
+                    "type": "enum",
+                    "name": "CanTpRxAddressingFormat",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Addressing format of this Rx N-SDU.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "CANTP_EXTENDED",
+                      "CANTP_MIXED",
+                      "CANTP_MIXED29BIT",
+                      "CANTP_NORMALFIXED",
+                      "CANTP_STANDARD"
+                    ],
+                    "literals": [
+                      {
+                        "name": "CANTP_EXTENDED",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "CANTP_MIXED",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "CANTP_MIXED29BIT",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "CANTP_NORMALFIXED",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "CANTP_STANDARD",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "name": "CanTpRxNSduId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Unique identifier the upper layer uses for CanTp_CancelReceive, CanTp_ChangeParameter and CanTp_ReadParameter; the id is a lookup key: the generator accepts any set of ids without a repeat (CANTP_NSDU_ID_DUPLICATE), emits the Rx N-SDU table in ascending id order and the core finds the row by a binary search.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  },
+                  {
+                    "type": "enum",
+                    "name": "CanTpRxPaddingActivation",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Padding of the received SF, FC and last CF (restricted to 8-byte N-PDUs).",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "CANTP_OFF",
+                      "CANTP_ON"
+                    ],
+                    "literals": [
+                      {
+                        "name": "CANTP_OFF",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "CANTP_ON",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "name": "CanTpRxTaType",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Communication type of this Rx N-SDU (functional reception is SF-only, SWS_CanTp_00092).",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "CANTP_FUNCTIONAL",
+                      "CANTP_PHYSICAL"
+                    ],
+                    "literals": [
+                      {
+                        "name": "CANTP_FUNCTIONAL",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "CANTP_PHYSICAL",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "name": "CanTpRxWftMax",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "This parameter indicates how many Flow Control wait N-PDUs can be consecutively transmitted by the receiver. It is local to the node and is not transmitted inside the FC protocol data unit. The generator requires this value for an Rx N-SDU with CanTpRxTaType CANTP_PHYSICAL, the bound of the FC(WAIT) frames of the reception (ECUC_CanTp_00251, SWS_CanTp_00223).",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  },
+                  {
+                    "type": "float",
+                    "name": "CanTpSTmin",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Sets the duration of the minimum time the CanTp sender shall wait between the transmissions of two CF N-PDUs. SWS [0..INF] replaced with [0..0.127]: the ISO 15765-2 STmin byte encodes 0..127 ms (or 100..900 us). The generator requires this value for an Rx N-SDU with CanTpRxTaType CANTP_PHYSICAL, the separation time of every flow control (ECUC_CanTp_00252, SWS_CanTp_00067).",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 0.127
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "CanTpRxNSduRef",
+                    "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Reference to the global Pdu of this N-SDU in the COM-Stack.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "CanTpNAe",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "This container is required for each RxNSdu and TxNSdu with AddressingFormat CANTP_MIXED or CANTP_MIXED29BIT. The generator requires this container for the addressing formats CANTP_MIXED and CANTP_MIXED29BIT of a non-generic N-SDU (ECUC_CanTp_00284); a generic connection takes the address from the N-SDU MetaData.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "CanTpNAe",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "This container is required for each RxNSdu and TxNSdu with AddressingFormat CANTP_MIXED or CANTP_MIXED29BIT. The generator requires this container for the addressing formats CANTP_MIXED and CANTP_MIXED29BIT of a non-generic N-SDU (ECUC_CanTp_00284); a generic connection takes the address from the N-SDU MetaData.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "CanTpNSa",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "This container is required for each RxNSdu and TxNSdu with RxTaType CANTP_PHYSICAL and CanTpAddressingFormat CANTP_EXTENDED. When DynIdSupport is enabled, this container is also required for each TxNSdu with AddressingFormat CANTP_NORMALFIXED or CANTP_MIXED29BIT. When DynIdSupport is enabled and GenericConnectionSupport is not enabled, this container is also required for each RxNSdu with AddressingFormat CANTP_NORMALFIXED or CANTP_MIXED29BIT. The generator requires this container for a non-generic N-SDU in the cases the description names (ECUC_CanTp_00253); a generic connection takes the address from the N-SDU MetaData.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "CanTpNSa",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "This container is required for each RxNSdu and TxNSdu with RxTaType CANTP_PHYSICAL and CanTpAddressingFormat CANTP_EXTENDED. When DynIdSupport is enabled, this container is also required for each TxNSdu with AddressingFormat CANTP_NORMALFIXED or CANTP_MIXED29BIT. When DynIdSupport is enabled and GenericConnectionSupport is not enabled, this container is also required for each RxNSdu with AddressingFormat CANTP_NORMALFIXED or CANTP_MIXED29BIT. The generator requires this container for a non-generic N-SDU in the cases the description names (ECUC_CanTp_00253); a generic connection takes the address from the N-SDU MetaData.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "CanTpNTa",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "This container is required for each RxNSdu and TxNSdu with AddressingFormat CANTP_EXTENDED. When DynIdSupport is enabled, this container is also required for each RxNSdu with AddressingFormat CANTP_NORMALFIXED or CANTP_MIXED29BIT. When DynIdSupport is enabled and GenericConnectionSupport is not enabled, this container is also required for each TxNSdu with AddressingFormat CANTP_NORMALFIXED or CANTP_MIXED29BIT. The generator requires this container for a non-generic N-SDU in the cases the description names (ECUC_CanTp_00139); a generic connection takes the address from the N-SDU MetaData.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "CanTpNTa",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "This container is required for each RxNSdu and TxNSdu with AddressingFormat CANTP_EXTENDED. When DynIdSupport is enabled, this container is also required for each RxNSdu with AddressingFormat CANTP_NORMALFIXED or CANTP_MIXED29BIT. When DynIdSupport is enabled and GenericConnectionSupport is not enabled, this container is also required for each TxNSdu with AddressingFormat CANTP_NORMALFIXED or CANTP_MIXED29BIT. The generator requires this container for a non-generic N-SDU in the cases the description names (ECUC_CanTp_00139); a generic connection takes the address from the N-SDU MetaData.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "CanTpRxNPdu",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Groups the id and the global Pdu reference of the received SF/FF/CF N-PDU.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "CanTpRxNPduId",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Lower-layer Rx N-PDU handle id delivered to CanTp_RxIndication for this N-SDU.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65535
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "CanTpRxNPduRef",
+                        "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Reference to the global Pdu of the Rx N-PDU (its PduLength is the frame length: 8 = CAN 2.0, above 8 = CAN FD).",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "CanTpTxFcNPdu",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Groups the confirmation id and the global Pdu reference of the transmitted FC N-PDU (absent for FC-less N-SDUs, e.g. functional reception).",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "CanTpTxFcNPduConfirmationPduId",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Handle id the lower layer uses to confirm the FC N-PDU transmission.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65535
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "CanTpTxFcNPduRef",
+                        "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Reference to the global Pdu of the FC N-PDU.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "CanTpTxNSdu",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "One CAN N-SDU transmitted through this CanTpChannel. With CanTpGenericConnectionSupport the NORMALFIXED/MIXED29BIT N-SDUs are generic connections consuming SOURCE_ADDRESS_16/TARGET_ADDRESS_16/ADDRESS_EXTENSION_8 meta data items.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "float",
+                    "name": "CanTpNas",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "N_As timeout in seconds (sender-side transmission of any N-PDU). SWS ]0..INF] replaced with [0.0001..60].",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0.0001,
+                    "max": 60
+                  },
+                  {
+                    "type": "float",
+                    "name": "CanTpNbs",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Value in seconds of the N_Bs timeout. N_Bs is the time of transmission until reception of the next Flow Control N_PDU. SWS ]0..INF] replaced with [0.0001..60]. The generator requires this value for an N-SDU with CanTpTxTaType CANTP_PHYSICAL (SWS_CanTp_00164, ECUC_CanTp_00264); a CANTP_FUNCTIONAL N-SDU exchanges single frames only (SWS_CanTp_00092) and leaves it unconfigured.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0.0001,
+                    "max": 60
+                  },
+                  {
+                    "type": "float",
+                    "name": "CanTpNcs",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Value in seconds of the performance requirements relating to N_Cs. CanTpNcs is the time in which CanTp is allowed to request from PduR the Tx data of a Consecutive Frame N_PDU. SWS ]0..INF] replaced with [0.0001..60]. The generator requires this value for an N-SDU with CanTpTxTaType CANTP_PHYSICAL (SWS_CanTp_00164, ECUC_CanTp_00265); a CANTP_FUNCTIONAL N-SDU exchanges single frames only (SWS_CanTp_00092) and leaves it unconfigured.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0.0001,
+                    "max": 60
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "CanTpTc",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Switch enabling transmit cancellation for this N-SDU.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "name": "CanTpTxAddressingFormat",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Addressing format of this Tx N-SDU.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "CANTP_EXTENDED",
+                      "CANTP_MIXED",
+                      "CANTP_MIXED29BIT",
+                      "CANTP_NORMALFIXED",
+                      "CANTP_STANDARD"
+                    ],
+                    "literals": [
+                      {
+                        "name": "CANTP_EXTENDED",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "CANTP_MIXED",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "CANTP_MIXED29BIT",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "CANTP_NORMALFIXED",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "CANTP_STANDARD",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "name": "CanTpTxNSduId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Unique identifier of this Tx N-SDU; the id is a lookup key: the generator accepts any set of ids without a repeat (CANTP_NSDU_ID_DUPLICATE), emits the Tx N-SDU table in ascending id order and the core finds the row by a binary search.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  },
+                  {
+                    "type": "enum",
+                    "name": "CanTpTxPaddingActivation",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Padding of the transmitted SF, FC and last CF (restricted to 8-byte N-PDUs).",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "CANTP_OFF",
+                      "CANTP_ON"
+                    ],
+                    "literals": [
+                      {
+                        "name": "CANTP_OFF",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "CANTP_ON",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "name": "CanTpTxTaType",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Communication type of this Tx N-SDU (CANTP_FUNCTIONAL is SF-only 1:n, SWS_CanTp_00092/00093).",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "CANTP_FUNCTIONAL",
+                      "CANTP_PHYSICAL"
+                    ],
+                    "literals": [
+                      {
+                        "name": "CANTP_FUNCTIONAL",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "CANTP_PHYSICAL",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "CanTpTxNSduRef",
+                    "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Reference to the global Pdu of this N-SDU in the COM-Stack.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "CanTpNAe",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "This container is required for each RxNSdu and TxNSdu with AddressingFormat CANTP_MIXED or CANTP_MIXED29BIT. The generator requires this container for the addressing formats CANTP_MIXED and CANTP_MIXED29BIT of a non-generic N-SDU (ECUC_CanTp_00284); a generic connection takes the address from the N-SDU MetaData.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "CanTpNAe",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "This container is required for each RxNSdu and TxNSdu with AddressingFormat CANTP_MIXED or CANTP_MIXED29BIT. The generator requires this container for the addressing formats CANTP_MIXED and CANTP_MIXED29BIT of a non-generic N-SDU (ECUC_CanTp_00284); a generic connection takes the address from the N-SDU MetaData.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "CanTpNSa",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "This container is required for each RxNSdu and TxNSdu with RxTaType CANTP_PHYSICAL and CanTpAddressingFormat CANTP_EXTENDED. When DynIdSupport is enabled, this container is also required for each TxNSdu with AddressingFormat CANTP_NORMALFIXED or CANTP_MIXED29BIT. When DynIdSupport is enabled and GenericConnectionSupport is not enabled, this container is also required for each RxNSdu with AddressingFormat CANTP_NORMALFIXED or CANTP_MIXED29BIT. The generator requires this container for a non-generic N-SDU in the cases the description names (ECUC_CanTp_00253); a generic connection takes the address from the N-SDU MetaData.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "CanTpNSa",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "This container is required for each RxNSdu and TxNSdu with RxTaType CANTP_PHYSICAL and CanTpAddressingFormat CANTP_EXTENDED. When DynIdSupport is enabled, this container is also required for each TxNSdu with AddressingFormat CANTP_NORMALFIXED or CANTP_MIXED29BIT. When DynIdSupport is enabled and GenericConnectionSupport is not enabled, this container is also required for each RxNSdu with AddressingFormat CANTP_NORMALFIXED or CANTP_MIXED29BIT. The generator requires this container for a non-generic N-SDU in the cases the description names (ECUC_CanTp_00253); a generic connection takes the address from the N-SDU MetaData.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "CanTpNTa",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "This container is required for each RxNSdu and TxNSdu with AddressingFormat CANTP_EXTENDED. When DynIdSupport is enabled, this container is also required for each RxNSdu with AddressingFormat CANTP_NORMALFIXED or CANTP_MIXED29BIT. When DynIdSupport is enabled and GenericConnectionSupport is not enabled, this container is also required for each TxNSdu with AddressingFormat CANTP_NORMALFIXED or CANTP_MIXED29BIT. The generator requires this container for a non-generic N-SDU in the cases the description names (ECUC_CanTp_00139); a generic connection takes the address from the N-SDU MetaData.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "CanTpNTa",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "This container is required for each RxNSdu and TxNSdu with AddressingFormat CANTP_EXTENDED. When DynIdSupport is enabled, this container is also required for each RxNSdu with AddressingFormat CANTP_NORMALFIXED or CANTP_MIXED29BIT. When DynIdSupport is enabled and GenericConnectionSupport is not enabled, this container is also required for each TxNSdu with AddressingFormat CANTP_NORMALFIXED or CANTP_MIXED29BIT. The generator requires this container for a non-generic N-SDU in the cases the description names (ECUC_CanTp_00139); a generic connection takes the address from the N-SDU MetaData.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 255
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "CanTpRxFcNPdu",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Groups the id and the global Pdu reference of the received FC N-PDU (absent for FC-less N-SDUs, e.g. functional transmission).",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "CanTpRxFcNPduId",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Lower-layer Rx N-PDU handle id of the FC N-PDU received for this Tx N-SDU.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65535
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "CanTpRxFcNPduRef",
+                        "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Reference to the global Pdu of the FC N-PDU.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "CanTpTxNPdu",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Groups the confirmation id and the global Pdu reference of the transmitted SF/FF/CF N-PDU (its PduLength is TX_DL: 8 = CAN 2.0, 12/16/20/24/32/48/64 = CAN FD).",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "CanTpTxNPduConfirmationPduId",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Handle id the lower layer uses to confirm the SF/FF/CF N-PDU transmission.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65535
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "CanTpTxNPduRef",
+                        "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Reference to the global Pdu of the Tx N-PDU.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "CanTpDemEventParameterRefs",
+        "mult-min": 0,
+        "mult-max": 1,
+        "description": "References to the DemEventParameter elements reported with Dem_SetEventStatus when the extended production errors occur (SWS_CanTp_00361..00370); the event id is the referenced DemEventId symbolic value.",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "multiplicity-config-classes": [
+          {
+            "class": "PRE-COMPILE",
+            "variant": "VARIANT-PRE-COMPILE"
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "CANTP_E_CANTPNAR_TIMEOUT_OCCURRED",
+            "destination": "Dem/DemConfigSet/DemEventParameter",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "DemEventParameter reported when the extended production error occurs (N_Ar timeout).",
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "CANTP_E_CANTPNAS_TIMEOUT_OCCURRED",
+            "destination": "Dem/DemConfigSet/DemEventParameter",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "DemEventParameter reported when the extended production error occurs (N_As timeout).",
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "CANTP_E_CANTPNBR_TIMEOUT_OCCURRED",
+            "destination": "Dem/DemConfigSet/DemEventParameter",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "DemEventParameter reported when the extended production error occurs (N_Br timeout).",
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "CANTP_E_CANTPNBS_TIMEOUT_OCCURRED",
+            "destination": "Dem/DemConfigSet/DemEventParameter",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "DemEventParameter reported when the extended production error occurs (N_Bs timeout).",
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "CANTP_E_CANTPNCR_TIMEOUT_OCCURRED",
+            "destination": "Dem/DemConfigSet/DemEventParameter",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "DemEventParameter reported when the extended production error occurs (N_Cr timeout).",
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "CANTP_E_CANTPNCS_TIMEOUT_OCCURRED",
+            "destination": "Dem/DemConfigSet/DemEventParameter",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "DemEventParameter reported when the extended production error occurs (N_Cs timeout).",
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "CANTP_E_DROPPED_CONSECUTIVE_FRAMES_DETECTED",
+            "destination": "Dem/DemConfigSet/DemEventParameter",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "DemEventParameter reported when the extended production error occurs (dropped CF (SN gap)).",
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "CANTP_E_FC_OVERFLOW_RECEIVED",
+            "destination": "Dem/DemConfigSet/DemEventParameter",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "DemEventParameter reported when the extended production error occurs (FC(OVFLW) received).",
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "CANTP_E_FC_OVERFLOW_TRANSMITTED",
+            "destination": "Dem/DemConfigSet/DemEventParameter",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "DemEventParameter reported when the extended production error occurs (FC(OVFLW) transmitted).",
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "CANTP_E_SWAPPED_CONSECUTIVE_FRAMES_RECEIVED",
+            "destination": "Dem/DemConfigSet/DemEventParameter",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "DemEventParameter reported when the extended production error occurs (swapped CF received).",
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "CanTpGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "General configuration parameters of the CanTp module.",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "multiplicity-config-classes": [
+          {
+            "class": "PRE-COMPILE",
+            "variant": "VARIANT-PRE-COMPILE"
+          }
+        ],
+        "params": [
+          {
+            "type": "boolean",
+            "name": "CanTpChangeParameterApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables the CanTp_ChangeParameter API.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "CanTpDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches development error detection and notification on or off.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanTpDynIdSupport",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Enables dynamic id handling via N-PDU MetaData.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanTpEnableSecurityEventReporting",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Security event reporting to IdsM; excluded(no-IdsM): the parameter is mandatory and the generator does not read it, so neither literal changes the generated code or raises a diagnostic.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanTpFlexibleDataRateSupport",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Enables CAN FD frame support (gates every N-PDU whose PduLength exceeds 8).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": true
+          },
+          {
+            "type": "boolean",
+            "name": "CanTpGenericConnectionSupport",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Enables generic connections (N-SDUs with MetaData); requires CanTpDynIdSupport.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "integer",
+            "name": "CanTpPaddingByte",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Value used to initialize unused frame bytes.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 255
+          },
+          {
+            "type": "boolean",
+            "name": "CanTpPendingTxNSduSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables handling of transmit requests on a busy connection channel (pending state, transmitted when the channel frees).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanTpReadParameterApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables the CanTp_ReadParameter API.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "CanTpVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables the CanTp_GetVersionInfo API.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "CanTpEnableSecurityEventRefs",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "DISABLED (upperMultiplicity 0): excluded(no-IdsM) - the IdsMEvent reference axis is not offered.",
+            "origin": "AUTOSAR_ECUC"
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the CanTp (CAN Transport Protocol) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

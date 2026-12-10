@@ -1,0 +1,251 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "SecurityMonitor",
+  "type": "adaptive-application",
+  "description": "Anti-theft alarm: an opening while the vehicle is secured sounds the horn and flashes the hazard lights.",
+  "ports": [
+    {
+      "name": "CabinDoorWestZone",
+      "direction": "required",
+      "port-interface": "CabinDoor",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinDoorEastZone",
+      "direction": "required",
+      "port-interface": "CabinDoor",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyLightsWestZone",
+      "direction": "required",
+      "port-interface": "BodyLights",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyLightsEastZone",
+      "direction": "required",
+      "port-interface": "BodyLights",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyLightsSouthZone",
+      "direction": "required",
+      "port-interface": "BodyLights",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyTrunkEastZone",
+      "direction": "required",
+      "port-interface": "BodyTrunk",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyTrunkSouthZone",
+      "direction": "required",
+      "port-interface": "BodyTrunk",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyHoodWestZone",
+      "direction": "required",
+      "port-interface": "BodyHood",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyHornWestZone",
+      "direction": "required",
+      "port-interface": "BodyHorn",
+      "port-interface-category": "service"
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [],
+    "rte-events": []
+  },
+  "executable": {
+    "name": "SecurityMonitor",
+    "root-swc-prototype": "AA",
+    "version": "1.0.0",
+    "category": "APPLICATION_LEVEL",
+    "reporting-behavior": "REPORTS-EXECUTION-STATE"
+  },
+  "processes": [
+    {
+      "name": "SecurityMonitor",
+      "startup-configs": [
+        {
+          "function-group-states": [
+            {
+              "function-group": "UserFG",
+              "state": "On"
+            }
+          ],
+          "resource-group": {
+            "cpu-usage": 0,
+            "mem-usage": 0
+          },
+          "scheduling-policy": "SCHED_OTHER",
+          "scheduling-priority": 0,
+          "enter-timeout": 1,
+          "exit-timeout": 1,
+          "execution-dependencies": []
+        }
+      ],
+      "log-config": {
+        "application-id": "SECM",
+        "default-log-level": "INFO",
+        "log-mode": "CONSOLE",
+        "dlt-contexts": [],
+        "application-description": "Anti-theft alarm: an opening while the vehicle is secured sounds the horn and flashes the hazard lights."
+      }
+    }
+  ],
+  "service-instance-mappings": [
+    {
+      "name": "SecurityMonitor_AA_CabinDoorWestZone",
+      "port-ref": "CabinDoorWestZone",
+      "service-instance-ref": "CabinDoor_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 55,
+      "process-ref": "SecurityMonitor",
+      "position": {
+        "x": 60,
+        "y": 40
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "SecurityMonitor_AA_CabinDoorEastZone",
+      "port-ref": "CabinDoorEastZone",
+      "service-instance-ref": "CabinDoor_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 56,
+      "process-ref": "SecurityMonitor",
+      "position": {
+        "x": 60,
+        "y": 84
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "SecurityMonitor_AA_BodyLightsWestZone",
+      "port-ref": "BodyLightsWestZone",
+      "service-instance-ref": "BodyLights_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 57,
+      "process-ref": "SecurityMonitor",
+      "position": {
+        "x": 60,
+        "y": 128
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "SecurityMonitor_AA_BodyLightsEastZone",
+      "port-ref": "BodyLightsEastZone",
+      "service-instance-ref": "BodyLights_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 58,
+      "process-ref": "SecurityMonitor",
+      "position": {
+        "x": 60,
+        "y": 172
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "SecurityMonitor_AA_BodyLightsSouthZone",
+      "port-ref": "BodyLightsSouthZone",
+      "service-instance-ref": "BodyLights_SouthZone_Client",
+      "instance-type": "someip",
+      "client-id": 59,
+      "process-ref": "SecurityMonitor",
+      "position": {
+        "x": 60,
+        "y": 216
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "SecurityMonitor_AA_BodyTrunkEastZone",
+      "port-ref": "BodyTrunkEastZone",
+      "service-instance-ref": "BodyTrunk_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 60,
+      "process-ref": "SecurityMonitor",
+      "position": {
+        "x": 60,
+        "y": 260
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "SecurityMonitor_AA_BodyTrunkSouthZone",
+      "port-ref": "BodyTrunkSouthZone",
+      "service-instance-ref": "BodyTrunk_SouthZone_Client",
+      "instance-type": "someip",
+      "client-id": 61,
+      "process-ref": "SecurityMonitor",
+      "position": {
+        "x": 60,
+        "y": 304
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "SecurityMonitor_AA_BodyHoodWestZone",
+      "port-ref": "BodyHoodWestZone",
+      "service-instance-ref": "BodyHood_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 62,
+      "process-ref": "SecurityMonitor",
+      "position": {
+        "x": 60,
+        "y": 348
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "SecurityMonitor_AA_BodyHornWestZone",
+      "port-ref": "BodyHornWestZone",
+      "service-instance-ref": "BodyHorn_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 63,
+      "process-ref": "SecurityMonitor",
+      "position": {
+        "x": 60,
+        "y": 392
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    }
+  ]
+}

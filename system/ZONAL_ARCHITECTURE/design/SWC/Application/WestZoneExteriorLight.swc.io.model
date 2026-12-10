@@ -1,0 +1,434 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "WestZoneExteriorLight",
+  "type": "application",
+  "description": "BodyLights of the WestZone (left side of the vehicle (driver side)): front left lamp unit (low and high beam, daytime running, parking, front fog, left direction indicator) and the light switch and high beam switch of the driver.",
+  "ports": [
+    {
+      "name": "BodyLightsStatus",
+      "direction": "provided",
+      "port-interface": "BodyLights_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BodyLights_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BodyLightsCommand",
+      "direction": "provided",
+      "port-interface": "BodyLights_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetLightSwitch",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetIsHighBeamSwitchOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetBeamIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetRunningIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetBackupIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetParkingIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetFogIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetLicensePlateIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetBrakeIsActive",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetHazardIsSignaling",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetDirectionIndicatorIsSignaling",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "ScenarioClock",
+      "direction": "required",
+      "port-interface": "ScenarioClock",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "ScenarioClock/ElapsedMs",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "WestZoneExteriorLight_Init",
+        "symbol": "WestZoneExteriorLight_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneExteriorLight_Main",
+        "symbol": "WestZoneExteriorLight_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ScenarioClock_ElapsedMs",
+            "data-element": "ElapsedMs",
+            "r-port-prototype": "ScenarioClock"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BodyLightsStatus_Status",
+            "data-element": "Status",
+            "p-port-prototype": "BodyLightsStatus"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneExteriorLight_BodyLights_SetLightSwitch",
+        "symbol": "WestZoneExteriorLight_BodyLights_SetLightSwitch",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneExteriorLight_BodyLights_SetIsHighBeamSwitchOn",
+        "symbol": "WestZoneExteriorLight_BodyLights_SetIsHighBeamSwitchOn",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneExteriorLight_BodyLights_SetBeamIsOn",
+        "symbol": "WestZoneExteriorLight_BodyLights_SetBeamIsOn",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneExteriorLight_BodyLights_SetRunningIsOn",
+        "symbol": "WestZoneExteriorLight_BodyLights_SetRunningIsOn",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneExteriorLight_BodyLights_SetBackupIsOn",
+        "symbol": "WestZoneExteriorLight_BodyLights_SetBackupIsOn",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneExteriorLight_BodyLights_SetParkingIsOn",
+        "symbol": "WestZoneExteriorLight_BodyLights_SetParkingIsOn",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneExteriorLight_BodyLights_SetFogIsOn",
+        "symbol": "WestZoneExteriorLight_BodyLights_SetFogIsOn",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneExteriorLight_BodyLights_SetLicensePlateIsOn",
+        "symbol": "WestZoneExteriorLight_BodyLights_SetLicensePlateIsOn",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneExteriorLight_BodyLights_SetBrakeIsActive",
+        "symbol": "WestZoneExteriorLight_BodyLights_SetBrakeIsActive",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneExteriorLight_BodyLights_SetHazardIsSignaling",
+        "symbol": "WestZoneExteriorLight_BodyLights_SetHazardIsSignaling",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneExteriorLight_BodyLights_SetDirectionIndicatorIsSignaling",
+        "symbol": "WestZoneExteriorLight_BodyLights_SetDirectionIndicatorIsSignaling",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "WestZoneExteriorLightInitEvent",
+        "start-on-event": "WestZoneExteriorLight_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "WestZoneExteriorLightMainTiming",
+        "start-on-event": "WestZoneExteriorLight_Main",
+        "period": 0.01,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneExteriorLight_BodyLights_SetLightSwitch",
+        "start-on-event": "WestZoneExteriorLight_BodyLights_SetLightSwitch",
+        "p-port-prototype": "BodyLightsCommand",
+        "data-element": "SetLightSwitch"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneExteriorLight_BodyLights_SetIsHighBeamSwitchOn",
+        "start-on-event": "WestZoneExteriorLight_BodyLights_SetIsHighBeamSwitchOn",
+        "p-port-prototype": "BodyLightsCommand",
+        "data-element": "SetIsHighBeamSwitchOn"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneExteriorLight_BodyLights_SetBeamIsOn",
+        "start-on-event": "WestZoneExteriorLight_BodyLights_SetBeamIsOn",
+        "p-port-prototype": "BodyLightsCommand",
+        "data-element": "SetBeamIsOn"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneExteriorLight_BodyLights_SetRunningIsOn",
+        "start-on-event": "WestZoneExteriorLight_BodyLights_SetRunningIsOn",
+        "p-port-prototype": "BodyLightsCommand",
+        "data-element": "SetRunningIsOn"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneExteriorLight_BodyLights_SetBackupIsOn",
+        "start-on-event": "WestZoneExteriorLight_BodyLights_SetBackupIsOn",
+        "p-port-prototype": "BodyLightsCommand",
+        "data-element": "SetBackupIsOn"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneExteriorLight_BodyLights_SetParkingIsOn",
+        "start-on-event": "WestZoneExteriorLight_BodyLights_SetParkingIsOn",
+        "p-port-prototype": "BodyLightsCommand",
+        "data-element": "SetParkingIsOn"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneExteriorLight_BodyLights_SetFogIsOn",
+        "start-on-event": "WestZoneExteriorLight_BodyLights_SetFogIsOn",
+        "p-port-prototype": "BodyLightsCommand",
+        "data-element": "SetFogIsOn"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneExteriorLight_BodyLights_SetLicensePlateIsOn",
+        "start-on-event": "WestZoneExteriorLight_BodyLights_SetLicensePlateIsOn",
+        "p-port-prototype": "BodyLightsCommand",
+        "data-element": "SetLicensePlateIsOn"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneExteriorLight_BodyLights_SetBrakeIsActive",
+        "start-on-event": "WestZoneExteriorLight_BodyLights_SetBrakeIsActive",
+        "p-port-prototype": "BodyLightsCommand",
+        "data-element": "SetBrakeIsActive"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneExteriorLight_BodyLights_SetHazardIsSignaling",
+        "start-on-event": "WestZoneExteriorLight_BodyLights_SetHazardIsSignaling",
+        "p-port-prototype": "BodyLightsCommand",
+        "data-element": "SetHazardIsSignaling"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneExteriorLight_BodyLights_SetDirectionIndicatorIsSignaling",
+        "start-on-event": "WestZoneExteriorLight_BodyLights_SetDirectionIndicatorIsSignaling",
+        "p-port-prototype": "BodyLightsCommand",
+        "data-element": "SetDirectionIndicatorIsSignaling"
+      }
+    ]
+  }
+}

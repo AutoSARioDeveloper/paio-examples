@@ -1,0 +1,57 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "PHM",
+  "type": "adaptive-application",
+  "owner-node": "VehicleComputer",
+  "description": "PARA, Platform Health Management Daemon (for ara::phm)",
+  "ports": [],
+  "executable": {
+    "name": "PHM",
+    "root-swc-prototype": "PARA",
+    "version": "1.0.0",
+    "category": "PLATFORM_LEVEL",
+    "reporting-behavior": "REPORTS-EXECUTION-STATE"
+  },
+  "processes": [
+    {
+      "name": "PHM",
+      "startup-configs": [
+        {
+          "function-group-states": [
+            {
+              "function-group": "MachineFG",
+              "state": "Startup"
+            },
+            {
+              "function-group": "MachineFG",
+              "state": "Shutdown"
+            },
+            {
+              "function-group": "MachineFG",
+              "state": "Restart"
+            },
+            {
+              "function-group": "MachineFG",
+              "state": "Verify"
+            }
+          ],
+          "resource-group": {
+            "cpu-usage": 0,
+            "mem-usage": 0
+          },
+          "scheduling-policy": "SCHED_OTHER",
+          "scheduling-priority": 0,
+          "enter-timeout": 1,
+          "exit-timeout": 1
+        }
+      ],
+      "log-config": {
+        "application-id": "PHM",
+        "default-log-level": "ERROR",
+        "log-mode": "CONSOLE"
+      },
+      "function-cluster-affiliation": "PLATFORM_HEALTH_MANAGEMENT"
+    }
+  ]
+}

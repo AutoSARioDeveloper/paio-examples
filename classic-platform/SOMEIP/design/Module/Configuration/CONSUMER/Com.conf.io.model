@@ -1,0 +1,619 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "Com",
+    "definition": "Com",
+    "ecu": "CONSUMER",
+    "containers": [
+      {
+        "definition": "ComConfig",
+        "name": "ComConfig",
+        "containers": [
+          {
+            "definition": "ComConfig/ComMainFunctionRx",
+            "name": "ComMainFunctionRx",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "ComConfig/ComMainFunctionRx/ComMainRxTimeBase",
+                "value": 0.01
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComMainFunctionTx",
+            "name": "ComMainFunctionTx",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "ComConfig/ComMainFunctionTx/ComMainTxTimeBase",
+                "value": 0.01
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComSignal",
+            "name": "SvcCalc_Calc_Call_ISignal",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitPosition",
+                "value": 0
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComHandleId",
+                "value": 0
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalEndianness",
+                "value": "OPAQUE"
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComSignalLength",
+                "value": 12
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalType",
+                "value": "UINT8_N"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComTransferProperty",
+                "value": "TRIGGERED"
+              },
+              {
+                "type": "boolean",
+                "definition": "ComConfig/ComSignal/ComInitialValueOnly",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "ComConfig/ComSignal/ComSystemTemplateSystemSignalRef",
+                "value": "System/Pdu/ISignalIPdu/SvcCalc_Calc_Call_PDU/SigToPdu_SvcCalc_Calc_Call_ISignal",
+                "dest": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComSignal",
+            "name": "SvcCalc_Calc_Return_ISignal",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitPosition",
+                "value": 0
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComHandleId",
+                "value": 1
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalEndianness",
+                "value": "OPAQUE"
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComSignalLength",
+                "value": 10
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalType",
+                "value": "UINT8_N"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComTransferProperty",
+                "value": "TRIGGERED"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "ComConfig/ComSignal/ComSystemTemplateSystemSignalRef",
+                "value": "System/Pdu/ISignalIPdu/SvcCalc_Calc_Return_PDU/SigToPdu_SvcCalc_Calc_Return_ISignal",
+                "dest": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComSignal",
+            "name": "SvcCalc_ping_ISignal",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitPosition",
+                "value": 0
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComHandleId",
+                "value": 2
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalEndianness",
+                "value": "OPAQUE"
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComSignalLength",
+                "value": 8
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalType",
+                "value": "UINT8_N"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComTransferProperty",
+                "value": "TRIGGERED"
+              },
+              {
+                "type": "boolean",
+                "definition": "ComConfig/ComSignal/ComInitialValueOnly",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "ComConfig/ComSignal/ComSystemTemplateSystemSignalRef",
+                "value": "System/Pdu/ISignalIPdu/SvcCalc_ping_PDU/SigToPdu_SvcCalc_ping_ISignal",
+                "dest": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComSignal",
+            "name": "SvcTelemetry_ev_Notifier_ISignal",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitPosition",
+                "value": 0
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComHandleId",
+                "value": 3
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalEndianness",
+                "value": "OPAQUE"
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComSignalLength",
+                "value": 11
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalType",
+                "value": "UINT8_N"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComTransferProperty",
+                "value": "TRIGGERED"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "ComConfig/ComSignal/ComSystemTemplateSystemSignalRef",
+                "value": "System/Pdu/ISignalIPdu/SvcTelemetry_ev_Notifier_PDU/SigToPdu_SvcTelemetry_ev_Notifier_ISignal",
+                "dest": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComSignal",
+            "name": "SvcTelemetry_tpMsg_ISignal",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitPosition",
+                "value": 0
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComHandleId",
+                "value": 4
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalEndianness",
+                "value": "OPAQUE"
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComSignalLength",
+                "value": 3008
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalType",
+                "value": "UINT8_N"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComTransferProperty",
+                "value": "TRIGGERED"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "ComConfig/ComSignal/ComSystemTemplateSystemSignalRef",
+                "value": "System/Pdu/ISignalIPdu/SvcTelemetry_tpMsg_PDU/SigToPdu_SvcTelemetry_tpMsg_ISignal",
+                "dest": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComIPdu",
+            "name": "SvcCalc_Calc_Call_PDU",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduDirection",
+                "value": "SEND"
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComIPdu/ComIPduHandleId",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "ComConfig/ComIPdu/ComIPduLargeData",
+                "value": false
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalProcessing",
+                "value": "IMMEDIATE"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduType",
+                "value": "NORMAL"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "choice-reference",
+                "definition": "ComConfig/ComIPdu/ComIPduMainFunctionRef",
+                "value": "Com/ComConfig/ComMainFunctionTx"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalRef",
+                "value": "Com/ComConfig/SvcCalc_Calc_Call_ISignal"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComPduIdRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/SvcCalc_Calc_Call_PDU"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "ComConfig/ComIPdu/ComTxIPdu",
+                "name": "ComTxIPdu",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxIPduUnusedAreasDefault",
+                    "value": 0
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxModeTrue",
+                    "name": "ComTxModeTrue",
+                    "containers": [
+                      {
+                        "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxModeTrue/ComTxMode",
+                        "name": "ComTxMode",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxModeTrue/ComTxMode/ComTxModeMode",
+                            "value": "DIRECT"
+                          },
+                          {
+                            "type": "integer",
+                            "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxModeTrue/ComTxMode/ComTxModeNumberOfRepetitions",
+                            "value": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComIPdu",
+            "name": "SvcCalc_Calc_Return_PDU",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduDirection",
+                "value": "RECEIVE"
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComIPdu/ComIPduHandleId",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "ComConfig/ComIPdu/ComIPduLargeData",
+                "value": false
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalProcessing",
+                "value": "DEFERRED"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduType",
+                "value": "NORMAL"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "choice-reference",
+                "definition": "ComConfig/ComIPdu/ComIPduMainFunctionRef",
+                "value": "Com/ComConfig/ComMainFunctionRx"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalRef",
+                "value": "Com/ComConfig/SvcCalc_Calc_Return_ISignal"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComPduIdRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/SvcCalc_Calc_Return_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComIPdu",
+            "name": "SvcCalc_ping_PDU",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduDirection",
+                "value": "SEND"
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComIPdu/ComIPduHandleId",
+                "value": 2
+              },
+              {
+                "type": "boolean",
+                "definition": "ComConfig/ComIPdu/ComIPduLargeData",
+                "value": false
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalProcessing",
+                "value": "IMMEDIATE"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduType",
+                "value": "NORMAL"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "choice-reference",
+                "definition": "ComConfig/ComIPdu/ComIPduMainFunctionRef",
+                "value": "Com/ComConfig/ComMainFunctionTx"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalRef",
+                "value": "Com/ComConfig/SvcCalc_ping_ISignal"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComPduIdRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/SvcCalc_ping_PDU"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "ComConfig/ComIPdu/ComTxIPdu",
+                "name": "ComTxIPdu",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxIPduUnusedAreasDefault",
+                    "value": 0
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxModeTrue",
+                    "name": "ComTxModeTrue",
+                    "containers": [
+                      {
+                        "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxModeTrue/ComTxMode",
+                        "name": "ComTxMode",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxModeTrue/ComTxMode/ComTxModeMode",
+                            "value": "DIRECT"
+                          },
+                          {
+                            "type": "integer",
+                            "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxModeTrue/ComTxMode/ComTxModeNumberOfRepetitions",
+                            "value": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComIPdu",
+            "name": "SvcTelemetry_ev_Notifier_PDU",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduDirection",
+                "value": "RECEIVE"
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComIPdu/ComIPduHandleId",
+                "value": 3
+              },
+              {
+                "type": "boolean",
+                "definition": "ComConfig/ComIPdu/ComIPduLargeData",
+                "value": false
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalProcessing",
+                "value": "DEFERRED"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduType",
+                "value": "NORMAL"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "choice-reference",
+                "definition": "ComConfig/ComIPdu/ComIPduMainFunctionRef",
+                "value": "Com/ComConfig/ComMainFunctionRx"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalRef",
+                "value": "Com/ComConfig/SvcTelemetry_ev_Notifier_ISignal"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComPduIdRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/SvcTelemetry_ev_Notifier_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComIPdu",
+            "name": "SvcTelemetry_tpMsg_PDU",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduDirection",
+                "value": "RECEIVE"
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComIPdu/ComIPduHandleId",
+                "value": 4
+              },
+              {
+                "type": "boolean",
+                "definition": "ComConfig/ComIPdu/ComIPduLargeData",
+                "value": false
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalProcessing",
+                "value": "DEFERRED"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduType",
+                "value": "TP"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "choice-reference",
+                "definition": "ComConfig/ComIPdu/ComIPduMainFunctionRef",
+                "value": "Com/ComConfig/ComMainFunctionRx"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalRef",
+                "value": "Com/ComConfig/SvcTelemetry_tpMsg_ISignal"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComPduIdRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/SvcTelemetry_tpMsg_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComUserModule",
+            "name": "RteComUser",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComUserModule/ComUserModuleCnfRef",
+                "value": "Rte/RteComUser/ComUserModuleCnf"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "ComGeneral",
+        "name": "ComGeneral",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "ComGeneral/ComSupportedIPduGroups",
+            "value": 0
+          },
+          {
+            "type": "boolean",
+            "definition": "ComGeneral/ComEnableSecurityEventReporting",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "ComGeneral/ComEnableSignalGroupArrayApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "ComGeneral/ComVersionInfoApi",
+            "value": false
+          }
+        ]
+      }
+    ]
+  }
+}

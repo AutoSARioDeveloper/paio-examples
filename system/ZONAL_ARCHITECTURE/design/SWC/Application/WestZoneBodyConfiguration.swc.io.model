@@ -1,0 +1,232 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "WestZoneBodyConfiguration",
+  "type": "application",
+  "description": "VehicleBodyConfiguration of the WestZone (left side of the vehicle (driver side)): body configuration (coding data).",
+  "ports": [
+    {
+      "name": "VehicleBodyConfigurationCommand",
+      "direction": "provided",
+      "port-interface": "VehicleBodyConfiguration_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "VehicleBodyConfiguration_CS/BodyType_Get",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "VehicleBodyConfiguration_CS/DoorCount_Get",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "VehicleBodyConfiguration_CS/DriverPosition_Get",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "VehicleBodyConfiguration_CS/SeatRowCount_Get",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "VehicleBodyConfiguration_CS/SeatPosCount_Get",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "WestZoneBodyConfiguration_Init",
+        "symbol": "WestZoneBodyConfiguration_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneBodyConfiguration_Main",
+        "symbol": "WestZoneBodyConfiguration_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneBodyConfiguration_VehicleBodyConfiguration_BodyType_Get",
+        "symbol": "WestZoneBodyConfiguration_VehicleBodyConfiguration_BodyType_Get",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneBodyConfiguration_VehicleBodyConfiguration_DoorCount_Get",
+        "symbol": "WestZoneBodyConfiguration_VehicleBodyConfiguration_DoorCount_Get",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneBodyConfiguration_VehicleBodyConfiguration_DriverPosition_Get",
+        "symbol": "WestZoneBodyConfiguration_VehicleBodyConfiguration_DriverPosition_Get",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneBodyConfiguration_VehicleBodyConfiguration_SeatRowCount_Get",
+        "symbol": "WestZoneBodyConfiguration_VehicleBodyConfiguration_SeatRowCount_Get",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneBodyConfiguration_VehicleBodyConfiguration_SeatPosCount_Get",
+        "symbol": "WestZoneBodyConfiguration_VehicleBodyConfiguration_SeatPosCount_Get",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "WestZoneBodyConfigurationInitEvent",
+        "start-on-event": "WestZoneBodyConfiguration_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "WestZoneBodyConfigurationMainTiming",
+        "start-on-event": "WestZoneBodyConfiguration_Main",
+        "period": 0.01,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneBodyConfiguration_VehicleBodyConfiguration_BodyType_Get",
+        "start-on-event": "WestZoneBodyConfiguration_VehicleBodyConfiguration_BodyType_Get",
+        "p-port-prototype": "VehicleBodyConfigurationCommand",
+        "data-element": "BodyType_Get"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneBodyConfiguration_VehicleBodyConfiguration_DoorCount_Get",
+        "start-on-event": "WestZoneBodyConfiguration_VehicleBodyConfiguration_DoorCount_Get",
+        "p-port-prototype": "VehicleBodyConfigurationCommand",
+        "data-element": "DoorCount_Get"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneBodyConfiguration_VehicleBodyConfiguration_DriverPosition_Get",
+        "start-on-event": "WestZoneBodyConfiguration_VehicleBodyConfiguration_DriverPosition_Get",
+        "p-port-prototype": "VehicleBodyConfigurationCommand",
+        "data-element": "DriverPosition_Get"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneBodyConfiguration_VehicleBodyConfiguration_SeatRowCount_Get",
+        "start-on-event": "WestZoneBodyConfiguration_VehicleBodyConfiguration_SeatRowCount_Get",
+        "p-port-prototype": "VehicleBodyConfigurationCommand",
+        "data-element": "SeatRowCount_Get"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneBodyConfiguration_VehicleBodyConfiguration_SeatPosCount_Get",
+        "start-on-event": "WestZoneBodyConfiguration_VehicleBodyConfiguration_SeatPosCount_Get",
+        "p-port-prototype": "VehicleBodyConfigurationCommand",
+        "data-element": "SeatPosCount_Get"
+      }
+    ]
+  }
+}

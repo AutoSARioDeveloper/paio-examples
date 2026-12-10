@@ -1,0 +1,1597 @@
+{
+  "$schema": "https://autosar.io/schemas/preq.schema.json",
+  "version": "0.2.12",
+  "metadata": {
+    "name": "TYPES",
+    "created": "2026-11-30T18:00:00+09:00",
+    "modified": "2026-11-30T18:00:00+09:00"
+  },
+  "kind": "types",
+  "namespace": "30f58831-b929-4a60-a8bf-751a9814c5c1",
+  "id-rules": [
+    {
+      "key": "own-stk",
+      "label": "Stakeholder Requirements",
+      "prefix": "STK-",
+      "digits": 3
+    },
+    {
+      "key": "own-sys",
+      "label": "System Requirements",
+      "prefix": "SYS-",
+      "digits": 3
+    },
+    {
+      "key": "own-sw",
+      "label": "Software Requirements",
+      "prefix": "SW-",
+      "digits": 3
+    },
+    {
+      "key": "own-hw",
+      "label": "Hardware Requirements",
+      "prefix": "HW-",
+      "digits": 3
+    },
+    {
+      "key": "own-ml",
+      "label": "ML Requirements",
+      "prefix": "ML-",
+      "digits": 3
+    },
+    {
+      "key": "own-vm",
+      "label": "Verification Measures",
+      "prefix": "VM-",
+      "digits": 3
+    },
+    {
+      "key": "own-arc",
+      "label": "Architecture Elements",
+      "prefix": "ARC-",
+      "name": true
+    }
+  ],
+  "value-lists": [
+    {
+      "key": "status",
+      "label": "Status",
+      "description": "Status model (GP 2.2.2 Note 5)",
+      "values": [
+        {
+          "key": "draft",
+          "label": "Draft",
+          "number": 0,
+          "color": "#9e9e9e"
+        },
+        {
+          "key": "in-review",
+          "label": "In Review",
+          "number": 1,
+          "color": "#ff9800"
+        },
+        {
+          "key": "agreed",
+          "label": "Agreed",
+          "number": 2,
+          "color": "#4caf50"
+        },
+        {
+          "key": "rejected",
+          "label": "Rejected",
+          "number": 3,
+          "color": "#f44336"
+        },
+        {
+          "key": "obsolete",
+          "label": "Obsolete",
+          "number": 4,
+          "color": "#6c6c6c"
+        }
+      ]
+    },
+    {
+      "key": "requirement-kind",
+      "label": "Requirement Kind",
+      "values": [
+        {
+          "key": "functional",
+          "label": "Functional",
+          "number": 0
+        },
+        {
+          "key": "non-functional",
+          "label": "Non-functional",
+          "number": 1
+        },
+        {
+          "key": "design-constraint",
+          "label": "Design Constraint",
+          "number": 2
+        }
+      ]
+    },
+    {
+      "key": "subject",
+      "label": "Subject",
+      "description": "What the requirement is about. Only a product requirement counts for vertical coverage",
+      "values": [
+        {
+          "key": "product",
+          "label": "Product",
+          "number": 0
+        },
+        {
+          "key": "work-product",
+          "label": "Work Product",
+          "number": 1
+        },
+        {
+          "key": "process",
+          "label": "Process",
+          "number": 2
+        },
+        {
+          "key": "production",
+          "label": "Production",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "key": "asil",
+      "label": "ASIL",
+      "values": [
+        {
+          "key": "qm",
+          "label": "QM",
+          "number": 0
+        },
+        {
+          "key": "asil-a",
+          "label": "ASIL A",
+          "number": 1
+        },
+        {
+          "key": "asil-b",
+          "label": "ASIL B",
+          "number": 2
+        },
+        {
+          "key": "asil-c",
+          "label": "ASIL C",
+          "number": 3
+        },
+        {
+          "key": "asil-d",
+          "label": "ASIL D",
+          "number": 4
+        }
+      ]
+    },
+    {
+      "key": "verification-method",
+      "label": "Verification Method",
+      "description": "The vocabulary of the Workflow Verification Report",
+      "values": [
+        {
+          "key": "test",
+          "label": "Test",
+          "number": 0
+        },
+        {
+          "key": "analysis",
+          "label": "Analysis",
+          "number": 1
+        },
+        {
+          "key": "inspection",
+          "label": "Inspection",
+          "number": 2
+        },
+        {
+          "key": "not-applicable",
+          "label": "Not Applicable",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "key": "variant",
+      "label": "Variant",
+      "values": [
+        {
+          "key": "lhd",
+          "label": "LHD",
+          "number": 0
+        },
+        {
+          "key": "rhd",
+          "label": "RHD",
+          "number": 1
+        },
+        {
+          "key": "eu",
+          "label": "EU",
+          "number": 2
+        },
+        {
+          "key": "kr",
+          "label": "KR",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "key": "feasibility",
+      "label": "Feasibility",
+      "values": [
+        {
+          "key": "not-analyzed",
+          "label": "Not Analyzed",
+          "number": 0
+        },
+        {
+          "key": "feasible",
+          "label": "Feasible",
+          "number": 1
+        },
+        {
+          "key": "feasible-with-risk",
+          "label": "Feasible with Risk",
+          "number": 2
+        },
+        {
+          "key": "not-feasible",
+          "label": "Not Feasible",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "key": "customer-status",
+      "label": "Customer Status",
+      "description": "prostep PSI 18: voting information from the customer view; no value is the state <empty>",
+      "values": [
+        {
+          "key": "not-to-evaluate",
+          "label": "NotToEvaluate",
+          "number": 0
+        },
+        {
+          "key": "to-evaluate",
+          "label": "ToEvaluate",
+          "number": 1
+        },
+        {
+          "key": "accepted",
+          "label": "Accepted",
+          "number": 2
+        },
+        {
+          "key": "not-accepted",
+          "label": "NotAccepted",
+          "number": 3
+        },
+        {
+          "key": "to-be-clarified",
+          "label": "ToBeClarified",
+          "number": 4
+        },
+        {
+          "key": "proposed-to-discard",
+          "label": "ProposedToDiscard",
+          "number": 5
+        },
+        {
+          "key": "discarded",
+          "label": "Discarded",
+          "number": 6
+        }
+      ]
+    },
+    {
+      "key": "supplier-status",
+      "label": "Supplier Status",
+      "description": "prostep PSI 18: voting information from the supplier view; no value is the state <empty>",
+      "values": [
+        {
+          "key": "agreed",
+          "label": "Agreed",
+          "number": 0
+        },
+        {
+          "key": "not-agreed",
+          "label": "NotAgreed",
+          "number": 1
+        },
+        {
+          "key": "agreed-with-comment",
+          "label": "AgreedWithComment",
+          "number": 2
+        },
+        {
+          "key": "to-be-clarified",
+          "label": "ToBeClarified",
+          "number": 3
+        },
+        {
+          "key": "discard-deployed",
+          "label": "DiscardDeployed",
+          "number": 4
+        }
+      ]
+    }
+  ],
+  "requirement-types": [
+    {
+      "key": "customer-requirement",
+      "label": "Customer Requirement",
+      "description": "SYS.1 17-00. One type for headings, information and requirements, told apart by ReqIF-WF.Type (prostep PSI 18)",
+      "role": "requirement",
+      "attributes": [
+        {
+          "key": "status",
+          "label": "Status",
+          "description": "Requirement status",
+          "value": "enumeration",
+          "list": "status",
+          "default": "draft",
+          "fixed": true,
+          "role": "status"
+        },
+        {
+          "key": "requirement-kind",
+          "label": "Requirement Kind",
+          "value": "enumeration",
+          "list": "requirement-kind",
+          "default": "functional",
+          "fixed": true,
+          "role": "requirement-kind"
+        },
+        {
+          "key": "verification-method",
+          "label": "Verification Method",
+          "description": "One or more",
+          "value": "enumeration",
+          "list": "verification-method",
+          "multiple": true,
+          "fixed": true,
+          "role": "verification-method"
+        },
+        {
+          "key": "product-variant",
+          "label": "ReqIF-WF.ProductVariant",
+          "description": "SYS.2.BP2 Note 3",
+          "value": "enumeration",
+          "list": "variant",
+          "multiple": true,
+          "fixed": true,
+          "role": "variant"
+        },
+        {
+          "key": "subject",
+          "label": "Subject",
+          "description": "What the requirement is about",
+          "value": "enumeration",
+          "list": "subject",
+          "default": "product",
+          "fixed": true,
+          "role": "subject"
+        },
+        {
+          "key": "priority",
+          "label": "Priority",
+          "description": "1 is the highest; SYS.2.BP2 Note 4",
+          "value": "integer",
+          "min": 1,
+          "max": 5,
+          "default": 3,
+          "fixed": true,
+          "role": "priority"
+        },
+        {
+          "key": "release",
+          "label": "Release",
+          "description": "Release scope, SPL.2.BP1",
+          "value": "text",
+          "max-length": 255,
+          "fixed": true,
+          "role": "release"
+        },
+        {
+          "key": "feasibility",
+          "label": "Feasibility",
+          "description": "15-51 analysis result",
+          "value": "enumeration",
+          "list": "feasibility",
+          "default": "not-analyzed",
+          "fixed": true,
+          "role": "feasibility"
+        },
+        {
+          "key": "analysis-note",
+          "label": "Analysis Note",
+          "description": "15-51: criteria, decision, reason, assumptions",
+          "value": "text",
+          "max-length": 4000,
+          "fixed": true
+        },
+        {
+          "key": "source",
+          "label": "Source",
+          "description": "SYS.1.BP1 Note 1: stakeholder or source",
+          "value": "text",
+          "max-length": 255,
+          "fixed": true,
+          "role": "source"
+        },
+        {
+          "key": "agreed-on",
+          "label": "Agreed On",
+          "description": "Date of the agreement, SYS.1.BP2",
+          "value": "date",
+          "fixed": true
+        },
+        {
+          "key": "customer-status",
+          "label": "ReqIF-WF.CustomerStatus",
+          "description": "The customer alone writes it",
+          "value": "enumeration",
+          "list": "customer-status",
+          "fixed": true,
+          "role": "customer-status"
+        },
+        {
+          "key": "supplier-status",
+          "label": "ReqIF-WF.SupplierStatus",
+          "description": "The supplier alone writes it",
+          "value": "enumeration",
+          "list": "supplier-status",
+          "role": "supplier-status"
+        },
+        {
+          "key": "customer-comment",
+          "label": "ReqIF-WF.CustomerComment",
+          "description": "The customer alone writes it",
+          "value": "rich",
+          "fixed": true,
+          "role": "customer-comment"
+        },
+        {
+          "key": "supplier-comment",
+          "label": "ReqIF-WF.SupplierComment",
+          "description": "prostep PSI 18: required with NotAgreed and ToBeClarified; with AgreedWithComment it explains the restrictions",
+          "value": "rich",
+          "role": "supplier-comment"
+        },
+        {
+          "key": "revision",
+          "label": "ReqIF-WF.Revision",
+          "description": "Revision of the exported requirement",
+          "value": "text",
+          "max-length": 255,
+          "fixed": true
+        },
+        {
+          "key": "foreign-baseline",
+          "label": "ReqIF.ForeignBaseline",
+          "description": "Baseline on the sender side",
+          "value": "text",
+          "max-length": 255,
+          "fixed": true
+        },
+        {
+          "key": "foreign-deleted",
+          "label": "ReqIF.ForeignDeleted",
+          "description": "Marker for an explicit deletion on the sender side",
+          "value": "boolean",
+          "default": false,
+          "fixed": true
+        },
+        {
+          "key": "source-key",
+          "label": "Source Key",
+          "description": "Primary key in the source tool",
+          "value": "integer",
+          "min": 0,
+          "max": "9223372036854775807",
+          "fixed": true
+        }
+      ]
+    },
+    {
+      "key": "system-requirement",
+      "label": "System Requirement",
+      "description": "SYS.2 17-00",
+      "role": "requirement",
+      "attributes": [
+        {
+          "key": "status",
+          "label": "Status",
+          "description": "Requirement status",
+          "value": "enumeration",
+          "list": "status",
+          "default": "draft",
+          "role": "status"
+        },
+        {
+          "key": "requirement-kind",
+          "label": "Requirement Kind",
+          "value": "enumeration",
+          "list": "requirement-kind",
+          "default": "functional",
+          "role": "requirement-kind"
+        },
+        {
+          "key": "verification-method",
+          "label": "Verification Method",
+          "description": "One or more",
+          "value": "enumeration",
+          "list": "verification-method",
+          "multiple": true,
+          "role": "verification-method"
+        },
+        {
+          "key": "variant",
+          "label": "Variant",
+          "description": "SYS.2.BP2 Note 3",
+          "value": "enumeration",
+          "list": "variant",
+          "multiple": true,
+          "role": "variant"
+        },
+        {
+          "key": "subject",
+          "label": "Subject",
+          "description": "What the requirement is about",
+          "value": "enumeration",
+          "list": "subject",
+          "default": "product",
+          "role": "subject"
+        },
+        {
+          "key": "priority",
+          "label": "Priority",
+          "description": "1 is the highest; SYS.2.BP2 Note 4",
+          "value": "integer",
+          "min": 1,
+          "max": 5,
+          "default": 3,
+          "role": "priority"
+        },
+        {
+          "key": "release",
+          "label": "Release",
+          "description": "Release scope, SPL.2.BP1",
+          "value": "text",
+          "max-length": 255,
+          "role": "release"
+        },
+        {
+          "key": "feasibility",
+          "label": "Feasibility",
+          "description": "15-51 analysis result",
+          "value": "enumeration",
+          "list": "feasibility",
+          "default": "not-analyzed",
+          "role": "feasibility"
+        },
+        {
+          "key": "analysis-note",
+          "label": "Analysis Note",
+          "description": "15-51: criteria, decision, reason, assumptions",
+          "value": "text",
+          "max-length": 4000
+        },
+        {
+          "key": "source",
+          "label": "Source",
+          "description": "SYS.1.BP1 Note 1: stakeholder or source",
+          "value": "text",
+          "max-length": 255,
+          "role": "source"
+        },
+        {
+          "key": "agreed-on",
+          "label": "Agreed On",
+          "description": "Date of the agreement, SYS.1.BP2",
+          "value": "date"
+        },
+        {
+          "key": "asil",
+          "label": "ASIL",
+          "description": "ISO 26262",
+          "value": "enumeration",
+          "list": "asil",
+          "default": "qm",
+          "role": "asil"
+        },
+        {
+          "key": "security-relevant",
+          "label": "Security Relevant",
+          "description": "ISO/SAE 21434: filtered in an assessment sample",
+          "value": "boolean",
+          "default": false,
+          "role": "security"
+        },
+        {
+          "key": "special-characteristic",
+          "label": "Special Characteristic",
+          "description": "17-57, set where the requirement carries one",
+          "value": "boolean",
+          "default": false
+        },
+        {
+          "key": "limit-value",
+          "label": "Limit Value",
+          "description": "Measurable limit named by the statement",
+          "value": "real",
+          "min": -1000000,
+          "max": 1000000,
+          "accuracy": 64,
+          "default": 0
+        },
+        {
+          "key": "due-date",
+          "label": "Due Date",
+          "description": "Default date example",
+          "value": "date",
+          "default": "2027-03-31T00:00:00+09:00"
+        },
+        {
+          "key": "note",
+          "label": "Note",
+          "description": "Default string example",
+          "value": "text",
+          "max-length": 4000,
+          "default": "none"
+        }
+      ]
+    },
+    {
+      "key": "software-requirement",
+      "label": "Software Requirement",
+      "description": "SWE.1 17-00",
+      "role": "requirement",
+      "attributes": [
+        {
+          "key": "status",
+          "label": "Status",
+          "description": "Requirement status",
+          "value": "enumeration",
+          "list": "status",
+          "default": "draft",
+          "role": "status"
+        },
+        {
+          "key": "requirement-kind",
+          "label": "Requirement Kind",
+          "value": "enumeration",
+          "list": "requirement-kind",
+          "default": "functional",
+          "role": "requirement-kind"
+        },
+        {
+          "key": "verification-method",
+          "label": "Verification Method",
+          "description": "One or more",
+          "value": "enumeration",
+          "list": "verification-method",
+          "multiple": true,
+          "role": "verification-method"
+        },
+        {
+          "key": "variant",
+          "label": "Variant",
+          "description": "SYS.2.BP2 Note 3",
+          "value": "enumeration",
+          "list": "variant",
+          "multiple": true,
+          "role": "variant"
+        },
+        {
+          "key": "subject",
+          "label": "Subject",
+          "description": "What the requirement is about",
+          "value": "enumeration",
+          "list": "subject",
+          "default": "product",
+          "role": "subject"
+        },
+        {
+          "key": "priority",
+          "label": "Priority",
+          "description": "1 is the highest; SYS.2.BP2 Note 4",
+          "value": "integer",
+          "min": 1,
+          "max": 5,
+          "default": 3,
+          "role": "priority"
+        },
+        {
+          "key": "release",
+          "label": "Release",
+          "description": "Release scope, SPL.2.BP1",
+          "value": "text",
+          "max-length": 255,
+          "role": "release"
+        },
+        {
+          "key": "feasibility",
+          "label": "Feasibility",
+          "description": "15-51 analysis result",
+          "value": "enumeration",
+          "list": "feasibility",
+          "default": "not-analyzed",
+          "role": "feasibility"
+        },
+        {
+          "key": "analysis-note",
+          "label": "Analysis Note",
+          "description": "15-51: criteria, decision, reason, assumptions",
+          "value": "text",
+          "max-length": 4000
+        },
+        {
+          "key": "source",
+          "label": "Source",
+          "description": "SYS.1.BP1 Note 1: stakeholder or source",
+          "value": "text",
+          "max-length": 255,
+          "role": "source"
+        },
+        {
+          "key": "agreed-on",
+          "label": "Agreed On",
+          "description": "Date of the agreement, SYS.1.BP2",
+          "value": "date"
+        },
+        {
+          "key": "asil",
+          "label": "ASIL",
+          "description": "ISO 26262",
+          "value": "enumeration",
+          "list": "asil",
+          "default": "qm",
+          "role": "asil"
+        },
+        {
+          "key": "security-relevant",
+          "label": "Security Relevant",
+          "description": "ISO/SAE 21434",
+          "value": "boolean",
+          "default": false,
+          "role": "security"
+        }
+      ]
+    },
+    {
+      "key": "hardware-requirement",
+      "label": "Hardware Requirement",
+      "description": "HWE.1 17-00",
+      "role": "requirement",
+      "attributes": [
+        {
+          "key": "status",
+          "label": "Status",
+          "description": "Requirement status",
+          "value": "enumeration",
+          "list": "status",
+          "default": "draft",
+          "role": "status"
+        },
+        {
+          "key": "requirement-kind",
+          "label": "Requirement Kind",
+          "value": "enumeration",
+          "list": "requirement-kind",
+          "default": "functional",
+          "role": "requirement-kind"
+        },
+        {
+          "key": "verification-method",
+          "label": "Verification Method",
+          "description": "One or more",
+          "value": "enumeration",
+          "list": "verification-method",
+          "multiple": true,
+          "role": "verification-method"
+        },
+        {
+          "key": "variant",
+          "label": "Variant",
+          "description": "SYS.2.BP2 Note 3",
+          "value": "enumeration",
+          "list": "variant",
+          "multiple": true,
+          "role": "variant"
+        },
+        {
+          "key": "subject",
+          "label": "Subject",
+          "description": "What the requirement is about",
+          "value": "enumeration",
+          "list": "subject",
+          "default": "product",
+          "role": "subject"
+        },
+        {
+          "key": "priority",
+          "label": "Priority",
+          "description": "1 is the highest; SYS.2.BP2 Note 4",
+          "value": "integer",
+          "min": 1,
+          "max": 5,
+          "default": 3,
+          "role": "priority"
+        },
+        {
+          "key": "release",
+          "label": "Release",
+          "description": "Release scope, SPL.2.BP1",
+          "value": "text",
+          "max-length": 255,
+          "role": "release"
+        },
+        {
+          "key": "feasibility",
+          "label": "Feasibility",
+          "description": "15-51 analysis result",
+          "value": "enumeration",
+          "list": "feasibility",
+          "default": "not-analyzed",
+          "role": "feasibility"
+        },
+        {
+          "key": "analysis-note",
+          "label": "Analysis Note",
+          "description": "15-51: criteria, decision, reason, assumptions",
+          "value": "text",
+          "max-length": 4000
+        },
+        {
+          "key": "source",
+          "label": "Source",
+          "description": "SYS.1.BP1 Note 1: stakeholder or source",
+          "value": "text",
+          "max-length": 255,
+          "role": "source"
+        },
+        {
+          "key": "agreed-on",
+          "label": "Agreed On",
+          "description": "Date of the agreement, SYS.1.BP2",
+          "value": "date"
+        },
+        {
+          "key": "asil",
+          "label": "ASIL",
+          "description": "ISO 26262",
+          "value": "enumeration",
+          "list": "asil",
+          "default": "qm",
+          "role": "asil"
+        },
+        {
+          "key": "security-relevant",
+          "label": "Security Relevant",
+          "description": "ISO/SAE 21434",
+          "value": "boolean",
+          "default": false,
+          "role": "security"
+        }
+      ]
+    },
+    {
+      "key": "ml-requirement",
+      "label": "ML Requirement",
+      "description": "MLE.1 17-00, the ML data requirements included",
+      "role": "requirement",
+      "attributes": [
+        {
+          "key": "status",
+          "label": "Status",
+          "description": "Requirement status",
+          "value": "enumeration",
+          "list": "status",
+          "default": "draft",
+          "role": "status"
+        },
+        {
+          "key": "requirement-kind",
+          "label": "Requirement Kind",
+          "value": "enumeration",
+          "list": "requirement-kind",
+          "default": "functional",
+          "role": "requirement-kind"
+        },
+        {
+          "key": "verification-method",
+          "label": "Verification Method",
+          "description": "One or more",
+          "value": "enumeration",
+          "list": "verification-method",
+          "multiple": true,
+          "role": "verification-method"
+        },
+        {
+          "key": "variant",
+          "label": "Variant",
+          "description": "SYS.2.BP2 Note 3",
+          "value": "enumeration",
+          "list": "variant",
+          "multiple": true,
+          "role": "variant"
+        },
+        {
+          "key": "subject",
+          "label": "Subject",
+          "description": "What the requirement is about",
+          "value": "enumeration",
+          "list": "subject",
+          "default": "product",
+          "role": "subject"
+        },
+        {
+          "key": "priority",
+          "label": "Priority",
+          "description": "1 is the highest; SYS.2.BP2 Note 4",
+          "value": "integer",
+          "min": 1,
+          "max": 5,
+          "default": 3,
+          "role": "priority"
+        },
+        {
+          "key": "release",
+          "label": "Release",
+          "description": "Release scope, SPL.2.BP1",
+          "value": "text",
+          "max-length": 255,
+          "role": "release"
+        },
+        {
+          "key": "feasibility",
+          "label": "Feasibility",
+          "description": "15-51 analysis result",
+          "value": "enumeration",
+          "list": "feasibility",
+          "default": "not-analyzed",
+          "role": "feasibility"
+        },
+        {
+          "key": "analysis-note",
+          "label": "Analysis Note",
+          "description": "15-51: criteria, decision, reason, assumptions",
+          "value": "text",
+          "max-length": 4000
+        },
+        {
+          "key": "source",
+          "label": "Source",
+          "description": "SYS.1.BP1 Note 1: stakeholder or source",
+          "value": "text",
+          "max-length": 255,
+          "role": "source"
+        },
+        {
+          "key": "agreed-on",
+          "label": "Agreed On",
+          "description": "Date of the agreement, SYS.1.BP2",
+          "value": "date"
+        },
+        {
+          "key": "odd-characteristic",
+          "label": "ODD Characteristic",
+          "description": "MLE.1.BP1: data characteristic",
+          "value": "text",
+          "max-length": 255
+        },
+        {
+          "key": "expected-share",
+          "label": "Expected Share",
+          "description": "MLE.1.BP1: expected distribution",
+          "value": "real",
+          "min": -1000000,
+          "max": 1000000,
+          "accuracy": 64
+        }
+      ]
+    },
+    {
+      "key": "verification-measure",
+      "label": "Verification Measure",
+      "description": "08-60",
+      "role": "verification-measure",
+      "attributes": [
+        {
+          "key": "measure",
+          "label": "Measure",
+          "value": "enumeration",
+          "list": "verification-method",
+          "role": "verification-method"
+        },
+        {
+          "key": "pass-criteria",
+          "label": "Pass Criteria",
+          "description": "08-60: pass and fail criteria",
+          "value": "text",
+          "max-length": 4000
+        }
+      ]
+    },
+    {
+      "key": "design-element",
+      "label": "Design Element",
+      "description": "A PAIO design element a requirement traces to; PAIO keeps one such object per traced element",
+      "role": "design-element",
+      "attributes": [
+        {
+          "key": "design-ref",
+          "label": "PAIO.DesignRef",
+          "description": "model kind and name of the element",
+          "value": "text",
+          "max-length": 255,
+          "fixed": true,
+          "role": "design-ref"
+        }
+      ]
+    }
+  ],
+  "specification-types": [
+    {
+      "key": "stakeholder-requirements",
+      "label": "Stakeholder Requirements Specification",
+      "description": "Output of SYS.1",
+      "folder": "StRS",
+      "process": "SYS.1",
+      "id-rule": "own-stk",
+      "requirement-types": [
+        "customer-requirement"
+      ],
+      "attributes": [
+        {
+          "key": "document-version",
+          "label": "Document Version",
+          "value": "text",
+          "max-length": 255
+        },
+        {
+          "key": "scope-node",
+          "label": "Scope Node",
+          "description": "IVC node name when node scoped",
+          "value": "text",
+          "max-length": 255
+        },
+        {
+          "key": "frozen",
+          "label": "Frozen",
+          "description": "Baseline taken for this version",
+          "value": "boolean"
+        },
+        {
+          "key": "issued-on",
+          "label": "Issued On",
+          "value": "date"
+        },
+        {
+          "key": "revision",
+          "label": "Revision",
+          "value": "integer",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "key": "agreed-share",
+          "label": "Agreed Share",
+          "description": "Share of agreed requirements at the last baseline",
+          "value": "real",
+          "min": -1000000,
+          "max": 1000000,
+          "accuracy": 64
+        },
+        {
+          "key": "scope-statement",
+          "label": "Scope Statement",
+          "value": "rich"
+        }
+      ]
+    },
+    {
+      "key": "system-requirements",
+      "label": "System Requirements Specification",
+      "description": "Output of SYS.2",
+      "folder": "SyRS",
+      "process": "SYS.2",
+      "id-rule": "own-sys",
+      "requirement-types": [
+        "system-requirement"
+      ],
+      "attributes": [
+        {
+          "key": "document-version",
+          "label": "Document Version",
+          "value": "text",
+          "max-length": 255
+        },
+        {
+          "key": "scope-node",
+          "label": "Scope Node",
+          "description": "IVC node name when node scoped",
+          "value": "text",
+          "max-length": 255
+        },
+        {
+          "key": "frozen",
+          "label": "Frozen",
+          "description": "Baseline taken for this version",
+          "value": "boolean"
+        },
+        {
+          "key": "issued-on",
+          "label": "Issued On",
+          "value": "date"
+        },
+        {
+          "key": "revision",
+          "label": "Revision",
+          "value": "integer",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "key": "agreed-share",
+          "label": "Agreed Share",
+          "description": "Share of agreed requirements at the last baseline",
+          "value": "real",
+          "min": -1000000,
+          "max": 1000000,
+          "accuracy": 64
+        },
+        {
+          "key": "scope-statement",
+          "label": "Scope Statement",
+          "value": "rich"
+        }
+      ]
+    },
+    {
+      "key": "software-requirements",
+      "label": "Software Requirements Specification",
+      "description": "Output of SWE.1",
+      "folder": "SwRS",
+      "process": "SWE.1",
+      "id-rule": "own-sw",
+      "requirement-types": [
+        "software-requirement"
+      ],
+      "attributes": [
+        {
+          "key": "document-version",
+          "label": "Document Version",
+          "value": "text",
+          "max-length": 255
+        },
+        {
+          "key": "scope-node",
+          "label": "Scope Node",
+          "description": "IVC node name when node scoped",
+          "value": "text",
+          "max-length": 255
+        },
+        {
+          "key": "frozen",
+          "label": "Frozen",
+          "description": "Baseline taken for this version",
+          "value": "boolean"
+        },
+        {
+          "key": "issued-on",
+          "label": "Issued On",
+          "value": "date"
+        },
+        {
+          "key": "revision",
+          "label": "Revision",
+          "value": "integer",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "key": "agreed-share",
+          "label": "Agreed Share",
+          "description": "Share of agreed requirements at the last baseline",
+          "value": "real",
+          "min": -1000000,
+          "max": 1000000,
+          "accuracy": 64
+        },
+        {
+          "key": "scope-statement",
+          "label": "Scope Statement",
+          "value": "rich"
+        }
+      ]
+    },
+    {
+      "key": "hardware-requirements",
+      "label": "Hardware Requirements Specification",
+      "description": "Output of HWE.1",
+      "folder": "HwRS",
+      "process": "HWE.1",
+      "id-rule": "own-hw",
+      "requirement-types": [
+        "hardware-requirement"
+      ],
+      "attributes": [
+        {
+          "key": "document-version",
+          "label": "Document Version",
+          "value": "text",
+          "max-length": 255
+        },
+        {
+          "key": "scope-node",
+          "label": "Scope Node",
+          "description": "IVC node name when node scoped",
+          "value": "text",
+          "max-length": 255
+        },
+        {
+          "key": "frozen",
+          "label": "Frozen",
+          "description": "Baseline taken for this version",
+          "value": "boolean"
+        },
+        {
+          "key": "issued-on",
+          "label": "Issued On",
+          "value": "date"
+        },
+        {
+          "key": "revision",
+          "label": "Revision",
+          "value": "integer",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "key": "agreed-share",
+          "label": "Agreed Share",
+          "description": "Share of agreed requirements at the last baseline",
+          "value": "real",
+          "min": -1000000,
+          "max": 1000000,
+          "accuracy": 64
+        },
+        {
+          "key": "scope-statement",
+          "label": "Scope Statement",
+          "value": "rich"
+        }
+      ]
+    },
+    {
+      "key": "ml-requirements",
+      "label": "ML Requirements Specification",
+      "description": "Output of MLE.1",
+      "folder": "MLRS",
+      "process": "MLE.1",
+      "id-rule": "own-ml",
+      "requirement-types": [
+        "ml-requirement"
+      ],
+      "attributes": [
+        {
+          "key": "document-version",
+          "label": "Document Version",
+          "value": "text",
+          "max-length": 255
+        },
+        {
+          "key": "scope-node",
+          "label": "Scope Node",
+          "description": "IVC node name when node scoped",
+          "value": "text",
+          "max-length": 255
+        },
+        {
+          "key": "frozen",
+          "label": "Frozen",
+          "description": "Baseline taken for this version",
+          "value": "boolean"
+        },
+        {
+          "key": "issued-on",
+          "label": "Issued On",
+          "value": "date"
+        },
+        {
+          "key": "revision",
+          "label": "Revision",
+          "value": "integer",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "key": "agreed-share",
+          "label": "Agreed Share",
+          "description": "Share of agreed requirements at the last baseline",
+          "value": "real",
+          "min": -1000000,
+          "max": 1000000,
+          "accuracy": 64
+        },
+        {
+          "key": "scope-statement",
+          "label": "Scope Statement",
+          "value": "rich"
+        }
+      ]
+    },
+    {
+      "key": "verification-specification",
+      "label": "Verification Specification",
+      "description": "08-60 and 08-59",
+      "folder": "Verification",
+      "id-rule": "own-vm",
+      "requirement-types": [
+        "verification-measure"
+      ],
+      "attributes": [
+        {
+          "key": "document-version",
+          "label": "Document Version",
+          "value": "text",
+          "max-length": 255
+        },
+        {
+          "key": "scope-node",
+          "label": "Scope Node",
+          "description": "IVC node name when node scoped",
+          "value": "text",
+          "max-length": 255
+        },
+        {
+          "key": "frozen",
+          "label": "Frozen",
+          "description": "Baseline taken for this version",
+          "value": "boolean"
+        },
+        {
+          "key": "issued-on",
+          "label": "Issued On",
+          "value": "date"
+        },
+        {
+          "key": "revision",
+          "label": "Revision",
+          "value": "integer",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "key": "agreed-share",
+          "label": "Agreed Share",
+          "description": "Share of agreed requirements at the last baseline",
+          "value": "real",
+          "min": -1000000,
+          "max": 1000000,
+          "accuracy": 64
+        },
+        {
+          "key": "scope-statement",
+          "label": "Scope Statement",
+          "value": "rich"
+        }
+      ]
+    },
+    {
+      "key": "architecture-elements",
+      "label": "Architecture Elements",
+      "description": "Generated: the design elements requirements trace to",
+      "folder": "Architecture",
+      "id-rule": "own-arc",
+      "requirement-types": [
+        "design-element"
+      ],
+      "attributes": [
+        {
+          "key": "document-version",
+          "label": "Document Version",
+          "value": "text",
+          "max-length": 255
+        },
+        {
+          "key": "scope-node",
+          "label": "Scope Node",
+          "description": "IVC node name when node scoped",
+          "value": "text",
+          "max-length": 255
+        },
+        {
+          "key": "frozen",
+          "label": "Frozen",
+          "description": "Baseline taken for this version",
+          "value": "boolean"
+        },
+        {
+          "key": "issued-on",
+          "label": "Issued On",
+          "value": "date"
+        },
+        {
+          "key": "revision",
+          "label": "Revision",
+          "value": "integer",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "key": "agreed-share",
+          "label": "Agreed Share",
+          "description": "Share of agreed requirements at the last baseline",
+          "value": "real",
+          "min": -1000000,
+          "max": 1000000,
+          "accuracy": 64
+        },
+        {
+          "key": "scope-statement",
+          "label": "Scope Statement",
+          "value": "rich"
+        }
+      ]
+    }
+  ],
+  "link-types": [
+    {
+      "key": "derived-from",
+      "label": "Derived From",
+      "reverse-label": "Derived by",
+      "description": "Source was derived from target: SYS.2.BP5, SWE.1.BP5, HWE.1.BP5, MLE.1.BP5",
+      "role": "derivation",
+      "attributes": [
+        {
+          "key": "reviewed-manually",
+          "label": "Reviewed Manually",
+          "value": "boolean"
+        },
+        {
+          "key": "weight",
+          "label": "Weight",
+          "value": "integer",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "key": "coverage-share",
+          "label": "Coverage Share",
+          "description": "Share of the target the source covers",
+          "value": "real",
+          "min": -1000000,
+          "max": 1000000,
+          "accuracy": 64
+        },
+        {
+          "key": "rationale",
+          "label": "Rationale",
+          "value": "rich"
+        }
+      ]
+    },
+    {
+      "key": "allocated-to",
+      "label": "Allocated To",
+      "reverse-label": "Traced from",
+      "description": "Requirement to architecture element: SYS.3.BP4, SWE.1.BP5, SWE.2.BP4, HWE.1.BP5, HWE.2.BP5",
+      "role": "allocation",
+      "attributes": [
+        {
+          "key": "reviewed-manually",
+          "label": "Reviewed Manually",
+          "value": "boolean"
+        },
+        {
+          "key": "weight",
+          "label": "Weight",
+          "value": "integer",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "key": "coverage-share",
+          "label": "Coverage Share",
+          "description": "Share of the target the source covers",
+          "value": "real",
+          "min": -1000000,
+          "max": 1000000,
+          "accuracy": 64
+        },
+        {
+          "key": "rationale",
+          "label": "Rationale",
+          "value": "rich"
+        }
+      ]
+    },
+    {
+      "key": "verifies",
+      "label": "Verifies",
+      "reverse-label": "Verified by",
+      "description": "Verification measure to requirement: SYS.5.BP4, SWE.6.BP4, HWE.4.BP5",
+      "role": "verification",
+      "attributes": [
+        {
+          "key": "reviewed-manually",
+          "label": "Reviewed Manually",
+          "value": "boolean"
+        },
+        {
+          "key": "weight",
+          "label": "Weight",
+          "value": "integer",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "key": "coverage-share",
+          "label": "Coverage Share",
+          "description": "Share of the target the source covers",
+          "value": "real",
+          "min": -1000000,
+          "max": 1000000,
+          "accuracy": 64
+        },
+        {
+          "key": "rationale",
+          "label": "Rationale",
+          "value": "rich"
+        }
+      ]
+    },
+    {
+      "key": "validates",
+      "label": "Validates",
+      "reverse-label": "Validated by",
+      "description": "Validation measure to stakeholder requirement: VAL.1.BP4",
+      "role": "validation",
+      "attributes": [
+        {
+          "key": "reviewed-manually",
+          "label": "Reviewed Manually",
+          "value": "boolean"
+        },
+        {
+          "key": "weight",
+          "label": "Weight",
+          "value": "integer",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "key": "coverage-share",
+          "label": "Coverage Share",
+          "description": "Share of the target the source covers",
+          "value": "real",
+          "min": -1000000,
+          "max": 1000000,
+          "accuracy": 64
+        },
+        {
+          "key": "rationale",
+          "label": "Rationale",
+          "value": "rich"
+        }
+      ]
+    },
+    {
+      "key": "satisfied-by",
+      "label": "Satisfied By",
+      "reverse-label": "Satisfies",
+      "description": "Requirement to the model element that satisfies it, SysML v2 satisfy",
+      "role": "satisfaction"
+    }
+  ]
+}

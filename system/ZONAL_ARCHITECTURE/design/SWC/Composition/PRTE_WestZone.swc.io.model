@@ -1,0 +1,303 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "PRTE_WestZone",
+  "type": "composition",
+  "description": "PRTE service component composition of WestZone (PRTE Base Set)",
+  "ports": [
+    {
+      "name": "UR_UsrBswM",
+      "direction": "provided",
+      "port-interface": "ComM_UserRequest",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "UM_UsrBswM",
+      "direction": "provided",
+      "port-interface": "ComM_CurrentMode",
+      "port-interface-category": "mode-switch"
+    },
+    {
+      "name": "SwcMessageService_WestZoneBodyConfiguration",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "SwcMessageService_WestZoneBrake",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "SwcMessageService_WestZoneDoor",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "SwcMessageService_WestZoneDriveMotor",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "SwcMessageService_WestZoneExteriorLight",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "SwcMessageService_WestZoneHood",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "SwcMessageService_WestZoneHorn",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "SwcMessageService_WestZoneInteriorLight",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "SwcMessageService_WestZoneMirror",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "SwcMessageService_WestZonePowerManager",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "SwcMessageService_WestZoneSteering",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "SwcMessageService_WestZoneWindowChildLock",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "currentMode",
+      "direction": "provided",
+      "port-interface": "EcuM_CurrentMode",
+      "port-interface-category": "mode-switch"
+    },
+    {
+      "name": "StateRequest_VecuMaster",
+      "direction": "provided",
+      "port-interface": "EcuM_StateRequest",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "ShutdownTarget_VecuMaster",
+      "direction": "provided",
+      "port-interface": "EcuM_ShutdownTarget",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "BootTarget_VecuMaster",
+      "direction": "provided",
+      "port-interface": "EcuM_BootTarget",
+      "port-interface-category": "client-server"
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "BswM",
+      "swc-ref": "Service/WestZone/BswM"
+    },
+    {
+      "name": "ComM",
+      "swc-ref": "Service/WestZone/ComM"
+    },
+    {
+      "name": "Det",
+      "swc-ref": "Service/WestZone/Det"
+    },
+    {
+      "name": "Dlt",
+      "swc-ref": "Service/WestZone/Dlt"
+    },
+    {
+      "name": "EcuM",
+      "swc-ref": "Service/WestZone/EcuM"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Deleg_ComM_UR_UsrBswM",
+      "category": "delegation",
+      "outer-port": "UR_UsrBswM",
+      "inner": {
+        "prototype": "ComM",
+        "port": "UR_UsrBswM"
+      }
+    },
+    {
+      "name": "Deleg_ComM_UM_UsrBswM",
+      "category": "delegation",
+      "outer-port": "UM_UsrBswM",
+      "inner": {
+        "prototype": "ComM",
+        "port": "UM_UsrBswM"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_WestZoneBodyConfiguration",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_WestZoneBodyConfiguration",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_WestZoneBodyConfiguration"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_WestZoneBrake",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_WestZoneBrake",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_WestZoneBrake"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_WestZoneDoor",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_WestZoneDoor",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_WestZoneDoor"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_WestZoneDriveMotor",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_WestZoneDriveMotor",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_WestZoneDriveMotor"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_WestZoneExteriorLight",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_WestZoneExteriorLight",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_WestZoneExteriorLight"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_WestZoneHood",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_WestZoneHood",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_WestZoneHood"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_WestZoneHorn",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_WestZoneHorn",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_WestZoneHorn"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_WestZoneInteriorLight",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_WestZoneInteriorLight",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_WestZoneInteriorLight"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_WestZoneMirror",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_WestZoneMirror",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_WestZoneMirror"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_WestZonePowerManager",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_WestZonePowerManager",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_WestZonePowerManager"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_WestZoneSteering",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_WestZoneSteering",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_WestZoneSteering"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_WestZoneWindowChildLock",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_WestZoneWindowChildLock",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_WestZoneWindowChildLock"
+      }
+    },
+    {
+      "name": "Deleg_EcuM_currentMode",
+      "category": "delegation",
+      "outer-port": "currentMode",
+      "inner": {
+        "prototype": "EcuM",
+        "port": "currentMode"
+      }
+    },
+    {
+      "name": "Deleg_EcuM_StateRequest_VecuMaster",
+      "category": "delegation",
+      "outer-port": "StateRequest_VecuMaster",
+      "inner": {
+        "prototype": "EcuM",
+        "port": "StateRequest_VecuMaster"
+      }
+    },
+    {
+      "name": "Deleg_EcuM_ShutdownTarget_VecuMaster",
+      "category": "delegation",
+      "outer-port": "ShutdownTarget_VecuMaster",
+      "inner": {
+        "prototype": "EcuM",
+        "port": "ShutdownTarget_VecuMaster"
+      }
+    },
+    {
+      "name": "Deleg_EcuM_BootTarget_VecuMaster",
+      "category": "delegation",
+      "outer-port": "BootTarget_VecuMaster",
+      "inner": {
+        "prototype": "EcuM",
+        "port": "BootTarget_VecuMaster"
+      }
+    }
+  ]
+}

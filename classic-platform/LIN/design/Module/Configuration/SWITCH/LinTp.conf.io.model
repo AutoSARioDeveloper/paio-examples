@@ -1,0 +1,108 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "LinTp",
+    "definition": "LinTp",
+    "ecu": "SWITCH",
+    "containers": [
+      {
+        "definition": "LinTpGeneral",
+        "name": "LinTpGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "LinTpGeneral/LinTpChangeParameterApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LinTpGeneral/LinTpVersionInfoApi",
+            "value": false
+          }
+        ]
+      },
+      {
+        "definition": "LinTpGlobalConfig",
+        "name": "LinTpGlobalConfig",
+        "containers": [
+          {
+            "definition": "LinTpGlobalConfig/LinTpRxNSdu",
+            "name": "DiagRequestLin",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "LinTpGlobalConfig/LinTpRxNSdu/LinTpNcr",
+                "value": 1
+              },
+              {
+                "type": "integer",
+                "definition": "LinTpGlobalConfig/LinTpRxNSdu/LinTpRxNSduId",
+                "value": 0
+              },
+              {
+                "type": "integer",
+                "definition": "LinTpGlobalConfig/LinTpRxNSdu/LinTpRxNSduNad",
+                "value": 10
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "LinTpGlobalConfig/LinTpRxNSdu/LinTpRxNSduChannelRef",
+                "value": "ComM/ComMConfigSet/LinBody"
+              },
+              {
+                "type": "reference",
+                "definition": "LinTpGlobalConfig/LinTpRxNSdu/LinTpRxNSduPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/DiagRequestLin"
+              }
+            ]
+          },
+          {
+            "definition": "LinTpGlobalConfig/LinTpTxNSdu",
+            "name": "DiagResponseLin",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "LinTpGlobalConfig/LinTpTxNSdu/LinTpMaxBufReq",
+                "value": 3
+              },
+              {
+                "type": "float",
+                "definition": "LinTpGlobalConfig/LinTpTxNSdu/LinTpNas",
+                "value": 1
+              },
+              {
+                "type": "float",
+                "definition": "LinTpGlobalConfig/LinTpTxNSdu/LinTpNcs",
+                "value": 0.8
+              },
+              {
+                "type": "integer",
+                "definition": "LinTpGlobalConfig/LinTpTxNSdu/LinTpTxNSduId",
+                "value": 0
+              },
+              {
+                "type": "integer",
+                "definition": "LinTpGlobalConfig/LinTpTxNSdu/LinTpTxNSduNad",
+                "value": 10
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "LinTpGlobalConfig/LinTpTxNSdu/LinTpTxNSduChannelRef",
+                "value": "ComM/ComMConfigSet/LinBody"
+              },
+              {
+                "type": "reference",
+                "definition": "LinTpGlobalConfig/LinTpTxNSdu/LinTpTxNSduPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/DiagResponseLin"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

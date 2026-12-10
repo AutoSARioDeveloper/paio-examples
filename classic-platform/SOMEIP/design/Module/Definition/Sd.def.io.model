@@ -1,0 +1,2477 @@
+{
+  "module": {
+    "name": "Sd",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "SdConfig",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the configuration parameters and sub containers of the AUTOSAR Service Discovery module.",
+        "origin": "AUTOSAR_ECUC",
+        "refers": [
+          {
+            "type": "reference",
+            "name": "SdAclCheckBlockDescriptorRef",
+            "destination": "NvM/NvMBlockDescriptor",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Reference to the Nvm block description in the Nvm module configuration in which the Acl will be stored.",
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "SdCapabilityRecordMatchCallout",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "Callout that is invoked by the Sd implementation to determine whether the configuration options contained in the entries of a received SD message match the capability record elements configured in SdServerCapabilityRecord or SdClientCapabilityRecord.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "params": [
+              {
+                "type": "function-name",
+                "name": "SdCapabilityRecordMatchCalloutName",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Function name (i.e., C-identifier) of the SdCapabilityRecordMatchCallout.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "SdInstance",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "This container represents an instance of the SD; i.e. the SD configuration for a certain link.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "string",
+                "name": "SdInstanceHostname",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Configuration parameter to specify the Hostname.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "integer",
+                "name": "SdInstanceLocalAdressCheckLength",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This item describes on how many bits of the addresses shall be compared to determine, if a remote address is acceptable to be used.\n\nThis shall support IPv4 (0..32) and IPv6 (0..128). If this item is not present, the security checks use the configured netmask instead. \"0\" meaning not to check at all. For example \"8\" means that the first 8 bits of a remote address must be equal to the local address to be considered acceptable.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 128
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "SdClientService",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "This container specifies all parameters used by Client services.",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "boolean",
+                    "name": "SdClientServiceAutoRequire",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "If existing and set to true, this Service will be set to \"required\" on start.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "default": false
+                  },
+                  {
+                    "type": "integer",
+                    "name": "SdClientServiceHandleId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The HandleId by which the BswM can identify this Client Service Instance.",
+                    "origin": "AUTOSAR_ECUC",
+                    "with-auto": true,
+                    "symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  },
+                  {
+                    "type": "integer",
+                    "name": "SdClientServiceId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Id to identify the service. This is unique for the service interface.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65534
+                  },
+                  {
+                    "type": "integer",
+                    "name": "SdClientServiceInstanceId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Configuration parameter to specify Instance Id of the service as used in SD entries.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65534
+                  },
+                  {
+                    "type": "integer",
+                    "name": "SdClientServiceMajorVersion",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Major version number of the Service as used in the SD entries.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 254
+                  },
+                  {
+                    "type": "integer",
+                    "name": "SdClientServiceMinorVersion",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Minor version number of the Service as used in the SD Service Entries. If configured to 0xffffffff (any), SD will accept all Minor Versions.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 4294967295
+                  },
+                  {
+                    "type": "integer",
+                    "name": "SdMaxNumOfIpAddressesInAcl",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "The maximum number of IP addresses to be saved in the ACL.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 1,
+                    "max": 255
+                  },
+                  {
+                    "type": "enum",
+                    "name": "SdVersionDrivenFindBehavior",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Defined the possible acceptance kinds for required service instances.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "EXACT_OR_ANY_MINOR_VERSION",
+                      "MINIMUM_MINOR_VERSION"
+                    ],
+                    "literals": [
+                      {
+                        "name": "EXACT_OR_ANY_MINOR_VERSION",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "MINIMUM_MINOR_VERSION",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ],
+                    "default": "EXACT_OR_ANY_MINOR_VERSION"
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "SdClientCapabilityRecordMatchCalloutRef",
+                    "destination": "Sd/SdConfig/SdCapabilityRecordMatchCallout",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to a SdCapabilityRecordMatchCallout, The referenced SdCapabilityRecordMatchCallout is invoked to determine whether the configuration options contained in the entries of a received SD message match the client's configured SdClientCapabilityRecord elements.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "SdClientServiceMulticastRef",
+                    "destination": "SoAd/SoAdConfig/SoAdSocketConnectionGroup",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the SoAdSocketConnection representing the data path (UDP) for communication with the server. This element is also used to set the remote address of the server.\n\nThis is used, if a ClientService subscribes with a Consumed Eventgroup multicast endpoint. This is an alternative to subscribe with a Consumed Eventgroup unicast endpoint (see SdClientServiceUdpRef). Please note: usage of this reference is mutually exclusive to SdClientServiceUdpRef.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "SdClientServiceTcpRef",
+                    "destination": "SoAd/SoAdConfig/SoAdSocketConnectionGroup",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the SoAdSocketConnection representing the data path (TCP) for communication with methods.\n\nThis element is also used to set the remote address of the server and to open the TCP connection.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "SdClientServiceTimerRef",
+                    "destination": "Sd/SdConfig/SdInstance/SdClientTimer",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The reference of the SdClientTimer container for this service.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "SdClientServiceUdpRef",
+                    "destination": "SoAd/SoAdConfig/SoAdSocketConnectionGroup",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the SoAdSocketConnection representing the data path (UDP) for communication with methods.\n\nThis element is also used to set the remote address of the server. This is used, if a ClientService subscribes with a Consumed Eventgroup unicast endpoint. This is an alternative to subscribe with a Consumed Eventgroup multicast endpoint. (see SdClientServiceMulticastRef). Please note: usage of this reference is mutually exclusive to SdClientServiceMulticastRef.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "SdServiceGroupRef",
+                    "destination": "Sd/SdConfig/SdServiceGroup",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 65535,
+                    "description": "Reference to the SdServiceGroupS this SdClientService belongs to.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "SdBlocklistedVersions",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Collection of blocklisted versions.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "SdBlocklistedMinorVersions",
+                        "mult-min": 0,
+                        "mult-max": 65535,
+                        "description": "Blocklisted MinorVersions.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 4294967295
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "SdClientCapabilityRecord",
+                    "mult-min": 0,
+                    "mult-max": 255,
+                    "description": "Sd uses capability records to store arbitrary name/value pairs conveying additional information about the named service.\n\nThe following use cases are supported: 1) Key present, with no value (e.g. \"passreq\" -- password required for this service) 2) Key present, with empty value (e.g. \"PlugIns=\" server supports plugins, but none are presently installed) 3) Key present, with non-empty value (e.g. \"PlugIns=JPEG,MPEG2,MPEG4\")",
+                    "origin": "AUTOSAR_ECUC",
+                    "params": [
+                      {
+                        "type": "string",
+                        "name": "SdClientServiceCapabilityRecordKey",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Defines a CapabilityRecord key.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "name": "SdClientServiceCapabilityRecordValue",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Defines the corresponding CapabilityRecord value.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "SdClientServiceAllowedProvider",
+                    "mult-min": 0,
+                    "mult-max": 255,
+                    "description": "The container defines the allowed providers for this ClientService.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "string",
+                        "name": "SdIpAddress",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "This parameter defines the IP Address of the remote communication partner.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "name": "SdIpAddressType",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "This parameter defines the IP version that is used for communication with the remote communication partner.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "literal": [
+                          "SD_AF_INET",
+                          "SD_AF_INET6"
+                        ],
+                        "literals": [
+                          {
+                            "name": "SD_AF_INET",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "SD_AF_INET6",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "SdConsumedEventGroup",
+                    "mult-min": 0,
+                    "mult-max": 65535,
+                    "description": "A Service may have event groups which can be consumed. A service consumer has to subscribe to the corresponding event-group. After the subscription the event consumer takes the role of a server and the event provider that of a client.",
+                    "origin": "AUTOSAR_ECUC",
+                    "params": [
+                      {
+                        "type": "boolean",
+                        "name": "SdConsumedEventGroupAutoRequire",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "If existing and set to true, this EventGroup will be set to \"required\" on start.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "default": false
+                      },
+                      {
+                        "type": "integer",
+                        "name": "SdConsumedEventGroupHandleId",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "The HandleId by which the BswM can identify this EventGroup.",
+                        "origin": "AUTOSAR_ECUC",
+                        "with-auto": true,
+                        "symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65535
+                      },
+                      {
+                        "type": "integer",
+                        "name": "SdConsumedEventGroupId",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "The Eventgroup Id of this eventGroup as a unique identifier of the eventgroup in this service. This identifier is used for EventGroup entries as well.\n\nPlease note, that the Eventgroup ID 0x0000 is reserved.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65534
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "SdConsumedEventGroupMulticastActivationRef",
+                        "destination": "SoAd/SoAdConfig/SoAdRoutingGroup",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "The reference of a Routing Group in order to activate and setup the Socket Connection for Multicast Events of this EventGroup. The Multicast address from the received Multicast Option is setup by SoAd_RequestIpAddrAssignment.\n\nThe local address is the same as for the unicast events; thus, it was sent in the UDP Endpoint option of the Subscribe EventGroup entry. This is usually equal to the SdConsumedEventGroupUdpActivationRef.",
+                        "origin": "AUTOSAR_ECUC",
+                        "requires-symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "reference",
+                        "name": "SdConsumedEventGroupMulticastGroupRef",
+                        "destination": "SoAd/SoAdConfig/SoAdSocketConnectionGroup",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 0,
+                        "mult-max": 255,
+                        "description": "Reference to the SoAdSocketConnectionGroup representing the multicast data path (UDP).",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "reference",
+                        "name": "SdConsumedEventGroupTcpActivationRef",
+                        "destination": "SoAd/SoAdConfig/SoAdRoutingGroup",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "The reference of the Routing Group for activation of the data path for receiving TCP events.\n\nThis element is also being used for getting the IP address and port number for building the TCP endpoint option for the Subscribe EventGroup entry. If no TCP methods are used in the service, this element is also being used for setting the remote address (TCP Endpoint option referenced by the Offer Service entry) and opening the TCP connection to the server before sending the Subscribe EventGroup entry. If multiple EventGroups of the same Service Instance are subscribed the TCP connection will be shared and must be opened only once.",
+                        "origin": "AUTOSAR_ECUC",
+                        "requires-symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "reference",
+                        "name": "SdConsumedEventGroupTimerRef",
+                        "destination": "Sd/SdConfig/SdInstance/SdClientTimer",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "The reference of the SdClientTimer container for this eventGroup.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "reference",
+                        "name": "SdConsumedEventGroupUdpActivationRef",
+                        "destination": "SoAd/SoAdConfig/SoAdRoutingGroup",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "The reference of the Routing Group for activation of the data path for receiving UDP events.\n\nThis element is also being used for getting the IP address and port number for building the UDP Endpoint option or Consumed Multicast option for the Subscribe EventGroup entry. If no UDP methods are used in the service, this element is also being used for setting the remote address (UDP Endpoint option referenced by the Offer Service entry). If multiple EventGroups of the same Service Instance are subscribed the UDP Socket Connection will be shared and must be set only once.",
+                        "origin": "AUTOSAR_ECUC",
+                        "requires-symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "SdConsumedMethods",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Container element for representing the data path for accessing the server methods.",
+                    "origin": "AUTOSAR_ECUC",
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "SdClientServiceActivationRef",
+                        "destination": "SoAd/SoAdConfig/SoAdRoutingGroup",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Reference to a SoAdRoutingGroupRef to activate/deactivate the data path for the methods.",
+                        "origin": "AUTOSAR_ECUC",
+                        "requires-symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "SdClientTimer",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "This container specifies all timers used by the Service Discovery module for Client Services.",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "float",
+                    "name": "SdClientTimerInitialFindDelayMax",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Max value in [s] to delay randomly the transmission of a find message. This parameter is mandatory for ClientService. The generator requires this value when a SdClientService references the timer (ECUC_SD_00063).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "min-interval-type": "CLOSED",
+                    "max": 65535,
+                    "max-interval-type": "CLOSED"
+                  },
+                  {
+                    "type": "float",
+                    "name": "SdClientTimerInitialFindDelayMin",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Min value in [s] to delay randomly the transmission of a find message. This parameter is mandatory for ClientService. The generator requires this value when a SdClientService references the timer (ECUC_SD_00044).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "min-interval-type": "CLOSED",
+                    "max": 65535,
+                    "max-interval-type": "CLOSED"
+                  },
+                  {
+                    "type": "float",
+                    "name": "SdClientTimerInitialFindRepetitionsBaseDelay",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "The base delay in [s] for find repetitions. Successive finds have an exponential back off delay (1x base delay, 2x base delay, 4x base delay, ...). This parameter is mandatory for ClientService. The generator requires this value when a SdClientService references the timer (ECUC_SD_00047).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "min-interval-type": "CLOSED",
+                    "max": 65535,
+                    "max-interval-type": "CLOSED"
+                  },
+                  {
+                    "type": "integer",
+                    "name": "SdClientTimerInitialFindRepetitionsMax",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Configuration for the maximum number of find repetitions. This parameter is mandatory for ClientService. The generator requires this value when a SdClientService references the timer (ECUC_SD_00046).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 10
+                  },
+                  {
+                    "type": "float",
+                    "name": "SdClientTimerRequestResponseMaxDelay",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Maximum allowable response delay to entries received by multicast in seconds. This parameter is mandatory for ConsumedEventGroups. The generator requires this value when a SdConsumedEventGroup references the timer (ECUC_SD_00036).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "min-interval-type": "CLOSED",
+                    "max": 65535,
+                    "max-interval-type": "CLOSED"
+                  },
+                  {
+                    "type": "float",
+                    "name": "SdClientTimerRequestResponseMinDelay",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Minimum allowable response delay to the find message in seconds. This parameter is mandatory for ConsumedEventGroups. The generator requires this value when a SdConsumedEventGroup references the timer (ECUC_SD_00064).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "min-interval-type": "CLOSED",
+                    "max": 65535,
+                    "max-interval-type": "CLOSED"
+                  },
+                  {
+                    "type": "integer",
+                    "name": "SdClientTimerTTL",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Time to live for find and subscribe messages. Note! The TTL value for find messages shall be ignored by the server service and the configuration is only kept for backward compatibility",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 1,
+                    "max": 16777215
+                  },
+                  {
+                    "type": "float",
+                    "name": "SdSubscribeEventgroupRetryDelay",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Time in seconds when a subscription to an event group shall be retriggered, if no SubscribeEventGroupAck or SubscribeEventGroupNack was received. The generator requires this value when SdSubscribeEventgroupRetryEnable is TRUE and a SdConsumedEventGroup references a timer whose SdSubscribeEventgroupRetryMax is greater than 0 (SWS_Sd_00736).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0.001,
+                    "min-interval-type": "CLOSED",
+                    "max": 50,
+                    "max-interval-type": "CLOSED",
+                    "default": 0.01
+                  },
+                  {
+                    "type": "integer",
+                    "name": "SdSubscribeEventgroupRetryMax",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Maximum count of retry a subscription, if a subscription to an event group is not acknowledged by SubscribeEventGroupAck or SubscribeEventGroupNack. 0x0=no retry, 0xFF=retry forever (as long as the event group is requested)",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255,
+                    "default": 0
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "SdInstanceDemEventParameterRefs",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error references.",
+                "origin": "AUTOSAR_ECUC",
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "SD_E_MALFORMED_MSG",
+                    "destination": "Dem/DemConfigSet/DemEventParameter",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the DemEventParameter which shall be issued when the SD Instance received malformed messsage.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "SD_E_OUT_OF_RES",
+                    "destination": "Dem/DemConfigSet/DemEventParameter",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the DemEventParameter which shall be issued when the SD Instance does not have enough resources to handle client.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "SD_E_SUBSCR_NACK_RECV",
+                    "destination": "Dem/DemConfigSet/DemEventParameter",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the DemEventParameter which shall be issued when receiving SubscribeEventgroupNack entry.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "SdInstanceMulticastRxPdu",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This container specifies the received PDU.",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "SdRxPduId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "ID of the PDU that will be received via the API Sd_SoAdIfRxIndication().",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "SdRxPduRef",
+                    "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "SdInstanceTxPdu",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This container specifies the transmitted PDU.",
+                "origin": "AUTOSAR_ECUC",
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "SdTxPduRef",
+                    "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "SdInstanceUnicastRxPdu",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This container specifies the received PDU.",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "SdRxPduId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "ID of the PDU that will be received via the API Sd_SoAdIfRxIndication().",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "SdRxPduRef",
+                    "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "SdServerService",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "This container specifies all parameters used by Server services.",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "SdMaxNumOfIpAddressesInAcl",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "The maximum number of IP addresses to be saved in the ACL.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 1,
+                    "max": 255
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "SdServerServiceAutoAvailable",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "If existing and set to true, this Service will be set to \"Available\" on start.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "default": false
+                  },
+                  {
+                    "type": "integer",
+                    "name": "SdServerServiceHandleId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The HandleId by which the BswM can identify this Server Service Instance.",
+                    "origin": "AUTOSAR_ECUC",
+                    "with-auto": true,
+                    "symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  },
+                  {
+                    "type": "integer",
+                    "name": "SdServerServiceId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Id to identify the service. This is unique for the service interface.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65534
+                  },
+                  {
+                    "type": "integer",
+                    "name": "SdServerServiceInstanceId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Configuration parameter to specify Instance Id of the Service implemented by the Server Service.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65534
+                  },
+                  {
+                    "type": "integer",
+                    "name": "SdServerServiceLoadBalancingPriority",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Defines the value to be used for load balancing priority in the service offer. Lower value means higher priority.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  },
+                  {
+                    "type": "integer",
+                    "name": "SdServerServiceLoadBalancingWeight",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Defines the value to be used for load balancing weight in the service offer. Higher value means higher probability to be chosen.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  },
+                  {
+                    "type": "integer",
+                    "name": "SdServerServiceMajorVersion",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Major version number of the Service as used in SD Entries.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 254
+                  },
+                  {
+                    "type": "integer",
+                    "name": "SdServerServiceMinorVersion",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Minor version number of the Service as used e.g. in Offer Service entries.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 4294967294
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "SdServerCapabilityRecordMatchCalloutRef",
+                    "destination": "Sd/SdConfig/SdCapabilityRecordMatchCallout",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to a SdCapabilityRecordMatchCallout, The referenced SdCapabilityRecordMatchCallout is invoked to determine whether the configuration options contained in the entries of a received SD message match the server's configured SdServerCapabilityRecord elements.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "SdServerServiceTcpRef",
+                    "destination": "SoAd/SoAdConfig/SoAdSocketConnectionGroup",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to SoAdSocketConnectionGroup used for methods.\n\nThis is used to access the local IP address and port for building the endpoint option for offers of this service.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "SdServerServiceTimerRef",
+                    "destination": "Sd/SdConfig/SdInstance/SdServerTimer",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The reference of the SdServerTimer container for this service.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "SdServerServiceUdpRef",
+                    "destination": "SoAd/SoAdConfig/SoAdSocketConnectionGroup",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to SoAdSocketConnectionGroup used for methods.\n\nThis is used to access the local IP address and port for building the endpoint option for offers of this service.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "SdServiceGroupRef",
+                    "destination": "Sd/SdConfig/SdServiceGroup",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 65535,
+                    "description": "Reference to the SdServiceGroupS this SdServerService belongs to.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "SdEventHandler",
+                    "mult-min": 0,
+                    "mult-max": 65535,
+                    "description": "Container Element for representing an EventGroup as part of the Service Instance.",
+                    "origin": "AUTOSAR_ECUC",
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "SdEventHandlerEventGroupId",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "The EventGroup Id of this EventGroup as a unique identifier of the EventGroup in this service. This identifier is used for EventGroup entries as well.\n\nPlease note, that the Eventgroup ID 0x0000 is reserved.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65534
+                      },
+                      {
+                        "type": "integer",
+                        "name": "SdEventHandlerHandleId",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "The HandleId by which the BswM can identify this EventGroup.",
+                        "origin": "AUTOSAR_ECUC",
+                        "with-auto": true,
+                        "symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65535
+                      },
+                      {
+                        "type": "integer",
+                        "name": "SdEventHandlerMulticastThreshold",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies the number of subscribed clients with different endpoint information (see SWS_SD_00754) that triggers the Server to change the transmission of events via the Eventhandler Multicast connection.\n\nIf configured to 0 only Consumed Evengroup unicast connections and Consumed Eventgroup multicast connections will be used. If configured to 1 the first client and all further subscribed clients will be served via the Eventhandler Multicast connection as configured in SdMulticastEventSoConRef. If configured to n up to n-1 clients with different endpoint information will be served via Consumed Evengroup unicast connections and Consumed Eventgroup multicast connections. As soon as the number of subscribed clients with different endpoint information reaches n, then all subscribed clients are served via the Eventhandler Multicast connection as configured in SdMulticastEventSoConRef. This does not influence the handling of initial events.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65535
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "SdEventHandlerTimerRef",
+                        "destination": "Sd/SdConfig/SdInstance/SdServerTimer",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "The reference of the SdServerTimer container for this EventGroup.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "type": "param-def-container",
+                        "name": "SdEventHandlerMulticast",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "The subcontainer including the Routing Group for Activation of Events sent over Multicast.\n\nThe activation ref is also being used for identification of the related Socket Connection in order to find the Multicast Address used in the Multicast Option referenced by the Subscribe EventGroup Ack entry.",
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "SdEventActivationRef",
+                            "destination": "SoAd/SoAdConfig/SoAdRoutingGroup",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "Reference to a SoAdRoutingGroup for activation of the data path for a subscribed client (start sending events after subscribe). This is usually equal to the SdEventActivationRef referenced by SdEventHandlerUdp",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "reference",
+                            "name": "SdMulticastEventSoConRef",
+                            "destination": "SoAd/SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Reference to the SoAdSocketConnection representing the Eventhandler Multicast data path (UDP).",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "SdEventHandlerTcp",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "The subcontainer including the Routing Groups for Activation and Trigger Transmit for Events sent over TCP.\n\nThe activation ref (or triggering ref if no activation ref exists) is also being used for identification of the related socket connections in order to find the related client by iterating the SdEventHandlerTcp elements (remote address statically configured or automatically set by opening TCP connection before subscription).",
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "SdEventActivationRef",
+                            "destination": "SoAd/SoAdConfig/SoAdRoutingGroup",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "Reference to a SoAdRoutingGroup for activation of the data path for a subscribed client (start sending events after subscribe). This is usually equal to the SdEventActivationRef referenced by SdEventHandlerUdp",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "reference",
+                            "name": "SdEventTriggeringRef",
+                            "destination": "SoAd/SoAdConfig/SoAdRoutingGroup",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "Reference to a SoAdRoutingGroup that is used for triggered transmit. Triggering is needed to sent out initial events on the server side after a client got subscribed.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "SdEventHandlerUdp",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "The subcontainer including the Routing Groups for Activation and Trigger Transmit for Events sent over UDP.\n\nThe activation ref (or triggering ref if no activation ref exists) is also being used for identification of the related socket connections in order to set the remote address (either unicast address or multicast address) of the client or find the related client by iterating the SdEventHandlerUdp elements (remote address statically configured or automatically set by method call before subscription).",
+                        "origin": "AUTOSAR_ECUC",
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "SdEventActivationRef",
+                            "destination": "SoAd/SoAdConfig/SoAdRoutingGroup",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "Reference to a SoAdRoutingGroup for activation of the data path for a subscribed client (start sending events after subscribe). This is usually equal to the SdEventActivationRef referenced by SdEventHandlerUdp",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "reference",
+                            "name": "SdEventTriggeringRef",
+                            "destination": "SoAd/SoAdConfig/SoAdRoutingGroup",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 0,
+                            "mult-max": 1,
+                            "description": "Reference to a SoAdRoutingGroup that is used for triggered transmit. Triggering is needed to sent out initial events on the server side after a client got subscribed.",
+                            "origin": "AUTOSAR_ECUC",
+                            "requires-symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "post-build-variant-multiplicity": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "multiplicity-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "SdProvidedMethods",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Container element for representing the needed elements of the data path for the methods provided by the service.",
+                    "origin": "AUTOSAR_ECUC",
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "SdServerServiceActivationRef",
+                        "destination": "SoAd/SoAdConfig/SoAdRoutingGroup",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Reference to a SoAdRoutingGroup to activated and deactivate the data path for methods of the service.",
+                        "origin": "AUTOSAR_ECUC",
+                        "requires-symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "SdServerCapabilityRecord",
+                    "mult-min": 0,
+                    "mult-max": 255,
+                    "description": "Sd uses capability records to store arbitrary name/value pairs conveying additional information about the named service.\n\nThe following use cases are supported: 1) Key present, with no value (e.g. \"passreq\" -- password required for this service) 2) Key present, with empty value (e.g. \"PlugIns=\" server supports plugins, but none are presently installed) 3) Key present, with non-empty value (e.g. \"PlugIns=JPEG,MPEG2,MPEG4\")",
+                    "origin": "AUTOSAR_ECUC",
+                    "params": [
+                      {
+                        "type": "string",
+                        "name": "SdServerCapabilityRecordKey",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Defines a CapabilityRecord key.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "name": "SdServerCapabilityRecordValue",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Defines the corresponding CapabilityRecord value.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "SdServerServiceAllowedConsumers",
+                    "mult-min": 0,
+                    "mult-max": 255,
+                    "description": "This container defines a list of consumers that are allowed to access this SdServerService.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "string",
+                        "name": "SdIpAddress",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "This parameter defines the IP Address of the remote communication partner.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "enum",
+                        "name": "SdIpAddressType",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "This parameter defines the IP version that is used for communication with the remote communication partner.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "literal": [
+                          "SD_AF_INET",
+                          "SD_AF_INET6"
+                        ],
+                        "literals": [
+                          {
+                            "name": "SD_AF_INET",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "SD_AF_INET6",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "SdServerTimer",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "This container specifies all timers used by the Service Discovery module for Server Services.",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "float",
+                    "name": "SdServerTimerInitialOfferDelayMax",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Max value in [s] to delay randomly the first offer. This parameter is mandatory for ServerService. The generator requires this value when a SdServerService references the timer (ECUC_SD_00039).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "min-interval-type": "CLOSED",
+                    "max": 65535,
+                    "max-interval-type": "CLOSED"
+                  },
+                  {
+                    "type": "float",
+                    "name": "SdServerTimerInitialOfferDelayMin",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Min value in [s] to delay randomly the first offer. This parameter is mandatory for ServerService. The generator requires this value when a SdServerService references the timer (ECUC_SD_00038).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "min-interval-type": "CLOSED",
+                    "max": 65535,
+                    "max-interval-type": "CLOSED"
+                  },
+                  {
+                    "type": "float",
+                    "name": "SdServerTimerInitialOfferRepetitionBaseDelay",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "The base delay in [s] for offer repetitions. Successive offers have an exponential back off delay (1x base delay, 2x base delay, 4x base delay, ...). This parameter is mandatory for ServerService. The generator requires this value when a SdServerService references the timer (ECUC_SD_00041).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "min-interval-type": "CLOSED",
+                    "max": 65535,
+                    "max-interval-type": "CLOSED"
+                  },
+                  {
+                    "type": "integer",
+                    "name": "SdServerTimerInitialOfferRepetitionsMax",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Configure the maximum amount of offer repetition. This parameter is mandatory for ServerService. The generator requires this value when a SdServerService references the timer (ECUC_SD_00040).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 10
+                  },
+                  {
+                    "type": "float",
+                    "name": "SdServerTimerOfferCyclicDelay",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Interval between cyclic offers in the main phase. This parameter is mandatory for ServerService. The generator requires this value when a SdServerService references the timer (ECUC_SD_00076).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "min-interval-type": "CLOSED",
+                    "max": 65535,
+                    "max-interval-type": "CLOSED"
+                  },
+                  {
+                    "type": "float",
+                    "name": "SdServerTimerRequestResponseMaxDelay",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Maximum allowable response delay to entries received by multicast in seconds.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "min-interval-type": "CLOSED",
+                    "max": 65535,
+                    "max-interval-type": "CLOSED"
+                  },
+                  {
+                    "type": "float",
+                    "name": "SdServerTimerRequestResponseMinDelay",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Minimum allowable response delay to entries received by multicast in seconds.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "min-interval-type": "CLOSED",
+                    "max": 65535,
+                    "max-interval-type": "CLOSED"
+                  },
+                  {
+                    "type": "integer",
+                    "name": "SdServerTimerTTL",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Time to live for offer service.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 1,
+                    "max": 16777215
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "SdServiceGroup",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "Contains the configuration parameters of the AUTOSAR SD module's SdServiceGroupS.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "integer",
+                "name": "SdServiceGroupHandleId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The numerical value used as the ID of this SdServiceGroup. The SdServiceHandleId is required by the API calls to start and stop SdServiceGroupS.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "SdGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container lists the general configuration parameters for the Service Discovery module.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "SdDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.\n\n* true: detection and notification is enabled. * false: detection and notification is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "SdEnableAclPolicyCheck",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the Sd AclPolicy check:\n\n* true: feature is enabled. * false: feature is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "SdEnableSecurityEventReporting",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Switches the reporting of security events to the IdsM:\n\n* true: reporting is enabled. * false: reporting is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "float",
+            "name": "SdMainFunctionCycleTime",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This parameter defines the cycle time in seconds of the periodic calling of Sd main function.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "min-interval-type": "OPEN",
+            "max": 65.535,
+            "max-interval-type": "OPEN"
+          },
+          {
+            "type": "boolean",
+            "name": "SdSetRemAddrOfClientRxMulticastSoCon",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "If SdSetRemAddrOfClientRxMulticastSoCon is set to TRUE, the Service Discovery module shall choose an multicast socket connection which match to the received Endpoint option of the corresponding OfferService. If no particular socket connection exist, then an unused socket connection with its remote address set to wildcard shall be used and the remote address shall be updated accordingly. If SdSetRemAddrOfClientRxMulticastSoCon is set to FALSE, the Service Discovery shall choose an unused socket connection with its remote address set to wildcard and skip to update the remote address, i.e. the wildcard for the remote address is kept.\n\nNote: setting SdSetRemAddrOfClientRxMulticastSoCon to FALSE supports the re-use of a multicast socket connection for multiple ClientServices which are located on the same ECU and subscribed to ServerServices which are located on different ECUs. The configuration of the ECU where the ClientServices are located, could be simplified by only configuring one socket connection within the multicast socket connection group.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": true
+          },
+          {
+            "type": "boolean",
+            "name": "SdSubscribeEventgroupRetryEnable",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switch to enable or disable the retry functionality to subscribe to Eventgroups of ServerServices with TTL set to 0xFFFFFF.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "SdVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables and disables the version info API.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "SdSecurityEventRefs",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Container for the references to IdsMEvent elements representing the security events that the SD module shall report to the IdsM in case the coresponding security related event occurs (and if SdEnableSecurityEventReporting is set to \"true\"). The standardized security events in this container can be extended by vendor-specific security events.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "refers": [
+              {
+                "type": "reference",
+                "name": "SEV_SOME_IP_ACL_CHECK_FAILED_EVENT_SUBSCRIPTION",
+                "destination": "IdsM/IdsMConfiguration/IdsMEvent",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "ACL check for a subscribe event group request failed.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "SEV_SOME_IP_ACL_CHECK_FAILED_METHOD_REQUEST",
+                "destination": "IdsM/IdsMConfiguration/IdsMEvent",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "ACL check for a method request failed.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "SEV_SOME_IP_ACL_CHECK_FAILED_OFFER",
+                "destination": "IdsM/IdsMConfiguration/IdsMEvent",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "ACL check for a service offer failed.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "SEV_SOME_IP_SD_DUPLICATE_OFFER",
+                "destination": "IdsM/IdsMConfiguration/IdsMEvent",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "SD rejected Offer for a ServiceInstance which is already offered by a different endpoint and TTL still valid.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the Service Discovery module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

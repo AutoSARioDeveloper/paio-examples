@@ -1,0 +1,383 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "AccessController",
+  "type": "adaptive-application",
+  "description": "Digital key, central locking, window child lock and power optimization of the zones; starts the scenario.",
+  "ports": [
+    {
+      "name": "CabinDoorWestZone",
+      "direction": "required",
+      "port-interface": "CabinDoor",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinDoorEastZone",
+      "direction": "required",
+      "port-interface": "CabinDoor",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyMirrorWestZone",
+      "direction": "required",
+      "port-interface": "BodyMirror",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyMirrorEastZone",
+      "direction": "required",
+      "port-interface": "BodyMirror",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyLightsWestZone",
+      "direction": "required",
+      "port-interface": "BodyLights",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyLightsEastZone",
+      "direction": "required",
+      "port-interface": "BodyLights",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyLightsSouthZone",
+      "direction": "required",
+      "port-interface": "BodyLights",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyTrunkEastZone",
+      "direction": "required",
+      "port-interface": "BodyTrunk",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyTrunkSouthZone",
+      "direction": "required",
+      "port-interface": "BodyTrunk",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyHoodWestZone",
+      "direction": "required",
+      "port-interface": "BodyHood",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinSunroofEastZone",
+      "direction": "required",
+      "port-interface": "CabinSunroof",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinWindowChildLockWestZone",
+      "direction": "required",
+      "port-interface": "CabinWindowChildLock",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "ZonePowerOptimizeWestZone",
+      "direction": "required",
+      "port-interface": "ZonePowerOptimize",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "ZonePowerOptimizeEastZone",
+      "direction": "required",
+      "port-interface": "ZonePowerOptimize",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "ZonePowerOptimizeSouthZone",
+      "direction": "required",
+      "port-interface": "ZonePowerOptimize",
+      "port-interface-category": "service"
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [],
+    "rte-events": []
+  },
+  "executable": {
+    "name": "AccessController",
+    "root-swc-prototype": "AA",
+    "version": "1.0.0",
+    "category": "APPLICATION_LEVEL",
+    "reporting-behavior": "REPORTS-EXECUTION-STATE"
+  },
+  "processes": [
+    {
+      "name": "AccessController",
+      "startup-configs": [
+        {
+          "function-group-states": [
+            {
+              "function-group": "UserFG",
+              "state": "On"
+            }
+          ],
+          "resource-group": {
+            "cpu-usage": 0,
+            "mem-usage": 0
+          },
+          "scheduling-policy": "SCHED_OTHER",
+          "scheduling-priority": 0,
+          "enter-timeout": 1,
+          "exit-timeout": 1,
+          "execution-dependencies": []
+        }
+      ],
+      "log-config": {
+        "application-id": "ACCS",
+        "default-log-level": "INFO",
+        "log-mode": "CONSOLE",
+        "dlt-contexts": [],
+        "application-description": "Digital key, central locking, window child lock and power optimization of the zones; starts the scenario."
+      }
+    }
+  ],
+  "service-instance-mappings": [
+    {
+      "name": "AccessController_AA_CabinDoorWestZone",
+      "port-ref": "CabinDoorWestZone",
+      "service-instance-ref": "CabinDoor_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 27,
+      "process-ref": "AccessController",
+      "position": {
+        "x": 60,
+        "y": 40
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "AccessController_AA_CabinDoorEastZone",
+      "port-ref": "CabinDoorEastZone",
+      "service-instance-ref": "CabinDoor_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 28,
+      "process-ref": "AccessController",
+      "position": {
+        "x": 60,
+        "y": 84
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "AccessController_AA_BodyMirrorWestZone",
+      "port-ref": "BodyMirrorWestZone",
+      "service-instance-ref": "BodyMirror_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 29,
+      "process-ref": "AccessController",
+      "position": {
+        "x": 60,
+        "y": 128
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "AccessController_AA_BodyMirrorEastZone",
+      "port-ref": "BodyMirrorEastZone",
+      "service-instance-ref": "BodyMirror_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 30,
+      "process-ref": "AccessController",
+      "position": {
+        "x": 60,
+        "y": 172
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "AccessController_AA_BodyLightsWestZone",
+      "port-ref": "BodyLightsWestZone",
+      "service-instance-ref": "BodyLights_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 31,
+      "process-ref": "AccessController",
+      "position": {
+        "x": 60,
+        "y": 216
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "AccessController_AA_BodyLightsEastZone",
+      "port-ref": "BodyLightsEastZone",
+      "service-instance-ref": "BodyLights_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 32,
+      "process-ref": "AccessController",
+      "position": {
+        "x": 60,
+        "y": 260
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "AccessController_AA_BodyLightsSouthZone",
+      "port-ref": "BodyLightsSouthZone",
+      "service-instance-ref": "BodyLights_SouthZone_Client",
+      "instance-type": "someip",
+      "client-id": 33,
+      "process-ref": "AccessController",
+      "position": {
+        "x": 60,
+        "y": 304
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "AccessController_AA_BodyTrunkEastZone",
+      "port-ref": "BodyTrunkEastZone",
+      "service-instance-ref": "BodyTrunk_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 34,
+      "process-ref": "AccessController",
+      "position": {
+        "x": 60,
+        "y": 348
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "AccessController_AA_BodyTrunkSouthZone",
+      "port-ref": "BodyTrunkSouthZone",
+      "service-instance-ref": "BodyTrunk_SouthZone_Client",
+      "instance-type": "someip",
+      "client-id": 35,
+      "process-ref": "AccessController",
+      "position": {
+        "x": 60,
+        "y": 392
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "AccessController_AA_BodyHoodWestZone",
+      "port-ref": "BodyHoodWestZone",
+      "service-instance-ref": "BodyHood_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 36,
+      "process-ref": "AccessController",
+      "position": {
+        "x": 60,
+        "y": 436
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "AccessController_AA_CabinSunroofEastZone",
+      "port-ref": "CabinSunroofEastZone",
+      "service-instance-ref": "CabinSunroof_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 37,
+      "process-ref": "AccessController",
+      "position": {
+        "x": 60,
+        "y": 480
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "AccessController_AA_CabinWindowChildLockWestZone",
+      "port-ref": "CabinWindowChildLockWestZone",
+      "service-instance-ref": "CabinWindowChildLock_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 38,
+      "process-ref": "AccessController",
+      "position": {
+        "x": 60,
+        "y": 524
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "AccessController_AA_ZonePowerOptimizeWestZone",
+      "port-ref": "ZonePowerOptimizeWestZone",
+      "service-instance-ref": "ZonePowerOptimize_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 39,
+      "process-ref": "AccessController",
+      "position": {
+        "x": 60,
+        "y": 568
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "AccessController_AA_ZonePowerOptimizeEastZone",
+      "port-ref": "ZonePowerOptimizeEastZone",
+      "service-instance-ref": "ZonePowerOptimize_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 40,
+      "process-ref": "AccessController",
+      "position": {
+        "x": 60,
+        "y": 612
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "AccessController_AA_ZonePowerOptimizeSouthZone",
+      "port-ref": "ZonePowerOptimizeSouthZone",
+      "service-instance-ref": "ZonePowerOptimize_SouthZone_Client",
+      "instance-type": "someip",
+      "client-id": 41,
+      "process-ref": "AccessController",
+      "position": {
+        "x": 60,
+        "y": 656
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    }
+  ]
+}

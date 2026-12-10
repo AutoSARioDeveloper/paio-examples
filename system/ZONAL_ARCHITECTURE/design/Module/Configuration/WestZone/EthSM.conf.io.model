@@ -1,0 +1,74 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "EthSM",
+    "definition": "EthSM",
+    "ecu": "WestZone",
+    "containers": [
+      {
+        "definition": "EthSMGeneral",
+        "name": "EthSMGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "EthSMGeneral/EthSMDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EthSMGeneral/EthSMDummyMode",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EthSMGeneral/EthSMDataLinkInfoApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EthSMGeneral/EthSMVersionInfoApi",
+            "value": false
+          },
+          {
+            "type": "float",
+            "definition": "EthSMGeneral/EthSMMainFunctionPeriod",
+            "value": 0.01
+          }
+        ]
+      },
+      {
+        "definition": "EthSMNetwork",
+        "name": "ZonalBackbone",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "EthSMNetwork/EthSMTcpIpUsed",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "EthSMNetwork/EthSMWakeupSleepOnDatalineEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EthSMNetwork/EthSMForwardSilentCommunicationEnabled",
+            "value": false
+          }
+        ],
+        "conf-refer-values": [
+          {
+            "type": "reference",
+            "definition": "EthSMNetwork/EthSMComMNetworkHandleRef",
+            "value": "ComM/ComMConfigSet/ZonalBackbone"
+          },
+          {
+            "type": "reference",
+            "definition": "EthSMNetwork/EthSMEthIfControllerRef",
+            "value": "EthIf/EthIfConfigSet/WestZone_Ethernet_Connector"
+          }
+        ]
+      }
+    ]
+  }
+}

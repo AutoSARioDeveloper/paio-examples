@@ -1,0 +1,1140 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "WestZone",
+  "type": "composition",
+  "description": "ECU composition of the WestZone controller: one software component per service it provides.",
+  "ports": [
+    {
+      "name": "CabinDoorStatus",
+      "direction": "provided",
+      "port-interface": "CabinDoor_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "CabinDoor_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "CabinDoorCommand",
+      "direction": "provided",
+      "port-interface": "CabinDoor_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetIsOpen",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetIsLocked",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetPosition",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetSwitch",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetWindowIsOpen",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetWindowPosition",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetWindowSwitch",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetShadeIsOpen",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetShadePosition",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetShadeSwitch",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "BodyMirrorStatus",
+      "direction": "provided",
+      "port-interface": "BodyMirror_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BodyMirror_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BodyMirrorCommand",
+      "direction": "provided",
+      "port-interface": "BodyMirror_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BodyMirror_CS/SetTilt",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyMirror_CS/SetYaw",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyMirror_CS/SetIsHeatingOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyMirror_CS/SetIsLocked",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyMirror_CS/SetIsFolded",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "BodyLightsStatus",
+      "direction": "provided",
+      "port-interface": "BodyLights_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BodyLights_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BodyLightsCommand",
+      "direction": "provided",
+      "port-interface": "BodyLights_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetLightSwitch",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetIsHighBeamSwitchOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetBeamIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetRunningIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetBackupIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetParkingIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetFogIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetLicensePlateIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetBrakeIsActive",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetHazardIsSignaling",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetDirectionIndicatorIsSignaling",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "BodyHoodStatus",
+      "direction": "provided",
+      "port-interface": "BodyHood_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BodyHood_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BodyHoodCommand",
+      "direction": "provided",
+      "port-interface": "BodyHood_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BodyHood_CS/SetIsOpen",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyHood_CS/SetPosition",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyHood_CS/SetSwitch",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "BodyHornStatus",
+      "direction": "provided",
+      "port-interface": "BodyHorn_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BodyHorn_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BodyHornCommand",
+      "direction": "provided",
+      "port-interface": "BodyHorn_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BodyHorn_CS/SetIsActive",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "CabinLightStatus",
+      "direction": "provided",
+      "port-interface": "CabinLight_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "CabinLight_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "CabinLightCommand",
+      "direction": "provided",
+      "port-interface": "CabinLight_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetIsDomeOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetIsGloveBoxOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetInteractiveLightBarIsLightOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetInteractiveLightBarIntensity",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetInteractiveLightBarColor",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetInteractiveLightBarEffect",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetSpotlightIsLightOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetSpotlightIntensity",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetSpotlightColor",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetAmbientLightIsLightOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetAmbientLightIntensity",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetAmbientLightColor",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "CabinWindowChildLockStatus",
+      "direction": "provided",
+      "port-interface": "CabinWindowChildLock_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "CabinWindowChildLock_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "CabinWindowChildLockCommand",
+      "direction": "provided",
+      "port-interface": "CabinWindowChildLock_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "CabinWindowChildLock_CS/SetIsWindowChildLockEngaged",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "VehicleBodyConfigurationCommand",
+      "direction": "provided",
+      "port-interface": "VehicleBodyConfiguration_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "VehicleBodyConfiguration_CS/BodyType_Get",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "VehicleBodyConfiguration_CS/DoorCount_Get",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "VehicleBodyConfiguration_CS/DriverPosition_Get",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "VehicleBodyConfiguration_CS/SeatRowCount_Get",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "VehicleBodyConfiguration_CS/SeatPosCount_Get",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "ZonePowerOptimizeStatus",
+      "direction": "provided",
+      "port-interface": "ZonePowerOptimize_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "ZonePowerOptimize_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "ZonePowerOptimizeCommand",
+      "direction": "provided",
+      "port-interface": "ZonePowerOptimize_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "ZonePowerOptimize_CS/SetPowerOptimizeLevel",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "ZonePowerOptimize_CS/SetIsAutoPowerOptimize",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "DriveMotorStatus",
+      "direction": "provided",
+      "port-interface": "DriveMotor_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "DriveMotor_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "DriveMotorCommand",
+      "direction": "provided",
+      "port-interface": "DriveMotor_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "DriveMotor_CS/SetTorque",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "DriveMotor_CS/SetMode",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "DriveMotor_CS/MaxPower_Get",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "DriveMotor_CS/MaxTorque_Get",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "DriveMotor_CS/MaxRegenTorque_Get",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "SteeringSystemStatus",
+      "direction": "provided",
+      "port-interface": "SteeringSystem_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "SteeringSystem_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "SteeringSystemCommand",
+      "direction": "provided",
+      "port-interface": "SteeringSystem_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "SteeringSystem_CS/SetOverlayTorque",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "BrakeSystemStatus",
+      "direction": "provided",
+      "port-interface": "BrakeSystem_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BrakeSystem_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BrakeSystemCommand",
+      "direction": "provided",
+      "port-interface": "BrakeSystem_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BrakeSystem_CS/SetAbsIsEnabled",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BrakeSystem_CS/SetEscIsEnabled",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BrakeSystem_CS/SetTcsIsEnabled",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "WzVehicleState",
+      "direction": "provided",
+      "port-interface": "IfVehicleState",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "FduCommand",
+      "direction": "provided",
+      "port-interface": "IfDriveUnitCommand",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "EpsCommand",
+      "direction": "provided",
+      "port-interface": "IfEpsCommand",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "BrkCommand",
+      "direction": "provided",
+      "port-interface": "IfBrkCommand",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "FduStatus",
+      "direction": "required",
+      "port-interface": "IfDriveUnitStatus",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "FduThermal",
+      "direction": "required",
+      "port-interface": "IfDriveUnitThermal",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "EpsAngle",
+      "direction": "required",
+      "port-interface": "IfEpsAngle",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "EpsStatus",
+      "direction": "required",
+      "port-interface": "IfEpsStatus",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "BrkWheelSpeed",
+      "direction": "required",
+      "port-interface": "IfBrkWheelSpeed",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "BrkPedal",
+      "direction": "required",
+      "port-interface": "IfBrkPedal",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "BrkStability",
+      "direction": "required",
+      "port-interface": "IfBrkStability",
+      "port-interface-category": "sender-receiver"
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "WestZoneDoor",
+      "swc-ref": "Application/WestZoneDoor"
+    },
+    {
+      "name": "WestZoneMirror",
+      "swc-ref": "Application/WestZoneMirror"
+    },
+    {
+      "name": "WestZoneExteriorLight",
+      "swc-ref": "Application/WestZoneExteriorLight"
+    },
+    {
+      "name": "WestZoneHood",
+      "swc-ref": "Application/WestZoneHood"
+    },
+    {
+      "name": "WestZoneHorn",
+      "swc-ref": "Application/WestZoneHorn"
+    },
+    {
+      "name": "WestZoneInteriorLight",
+      "swc-ref": "Application/WestZoneInteriorLight"
+    },
+    {
+      "name": "WestZoneWindowChildLock",
+      "swc-ref": "Application/WestZoneWindowChildLock"
+    },
+    {
+      "name": "WestZoneBodyConfiguration",
+      "swc-ref": "Application/WestZoneBodyConfiguration"
+    },
+    {
+      "name": "WestZonePowerManager",
+      "swc-ref": "Application/WestZonePowerManager"
+    },
+    {
+      "name": "WestZoneDriveMotor",
+      "swc-ref": "Application/WestZoneDriveMotor"
+    },
+    {
+      "name": "WestZoneSteering",
+      "swc-ref": "Application/WestZoneSteering"
+    },
+    {
+      "name": "WestZoneBrake",
+      "swc-ref": "Application/WestZoneBrake"
+    },
+    {
+      "name": "PRTE",
+      "swc-ref": "Composition/PRTE_WestZone"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Delegation_CabinDoorStatus_WestZoneDoor",
+      "category": "delegation",
+      "outer-port": "CabinDoorStatus",
+      "inner": {
+        "prototype": "WestZoneDoor",
+        "port": "CabinDoorStatus"
+      }
+    },
+    {
+      "name": "Delegation_CabinDoorCommand_WestZoneDoor",
+      "category": "delegation",
+      "outer-port": "CabinDoorCommand",
+      "inner": {
+        "prototype": "WestZoneDoor",
+        "port": "CabinDoorCommand"
+      }
+    },
+    {
+      "name": "Delegation_BodyMirrorStatus_WestZoneMirror",
+      "category": "delegation",
+      "outer-port": "BodyMirrorStatus",
+      "inner": {
+        "prototype": "WestZoneMirror",
+        "port": "BodyMirrorStatus"
+      }
+    },
+    {
+      "name": "Delegation_BodyMirrorCommand_WestZoneMirror",
+      "category": "delegation",
+      "outer-port": "BodyMirrorCommand",
+      "inner": {
+        "prototype": "WestZoneMirror",
+        "port": "BodyMirrorCommand"
+      }
+    },
+    {
+      "name": "Delegation_BodyLightsStatus_WestZoneExteriorLight",
+      "category": "delegation",
+      "outer-port": "BodyLightsStatus",
+      "inner": {
+        "prototype": "WestZoneExteriorLight",
+        "port": "BodyLightsStatus"
+      }
+    },
+    {
+      "name": "Delegation_BodyLightsCommand_WestZoneExteriorLight",
+      "category": "delegation",
+      "outer-port": "BodyLightsCommand",
+      "inner": {
+        "prototype": "WestZoneExteriorLight",
+        "port": "BodyLightsCommand"
+      }
+    },
+    {
+      "name": "Delegation_BodyHoodStatus_WestZoneHood",
+      "category": "delegation",
+      "outer-port": "BodyHoodStatus",
+      "inner": {
+        "prototype": "WestZoneHood",
+        "port": "BodyHoodStatus"
+      }
+    },
+    {
+      "name": "Delegation_BodyHoodCommand_WestZoneHood",
+      "category": "delegation",
+      "outer-port": "BodyHoodCommand",
+      "inner": {
+        "prototype": "WestZoneHood",
+        "port": "BodyHoodCommand"
+      }
+    },
+    {
+      "name": "Delegation_BodyHornStatus_WestZoneHorn",
+      "category": "delegation",
+      "outer-port": "BodyHornStatus",
+      "inner": {
+        "prototype": "WestZoneHorn",
+        "port": "BodyHornStatus"
+      }
+    },
+    {
+      "name": "Delegation_BodyHornCommand_WestZoneHorn",
+      "category": "delegation",
+      "outer-port": "BodyHornCommand",
+      "inner": {
+        "prototype": "WestZoneHorn",
+        "port": "BodyHornCommand"
+      }
+    },
+    {
+      "name": "Delegation_CabinLightStatus_WestZoneInteriorLight",
+      "category": "delegation",
+      "outer-port": "CabinLightStatus",
+      "inner": {
+        "prototype": "WestZoneInteriorLight",
+        "port": "CabinLightStatus"
+      }
+    },
+    {
+      "name": "Delegation_CabinLightCommand_WestZoneInteriorLight",
+      "category": "delegation",
+      "outer-port": "CabinLightCommand",
+      "inner": {
+        "prototype": "WestZoneInteriorLight",
+        "port": "CabinLightCommand"
+      }
+    },
+    {
+      "name": "Delegation_CabinWindowChildLockStatus_WestZoneWindowChildLock",
+      "category": "delegation",
+      "outer-port": "CabinWindowChildLockStatus",
+      "inner": {
+        "prototype": "WestZoneWindowChildLock",
+        "port": "CabinWindowChildLockStatus"
+      }
+    },
+    {
+      "name": "Delegation_CabinWindowChildLockCommand_WestZoneWindowChildLock",
+      "category": "delegation",
+      "outer-port": "CabinWindowChildLockCommand",
+      "inner": {
+        "prototype": "WestZoneWindowChildLock",
+        "port": "CabinWindowChildLockCommand"
+      }
+    },
+    {
+      "name": "Delegation_VehicleBodyConfigurationCommand_WestZoneBodyConfiguration",
+      "category": "delegation",
+      "outer-port": "VehicleBodyConfigurationCommand",
+      "inner": {
+        "prototype": "WestZoneBodyConfiguration",
+        "port": "VehicleBodyConfigurationCommand"
+      }
+    },
+    {
+      "name": "Delegation_ZonePowerOptimizeStatus_WestZonePowerManager",
+      "category": "delegation",
+      "outer-port": "ZonePowerOptimizeStatus",
+      "inner": {
+        "prototype": "WestZonePowerManager",
+        "port": "ZonePowerOptimizeStatus"
+      }
+    },
+    {
+      "name": "Delegation_ZonePowerOptimizeCommand_WestZonePowerManager",
+      "category": "delegation",
+      "outer-port": "ZonePowerOptimizeCommand",
+      "inner": {
+        "prototype": "WestZonePowerManager",
+        "port": "ZonePowerOptimizeCommand"
+      }
+    },
+    {
+      "name": "Delegation_DriveMotorStatus_WestZoneDriveMotor",
+      "category": "delegation",
+      "outer-port": "DriveMotorStatus",
+      "inner": {
+        "prototype": "WestZoneDriveMotor",
+        "port": "DriveMotorStatus"
+      }
+    },
+    {
+      "name": "Delegation_DriveMotorCommand_WestZoneDriveMotor",
+      "category": "delegation",
+      "outer-port": "DriveMotorCommand",
+      "inner": {
+        "prototype": "WestZoneDriveMotor",
+        "port": "DriveMotorCommand"
+      }
+    },
+    {
+      "name": "Delegation_SteeringSystemStatus_WestZoneSteering",
+      "category": "delegation",
+      "outer-port": "SteeringSystemStatus",
+      "inner": {
+        "prototype": "WestZoneSteering",
+        "port": "SteeringSystemStatus"
+      }
+    },
+    {
+      "name": "Delegation_SteeringSystemCommand_WestZoneSteering",
+      "category": "delegation",
+      "outer-port": "SteeringSystemCommand",
+      "inner": {
+        "prototype": "WestZoneSteering",
+        "port": "SteeringSystemCommand"
+      }
+    },
+    {
+      "name": "Delegation_BrakeSystemStatus_WestZoneBrake",
+      "category": "delegation",
+      "outer-port": "BrakeSystemStatus",
+      "inner": {
+        "prototype": "WestZoneBrake",
+        "port": "BrakeSystemStatus"
+      }
+    },
+    {
+      "name": "Delegation_BrakeSystemCommand_WestZoneBrake",
+      "category": "delegation",
+      "outer-port": "BrakeSystemCommand",
+      "inner": {
+        "prototype": "WestZoneBrake",
+        "port": "BrakeSystemCommand"
+      }
+    },
+    {
+      "name": "Assembly_WestZonePowerManager_ScenarioClock_WestZoneDoor_ScenarioClock",
+      "category": "assembly",
+      "provider": {
+        "prototype": "WestZonePowerManager",
+        "port": "ScenarioClock"
+      },
+      "requester": {
+        "prototype": "WestZoneDoor",
+        "port": "ScenarioClock"
+      }
+    },
+    {
+      "name": "Assembly_WestZonePowerManager_ScenarioClock_WestZoneExteriorLight_ScenarioClock",
+      "category": "assembly",
+      "provider": {
+        "prototype": "WestZonePowerManager",
+        "port": "ScenarioClock"
+      },
+      "requester": {
+        "prototype": "WestZoneExteriorLight",
+        "port": "ScenarioClock"
+      }
+    },
+    {
+      "name": "Assembly_WestZonePowerManager_ScenarioClock_WestZoneWindowChildLock_ScenarioClock",
+      "category": "assembly",
+      "provider": {
+        "prototype": "WestZonePowerManager",
+        "port": "ScenarioClock"
+      },
+      "requester": {
+        "prototype": "WestZoneWindowChildLock",
+        "port": "ScenarioClock"
+      }
+    },
+    {
+      "name": "Delegation_WzVehicleState_WestZonePowerManager",
+      "category": "delegation",
+      "outer-port": "WzVehicleState",
+      "inner": {
+        "prototype": "WestZonePowerManager",
+        "port": "WzVehicleState"
+      }
+    },
+    {
+      "name": "Delegation_FduCommand_WestZoneDriveMotor",
+      "category": "delegation",
+      "outer-port": "FduCommand",
+      "inner": {
+        "prototype": "WestZoneDriveMotor",
+        "port": "FduCommand"
+      }
+    },
+    {
+      "name": "Delegation_EpsCommand_WestZoneSteering",
+      "category": "delegation",
+      "outer-port": "EpsCommand",
+      "inner": {
+        "prototype": "WestZoneSteering",
+        "port": "EpsCommand"
+      }
+    },
+    {
+      "name": "Delegation_BrkCommand_WestZoneBrake",
+      "category": "delegation",
+      "outer-port": "BrkCommand",
+      "inner": {
+        "prototype": "WestZoneBrake",
+        "port": "BrkCommand"
+      }
+    },
+    {
+      "name": "Delegation_FduStatus_WestZoneDriveMotor",
+      "category": "delegation",
+      "outer-port": "FduStatus",
+      "inner": {
+        "prototype": "WestZoneDriveMotor",
+        "port": "FduStatus"
+      }
+    },
+    {
+      "name": "Delegation_FduThermal_WestZoneDriveMotor",
+      "category": "delegation",
+      "outer-port": "FduThermal",
+      "inner": {
+        "prototype": "WestZoneDriveMotor",
+        "port": "FduThermal"
+      }
+    },
+    {
+      "name": "Delegation_EpsAngle_WestZoneSteering",
+      "category": "delegation",
+      "outer-port": "EpsAngle",
+      "inner": {
+        "prototype": "WestZoneSteering",
+        "port": "EpsAngle"
+      }
+    },
+    {
+      "name": "Delegation_EpsStatus_WestZoneSteering",
+      "category": "delegation",
+      "outer-port": "EpsStatus",
+      "inner": {
+        "prototype": "WestZoneSteering",
+        "port": "EpsStatus"
+      }
+    },
+    {
+      "name": "Delegation_BrkWheelSpeed_WestZoneBrake",
+      "category": "delegation",
+      "outer-port": "BrkWheelSpeed",
+      "inner": {
+        "prototype": "WestZoneBrake",
+        "port": "BrkWheelSpeed"
+      }
+    },
+    {
+      "name": "Delegation_BrkPedal_WestZoneBrake",
+      "category": "delegation",
+      "outer-port": "BrkPedal",
+      "inner": {
+        "prototype": "WestZoneBrake",
+        "port": "BrkPedal"
+      }
+    },
+    {
+      "name": "Delegation_BrkStability_WestZoneBrake",
+      "category": "delegation",
+      "outer-port": "BrkStability",
+      "inner": {
+        "prototype": "WestZoneBrake",
+        "port": "BrkStability"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_WestZoneDoor_WestZoneDoor_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_WestZoneDoor"
+      },
+      "requester": {
+        "prototype": "WestZoneDoor",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_WestZoneMirror_WestZoneMirror_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_WestZoneMirror"
+      },
+      "requester": {
+        "prototype": "WestZoneMirror",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_WestZoneExteriorLight_WestZoneExteriorLight_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_WestZoneExteriorLight"
+      },
+      "requester": {
+        "prototype": "WestZoneExteriorLight",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_WestZoneHood_WestZoneHood_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_WestZoneHood"
+      },
+      "requester": {
+        "prototype": "WestZoneHood",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_WestZoneHorn_WestZoneHorn_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_WestZoneHorn"
+      },
+      "requester": {
+        "prototype": "WestZoneHorn",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_WestZoneInteriorLight_WestZoneInteriorLight_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_WestZoneInteriorLight"
+      },
+      "requester": {
+        "prototype": "WestZoneInteriorLight",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_WestZoneWindowChildLock_WestZoneWindowChildLock_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_WestZoneWindowChildLock"
+      },
+      "requester": {
+        "prototype": "WestZoneWindowChildLock",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_WestZoneBodyConfiguration_WestZoneBodyConfiguration_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_WestZoneBodyConfiguration"
+      },
+      "requester": {
+        "prototype": "WestZoneBodyConfiguration",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_WestZonePowerManager_WestZonePowerManager_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_WestZonePowerManager"
+      },
+      "requester": {
+        "prototype": "WestZonePowerManager",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_WestZoneDriveMotor_WestZoneDriveMotor_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_WestZoneDriveMotor"
+      },
+      "requester": {
+        "prototype": "WestZoneDriveMotor",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_WestZoneSteering_WestZoneSteering_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_WestZoneSteering"
+      },
+      "requester": {
+        "prototype": "WestZoneSteering",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_WestZoneBrake_WestZoneBrake_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_WestZoneBrake"
+      },
+      "requester": {
+        "prototype": "WestZoneBrake",
+        "port": "RpDltLog"
+      }
+    }
+  ]
+}

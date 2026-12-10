@@ -1,0 +1,210 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "LSduR",
+    "definition": "LSduR",
+    "ecu": "ParkingBrake",
+    "containers": [
+      {
+        "definition": "LSduRConfig",
+        "name": "LSduRConfig",
+        "containers": [
+          {
+            "definition": "LSduRConfig/LSduRPath",
+            "name": "PduEpbCommand",
+            "containers": [
+              {
+                "definition": "LSduRConfig/LSduRPath/LSduRPathSourcePdu",
+                "name": "PduEpbCommand",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "LSduRConfig/LSduRPath/LSduRPathSourcePdu/LSduRPathSourcePduId",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "LSduRConfig/LSduRPath/LSduRPathSourcePdu/LSduRPathSourcePduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEpbCommand"
+                  }
+                ]
+              },
+              {
+                "definition": "LSduRConfig/LSduRPath/LSduRPathDestinationPdu",
+                "name": "PduEpbCommand_ToPduR",
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "LSduRConfig/LSduRPath/LSduRPathDestinationPdu/LSduRPathDestinationPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEpbCommand"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "LSduRConfig/LSduRPath",
+            "name": "PduEpbStatus",
+            "containers": [
+              {
+                "definition": "LSduRConfig/LSduRPath/LSduRPathSourcePdu",
+                "name": "PduEpbStatus",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "LSduRConfig/LSduRPath/LSduRPathSourcePdu/LSduRPathSourcePduId",
+                    "value": 1
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "LSduRConfig/LSduRPath/LSduRPathSourcePdu/LSduRPathSourcePduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEpbStatus"
+                  }
+                ]
+              },
+              {
+                "definition": "LSduRConfig/LSduRPath/LSduRPathDestinationPdu",
+                "name": "PduEpbStatus_ToCanIf",
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "LSduRConfig/LSduRPath/LSduRPathDestinationPdu/LSduRPathDestinationPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEpbStatus"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "LSduRGeneral",
+        "name": "LSduRGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "LSduRGeneral/LSduRDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRGeneral/LSduRMetaDataSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRGeneral/LSduRVersionInfoApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRGeneral/LSduRZeroCostOperation",
+            "value": false
+          }
+        ]
+      },
+      {
+        "definition": "LSduRBswModules",
+        "name": "CanIf",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRLowerModule",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRProvideTxBuffer",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRReleaseRxBuffer",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRRxIndication",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRTransmit",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRTxConfirmation",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRUpperModule",
+            "value": false
+          }
+        ],
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "LSduRBswModules/LSduRBswModuleRef",
+            "value": "EcucConfigVal/ParkingBrake/CanIf",
+            "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+          }
+        ]
+      },
+      {
+        "definition": "LSduRBswModules",
+        "name": "PduR",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRLowerModule",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRProvideTxBuffer",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRReleaseRxBuffer",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRRxIndication",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRTransmit",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRTxConfirmation",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "LSduRBswModules/LSduRUpperModule",
+            "value": true
+          }
+        ],
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "LSduRBswModules/LSduRBswModuleRef",
+            "value": "EcucConfigVal/ParkingBrake/PduR",
+            "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+          }
+        ]
+      }
+    ]
+  }
+}

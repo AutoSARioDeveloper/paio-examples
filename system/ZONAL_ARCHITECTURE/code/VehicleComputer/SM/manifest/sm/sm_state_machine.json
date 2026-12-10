@@ -1,0 +1,66 @@
+{
+  "module": {
+    "max_action_list_duration_ms": 5000
+  },
+  "mode_declaration_groups": [
+    {
+      "id": "VehicleComputer_SM_Controller",
+      "initial_mode": "Off",
+      "declarations": [
+        {
+          "name": "Off",
+          "value": 0
+        },
+        {
+          "name": "On",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "state_machines": [
+    {
+      "id": "Controller",
+      "role": "Controller",
+      "mode_group": "VehicleComputer_SM_Controller",
+      "service_instance_specifier": "SM/PARA/Controller_Notification_StateReq",
+      "notification_instance_specifier": "SM/PARA/Controller_Notification_StateNotify",
+      "action_lists": [
+        {
+          "affected_state": "Off",
+          "max_action_list_duration_ms": 5000,
+          "items": [
+            {
+              "kind": "set_fg_state",
+              "fg": "UserFG",
+              "state": "Off"
+            }
+          ]
+        },
+        {
+          "affected_state": "On",
+          "max_action_list_duration_ms": 5000,
+          "items": [
+            {
+              "kind": "set_fg_state",
+              "fg": "UserFG",
+              "state": "On"
+            }
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "compare_value": 1001,
+          "assumed_current_state": "Off",
+          "next_state": "On"
+        },
+        {
+          "compare_value": 1000,
+          "assumed_current_state": "On",
+          "next_state": "Off"
+        }
+      ]
+    }
+  ]
+}

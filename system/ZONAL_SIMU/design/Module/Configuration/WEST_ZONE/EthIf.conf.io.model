@@ -1,0 +1,425 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "EthIf",
+    "definition": "EthIf",
+    "ecu": "WEST_ZONE",
+    "containers": [
+      {
+        "definition": "EthIfConfigSet",
+        "name": "EthIfConfigSet",
+        "containers": [
+          {
+            "definition": "EthIfConfigSet/EthIfPhysController",
+            "name": "WEST_ZONE_Ethernet_Controller",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "EthIfConfigSet/EthIfPhysController/EthIfEthCtrlRef",
+                "value": "Eth/EthConfigSet/WEST_ZONE_Ethernet_Controller"
+              }
+            ],
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "EthIfConfigSet/EthIfPhysController/EthIfPhysControllerIdx",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "definition": "EthIfConfigSet/EthIfController",
+            "name": "WEST_ZONE_Ethernet_Connector",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "EthIfConfigSet/EthIfController/EthIfPhysControllerRef",
+                "value": "EthIf/EthIfConfigSet/WEST_ZONE_Ethernet_Controller"
+              }
+            ],
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "EthIfConfigSet/EthIfController/EthIfCtrlMtu",
+                "value": 1500
+              },
+              {
+                "type": "integer",
+                "definition": "EthIfConfigSet/EthIfController/EthIfCtrlIdx",
+                "value": 0
+              },
+              {
+                "type": "integer",
+                "definition": "EthIfConfigSet/EthIfController/EthIfMaxTxBufsTotal",
+                "value": 8
+              }
+            ]
+          },
+          {
+            "definition": "EthIfConfigSet/EthIfFrameConfig",
+            "name": "FrameOwnerTcpIpIpv4",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameType",
+                "value": 2048
+              }
+            ],
+            "containers": [
+              {
+                "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameRxPool",
+                "name": "RxPool_WEST_ZONE_Ethernet_Connector",
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameRxPool/EthIfFrameRxControllerRef",
+                    "value": "EthIf/EthIfConfigSet/WEST_ZONE_Ethernet_Connector"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameRxPool/EthIfFrameRxPdu",
+                    "name": "Ipv4Rx_WEST_ZONE_Ethernet_Connector",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameRxPool/EthIfFrameRxPdu/EthIfFrameRxPduId",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameRxPool/EthIfFrameRxPdu/EthIfFrameRxPduRef",
+                        "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Rx_WEST_ZONE_Ethernet_Connector"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool",
+                "name": "TxPool_WEST_ZONE_Ethernet_Connector",
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxControllerRef",
+                    "value": "EthIf/EthIfConfigSet/WEST_ZONE_Ethernet_Connector"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxPdu",
+                    "name": "Ipv4Tx_WEST_ZONE_Ethernet_Connector",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxPdu/EthIfFrameTxPduId",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxPdu/EthIfFrameTxPduRef",
+                        "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_WEST_ZONE_Ethernet_Connector"
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxPdu",
+                    "name": "Ipv4Tx_WEST_ZONE_Ethernet_Connector_1",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxPdu/EthIfFrameTxPduId",
+                        "value": 2
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxPdu/EthIfFrameTxPduRef",
+                        "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_WEST_ZONE_Ethernet_Connector_1"
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxPdu",
+                    "name": "Ipv4Tx_WEST_ZONE_Ethernet_Connector_2",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxPdu/EthIfFrameTxPduId",
+                        "value": 3
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxPdu/EthIfFrameTxPduRef",
+                        "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_WEST_ZONE_Ethernet_Connector_2"
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxPdu",
+                    "name": "Ipv4Tx_WEST_ZONE_Ethernet_Connector_3",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxPdu/EthIfFrameTxPduId",
+                        "value": 4
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxPdu/EthIfFrameTxPduRef",
+                        "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_WEST_ZONE_Ethernet_Connector_3"
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxPdu",
+                    "name": "Ipv4Tx_WEST_ZONE_Ethernet_Connector_4",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxPdu/EthIfFrameTxPduId",
+                        "value": 5
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxPdu/EthIfFrameTxPduRef",
+                        "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_WEST_ZONE_Ethernet_Connector_4"
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxPdu",
+                    "name": "Ipv4Tx_WEST_ZONE_Ethernet_Connector_5",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxPdu/EthIfFrameTxPduId",
+                        "value": 6
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxPdu/EthIfFrameTxPduRef",
+                        "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_WEST_ZONE_Ethernet_Connector_5"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "EthIfConfigSet/EthIfFrameConfig",
+            "name": "FrameOwnerTcpIpArp",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameType",
+                "value": 2054
+              }
+            ],
+            "containers": [
+              {
+                "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameRxPool",
+                "name": "RxPool_WEST_ZONE_Ethernet_Connector",
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameRxPool/EthIfFrameRxControllerRef",
+                    "value": "EthIf/EthIfConfigSet/WEST_ZONE_Ethernet_Connector"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameRxPool/EthIfFrameRxPdu",
+                    "name": "ArpRx_WEST_ZONE_Ethernet_Connector",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameRxPool/EthIfFrameRxPdu/EthIfFrameRxPduId",
+                        "value": 1
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameRxPool/EthIfFrameRxPdu/EthIfFrameRxPduRef",
+                        "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_ArpRx_WEST_ZONE_Ethernet_Connector"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool",
+                "name": "TxPool_WEST_ZONE_Ethernet_Connector",
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxControllerRef",
+                    "value": "EthIf/EthIfConfigSet/WEST_ZONE_Ethernet_Connector"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxPdu",
+                    "name": "ArpTx_WEST_ZONE_Ethernet_Connector",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxPdu/EthIfFrameTxPduId",
+                        "value": 1
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "EthIfConfigSet/EthIfFrameConfig/EthIfFrameTxPool/EthIfFrameTxPdu/EthIfFrameTxPduRef",
+                        "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_ArpTx_WEST_ZONE_Ethernet_Connector"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "EthIfConfigSet/EthIfRxIndicationConfig",
+            "name": "EthIfRxIndicationConfig",
+            "conf-param-values": [
+              {
+                "type": "function-name",
+                "definition": "EthIfConfigSet/EthIfRxIndicationConfig/EthIfRxIndicationFunction",
+                "value": "LSduR_EthIfRxIndication"
+              }
+            ]
+          },
+          {
+            "definition": "EthIfConfigSet/EthIfTrcvLinkStateChgConfig",
+            "name": "EthIfTrcvLinkStateChgConfig",
+            "conf-param-values": [
+              {
+                "type": "function-name",
+                "definition": "EthIfConfigSet/EthIfTrcvLinkStateChgConfig/EthIfTrcvLinkStateChgFunction",
+                "value": "EthSM_TrcvLinkStateChg"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "EthIfGeneral",
+        "name": "EthIfGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "EthIfGeneral/EthIfDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "EthIfGeneral/EthIfRxIndicationIterations",
+            "value": 4
+          },
+          {
+            "type": "boolean",
+            "definition": "EthIfGeneral/EthIfVersionInfoApi",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "EthIfGeneral/EthIfGlobalTimeSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EthIfGeneral/EthIfPhcSupport",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "EthIfGeneral/EthIfMaxTrcvsTotal",
+            "value": 1
+          },
+          {
+            "type": "boolean",
+            "definition": "EthIfGeneral/EthIfEnableSignalQualityApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EthIfGeneral/EthIfGetBaudRate",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EthIfGeneral/EthIfStartAutoNegotiation",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EthIfGeneral/EthIfWakeUpSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EthIfGeneral/EthIfEnableRxInterrupt",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EthIfGeneral/EthIfEnableTxInterrupt",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EthIfGeneral/EthIfGetAndResetMeasurementDataApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EthIfGeneral/EthIfGetCtrlIdxList",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EthIfGeneral/EthIfGetVlanIdSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EthIfGeneral/EthIfVerifyConfigApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EthIfGeneral/EthIfVersionInfoApiMacro",
+            "value": false
+          },
+          {
+            "type": "float",
+            "definition": "EthIfGeneral/EthIfMainFunctionPeriod",
+            "value": 0.01
+          },
+          {
+            "type": "integer",
+            "definition": "EthIfGeneral/EthIfTrcvLinkStateChgMainReload",
+            "value": 10
+          }
+        ]
+      }
+    ]
+  }
+}

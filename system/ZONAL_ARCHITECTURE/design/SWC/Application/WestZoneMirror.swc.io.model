@@ -1,0 +1,250 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "WestZoneMirror",
+  "type": "application",
+  "description": "BodyMirror of the WestZone (left side of the vehicle (driver side)): driver side mirror (left).",
+  "ports": [
+    {
+      "name": "BodyMirrorStatus",
+      "direction": "provided",
+      "port-interface": "BodyMirror_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BodyMirror_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BodyMirrorCommand",
+      "direction": "provided",
+      "port-interface": "BodyMirror_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BodyMirror_CS/SetTilt",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyMirror_CS/SetYaw",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyMirror_CS/SetIsHeatingOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyMirror_CS/SetIsLocked",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyMirror_CS/SetIsFolded",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "WestZoneMirror_Init",
+        "symbol": "WestZoneMirror_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneMirror_Main",
+        "symbol": "WestZoneMirror_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BodyMirrorStatus_Status",
+            "data-element": "Status",
+            "p-port-prototype": "BodyMirrorStatus"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneMirror_BodyMirror_SetTilt",
+        "symbol": "WestZoneMirror_BodyMirror_SetTilt",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneMirror_BodyMirror_SetYaw",
+        "symbol": "WestZoneMirror_BodyMirror_SetYaw",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneMirror_BodyMirror_SetIsHeatingOn",
+        "symbol": "WestZoneMirror_BodyMirror_SetIsHeatingOn",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneMirror_BodyMirror_SetIsLocked",
+        "symbol": "WestZoneMirror_BodyMirror_SetIsLocked",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneMirror_BodyMirror_SetIsFolded",
+        "symbol": "WestZoneMirror_BodyMirror_SetIsFolded",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "WestZoneMirrorInitEvent",
+        "start-on-event": "WestZoneMirror_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "WestZoneMirrorMainTiming",
+        "start-on-event": "WestZoneMirror_Main",
+        "period": 0.01,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneMirror_BodyMirror_SetTilt",
+        "start-on-event": "WestZoneMirror_BodyMirror_SetTilt",
+        "p-port-prototype": "BodyMirrorCommand",
+        "data-element": "SetTilt"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneMirror_BodyMirror_SetYaw",
+        "start-on-event": "WestZoneMirror_BodyMirror_SetYaw",
+        "p-port-prototype": "BodyMirrorCommand",
+        "data-element": "SetYaw"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneMirror_BodyMirror_SetIsHeatingOn",
+        "start-on-event": "WestZoneMirror_BodyMirror_SetIsHeatingOn",
+        "p-port-prototype": "BodyMirrorCommand",
+        "data-element": "SetIsHeatingOn"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneMirror_BodyMirror_SetIsLocked",
+        "start-on-event": "WestZoneMirror_BodyMirror_SetIsLocked",
+        "p-port-prototype": "BodyMirrorCommand",
+        "data-element": "SetIsLocked"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneMirror_BodyMirror_SetIsFolded",
+        "start-on-event": "WestZoneMirror_BodyMirror_SetIsFolded",
+        "p-port-prototype": "BodyMirrorCommand",
+        "data-element": "SetIsFolded"
+      }
+    ]
+  }
+}

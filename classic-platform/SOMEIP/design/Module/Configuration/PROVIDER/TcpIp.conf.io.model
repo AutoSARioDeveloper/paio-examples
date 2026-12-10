@@ -1,0 +1,554 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "TcpIp",
+    "definition": "TcpIp",
+    "ecu": "PROVIDER",
+    "containers": [
+      {
+        "definition": "TcpIpConfig",
+        "name": "TcpIpConfig",
+        "containers": [
+          {
+            "definition": "TcpIpConfig/TcpIpIpConfig",
+            "name": "TcpIpIpConfig",
+            "containers": [
+              {
+                "definition": "TcpIpConfig/TcpIpIpConfig/TcpIpIpV4Config",
+                "name": "TcpIpIpV4Config",
+                "containers": [
+                  {
+                    "definition": "TcpIpConfig/TcpIpIpConfig/TcpIpIpV4Config/TcpIpArpConfig",
+                    "name": "ArpConfig",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "TcpIpConfig/TcpIpIpConfig/TcpIpIpV4Config/TcpIpArpConfig/TcpIpArpNumGratuitousARPonStartup",
+                        "value": 1
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "TcpIpConfig/TcpIpIpConfig/TcpIpIpV4Config/TcpIpArpConfig/TcpIpArpPacketQueueEnabled",
+                        "value": false
+                      },
+                      {
+                        "type": "float",
+                        "definition": "TcpIpConfig/TcpIpIpConfig/TcpIpIpV4Config/TcpIpArpConfig/TcpIpArpRequestTimeout",
+                        "value": 1
+                      },
+                      {
+                        "type": "float",
+                        "definition": "TcpIpConfig/TcpIpIpConfig/TcpIpIpV4Config/TcpIpArpConfig/TcpIpArpTableEntryTimeout",
+                        "value": "INF"
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "TcpIpConfig/TcpIpIpConfig/TcpIpIpV4Config/TcpIpArpConfig/TcpIpArpTableSizeMax",
+                        "value": 8
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "TcpIpConfig/TcpIpCtrl",
+            "name": "PROVIDER_Ethernet_Connector_0",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpEthIfCtrlRef",
+                "value": "EthIf/EthIfConfigSet/PROVIDER_Ethernet_Connector_0"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpIpVXCtrl",
+                "name": "TcpIpIpVXCtrl",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpIpVXCtrl/TcpIpIpV4Ctrl",
+                    "name": "TcpIpIpV4Ctrl",
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "TcpIpConfig/TcpIpCtrl/TcpIpIpVXCtrl/TcpIpIpV4Ctrl/TcpIpArpConfigRef",
+                        "value": "TcpIp/TcpIpConfig/TcpIpIpConfig/TcpIpIpV4Config/ArpConfig"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_PROVIDER_Ethernet_Connector_0",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 1
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_PROVIDER_Ethernet_Connector_0"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_PROVIDER_Ethernet_Connector_0_1",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 2
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_PROVIDER_Ethernet_Connector_0_1"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_PROVIDER_Ethernet_Connector_0_2",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 3
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_PROVIDER_Ethernet_Connector_0_2"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_PROVIDER_Ethernet_Connector_0_3",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 4
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_PROVIDER_Ethernet_Connector_0_3"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "ArpTx_PROVIDER_Ethernet_Connector_0",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_ArpTx_PROVIDER_Ethernet_Connector_0"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlRxPdu",
+                "name": "Ipv4Rx_PROVIDER_Ethernet_Connector_0",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlRxPdu/TcpIpCtrlRxPduId",
+                    "value": 1
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlRxPdu/TcpIpCtrlRxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Rx_PROVIDER_Ethernet_Connector_0"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlRxPdu",
+                "name": "ArpRx_PROVIDER_Ethernet_Connector_0",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlRxPdu/TcpIpCtrlRxPduId",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlRxPdu/TcpIpCtrlRxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_ArpRx_PROVIDER_Ethernet_Connector_0"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "TcpIpConfig/TcpIpSocketOwnerConfig",
+            "name": "TcpIpSocketOwnerConfig",
+            "containers": [
+              {
+                "definition": "TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner",
+                "name": "SoAd",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner/TcpIpSocketOwnerUpperLayerType",
+                    "value": "SOAD"
+                  },
+                  {
+                    "type": "string",
+                    "definition": "TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner/TcpIpSocketOwnerCopyTxDataName",
+                    "value": "SoAd_CopyTxData"
+                  },
+                  {
+                    "type": "string",
+                    "definition": "TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner/TcpIpSocketOwnerLocalIpAddrAssignmentChgName",
+                    "value": "SoAd_LocalIpAddrAssignmentChg"
+                  },
+                  {
+                    "type": "string",
+                    "definition": "TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner/TcpIpSocketOwnerRxIndicationName",
+                    "value": "SoAd_RxIndication"
+                  },
+                  {
+                    "type": "string",
+                    "definition": "TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner/TcpIpSocketOwnerTcpAcceptedName",
+                    "value": "SoAd_TcpAccepted"
+                  },
+                  {
+                    "type": "string",
+                    "definition": "TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner/TcpIpSocketOwnerTcpConnectedName",
+                    "value": "SoAd_TcpConnected"
+                  },
+                  {
+                    "type": "string",
+                    "definition": "TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner/TcpIpSocketOwnerTcpIpEventName",
+                    "value": "SoAd_TcpIpEvent"
+                  },
+                  {
+                    "type": "string",
+                    "definition": "TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner/TcpIpSocketOwnerTxConfirmationName",
+                    "value": "SoAd_TxConfirmation"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner/TcpIpSocketOwnerId",
+                    "value": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "TcpIpConfig/TcpIpLocalAddr",
+            "name": "PROVIDER_PROVIDER_Ethernet_Connector_0_Endpoint",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddrId",
+                "value": 0
+              },
+              {
+                "type": "enum",
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddressType",
+                "value": "TCPIP_UNICAST"
+              },
+              {
+                "type": "enum",
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpDomainType",
+                "value": "TCPIP_AF_INET"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpCtrlRef",
+                "value": "TcpIp/TcpIpConfig/PROVIDER_Ethernet_Connector_0"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddrAssignment",
+                "name": "TcpIpAddrAssignment",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddrAssignment/TcpIpAssignmentMethod",
+                    "value": "TCPIP_STATIC"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddrAssignment/TcpIpAssignmentPriority",
+                    "value": 1
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddrAssignment/TcpIpAssignmentTrigger",
+                    "value": "TCPIP_AUTOMATIC"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpStaticIpAddressConfig",
+                "name": "TcpIpStaticIpAddressConfig",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpStaticIpAddressConfig/TcpIpNetmask",
+                    "value": 24
+                  },
+                  {
+                    "type": "string",
+                    "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpStaticIpAddressConfig/TcpIpStaticIpAddress",
+                    "value": "192.168.20.11"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "TcpIpConfig/TcpIpLocalAddr",
+            "name": "PhysicalChannel_SD_MC_NE",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddrId",
+                "value": 1
+              },
+              {
+                "type": "enum",
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddressType",
+                "value": "TCPIP_MULTICAST"
+              },
+              {
+                "type": "enum",
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpDomainType",
+                "value": "TCPIP_AF_INET"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpCtrlRef",
+                "value": "TcpIp/TcpIpConfig/PROVIDER_Ethernet_Connector_0"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddrAssignment",
+                "name": "TcpIpAddrAssignment",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddrAssignment/TcpIpAssignmentMethod",
+                    "value": "TCPIP_STATIC"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddrAssignment/TcpIpAssignmentPriority",
+                    "value": 1
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddrAssignment/TcpIpAssignmentTrigger",
+                    "value": "TCPIP_AUTOMATIC"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpStaticIpAddressConfig",
+                "name": "TcpIpStaticIpAddressConfig",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpStaticIpAddressConfig/TcpIpNetmask",
+                    "value": 32
+                  },
+                  {
+                    "type": "string",
+                    "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpStaticIpAddressConfig/TcpIpStaticIpAddress",
+                    "value": "224.244.224.245"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "TcpIpConfig/TcpIpUdpConfig",
+            "name": "TcpIpUdpConfig",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "TcpIpConfig/TcpIpUdpConfig/TcpIpUdpTtl",
+                "value": 64
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "TcpIpGeneral",
+        "name": "TcpIpGeneral",
+        "containers": [
+          {
+            "definition": "TcpIpGeneral/TcpIpIpV4General",
+            "name": "TcpIpIpV4General",
+            "conf-param-values": [
+              {
+                "type": "boolean",
+                "definition": "TcpIpGeneral/TcpIpIpV4General/TcpIpIpV4Enabled",
+                "value": true
+              },
+              {
+                "type": "integer",
+                "definition": "TcpIpGeneral/TcpIpIpV4General/TcpIpLocalAddrIpv4EntriesMax",
+                "value": 2
+              },
+              {
+                "type": "boolean",
+                "definition": "TcpIpGeneral/TcpIpIpV4General/TcpIpDhcpClientEnabled",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "TcpIpGeneral/TcpIpIpV4General/TcpIpAutoIpEnabled",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "TcpIpGeneral/TcpIpIpV4General/TcpIpArpEnabled",
+                "value": true
+              },
+              {
+                "type": "boolean",
+                "definition": "TcpIpGeneral/TcpIpIpV4General/TcpIpIcmpEnabled",
+                "value": false
+              }
+            ]
+          },
+          {
+            "definition": "TcpIpGeneral/TcpIpIpV6General",
+            "name": "TcpIpIpV6General",
+            "conf-param-values": [
+              {
+                "type": "boolean",
+                "definition": "TcpIpGeneral/TcpIpIpV6General/TcpIpIpV6Enabled",
+                "value": false
+              },
+              {
+                "type": "integer",
+                "definition": "TcpIpGeneral/TcpIpIpV6General/TcpIpLocalAddrIpv6EntriesMax",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "TcpIpGeneral/TcpIpIpV6General/TcpIpDhcpV6ClientEnabled",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "TcpIpGeneral/TcpIpIpV6General/TcpIpNdpPrefixAndRouterDiscoveryEnabled",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "TcpIpGeneral/TcpIpIpV6General/TcpIpNdpAddressResolutionUnrechabilityDetectionEnabled",
+                "value": false
+              }
+            ]
+          }
+        ],
+        "conf-param-values": [
+          {
+            "type": "enum",
+            "definition": "TcpIpGeneral/TcpIpScalabilityClass",
+            "value": "SC1"
+          },
+          {
+            "type": "boolean",
+            "definition": "TcpIpGeneral/TcpIpDhcpServerEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "TcpIpGeneral/TcpIpUdpEnabled",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "TcpIpGeneral/TcpIpTcpEnabled",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "TcpIpGeneral/TcpIpUdpSocketMax",
+            "value": 4
+          },
+          {
+            "type": "integer",
+            "definition": "TcpIpGeneral/TcpIpTcpSocketMax",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "definition": "TcpIpGeneral/TcpIpBufferMemory",
+            "value": 3028
+          },
+          {
+            "type": "boolean",
+            "definition": "TcpIpGeneral/TcpIpDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "TcpIpGeneral/TcpIpGetAndResetMeasurementDataApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "TcpIpGeneral/TcpIpResetIpAssignmentApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "TcpIpGeneral/TcpIpVersionInfoApi",
+            "value": false
+          },
+          {
+            "type": "float",
+            "definition": "TcpIpGeneral/TcpIpMainFunctionPeriod",
+            "value": 0.1
+          }
+        ]
+      }
+    ]
+  }
+}

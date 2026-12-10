@@ -1,0 +1,229 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "LightingController",
+  "type": "adaptive-application",
+  "description": "Exterior lighting (light switch, AUTO), welcome light and interior lighting.",
+  "ports": [
+    {
+      "name": "CabinDoorWestZone",
+      "direction": "required",
+      "port-interface": "CabinDoor",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinDoorEastZone",
+      "direction": "required",
+      "port-interface": "CabinDoor",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyLightsWestZone",
+      "direction": "required",
+      "port-interface": "BodyLights",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyLightsEastZone",
+      "direction": "required",
+      "port-interface": "BodyLights",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyLightsSouthZone",
+      "direction": "required",
+      "port-interface": "BodyLights",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "RainLightSensorEastZone",
+      "direction": "required",
+      "port-interface": "RainLightSensor",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinLightWestZone",
+      "direction": "required",
+      "port-interface": "CabinLight",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinLightEastZone",
+      "direction": "required",
+      "port-interface": "CabinLight",
+      "port-interface-category": "service"
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [],
+    "rte-events": []
+  },
+  "executable": {
+    "name": "LightingController",
+    "root-swc-prototype": "AA",
+    "version": "1.0.0",
+    "category": "APPLICATION_LEVEL",
+    "reporting-behavior": "REPORTS-EXECUTION-STATE"
+  },
+  "processes": [
+    {
+      "name": "LightingController",
+      "startup-configs": [
+        {
+          "function-group-states": [
+            {
+              "function-group": "UserFG",
+              "state": "On"
+            }
+          ],
+          "resource-group": {
+            "cpu-usage": 0,
+            "mem-usage": 0
+          },
+          "scheduling-policy": "SCHED_OTHER",
+          "scheduling-priority": 0,
+          "enter-timeout": 1,
+          "exit-timeout": 1,
+          "execution-dependencies": []
+        }
+      ],
+      "log-config": {
+        "application-id": "LGHT",
+        "default-log-level": "INFO",
+        "log-mode": "CONSOLE",
+        "dlt-contexts": [],
+        "application-description": "Exterior lighting (light switch, AUTO), welcome light and interior lighting."
+      }
+    }
+  ],
+  "service-instance-mappings": [
+    {
+      "name": "LightingController_AA_CabinDoorWestZone",
+      "port-ref": "CabinDoorWestZone",
+      "service-instance-ref": "CabinDoor_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 42,
+      "process-ref": "LightingController",
+      "position": {
+        "x": 60,
+        "y": 40
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "LightingController_AA_CabinDoorEastZone",
+      "port-ref": "CabinDoorEastZone",
+      "service-instance-ref": "CabinDoor_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 43,
+      "process-ref": "LightingController",
+      "position": {
+        "x": 60,
+        "y": 84
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "LightingController_AA_BodyLightsWestZone",
+      "port-ref": "BodyLightsWestZone",
+      "service-instance-ref": "BodyLights_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 44,
+      "process-ref": "LightingController",
+      "position": {
+        "x": 60,
+        "y": 128
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "LightingController_AA_BodyLightsEastZone",
+      "port-ref": "BodyLightsEastZone",
+      "service-instance-ref": "BodyLights_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 45,
+      "process-ref": "LightingController",
+      "position": {
+        "x": 60,
+        "y": 172
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "LightingController_AA_BodyLightsSouthZone",
+      "port-ref": "BodyLightsSouthZone",
+      "service-instance-ref": "BodyLights_SouthZone_Client",
+      "instance-type": "someip",
+      "client-id": 46,
+      "process-ref": "LightingController",
+      "position": {
+        "x": 60,
+        "y": 216
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "LightingController_AA_RainLightSensorEastZone",
+      "port-ref": "RainLightSensorEastZone",
+      "service-instance-ref": "RainLightSensor_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 47,
+      "process-ref": "LightingController",
+      "position": {
+        "x": 60,
+        "y": 260
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "LightingController_AA_CabinLightWestZone",
+      "port-ref": "CabinLightWestZone",
+      "service-instance-ref": "CabinLight_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 48,
+      "process-ref": "LightingController",
+      "position": {
+        "x": 60,
+        "y": 304
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "LightingController_AA_CabinLightEastZone",
+      "port-ref": "CabinLightEastZone",
+      "service-instance-ref": "CabinLight_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 49,
+      "process-ref": "LightingController",
+      "position": {
+        "x": 60,
+        "y": 348
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    }
+  ]
+}

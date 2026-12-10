@@ -1,0 +1,250 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "EastZoneTrunk",
+  "type": "application",
+  "description": "BodyTrunk of the EastZone (right side of the vehicle (passenger side)): front trunk (frunk).",
+  "ports": [
+    {
+      "name": "BodyTrunkStatus",
+      "direction": "provided",
+      "port-interface": "BodyTrunk_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BodyTrunk_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BodyTrunkCommand",
+      "direction": "provided",
+      "port-interface": "BodyTrunk_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BodyTrunk_CS/SetIsOpen",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyTrunk_CS/SetPosition",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyTrunk_CS/SetSwitch",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyTrunk_CS/SetIsLocked",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyTrunk_CS/SetIsLightOn",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "EastZoneTrunk_Init",
+        "symbol": "EastZoneTrunk_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneTrunk_Main",
+        "symbol": "EastZoneTrunk_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BodyTrunkStatus_Status",
+            "data-element": "Status",
+            "p-port-prototype": "BodyTrunkStatus"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneTrunk_BodyTrunk_SetIsOpen",
+        "symbol": "EastZoneTrunk_BodyTrunk_SetIsOpen",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneTrunk_BodyTrunk_SetPosition",
+        "symbol": "EastZoneTrunk_BodyTrunk_SetPosition",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneTrunk_BodyTrunk_SetSwitch",
+        "symbol": "EastZoneTrunk_BodyTrunk_SetSwitch",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneTrunk_BodyTrunk_SetIsLocked",
+        "symbol": "EastZoneTrunk_BodyTrunk_SetIsLocked",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneTrunk_BodyTrunk_SetIsLightOn",
+        "symbol": "EastZoneTrunk_BodyTrunk_SetIsLightOn",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "EastZoneTrunkInitEvent",
+        "start-on-event": "EastZoneTrunk_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "EastZoneTrunkMainTiming",
+        "start-on-event": "EastZoneTrunk_Main",
+        "period": 0.01,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneTrunk_BodyTrunk_SetIsOpen",
+        "start-on-event": "EastZoneTrunk_BodyTrunk_SetIsOpen",
+        "p-port-prototype": "BodyTrunkCommand",
+        "data-element": "SetIsOpen"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneTrunk_BodyTrunk_SetPosition",
+        "start-on-event": "EastZoneTrunk_BodyTrunk_SetPosition",
+        "p-port-prototype": "BodyTrunkCommand",
+        "data-element": "SetPosition"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneTrunk_BodyTrunk_SetSwitch",
+        "start-on-event": "EastZoneTrunk_BodyTrunk_SetSwitch",
+        "p-port-prototype": "BodyTrunkCommand",
+        "data-element": "SetSwitch"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneTrunk_BodyTrunk_SetIsLocked",
+        "start-on-event": "EastZoneTrunk_BodyTrunk_SetIsLocked",
+        "p-port-prototype": "BodyTrunkCommand",
+        "data-element": "SetIsLocked"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneTrunk_BodyTrunk_SetIsLightOn",
+        "start-on-event": "EastZoneTrunk_BodyTrunk_SetIsLightOn",
+        "p-port-prototype": "BodyTrunkCommand",
+        "data-element": "SetIsLightOn"
+      }
+    ]
+  }
+}

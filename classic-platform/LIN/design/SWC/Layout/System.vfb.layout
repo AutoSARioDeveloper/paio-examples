@@ -1,0 +1,360 @@
+{
+  "version": "1.0.0",
+  "composition-name": "System",
+  "canvas-viewport": {
+    "x": -184,
+    "y": 0,
+    "zoom": 1
+  },
+  "boundary-port-positions": [],
+  "prototype-layouts": [
+    {
+      "name": "BCM",
+      "position": {
+        "x": 548,
+        "y": 100
+      },
+      "size": {
+        "width": 300,
+        "height": 212
+      },
+      "port-positions": [
+        {
+          "port": "RpSwitchPosition",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "RpLampBrightness",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "PpLightCommand",
+          "x": 300,
+          "y": 42
+        },
+        {
+          "port": "RpSwitchResponseError",
+          "x": 0,
+          "y": 98
+        },
+        {
+          "port": "RpLampResponseError",
+          "x": 0,
+          "y": 126
+        },
+        {
+          "port": "RpButtonEvent",
+          "x": 0,
+          "y": 154
+        },
+        {
+          "port": "RpLampFault",
+          "x": 0,
+          "y": 182
+        },
+        {
+          "port": "PpBacklightRequest",
+          "x": 300,
+          "y": 70
+        },
+        {
+          "port": "PpSelfTestRequest",
+          "x": 300,
+          "y": 98
+        }
+      ]
+    },
+    {
+      "name": "SWITCH",
+      "position": {
+        "x": 100,
+        "y": 100
+      },
+      "size": {
+        "width": 300,
+        "height": 200
+      },
+      "port-positions": [
+        {
+          "port": "PpSwitchPosition",
+          "x": 300,
+          "y": 42
+        },
+        {
+          "port": "PpButtonEvent",
+          "x": 300,
+          "y": 70
+        },
+        {
+          "port": "PpDimRequest",
+          "x": 300,
+          "y": 98
+        },
+        {
+          "port": "RpLightCommand",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "RpBacklightRequest",
+          "x": 0,
+          "y": 70
+        }
+      ]
+    },
+    {
+      "name": "LAMP",
+      "position": {
+        "x": 996,
+        "y": 100
+      },
+      "size": {
+        "width": 300,
+        "height": 200
+      },
+      "port-positions": [
+        {
+          "port": "RpLightCommand",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "RpDimRequest",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "PpLampBrightness",
+          "x": 300,
+          "y": 42
+        },
+        {
+          "port": "RpSelfTestRequest",
+          "x": 0,
+          "y": 98
+        },
+        {
+          "port": "PpLampFault",
+          "x": 300,
+          "y": 70
+        }
+      ]
+    }
+  ],
+  "interface-mapping-layouts": [],
+  "connector-layouts": [
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "BCM",
+        "port": "PpBacklightRequest"
+      },
+      "requester": {
+        "prototype": "SWITCH",
+        "port": "RpBacklightRequest"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 882,
+          "y": 170
+        },
+        {
+          "x": 882,
+          "y": 389
+        },
+        {
+          "x": 66,
+          "y": 389
+        },
+        {
+          "x": 66,
+          "y": 170
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "BCM",
+        "port": "PpLightCommand"
+      },
+      "requester": {
+        "prototype": "LAMP",
+        "port": "RpLightCommand"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "BCM",
+        "port": "PpLightCommand"
+      },
+      "requester": {
+        "prototype": "SWITCH",
+        "port": "RpLightCommand"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 882,
+          "y": 142
+        },
+        {
+          "x": 882,
+          "y": 72
+        },
+        {
+          "x": 66,
+          "y": 72
+        },
+        {
+          "x": 66,
+          "y": 142
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "BCM",
+        "port": "PpSelfTestRequest"
+      },
+      "requester": {
+        "prototype": "LAMP",
+        "port": "RpSelfTestRequest"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "LAMP",
+        "port": "PpLampBrightness"
+      },
+      "requester": {
+        "prototype": "BCM",
+        "port": "RpLampBrightness"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 1340,
+          "y": 142
+        },
+        {
+          "x": 1340,
+          "y": 356
+        },
+        {
+          "x": 454,
+          "y": 356
+        },
+        {
+          "x": 454,
+          "y": 170
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "LAMP",
+        "port": "PpLampFault"
+      },
+      "requester": {
+        "prototype": "BCM",
+        "port": "RpLampFault"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 1330,
+          "y": 170
+        },
+        {
+          "x": 1330,
+          "y": 340
+        },
+        {
+          "x": 464,
+          "y": 340
+        },
+        {
+          "x": 464,
+          "y": 282
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "SWITCH",
+        "port": "PpButtonEvent"
+      },
+      "requester": {
+        "prototype": "BCM",
+        "port": "RpButtonEvent"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 444,
+          "y": 170
+        },
+        {
+          "x": 444,
+          "y": 254
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "SWITCH",
+        "port": "PpDimRequest"
+      },
+      "requester": {
+        "prototype": "LAMP",
+        "port": "RpDimRequest"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 434,
+          "y": 198
+        },
+        {
+          "x": 434,
+          "y": 372
+        },
+        {
+          "x": 892,
+          "y": 372
+        },
+        {
+          "x": 892,
+          "y": 170
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "SWITCH",
+        "port": "PpSwitchPosition"
+      },
+      "requester": {
+        "prototype": "BCM",
+        "port": "RpSwitchPosition"
+      },
+      "mode": "auto",
+      "waypoints": []
+    }
+  ]
+}

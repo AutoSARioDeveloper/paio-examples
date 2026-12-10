@@ -1,0 +1,124 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "ComM",
+  "type": "bsw-service",
+  "owner-node": "ParkingBrake",
+  "ports": [
+    {
+      "name": "UR_UsrBswM",
+      "direction": "provided",
+      "port-interface": "ComM_UserRequest",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "UM_UsrBswM",
+      "direction": "provided",
+      "port-interface": "ComM_CurrentMode",
+      "port-interface-category": "mode-switch",
+      "com-specs": [
+        {
+          "type": "mode-switch-sender",
+          "mode-group": "ComM_CurrentMode/currentMode",
+          "enhanced-mode-api": false,
+          "queue-length": 1
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "name": "ComMBehavior",
+    "runnable-entities": [
+      {
+        "name": "ComM_MainFunction_SouthZoneCan",
+        "symbol": "ComM_MainFunction_SouthZoneCan",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "mode-switch-point",
+            "name": "MspCurrentMode_UsrBswM",
+            "p-port-prototype": "UM_UsrBswM",
+            "mode-group": "currentMode"
+          }
+        ]
+      },
+      {
+        "name": "ComMSrvGetCurrentComMode",
+        "symbol": "ComM_GetCurrentComMode",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "ComMSrvGetMaxComMode",
+        "symbol": "ComM_GetMaxComMode",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "ComMSrvGetRequestedComMode",
+        "symbol": "ComM_GetRequestedComMode",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "ComMSrvRequestComMode",
+        "symbol": "ComM_RequestComMode",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "operation-invoked-event",
+        "name": "ComMGetCurrentComModeEvent_UsrBswM",
+        "start-on-event": "ComMSrvGetCurrentComMode",
+        "p-port-prototype": "UR_UsrBswM",
+        "data-element": "GetCurrentComMode"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "ComMGetMaxComModeEvent_UsrBswM",
+        "start-on-event": "ComMSrvGetMaxComMode",
+        "p-port-prototype": "UR_UsrBswM",
+        "data-element": "GetMaxComMode"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "ComMGetRequestedComModeEvent_UsrBswM",
+        "start-on-event": "ComMSrvGetRequestedComMode",
+        "p-port-prototype": "UR_UsrBswM",
+        "data-element": "GetRequestedComMode"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "ComMRequestComModeEvent_UsrBswM",
+        "start-on-event": "ComMSrvRequestComMode",
+        "p-port-prototype": "UR_UsrBswM",
+        "data-element": "RequestComMode"
+      }
+    ],
+    "port-api-options": [
+      {
+        "port": "UR_UsrBswM",
+        "port-arg-values": [
+          {
+            "value": {
+              "kind": "numerical",
+              "value": 0
+            },
+            "value-type-ref": "ComM_UserHandleType"
+          }
+        ]
+      }
+    ]
+  },
+  "implementation": {
+    "sw-version": "1.0.0",
+    "vendor-id": 79
+  }
+}

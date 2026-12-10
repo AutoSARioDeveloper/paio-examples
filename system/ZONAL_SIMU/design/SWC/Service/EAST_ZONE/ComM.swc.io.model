@@ -1,0 +1,124 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "ComM",
+  "type": "bsw-service",
+  "owner-node": "EAST_ZONE",
+  "ports": [
+    {
+      "name": "UR_EastZone",
+      "direction": "provided",
+      "port-interface": "ComM_UserRequest",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "UM_EastZone",
+      "direction": "provided",
+      "port-interface": "ComM_CurrentMode",
+      "port-interface-category": "mode-switch",
+      "com-specs": [
+        {
+          "type": "mode-switch-sender",
+          "mode-group": "currentMode",
+          "enhanced-mode-api": false,
+          "queue-length": 1
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "name": "ComMBehavior",
+    "runnable-entities": [
+      {
+        "name": "ComM_MainFunction_EthernetCluster_Backbone",
+        "symbol": "ComM_MainFunction_EthernetCluster_Backbone",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "mode-switch-point",
+            "name": "MspCurrentMode_EastZone",
+            "p-port-prototype": "UM_EastZone",
+            "mode-group": "currentMode"
+          }
+        ]
+      },
+      {
+        "name": "ComMSrvGetCurrentComMode",
+        "symbol": "ComM_GetCurrentComMode",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "ComMSrvGetMaxComMode",
+        "symbol": "ComM_GetMaxComMode",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "ComMSrvGetRequestedComMode",
+        "symbol": "ComM_GetRequestedComMode",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      },
+      {
+        "name": "ComMSrvRequestComMode",
+        "symbol": "ComM_RequestComMode",
+        "can-be-invoked": true,
+        "minimum-start-interval": 0,
+        "access-points": []
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "operation-invoked-event",
+        "name": "ComMGetCurrentComModeEvent_EastZone",
+        "start-on-event": "ComMSrvGetCurrentComMode",
+        "p-port-prototype": "UR_EastZone",
+        "data-element": "GetCurrentComMode"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "ComMGetMaxComModeEvent_EastZone",
+        "start-on-event": "ComMSrvGetMaxComMode",
+        "p-port-prototype": "UR_EastZone",
+        "data-element": "GetMaxComMode"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "ComMGetRequestedComModeEvent_EastZone",
+        "start-on-event": "ComMSrvGetRequestedComMode",
+        "p-port-prototype": "UR_EastZone",
+        "data-element": "GetRequestedComMode"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "ComMRequestComModeEvent_EastZone",
+        "start-on-event": "ComMSrvRequestComMode",
+        "p-port-prototype": "UR_EastZone",
+        "data-element": "RequestComMode"
+      }
+    ],
+    "port-api-options": [
+      {
+        "port": "UR_EastZone",
+        "port-arg-values": [
+          {
+            "value": {
+              "kind": "numerical",
+              "value": 0
+            },
+            "value-type-ref": "ComM_UserHandleType"
+          }
+        ]
+      }
+    ]
+  },
+  "implementation": {
+    "sw-version": "1.0.0",
+    "vendor-id": 79
+  }
+}

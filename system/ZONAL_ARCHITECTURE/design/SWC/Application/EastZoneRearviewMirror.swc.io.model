@@ -1,0 +1,142 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "EastZoneRearviewMirror",
+  "type": "application",
+  "description": "CabinRearviewMirror of the EastZone (right side of the vehicle (passenger side)): rear-view mirror.",
+  "ports": [
+    {
+      "name": "CabinRearviewMirrorStatus",
+      "direction": "provided",
+      "port-interface": "CabinRearviewMirror_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "CabinRearviewMirror_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "CabinRearviewMirrorCommand",
+      "direction": "provided",
+      "port-interface": "CabinRearviewMirror_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "CabinRearviewMirror_CS/SetDimmingLevel",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "EastZoneRearviewMirror_Init",
+        "symbol": "EastZoneRearviewMirror_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneRearviewMirror_Main",
+        "symbol": "EastZoneRearviewMirror_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_CabinRearviewMirrorStatus_Status",
+            "data-element": "Status",
+            "p-port-prototype": "CabinRearviewMirrorStatus"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneRearviewMirror_CabinRearviewMirror_SetDimmingLevel",
+        "symbol": "EastZoneRearviewMirror_CabinRearviewMirror_SetDimmingLevel",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "EastZoneRearviewMirrorInitEvent",
+        "start-on-event": "EastZoneRearviewMirror_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "EastZoneRearviewMirrorMainTiming",
+        "start-on-event": "EastZoneRearviewMirror_Main",
+        "period": 0.01,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneRearviewMirror_CabinRearviewMirror_SetDimmingLevel",
+        "start-on-event": "EastZoneRearviewMirror_CabinRearviewMirror_SetDimmingLevel",
+        "p-port-prototype": "CabinRearviewMirrorCommand",
+        "data-element": "SetDimmingLevel"
+      }
+    ]
+  }
+}

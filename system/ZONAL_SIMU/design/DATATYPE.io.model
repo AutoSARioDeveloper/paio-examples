@@ -1,0 +1,1677 @@
+{
+  "$schema": "https://autosar.io/schemas/datatype.schema.json",
+  "version": "2.0.0",
+  "type": "PAIO-datatype",
+  "created-at": "2026-12-09T05:24:48.864Z",
+  "modified-at": "2026-12-09T05:56:09.351Z",
+  "metadata": {
+    "name": "DataTypes",
+    "description": "Imported from ARXML"
+  },
+  "data-types": {
+    "data-type": [
+      {
+        "short-name": "FunctionGroupNameType",
+        "category": "STRING",
+        "max-size": 128,
+        "name-space": "ara::sm"
+      },
+      {
+        "short-name": "FunctionGroupListType",
+        "category": "DYNAMIC_ARRAY",
+        "array-size": 1,
+        "type-reference-ref": "FunctionGroupNameType",
+        "name-space": "ara::sm"
+      },
+      {
+        "short-name": "TransitionRequestType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint32",
+        "factor": "1",
+        "offset": "0",
+        "name-space": "ara::sm"
+      },
+      {
+        "short-name": "StateMachineStateNameType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint32",
+        "factor": "1",
+        "offset": "0",
+        "name-space": "ara::sm"
+      },
+      {
+        "short-name": "UpdateAllowedType",
+        "category": "ENUMERATION",
+        "enumeration-literals": [
+          {
+            "name": "kUpdateAllowed",
+            "value": 0
+          },
+          {
+            "name": "kUpdateNotAllowed",
+            "value": 1
+          }
+        ],
+        "type-reference-ref": "uint32",
+        "name-space": "ara::sm"
+      },
+      {
+        "short-name": "UpdateStatusType",
+        "category": "ENUMERATION",
+        "enumeration-literals": [
+          {
+            "name": "kIdle",
+            "value": 0
+          },
+          {
+            "name": "kRejected",
+            "value": 1
+          },
+          {
+            "name": "kSuccessful",
+            "value": 2
+          },
+          {
+            "name": "kFailed",
+            "value": 3
+          }
+        ],
+        "type-reference-ref": "uint32",
+        "name-space": "ara::sm"
+      },
+      {
+        "short-name": "UCMIdentifierType",
+        "category": "STRING",
+        "max-size": 128,
+        "name-space": "ara::ucm",
+        "desc": "UCM Module Instantiation Identifier."
+      },
+      {
+        "short-name": "StrongRevisionLabelString",
+        "category": "STRING",
+        "max-size": 128,
+        "name-space": "ara::ucm",
+        "desc": "Primitive type representing SoftwareCluster (SoftwarePackage) version."
+      },
+      {
+        "short-name": "UCMIdentifierAndVersionType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "sub-elements": [
+          {
+            "short-name": "id",
+            "type-ref": "UCMIdentifierType"
+          },
+          {
+            "short-name": "version",
+            "type-ref": "StrongRevisionLabelString"
+          }
+        ],
+        "desc": "Represents UCM Module Instantion number and version of UCM."
+      },
+      {
+        "short-name": "TransferIdType",
+        "category": "FIXED_ARRAY",
+        "type-reference-ref": "uint8",
+        "array-size": 16,
+        "desc": "Represents a handle identifier used to reference a particular transfer request.",
+        "name-space": "ara::ucm"
+      },
+      {
+        "short-name": "SwPackageNameType",
+        "category": "STRING",
+        "max-size": 128,
+        "name-space": "ara::ucm",
+        "desc": "SoftwarePackage shortName attribute inherited from referrable metaClass."
+      },
+      {
+        "short-name": "ProcessingStateType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::ucm",
+        "enumeration-literals": [
+          {
+            "name": "kReady",
+            "value": 0
+          },
+          {
+            "name": "kProcessing",
+            "value": 1
+          },
+          {
+            "name": "kProcessed",
+            "value": 2
+          },
+          {
+            "name": "kProcessingFailed",
+            "value": 3
+          }
+        ],
+        "desc": "Represents the processing state of a Software Package on the Platform."
+      },
+      {
+        "short-name": "UCMTransferStateType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::ucm",
+        "enumeration-literals": [
+          {
+            "name": "kTransferring",
+            "value": 0
+          },
+          {
+            "name": "kTransferred",
+            "value": 1
+          }
+        ],
+        "desc": "Represents the transfer state of a Software Package on the Platform."
+      },
+      {
+        "short-name": "SwClusterNameType",
+        "category": "STRING",
+        "max-size": 128,
+        "name-space": "ara::ucm",
+        "desc": "SoftwareCluster shortName attribute inherited from referrable metaClass."
+      },
+      {
+        "short-name": "SwNameVersionType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "sub-elements": [
+          {
+            "short-name": "swClusterName",
+            "type-ref": "SwClusterNameType"
+          },
+          {
+            "short-name": "version",
+            "type-ref": "StrongRevisionLabelString"
+          }
+        ],
+        "desc": "Represents the information of a Software Package (Software Cluster) name and version."
+      },
+      {
+        "short-name": "ProgressInformationType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "sub-elements": [
+          {
+            "short-name": "currentStatus",
+            "type-ref": "UpdateStatusType"
+          },
+          {
+            "short-name": "progress",
+            "type-ref": "uint8"
+          },
+          {
+            "short-name": "estimatedDuration",
+            "type-ref": "uint32"
+          }
+        ],
+        "desc": "Provides progress information of the work done in current Package Management global state. The progress will be set to a value representing the progress between 0% and 100% (0x00 ... 0x64). The estimatedDuration will be set in seconds, where 0 determines that no estimation is available if the progress is not equal to 100%. The currentStatus will be set to the current state of the Package Management state machine."
+      },
+      {
+        "short-name": "ByteVectorType",
+        "category": "DYNAMIC_ARRAY",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::ucm",
+        "desc": "Byte vector representing raw data."
+      },
+      {
+        "short-name": "SwPackageStateType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "sub-elements": [
+          {
+            "short-name": "transferState",
+            "type-ref": "UCMTransferStateType"
+          },
+          {
+            "short-name": "processingState",
+            "type-ref": "ProcessingStateType"
+          }
+        ],
+        "desc": "Represents the current status of a software package on the platform."
+      },
+      {
+        "short-name": "SwPackageInfoType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "sub-elements": [
+          {
+            "short-name": "swClusterName",
+            "type-ref": "SwClusterNameType"
+          },
+          {
+            "short-name": "swPackageName",
+            "type-ref": "SwPackageNameType"
+          },
+          {
+            "short-name": "version",
+            "type-ref": "StrongRevisionLabelString"
+          },
+          {
+            "short-name": "transferId",
+            "type-ref": "TransferIdType"
+          },
+          {
+            "short-name": "consecutiveBytesReceived",
+            "type-ref": "uint64"
+          },
+          {
+            "short-name": "consecutiveBlocksReceived",
+            "type-ref": "uint64"
+          },
+          {
+            "short-name": "state",
+            "type-ref": "SwPackageStateType"
+          }
+        ],
+        "desc": "Represents the information of a Software Package."
+      },
+      {
+        "short-name": "SwPackageInfoVectorType",
+        "category": "DYNAMIC_ARRAY",
+        "type-reference-ref": "SwPackageInfoType",
+        "name-space": "ara::ucm",
+        "desc": "Represents a dynamic size array of Software Packages."
+      },
+      {
+        "short-name": "SwClusterStateType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::ucm",
+        "enumeration-literals": [
+          {
+            "name": "kPresent",
+            "value": 0
+          },
+          {
+            "name": "kAdded",
+            "value": 1
+          },
+          {
+            "name": "kUpdating",
+            "value": 2
+          },
+          {
+            "name": "kRemoved",
+            "value": 3
+          }
+        ],
+        "desc": "Represents the state of a SoftwareCluster on the adaptive platform."
+      },
+      {
+        "short-name": "SwClusterInfoType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "sub-elements": [
+          {
+            "short-name": "name",
+            "type-ref": "SwClusterNameType"
+          },
+          {
+            "short-name": "version",
+            "type-ref": "StrongRevisionLabelString"
+          },
+          {
+            "short-name": "state",
+            "type-ref": "SwClusterStateType"
+          },
+          {
+            "short-name": "size",
+            "type-ref": "uint64"
+          }
+        ],
+        "desc": "Represents the information of a SoftwareCluster."
+      },
+      {
+        "short-name": "SwClusterInfoVectorType",
+        "category": "DYNAMIC_ARRAY",
+        "type-reference-ref": "SwClusterInfoType",
+        "name-space": "ara::ucm",
+        "desc": "Represents a dynamic size array of SoftwareClusters."
+      },
+      {
+        "short-name": "CurrentStatusType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "sub-elements": [
+          {
+            "short-name": "updateState",
+            "type-ref": "UpdateStatusType"
+          },
+          {
+            "short-name": "runningState",
+            "type-ref": "RunningStateType"
+          }
+        ],
+        "desc": "Represents the current status as a combination of the update state and the associated running state."
+      },
+      {
+        "short-name": "RunningStateType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::ucm",
+        "enumeration-literals": [
+          {
+            "name": "kRunning",
+            "value": 0
+          },
+          {
+            "name": "kSuspended",
+            "value": 1
+          }
+        ],
+        "desc": "Represents the running status of a update state."
+      },
+      {
+        "short-name": "UpdateStateType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::ucm",
+        "enumeration-literals": [
+          {
+            "name": "kPreparing",
+            "value": 2
+          },
+          {
+            "name": "kActivating",
+            "value": 3
+          },
+          {
+            "name": "kActivated",
+            "value": 4
+          },
+          {
+            "name": "kRollingBack",
+            "value": 5
+          },
+          {
+            "name": "kRolledBack",
+            "value": 6
+          },
+          {
+            "name": "kCleaningUp",
+            "value": 7
+          },
+          {
+            "name": "kVerifying",
+            "value": 8
+          },
+          {
+            "name": "kRollingBackFailed",
+            "value": 9
+          }
+        ],
+        "desc": "Represents the state of UCM."
+      },
+      {
+        "short-name": "ActionType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "enumeration-literals": [
+          {
+            "name": "kUpdate",
+            "value": 0
+          },
+          {
+            "name": "kInstall",
+            "value": 1
+          },
+          {
+            "name": "kRemove",
+            "value": 2
+          },
+          {
+            "name": "kUpdateConfiguration",
+            "value": 3
+          }
+        ],
+        "desc": "Represents the UCM action.",
+        "name-space": "ara::ucm"
+      },
+      {
+        "short-name": "ResultType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "desc": "Represents the result of UCM action.",
+        "name-space": "ara::ucm",
+        "enumeration-literals": [
+          {
+            "name": "kActivated",
+            "value": 0
+          },
+          {
+            "name": "kActivatedAndRolledBack",
+            "value": 1
+          },
+          {
+            "name": "kVerificationFailed",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "short-name": "HistoryType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "desc": "Time refers to the verification time of the software cluster (when UCM Subordinate enters kVerifying). UCM shall get time from Time Sync Functional Cluster via UcmToTimeBaseResourceMapping.timeBaseResource",
+        "sub-elements": [
+          {
+            "short-name": "time",
+            "type-ref": "uint64"
+          },
+          {
+            "short-name": "swClusterName",
+            "type-ref": "SwClusterNameType"
+          },
+          {
+            "short-name": "version",
+            "type-ref": "StrongRevisionLabelString"
+          },
+          {
+            "short-name": "action",
+            "type-ref": "ActionType"
+          },
+          {
+            "short-name": "resolution",
+            "type-ref": "ResultType"
+          },
+          {
+            "short-name": "failureError",
+            "type-ref": "uint64"
+          }
+        ]
+      },
+      {
+        "short-name": "HistoryVectorType",
+        "category": "DYNAMIC_ARRAY",
+        "type-reference-ref": "HistoryType",
+        "name-space": "ara::ucm",
+        "desc": "Represents a list of UCM actions."
+      },
+      {
+        "short-name": "SwClusterManifestInfoType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "sub-elements": [
+          {
+            "short-name": "swClusterName",
+            "type-ref": "SwClusterNameType"
+          },
+          {
+            "short-name": "version",
+            "type-ref": "StrongRevisionLabelString"
+          },
+          {
+            "short-name": "typeApproval",
+            "type-ref": "UCMStringType"
+          },
+          {
+            "short-name": "license",
+            "type-ref": "UCMStringType"
+          },
+          {
+            "short-name": "releaseNotes",
+            "type-ref": "UCMStringType"
+          },
+          {
+            "short-name": "dependencyModel",
+            "type-ref": "DependencyVectorType"
+          }
+        ],
+        "desc": "Represents the manifest information of a Software Cluster."
+      },
+      {
+        "short-name": "UCMStringType",
+        "category": "STRING",
+        "max-size": 128,
+        "name-space": "ara::ucm"
+      },
+      {
+        "short-name": "DependencyType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "sub-elements": [
+          {
+            "short-name": "dependencyRole",
+            "type-ref": "DependencyRoleType"
+          },
+          {
+            "short-name": "category",
+            "type-ref": "UCMStringType"
+          },
+          {
+            "short-name": "logicalOperator",
+            "type-ref": "LogicalOperationType"
+          },
+          {
+            "short-name": "compareCondition",
+            "type-ref": "DependencyCompareConditionType"
+          }
+        ],
+        "desc": "Represents dependencies between Software Clusters."
+      },
+      {
+        "short-name": "DependencyRoleType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::ucm",
+        "enumeration-literals": [
+          {
+            "name": "kDependOn",
+            "value": 0
+          },
+          {
+            "name": "kConflictsTo",
+            "value": 1
+          }
+        ],
+        "desc": "Represents the logical operation to be applied between dependencies of Software Clusters."
+      },
+      {
+        "short-name": "LogicalOperationType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::ucm",
+        "enumeration-literals": [
+          {
+            "name": "kLogicalAnd",
+            "value": 0
+          },
+          {
+            "name": "kLogicalOr",
+            "value": 1
+          }
+        ],
+        "desc": "Represents the logical operation to be applied between dependencies of Software Clusters."
+      },
+      {
+        "short-name": "DependencyOperatorType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::ucm",
+        "enumeration-literals": [
+          {
+            "name": "kGreaterThan",
+            "value": 0
+          },
+          {
+            "name": "kEqual",
+            "value": 1
+          },
+          {
+            "name": "kLessThan",
+            "value": 2
+          },
+          {
+            "name": "kGreaterThanOrEqual",
+            "value": 3
+          },
+          {
+            "name": "kLessThanOrEqual",
+            "value": 4
+          }
+        ],
+        "desc": "Represents the dependency operator to be applied between versions of Software Cluster."
+      },
+      {
+        "short-name": "DependencyCompareConditionType",
+        "category": "STRUCTURE",
+        "name-space": "ara::ucm",
+        "sub-elements": [
+          {
+            "short-name": "targetSwCluster",
+            "type-ref": "SwNameVersionType"
+          },
+          {
+            "short-name": "dependencyOperator",
+            "type-ref": "DependencyOperatorType"
+          },
+          {
+            "short-name": "considerBuildNumber",
+            "type-ref": "boolean"
+          }
+        ],
+        "desc": "operator to be applied to target Software Cluster’s version."
+      },
+      {
+        "short-name": "DependencyVectorType",
+        "category": "DYNAMIC_ARRAY",
+        "type-reference-ref": "DependencyType",
+        "desc": "Represents a vector of dependencies between Software Clusters.",
+        "name-space": "ara::ucm"
+      },
+      {
+        "short-name": "CampaignHistoryType",
+        "category": "STRUCTURE",
+        "name-space": "ara::vucm",
+        "sub-elements": [
+          {
+            "short-name": "campaignResult",
+            "type-ref": "CampaignResultType"
+          },
+          {
+            "short-name": "historyVector",
+            "type-ref": "UCMHistoryVectorType"
+          },
+          {
+            "short-name": "repository",
+            "type-ref": "UriString"
+          }
+        ],
+        "desc": "Campaign history"
+      },
+      {
+        "short-name": "UriString",
+        "category": "STRING",
+        "max-size": 256,
+        "name-space": "para::type",
+        "desc": "String for URI representation"
+      },
+      {
+        "short-name": "CampaignHistoryVectorType",
+        "category": "DYNAMIC_ARRAY",
+        "name-space": "ara::vucm",
+        "desc": "Represents a list of Campaign history",
+        "type-reference-ref": "CampaignHistoryType"
+      },
+      {
+        "short-name": "CampaignResultType",
+        "category": "STRUCTURE",
+        "name-space": "ara::vucm",
+        "sub-elements": [
+          {
+            "short-name": "campaignResolution",
+            "type-ref": "VUCMResolutionVectorType"
+          },
+          {
+            "short-name": "UCMStepError",
+            "type-ref": "UCMStepErrorVectorType"
+          },
+          {
+            "short-name": "campaignStartTime",
+            "type-ref": "uint64"
+          },
+          {
+            "short-name": "campaignResolutionTime",
+            "type-ref": "uint64"
+          },
+          {
+            "short-name": "driverNotified",
+            "type-ref": "boolean"
+          }
+        ],
+        "desc": "Campaign Resolution. UCM gets time from Time Sync Functional Cluster via UcmToTimeBaseResourceMapping.timeBaseResource"
+      },
+      {
+        "short-name": "VUCMResolutionVectorType",
+        "category": "DYNAMIC_ARRAY",
+        "name-space": "ara::vucm",
+        "desc": "Vector of V-UCM errors",
+        "type-reference-ref": "VUCMResolutionType"
+      },
+      {
+        "short-name": "VUCMResolutionType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::vucm",
+        "enumeration-literals": [
+          {
+            "name": "kSuccess",
+            "value": 0
+          },
+          {
+            "name": "kUCMError",
+            "value": 1
+          },
+          {
+            "name": "kInvalidVehiclePackageManifest",
+            "value": 2
+          },
+          {
+            "name": "kUCMNotAvailableOnTheNetwork",
+            "value": 3
+          },
+          {
+            "name": "kVehicleStateManagerCommunicationError",
+            "value": 4
+          },
+          {
+            "name": "kVehicleDriverInterfaceCommunicationError",
+            "value": 5
+          },
+          {
+            "name": "kCampaignCancelled",
+            "value": 6
+          },
+          {
+            "name": "kUnsupportedSafetyCondition",
+            "value": 7
+          },
+          {
+            "name": "kRollingBackFailed",
+            "value": 8
+          }
+        ],
+        "desc": "Campaign resolution"
+      },
+      {
+        "short-name": "UCMStepErrorVectorType",
+        "category": "DYNAMIC_ARRAY",
+        "name-space": "ara::vucm",
+        "desc": "Vector of UCM’s errors",
+        "type-reference-ref": "UCMStepErrorType"
+      },
+      {
+        "short-name": "UCMStepErrorType",
+        "desc": "UCM Error",
+        "category": "STRUCTURE",
+        "name-space": "ara::vucm",
+        "sub-elements": [
+          {
+            "short-name": "ucmId",
+            "type-ref": "UCMIdentifierType"
+          },
+          {
+            "short-name": "softwarePackageStep",
+            "type-ref": "SoftwarePackageStepType"
+          },
+          {
+            "short-name": "returnedError",
+            "type-ref": "uint8"
+          }
+        ]
+      },
+      {
+        "short-name": "SoftwarePackageStepType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::vucm",
+        "enumeration-literals": [
+          {
+            "name": "kTransfer",
+            "value": 0
+          },
+          {
+            "name": "kProcess",
+            "value": 1
+          },
+          {
+            "name": "kActivate",
+            "value": 2
+          }
+        ],
+        "desc": "UCM Software Package step at which error occurred"
+      },
+      {
+        "short-name": "UCMHistoryType",
+        "category": "STRUCTURE",
+        "name-space": "ara::vucm",
+        "sub-elements": [
+          {
+            "short-name": "ucmId",
+            "type-ref": "UCMIdentifierType"
+          },
+          {
+            "short-name": "historyVector",
+            "type-ref": "HistoryVectorType"
+          }
+        ],
+        "desc": "History of an UCM"
+      },
+      {
+        "short-name": "UCMHistoryVectorType",
+        "desc": "Vector of UCM sub histories",
+        "category": "DYNAMIC_ARRAY",
+        "type-reference-ref": "UCMHistoryType",
+        "name-space": "ara::vucm"
+      },
+      {
+        "short-name": "CampaignStateType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "desc": "Represents the status of Campaign.",
+        "name-space": "ara::vucm",
+        "enumeration-literals": [
+          {
+            "name": "kIdle",
+            "value": 0
+          },
+          {
+            "name": "kSyncing",
+            "value": 1
+          },
+          {
+            "name": "kVehiclePackageTransferring",
+            "value": 2
+          },
+          {
+            "name": "kSoftwarePackage_Transferring",
+            "value": 3
+          },
+          {
+            "name": "kProcessing",
+            "value": 4
+          },
+          {
+            "name": "kActivating",
+            "value": 5
+          },
+          {
+            "name": "kVehicleChecking",
+            "value": 6
+          },
+          {
+            "name": "kCancelling",
+            "value": 7
+          },
+          {
+            "name": "kRollingBackFailed",
+            "value": 8
+          }
+        ]
+      },
+      {
+        "short-name": "CampaignStateProgressInfoType",
+        "category": "STRUCTURE",
+        "name-space": "ara::vucm",
+        "desc": "Provides state and progress information of the work done in current campaign. The progress is set to a value representing the progress between 0% and 100% (0x00 ... 0x64). The estimatedDuration is set in seconds, where 0 determines that no estimation is available if the progress in not equal to 100%. The campaignState is set to the current state of the V-UCM state machine.",
+        "sub-elements": [
+          {
+            "short-name": "campaignState",
+            "type-ref": "CampaignStateType"
+          },
+          {
+            "short-name": "progress",
+            "type-ref": "uint8"
+          },
+          {
+            "short-name": "estimatedDuration",
+            "type-ref": "uint32"
+          }
+        ]
+      },
+      {
+        "short-name": "VUCMTransferStateType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::vucm",
+        "enumeration-literals": [
+          {
+            "name": "kIdle",
+            "value": 0
+          },
+          {
+            "name": "kSyncing",
+            "value": 1
+          },
+          {
+            "name": "kTransferring",
+            "value": 2
+          },
+          {
+            "name": "kUpdating",
+            "value": 3
+          },
+          {
+            "name": "kCancelling",
+            "value": 4
+          },
+          {
+            "name": "kRollingBackFailed",
+            "value": 5
+          }
+        ],
+        "desc": "Represents the state of an update from OTA Client perspective."
+      },
+      {
+        "short-name": "SafetyConditionType",
+        "category": "STRING",
+        "max-size": 256,
+        "name-space": "ara::vucm",
+        "desc": "The type of the Safety Conditions."
+      },
+      {
+        "short-name": "VehicleConditionCollectionType",
+        "category": "DYNAMIC_ARRAY",
+        "desc": "Represents a dynamic size array of vehicle safety conditions.",
+        "name-space": "ara::vucm",
+        "type-reference-ref": "VehicleConditionType"
+      },
+      {
+        "short-name": "VehicleConditionType",
+        "category": "STRUCTURE",
+        "name-space": "ara::vucm",
+        "sub-elements": [
+          {
+            "short-name": "condition",
+            "type-ref": "SafetyConditionType"
+          },
+          {
+            "short-name": "state",
+            "type-ref": "SafetyStateType"
+          }
+        ],
+        "desc": "Safety state of one safety condition."
+      },
+      {
+        "short-name": "SafetyStateType",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "name-space": "ara::vucm",
+        "enumeration-literals": [
+          {
+            "name": "Safe",
+            "value": 0
+          },
+          {
+            "name": "NotSafe",
+            "value": 1
+          },
+          {
+            "name": "NotSupported",
+            "value": 2
+          }
+        ],
+        "desc": "Represents the vehicle safety state."
+      },
+      {
+        "short-name": "SwNameVersionVectorType",
+        "category": "DYNAMIC_ARRAY",
+        "type-reference-ref": "SwNameVersionType",
+        "name-space": "ara::vucm",
+        "desc": "Represents a dynamic size array of Software Name and Version."
+      },
+      {
+        "short-name": "VehicleUCMInfo",
+        "category": "STRUCTURE",
+        "name-space": "ara::vucm",
+        "sub-elements": [
+          {
+            "short-name": "vehicleUCMVersion",
+            "type-ref": "StrongRevisionLabelString"
+          },
+          {
+            "short-name": "ucmsInfoVector",
+            "type-ref": "UCMIdentifierAndVersionType"
+          }
+        ],
+        "desc": "Represents version information of Vehicle UCM and a dynamic size array of UCM subordinates Identifer and Version."
+      },
+      {
+        "short-name": "UCMIdentifiersAndVersionsType",
+        "category": "DYNAMIC_ARRAY",
+        "desc": "Represents a vector of UCM Module Instantiation numbers and versions of UCMs.",
+        "name-space": "ara::vucm",
+        "type-reference-ref": "UCMIdentifierAndVersionType"
+      },
+      {
+        "short-name": "SwPackageDescType",
+        "desc": "Contains general information related to SoftwarePackage that can be used by Human Interface.",
+        "category": "STRUCTURE",
+        "name-space": "ara::vucm",
+        "sub-elements": [
+          {
+            "short-name": "swDesc",
+            "type-ref": "SwNameVersionType"
+          },
+          {
+            "short-name": "packageAction",
+            "type-ref": "ActionType"
+          },
+          {
+            "short-name": "duration",
+            "type-ref": "uint32"
+          },
+          {
+            "short-name": "typeApproval",
+            "type-ref": "UCMStringType"
+          },
+          {
+            "short-name": "license",
+            "type-ref": "UCMStringType"
+          },
+          {
+            "short-name": "releaseNotes",
+            "type-ref": "UCMStringType"
+          },
+          {
+            "short-name": "size",
+            "type-ref": "uint64"
+          }
+        ]
+      },
+      {
+        "short-name": "SwPackageDescVectorType",
+        "category": "DYNAMIC_ARRAY",
+        "type-reference-ref": "SwPackageDescType",
+        "name-space": "ara::vucm",
+        "desc": "Represents a dynamic size array of SwPackageDescType."
+      },
+      {
+        "short-name": "VehiclePackageDescriptionType",
+        "category": "STRUCTURE",
+        "name-space": "ara::vucm",
+        "sub-elements": [
+          {
+            "short-name": "estimatedDurationOfCampaign",
+            "type-ref": "uint64"
+          },
+          {
+            "short-name": "purposeOfUpdate",
+            "type-ref": "UCMStringType"
+          },
+          {
+            "short-name": "swPackageDesc",
+            "type-ref": "SwPackageDescVectorType"
+          }
+        ],
+        "desc": "Contains the general information from the Vehicle Package that can be used by Human Interface."
+      },
+      {
+        "short-name": "ComM_InhibitionStatusType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "ComM_ModeType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "NetworkHandleType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "ComM_UserHandleType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "BswM_ModeGroupType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dcm_OpStatusType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dcm_NegativeResponseCodeType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dcm_DataArrayType",
+        "category": "FIXED_ARRAY",
+        "array-size": 4095,
+        "type-reference-ref": "uint8",
+        "sub-elements": [
+          {
+            "short-name": "element",
+            "array-size": 4095,
+            "array-size-semantics": "VARIABLE-SIZE",
+            "type-ref": "uint8"
+          }
+        ]
+      },
+      {
+        "short-name": "Dcm_LengthType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dcm_AttemptCounterType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dem_DTCFormatType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dem_DTCOriginType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dem_DTCValueType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint32",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dem_ClientIdType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dem_EventIdType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dem_EventStatusType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dem_DebounceResetStatusType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Det_ModuleIdType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Det_InstanceIdType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Det_ApiIdType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Det_ErrorIdType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dlt_ApplicationIDType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint32",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dlt_ContextIDType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint32",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dlt_SessionIDType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint32",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dlt_MessageArgumentCount",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dlt_DescriptionLengthType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dlt_MessageDataLengthType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dlt_MessageLogLevelType",
+        "category": "ENUMERATION",
+        "enumeration-literals": [
+          {
+            "name": "Off",
+            "value": 0,
+            "symbol": "DLT_LOG_OFF"
+          },
+          {
+            "name": "Fatal",
+            "value": 1,
+            "symbol": "DLT_LOG_FATAL"
+          },
+          {
+            "name": "Error",
+            "value": 2,
+            "symbol": "DLT_LOG_ERROR"
+          },
+          {
+            "name": "Warning",
+            "value": 3,
+            "symbol": "DLT_LOG_WARN"
+          },
+          {
+            "name": "Info",
+            "value": 4,
+            "symbol": "DLT_LOG_INFO"
+          },
+          {
+            "name": "Debug",
+            "value": 5,
+            "symbol": "DLT_LOG_DEBUG"
+          },
+          {
+            "name": "Verbose",
+            "value": 6,
+            "symbol": "DLT_LOG_VERBOSE"
+          }
+        ],
+        "type-reference-ref": "uint8",
+        "compu-method-name": "Dlt_MessageLogLevelType_Cm"
+      },
+      {
+        "short-name": "Dlt_MessageOptionsType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dlt_MessageTraceType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "Dlt_MessageLogInfoType",
+        "category": "STRUCTURE",
+        "sub-elements": [
+          {
+            "short-name": "argCount",
+            "type-ref": "Dlt_MessageArgumentCount"
+          },
+          {
+            "short-name": "logLevel",
+            "type-ref": "Dlt_MessageLogLevelType"
+          },
+          {
+            "short-name": "options",
+            "type-ref": "Dlt_MessageOptionsType"
+          },
+          {
+            "short-name": "contextId",
+            "type-ref": "Dlt_ContextIDType"
+          },
+          {
+            "short-name": "appId",
+            "type-ref": "Dlt_ApplicationIDType"
+          }
+        ]
+      },
+      {
+        "short-name": "Dlt_ConstCharPtrType",
+        "desc": "Pointer to one constant NUL-terminated message tag, the inner pointer of the messageTags array (SWS_Dlt_91010 const char pointer, byte carrier uint8)",
+        "category": "POINTER",
+        "sw-pointer-target": {
+          "target-category": "TYPE_REFERENCE",
+          "sw-impl-policy": "CONST",
+          "type-ref": "uint8"
+        }
+      },
+      {
+        "short-name": "Dlt_MessageAttributesType",
+        "category": "STRUCTURE",
+        "sub-elements": [
+          {
+            "short-name": "withPrivacyLevel",
+            "type-ref": "boolean"
+          },
+          {
+            "short-name": "privacyLevel",
+            "type-ref": "uint8"
+          },
+          {
+            "short-name": "messageTags",
+            "category": "DATA_REFERENCE",
+            "sw-pointer-target": {
+              "target-category": "TYPE_REFERENCE",
+              "sw-impl-policy": "CONST",
+              "type-ref": "Dlt_ConstCharPtrType"
+            }
+          }
+        ]
+      },
+      {
+        "short-name": "Dlt_MessageTraceInfoType",
+        "category": "STRUCTURE",
+        "sub-elements": [
+          {
+            "short-name": "traceInfo",
+            "type-ref": "Dlt_MessageTraceType"
+          },
+          {
+            "short-name": "options",
+            "type-ref": "Dlt_MessageOptionsType"
+          },
+          {
+            "short-name": "contextId",
+            "type-ref": "Dlt_ContextIDType"
+          },
+          {
+            "short-name": "appId",
+            "type-ref": "Dlt_ApplicationIDType"
+          }
+        ]
+      },
+      {
+        "short-name": "Dlt_MessagePayloadType",
+        "category": "FIXED_ARRAY",
+        "array-size": 255,
+        "type-reference-ref": "uint8",
+        "array-element-name": "data"
+      },
+      {
+        "short-name": "Dlt_DescriptionType",
+        "category": "FIXED_ARRAY",
+        "array-size": 32,
+        "type-reference-ref": "uint8",
+        "array-element-name": "data"
+      },
+      {
+        "short-name": "EcuM_BootTargetType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "EcuM_ShutdownCauseType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "EcuM_ShutdownModeType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "EcuM_ShutdownTargetType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "EcuM_TimeType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint32",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "EcuM_UserType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "NvM_BlockIdType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "NvM_RequestResultType",
+        "category": "ENUMERATION",
+        "enumeration-literals": [
+          {
+            "name": "Ok",
+            "value": 0,
+            "symbol": "NVM_REQ_OK"
+          },
+          {
+            "name": "NotOk",
+            "value": 1,
+            "symbol": "NVM_REQ_NOT_OK"
+          },
+          {
+            "name": "Pending",
+            "value": 2,
+            "symbol": "NVM_REQ_PENDING"
+          },
+          {
+            "name": "IntegrityFailed",
+            "value": 3,
+            "symbol": "NVM_REQ_INTEGRITY_FAILED"
+          },
+          {
+            "name": "BlockSkipped",
+            "value": 4,
+            "symbol": "NVM_REQ_BLOCK_SKIPPED"
+          },
+          {
+            "name": "NvInvalidated",
+            "value": 5,
+            "symbol": "NVM_REQ_NV_INVALIDATED"
+          },
+          {
+            "name": "Canceled",
+            "value": 6,
+            "symbol": "NVM_REQ_CANCELED"
+          },
+          {
+            "name": "RestoredDefaults",
+            "value": 8,
+            "symbol": "NVM_REQ_RESTORED_DEFAULTS"
+          }
+        ],
+        "type-reference-ref": "uint8",
+        "compu-method-name": "NvM_RequestResultType_Cm"
+      },
+      {
+        "short-name": "NvM_DataIndexType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "NvM_InitBlockRequestType",
+        "category": "ENUMERATION",
+        "enumeration-literals": [
+          {
+            "name": "InitReadBlock",
+            "value": 0,
+            "symbol": "NVM_INIT_READ_BLOCK"
+          },
+          {
+            "name": "InitRestoreBlockDefaults",
+            "value": 1,
+            "symbol": "NVM_INIT_RESTORE_BLOCK_DEFAULTS"
+          },
+          {
+            "name": "InitReadAllBlock",
+            "value": 2,
+            "symbol": "NVM_INIT_READ_ALL_BLOCK"
+          },
+          {
+            "name": "InitFirstInitAll",
+            "value": 3,
+            "symbol": "NVM_INIT_FIRST_INIT_ALL"
+          }
+        ],
+        "type-reference-ref": "uint8",
+        "compu-method-name": "NvM_InitBlockRequestType_Cm"
+      },
+      {
+        "short-name": "NvM_BlockRequestType",
+        "category": "ENUMERATION",
+        "enumeration-literals": [
+          {
+            "name": "ReadBlock",
+            "value": 0,
+            "symbol": "NVM_READ_BLOCK"
+          },
+          {
+            "name": "WriteBlock",
+            "value": 1,
+            "symbol": "NVM_WRITE_BLOCK"
+          },
+          {
+            "name": "RestoreBlockDefaults",
+            "value": 2,
+            "symbol": "NVM_RESTORE_BLOCK_DEFAULTS"
+          },
+          {
+            "name": "EraseNvBlock",
+            "value": 3,
+            "symbol": "NVM_ERASE_NV_BLOCK"
+          },
+          {
+            "name": "InvalidateNvBlock",
+            "value": 4,
+            "symbol": "NVM_INVALIDATE_NV_BLOCK"
+          },
+          {
+            "name": "ReadAllBlock",
+            "value": 5,
+            "symbol": "NVM_READ_ALL_BLOCK"
+          }
+        ],
+        "type-reference-ref": "uint8",
+        "compu-method-name": "NvM_BlockRequestType_Cm"
+      },
+      {
+        "short-name": "NvM_BooleanFlagType",
+        "category": "ALIAS",
+        "type-reference-ref": "boolean",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "WdgM_SupervisedEntityIdType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "WdgM_CheckpointIdType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint16",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "WdgM_ModeType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "WdgM_LocalStatusType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "WdgM_GlobalStatusType",
+        "category": "ALIAS",
+        "type-reference-ref": "uint8",
+        "factor": "1",
+        "offset": "0"
+      },
+      {
+        "short-name": "DoorStatus",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "enumeration-literals": [
+          {
+            "name": "LockOn",
+            "value": 0
+          },
+          {
+            "name": "LockOff",
+            "value": 1
+          },
+          {
+            "name": "ChildLock",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "short-name": "DoorDirection",
+        "category": "ENUMERATION",
+        "type-reference-ref": "uint8",
+        "enumeration-literals": [
+          {
+            "name": "DOOR_FL",
+            "value": 0
+          },
+          {
+            "name": "DOOR_FR",
+            "value": 1
+          },
+          {
+            "name": "DOOR_RL",
+            "value": 2
+          },
+          {
+            "name": "DOOR_RR",
+            "value": 3
+          }
+        ]
+      }
+    ],
+    "units": []
+  }
+}

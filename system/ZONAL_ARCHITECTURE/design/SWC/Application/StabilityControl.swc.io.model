@@ -1,0 +1,309 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "StabilityControl",
+  "type": "application",
+  "description": "ABS, ESC and TCS: enabled on request, TCS engaged while the rear wheels slip. (BrakeControl, front of the vehicle, brake booster).",
+  "ports": [
+    {
+      "name": "BrkStability",
+      "direction": "provided",
+      "port-interface": "IfBrkStability",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBrkStability/AbsEnabled",
+          "init-value": {
+            "kind": "numerical",
+            "value": 1
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBrkStability/AbsEngaged",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBrkStability/AbsError",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBrkStability/EscEnabled",
+          "init-value": {
+            "kind": "numerical",
+            "value": 1
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBrkStability/EscEngaged",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBrkStability/EscError",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBrkStability/TcsEnabled",
+          "init-value": {
+            "kind": "numerical",
+            "value": 1
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBrkStability/TcsEngaged",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBrkStability/TcsError",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "BrkCommand",
+      "direction": "required",
+      "port-interface": "IfBrkCommand",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkCommand/AbsEnable",
+          "init-value": {
+            "kind": "numerical",
+            "value": 1
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkCommand/EscEnable",
+          "init-value": {
+            "kind": "numerical",
+            "value": 1
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkCommand/TcsEnable",
+          "init-value": {
+            "kind": "numerical",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "WheelSpeeds",
+      "direction": "required",
+      "port-interface": "WheelSpeeds",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "WheelSpeeds/FrontAverage",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "WheelSpeeds/RearAverage",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "StabilityControl_Init",
+        "symbol": "StabilityControl_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "StabilityControl_Main",
+        "symbol": "StabilityControl_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkCommand_AbsEnable",
+            "data-element": "AbsEnable",
+            "r-port-prototype": "BrkCommand"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkCommand_EscEnable",
+            "data-element": "EscEnable",
+            "r-port-prototype": "BrkCommand"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkCommand_TcsEnable",
+            "data-element": "TcsEnable",
+            "r-port-prototype": "BrkCommand"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_WheelSpeeds_FrontAverage",
+            "data-element": "FrontAverage",
+            "r-port-prototype": "WheelSpeeds"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_WheelSpeeds_RearAverage",
+            "data-element": "RearAverage",
+            "r-port-prototype": "WheelSpeeds"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BrkStability_AbsEnabled",
+            "data-element": "AbsEnabled",
+            "p-port-prototype": "BrkStability"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BrkStability_AbsEngaged",
+            "data-element": "AbsEngaged",
+            "p-port-prototype": "BrkStability"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BrkStability_AbsError",
+            "data-element": "AbsError",
+            "p-port-prototype": "BrkStability"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BrkStability_EscEnabled",
+            "data-element": "EscEnabled",
+            "p-port-prototype": "BrkStability"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BrkStability_EscEngaged",
+            "data-element": "EscEngaged",
+            "p-port-prototype": "BrkStability"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BrkStability_EscError",
+            "data-element": "EscError",
+            "p-port-prototype": "BrkStability"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BrkStability_TcsEnabled",
+            "data-element": "TcsEnabled",
+            "p-port-prototype": "BrkStability"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BrkStability_TcsEngaged",
+            "data-element": "TcsEngaged",
+            "p-port-prototype": "BrkStability"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BrkStability_TcsError",
+            "data-element": "TcsError",
+            "p-port-prototype": "BrkStability"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "StabilityControlInitEvent",
+        "start-on-event": "StabilityControl_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "StabilityControlMainTiming",
+        "start-on-event": "StabilityControl_Main",
+        "period": 0.01,
+        "offset": 0
+      }
+    ]
+  }
+}

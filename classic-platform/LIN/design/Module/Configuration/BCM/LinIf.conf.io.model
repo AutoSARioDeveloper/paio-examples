@@ -1,0 +1,933 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "LinIf",
+    "definition": "LinIf",
+    "ecu": "BCM",
+    "containers": [
+      {
+        "definition": "LinIfGeneral",
+        "name": "LinIfGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "LinIfGeneral/LinIfTpSupported",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "LinIfGeneral/LinIfTrcvDriverSupported",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LinIfGeneral/LinIfMultipleDriversSupported",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LinIfGeneral/LinIfMultipleTrcvDriverSupported",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LinIfGeneral/LinIfNcOptionalRequestSupported",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LinIfGeneral/LinIfDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LinIfGeneral/LinIfVersionInfoApi",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "LinIfGeneral/LinIfBusMirroringSupported",
+            "value": false
+          }
+        ]
+      },
+      {
+        "definition": "LinIfGlobalConfig",
+        "name": "LinIfGlobalConfig",
+        "containers": [
+          {
+            "definition": "LinIfGlobalConfig/LinIfChannel",
+            "name": "LinBody",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfMainFunctionPeriod",
+                "value": 0.01
+              },
+              {
+                "type": "float",
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfBusIdleTimeoutPeriod",
+                "value": 4
+              },
+              {
+                "type": "enum",
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfGotoSleepConfirmationUL",
+                "value": "LIN_SM"
+              },
+              {
+                "type": "enum",
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfWakeupConfirmationUL",
+                "value": "LIN_SM"
+              },
+              {
+                "type": "enum",
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleRequestConfirmationUL",
+                "value": "LIN_SM"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfChannelRef",
+                "value": "Lin/LinGlobalConfig/LinBody"
+              },
+              {
+                "type": "reference",
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfComMNetworkHandleRef",
+                "value": "ComM/ComMConfigSet/LinBody"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfNodeType",
+                "name": "LinIfNodeType",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfNodeType/LinIfMaster",
+                    "name": "LinIfMaster",
+                    "conf-param-values": [
+                      {
+                        "type": "float",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfNodeType/LinIfMaster/LinIfJitter",
+                        "value": 0.0001
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame",
+                "name": "FrmLightCommand",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfFrameType",
+                    "value": "UNCONDITIONAL"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfFrameId",
+                    "value": 16
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfChecksumType",
+                    "value": "ENHANCED"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection",
+                    "name": "LinIfPduDirection",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection/LinIfTxPdu",
+                        "name": "FrmLightCommandTx",
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection/LinIfTxPdu/LinIfTxPduRef",
+                            "value": "EcuC/EcucConfigSet/EcucPduCollection/PduLightCommand"
+                          }
+                        ],
+                        "conf-param-values": [
+                          {
+                            "type": "integer",
+                            "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection/LinIfTxPdu/LinIfTxPduId",
+                            "value": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame",
+                "name": "FrmBacklightRequest",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfFrameType",
+                    "value": "UNCONDITIONAL"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfFrameId",
+                    "value": 17
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfChecksumType",
+                    "value": "ENHANCED"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection",
+                    "name": "LinIfPduDirection",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection/LinIfTxPdu",
+                        "name": "FrmBacklightRequestTx",
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection/LinIfTxPdu/LinIfTxPduRef",
+                            "value": "EcuC/EcucConfigSet/EcucPduCollection/PduBacklightRequest"
+                          }
+                        ],
+                        "conf-param-values": [
+                          {
+                            "type": "integer",
+                            "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection/LinIfTxPdu/LinIfTxPduId",
+                            "value": 1
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame",
+                "name": "FrmSelfTestRequest",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfFrameType",
+                    "value": "UNCONDITIONAL"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfFrameId",
+                    "value": 18
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfChecksumType",
+                    "value": "ENHANCED"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection",
+                    "name": "LinIfPduDirection",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection/LinIfTxPdu",
+                        "name": "FrmSelfTestRequestTx",
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection/LinIfTxPdu/LinIfTxPduRef",
+                            "value": "EcuC/EcucConfigSet/EcucPduCollection/PduSelfTestRequest"
+                          }
+                        ],
+                        "conf-param-values": [
+                          {
+                            "type": "integer",
+                            "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection/LinIfTxPdu/LinIfTxPduId",
+                            "value": 2
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame",
+                "name": "FrmSwitchStatus",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfFrameType",
+                    "value": "UNCONDITIONAL"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfFrameId",
+                    "value": 32
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfChecksumType",
+                    "value": "ENHANCED"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection",
+                    "name": "LinIfPduDirection",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection/LinIfRxPdu",
+                        "name": "FrmSwitchStatusRx",
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection/LinIfRxPdu/LinIfRxPduRef",
+                            "value": "EcuC/EcucConfigSet/EcucPduCollection/PduSwitchStatus"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame",
+                "name": "FrmLampStatus",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfFrameType",
+                    "value": "UNCONDITIONAL"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfFrameId",
+                    "value": 33
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfChecksumType",
+                    "value": "ENHANCED"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection",
+                    "name": "LinIfPduDirection",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection/LinIfRxPdu",
+                        "name": "FrmLampStatusRx",
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection/LinIfRxPdu/LinIfRxPduRef",
+                            "value": "EcuC/EcucConfigSet/EcucPduCollection/PduLampStatus"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame",
+                "name": "FrmSwitchToLamp",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfFrameType",
+                    "value": "UNCONDITIONAL"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfFrameId",
+                    "value": 34
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfChecksumType",
+                    "value": "ENHANCED"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection",
+                    "name": "LinIfPduDirection",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection/LinIfSlaveToSlavePdu",
+                        "name": "FrmSwitchToLampHeader"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame",
+                "name": "FrmSwitchEvent",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfFrameType",
+                    "value": "UNCONDITIONAL"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfFrameId",
+                    "value": 49
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfChecksumType",
+                    "value": "ENHANCED"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection",
+                    "name": "LinIfPduDirection",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection/LinIfRxPdu",
+                        "name": "FrmSwitchEventRx",
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection/LinIfRxPdu/LinIfRxPduRef",
+                            "value": "EcuC/EcucConfigSet/EcucPduCollection/PduSwitchEvent"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame",
+                "name": "FrmLampEvent",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfFrameType",
+                    "value": "UNCONDITIONAL"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfFrameId",
+                    "value": 50
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfChecksumType",
+                    "value": "ENHANCED"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection",
+                    "name": "LinIfPduDirection",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection/LinIfRxPdu",
+                        "name": "FrmLampEventRx",
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection/LinIfRxPdu/LinIfRxPduRef",
+                            "value": "EcuC/EcucConfigSet/EcucPduCollection/PduLampEvent"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame",
+                "name": "FrmMasterRequest",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfFrameType",
+                    "value": "MRF"
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfChecksumType",
+                    "value": "CLASSIC"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection",
+                    "name": "LinIfPduDirection",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection/LinIfInternalPdu",
+                        "name": "FrmMasterRequestInternal"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame",
+                "name": "FrmSlaveResponse",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfFrameType",
+                    "value": "SRF"
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfChecksumType",
+                    "value": "CLASSIC"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection",
+                    "name": "LinIfPduDirection",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfPduDirection/LinIfInternalPdu",
+                        "name": "FrmSlaveResponseInternal"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame",
+                "name": "FrmBodyEvent",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfFrameType",
+                    "value": "EVENT_TRIGGERED"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfFrameId",
+                    "value": 48
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfChecksumType",
+                    "value": "ENHANCED"
+                  }
+                ]
+              },
+              {
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame",
+                "name": "FrmRequestSporadic",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfFrameType",
+                    "value": "SPORADIC"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfSubstitutionFrames",
+                    "name": "FrmBacklightRequestSubstitution",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfSubstitutionFrames/LinIfFramePriority",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfSubstitutionFrames/LinIfSubstitutionFrameRef",
+                        "value": "LinIf/LinIfGlobalConfig/LinBody/FrmBacklightRequest"
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfSubstitutionFrames",
+                    "name": "FrmSelfTestRequestSubstitution",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfSubstitutionFrames/LinIfFramePriority",
+                        "value": 1
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfFrame/LinIfSubstitutionFrames/LinIfSubstitutionFrameRef",
+                        "value": "LinIf/LinIfGlobalConfig/LinBody/FrmSelfTestRequest"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable",
+                "name": "NormalTable",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfRunMode",
+                    "value": "RUN_CONTINUOUS"
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfResumePosition",
+                    "value": "CONTINUE_AT_IT_POINT"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfScheduleTableIndex",
+                    "value": 1
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry",
+                    "name": "FrmLightCommandSlot",
+                    "conf-param-values": [
+                      {
+                        "type": "float",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfDelay",
+                        "value": 0.01
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfEntryIndex",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfFrameRef",
+                        "value": "LinIf/LinIfGlobalConfig/LinBody/FrmLightCommand"
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry",
+                    "name": "FrmSwitchStatusSlot",
+                    "conf-param-values": [
+                      {
+                        "type": "float",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfDelay",
+                        "value": 0.01
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfEntryIndex",
+                        "value": 1
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfFrameRef",
+                        "value": "LinIf/LinIfGlobalConfig/LinBody/FrmSwitchStatus"
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry",
+                    "name": "FrmLampStatusSlot",
+                    "conf-param-values": [
+                      {
+                        "type": "float",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfDelay",
+                        "value": 0.01
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfEntryIndex",
+                        "value": 2
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfFrameRef",
+                        "value": "LinIf/LinIfGlobalConfig/LinBody/FrmLampStatus"
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry",
+                    "name": "FrmBodyEventSlot",
+                    "conf-param-values": [
+                      {
+                        "type": "float",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfDelay",
+                        "value": 0.01
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfEntryIndex",
+                        "value": 3
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfFrameRef",
+                        "value": "LinIf/LinIfGlobalConfig/LinBody/FrmBodyEvent"
+                      },
+                      {
+                        "type": "reference",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfCollisionResolvingRef",
+                        "value": "LinIf/LinIfGlobalConfig/LinBody/CollisionResolving"
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry",
+                    "name": "FrmRequestSporadicSlot",
+                    "conf-param-values": [
+                      {
+                        "type": "float",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfDelay",
+                        "value": 0.01
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfEntryIndex",
+                        "value": 4
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfFrameRef",
+                        "value": "LinIf/LinIfGlobalConfig/LinBody/FrmRequestSporadic"
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry",
+                    "name": "FrmSwitchToLampSlot",
+                    "conf-param-values": [
+                      {
+                        "type": "float",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfDelay",
+                        "value": 0.01
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfEntryIndex",
+                        "value": 5
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfFrameRef",
+                        "value": "LinIf/LinIfGlobalConfig/LinBody/FrmSwitchToLamp"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable",
+                "name": "CollisionResolving",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfRunMode",
+                    "value": "RUN_ONCE"
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfResumePosition",
+                    "value": "START_FROM_BEGINNING"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfScheduleTableIndex",
+                    "value": 2
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry",
+                    "name": "FrmSwitchEventSlot",
+                    "conf-param-values": [
+                      {
+                        "type": "float",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfDelay",
+                        "value": 0.01
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfEntryIndex",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfFrameRef",
+                        "value": "LinIf/LinIfGlobalConfig/LinBody/FrmSwitchEvent"
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry",
+                    "name": "FrmLampEventSlot",
+                    "conf-param-values": [
+                      {
+                        "type": "float",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfDelay",
+                        "value": 0.01
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfEntryIndex",
+                        "value": 1
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfFrameRef",
+                        "value": "LinIf/LinIfGlobalConfig/LinBody/FrmLampEvent"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable",
+                "name": "MasterRequestTable",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfRunMode",
+                    "value": "RUN_CONTINUOUS"
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfResumePosition",
+                    "value": "START_FROM_BEGINNING"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfScheduleTableIndex",
+                    "value": 3
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry",
+                    "name": "FrmMasterRequestSlot",
+                    "conf-param-values": [
+                      {
+                        "type": "float",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfDelay",
+                        "value": 0.02
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfEntryIndex",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfFrameRef",
+                        "value": "LinIf/LinIfGlobalConfig/LinBody/FrmMasterRequest"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable",
+                "name": "SlaveResponseTable",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfRunMode",
+                    "value": "RUN_CONTINUOUS"
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfResumePosition",
+                    "value": "START_FROM_BEGINNING"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfScheduleTableIndex",
+                    "value": 4
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry",
+                    "name": "FrmSlaveResponseSlot",
+                    "conf-param-values": [
+                      {
+                        "type": "float",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfDelay",
+                        "value": 0.02
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfEntryIndex",
+                        "value": 0
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable/LinIfEntry/LinIfFrameRef",
+                        "value": "LinIf/LinIfGlobalConfig/LinBody/FrmSlaveResponse"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "Gpt",
+    "definition": "Gpt",
+    "ecu": "PROVIDER",
+    "containers": [
+      {
+        "definition": "GptDriverConfiguration",
+        "name": "GptDriverConfiguration",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "GptDriverConfiguration/GptDevErrorDetect",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "GptDriverConfiguration/GptPredefTimer100us32bitEnable",
+            "value": false
+          },
+          {
+            "type": "enum",
+            "definition": "GptDriverConfiguration/GptPredefTimer1usEnablingGrade",
+            "value": "GPT_PREDEF_TIMER_1US_DISABLED"
+          },
+          {
+            "type": "boolean",
+            "definition": "GptDriverConfiguration/GptReportWakeupSource",
+            "value": false
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "GptDriverConfiguration/GptClockReferencePoint",
+            "name": "GptClock",
+            "conf-param-values": [],
+            "conf-refer-values": [
+              {
+                "definition": "GptDriverConfiguration/GptClockReferencePoint/GptClockReference",
+                "value": "Mcu/McuModuleConfiguration/Default/CoreClock",
+                "type": "reference"
+              }
+            ],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "GptChannelConfigSet",
+        "name": "GptChannelConfigSet",
+        "conf-param-values": [],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "GptChannelConfigSet/GptChannelConfiguration",
+            "name": "DltTimestamp",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "GptChannelConfigSet/GptChannelConfiguration/GptChannelId",
+                "value": 0
+              },
+              {
+                "type": "enum",
+                "definition": "GptChannelConfigSet/GptChannelConfiguration/GptChannelMode",
+                "value": "GPT_CH_MODE_CONTINUOUS"
+              },
+              {
+                "type": "float",
+                "definition": "GptChannelConfigSet/GptChannelConfiguration/GptChannelTickFrequency",
+                "value": 100000000
+              },
+              {
+                "type": "integer",
+                "definition": "GptChannelConfigSet/GptChannelConfiguration/GptChannelTickValueMax",
+                "value": 4294967294
+              },
+              {
+                "type": "boolean",
+                "definition": "GptChannelConfigSet/GptChannelConfiguration/GptEnableWakeup",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "definition": "GptChannelConfigSet/GptChannelConfiguration/GptChannelClkSrcRef",
+                "value": "Gpt/GptDriverConfiguration/GptClock",
+                "type": "reference"
+              }
+            ],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "GptConfigurationOfOptApiServices",
+        "name": "GptConfigurationOfOptApiServices",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "GptConfigurationOfOptApiServices/GptDeinitApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "GptConfigurationOfOptApiServices/GptEnableDisableNotificationApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "GptConfigurationOfOptApiServices/GptTimeElapsedApi",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "GptConfigurationOfOptApiServices/GptTimeRemainingApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "GptConfigurationOfOptApiServices/GptVersionInfoApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "GptConfigurationOfOptApiServices/GptWakeupFunctionalityApi",
+            "value": false
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": []
+      }
+    ]
+  }
+}

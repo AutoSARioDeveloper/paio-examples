@@ -1,0 +1,56 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "NM",
+  "type": "adaptive-application",
+  "owner-node": "VehicleComputer",
+  "description": "PARA, Network Management Daemon (for ara::nm)",
+  "ports": [],
+  "executable": {
+    "name": "NM",
+    "root-swc-prototype": "PARA",
+    "version": "1.0.0",
+    "category": "PLATFORM_LEVEL",
+    "reporting-behavior": "REPORTS-EXECUTION-STATE"
+  },
+  "processes": [
+    {
+      "name": "NM",
+      "startup-configs": [
+        {
+          "function-group-states": [
+            {
+              "function-group": "MachineFG",
+              "state": "Startup"
+            },
+            {
+              "function-group": "MachineFG",
+              "state": "Shutdown"
+            },
+            {
+              "function-group": "MachineFG",
+              "state": "Restart"
+            },
+            {
+              "function-group": "MachineFG",
+              "state": "Verify"
+            }
+          ],
+          "resource-group": {
+            "cpu-usage": 0,
+            "mem-usage": 0
+          },
+          "scheduling-policy": "SCHED_OTHER",
+          "scheduling-priority": 0,
+          "enter-timeout": 1,
+          "exit-timeout": 1
+        }
+      ],
+      "log-config": {
+        "application-id": "NM",
+        "default-log-level": "ERROR",
+        "log-mode": "CONSOLE"
+      }
+    }
+  ]
+}

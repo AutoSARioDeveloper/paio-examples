@@ -1,0 +1,263 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "Eth",
+    "definition": "Eth",
+    "ecu": "CONSUMER",
+    "containers": [
+      {
+        "definition": "EthGeneral",
+        "name": "EthGeneral",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "EthGeneral/EthIndex",
+            "value": 0
+          },
+          {
+            "type": "boolean",
+            "definition": "EthGeneral/EthGlobalTimeSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EthGeneral/EthPhcSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EthGeneral/EthDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EthGeneral/EthGetRxStatsApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EthGeneral/EthGetTxErrorCounterValuesApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EthGeneral/EthGetTxStatsApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EthGeneral/EthVersionInfoApi",
+            "value": false
+          },
+          {
+            "type": "float",
+            "definition": "EthGeneral/EthMainFunctionPeriod",
+            "value": 0.005
+          },
+          {
+            "type": "boolean",
+            "definition": "EthGeneral/EthGetCounterValuesApi",
+            "value": false
+          }
+        ],
+        "containers": [
+          {
+            "definition": "EthGeneral/EthCtrlOffloading",
+            "name": "EthCtrlOffloading",
+            "conf-param-values": [
+              {
+                "type": "boolean",
+                "definition": "EthGeneral/EthCtrlOffloading/EthCtrlEnableOffloadChecksumICMP",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "EthGeneral/EthCtrlOffloading/EthCtrlEnableOffloadChecksumIPv4",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "EthGeneral/EthCtrlOffloading/EthCtrlEnableOffloadChecksumTCP",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "EthGeneral/EthCtrlOffloading/EthCtrlEnableOffloadChecksumUDP",
+                "value": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "EthConfigSet",
+        "name": "EthConfigSet",
+        "containers": [
+          {
+            "definition": "EthConfigSet/EthCtrlConfig",
+            "name": "CONSUMER_Ethernet_Controller_0",
+            "conf-param-values": [
+              {
+                "type": "string",
+                "definition": "EthConfigSet/EthCtrlConfig/EthCtrlPhyAddress",
+                "value": "02:00:00:00:00:0B"
+              },
+              {
+                "type": "integer",
+                "definition": "EthConfigSet/EthCtrlConfig/EthCtrlIdx",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "EthConfigSet/EthCtrlConfig/EthCtrlEnableMii",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "EthConfigSet/EthCtrlConfig/EthCtrlEnableRxInterrupt",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "EthConfigSet/EthCtrlConfig/EthCtrlEnableTxInterrupt",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "EthConfigSet/EthCtrlConfig/EthCtrlEnableEgressHardwareSupportedDataTransfer",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "EthConfigSet/EthCtrlConfig/EthCtrlEnableMmd",
+                "value": false
+              },
+              {
+                "type": "enum",
+                "definition": "EthConfigSet/EthCtrlConfig/EthCtrlMacLayerType",
+                "value": "ETH_MAC_LAYER_TYPE_XMII"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress",
+                "name": "Egress",
+                "containers": [
+                  {
+                    "definition": "EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress/EthCtrlConfigEgressQueue",
+                    "name": "EgressQueue0",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress/EthCtrlConfigEgressQueue/EthCtrlConfigEgressQueueBufLenByte",
+                        "value": 1500
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress/EthCtrlConfigEgressQueue/EthCtrlConfigEgressQueueIdx",
+                        "value": 0
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress/EthCtrlConfigEgressQueue/EthCtrlConfigEgressQueueBufTotal",
+                        "value": 8
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "definition": "EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress/EthCtrlConfigEgressQueue/EthCtrlConfigEgressQueueTransmissionSelection",
+                        "name": "TransmissionSelection",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress/EthCtrlConfigEgressQueue/EthCtrlConfigEgressQueueTransmissionSelection/EthCtrlConfigEgressQueueTransmissionSelectionAlgorithm",
+                            "value": "ETH_TRANSMISSION_SELECTION_UNSHAPED"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress/EthCtrlConfigScheduler",
+                    "name": "Scheduler",
+                    "conf-param-values": [
+                      {
+                        "type": "enum",
+                        "definition": "EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress/EthCtrlConfigScheduler/EthCtrlConfigSchedulerAlgorithm",
+                        "value": "ETH_SCHEDULER_STRICT_PRIORITY"
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "definition": "EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress/EthCtrlConfigScheduler/EthCtrlConfigSchedulerPredecessor",
+                        "name": "PredecessorEgressQueue0",
+                        "conf-param-values": [
+                          {
+                            "type": "integer",
+                            "definition": "EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress/EthCtrlConfigScheduler/EthCtrlConfigSchedulerPredecessor/EthCtrlConfigSchedulerPredecessorOrder",
+                            "value": 0
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "choice-reference",
+                            "definition": "EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress/EthCtrlConfigScheduler/EthCtrlConfigSchedulerPredecessor/EthCtrlConfigSchedulerPredecessorRef",
+                            "value": "Eth/EthConfigSet/CONSUMER_Ethernet_Controller_0/Egress/EgressQueue0"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress/EthCtrlConfigEgressLastSchedulerRef",
+                    "value": "Eth/EthConfigSet/CONSUMER_Ethernet_Controller_0/Egress/Scheduler"
+                  }
+                ]
+              },
+              {
+                "definition": "EthConfigSet/EthCtrlConfig/EthCtrlConfigIngress",
+                "name": "Ingress",
+                "containers": [
+                  {
+                    "definition": "EthConfigSet/EthCtrlConfig/EthCtrlConfigIngress/EthCtrlConfigIngressQueue",
+                    "name": "IngressQueue0",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "EthConfigSet/EthCtrlConfig/EthCtrlConfigIngress/EthCtrlConfigIngressQueue/EthCtrlConfigIngressQueueBufLenByte",
+                        "value": 1504
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "EthConfigSet/EthCtrlConfig/EthCtrlConfigIngress/EthCtrlConfigIngressQueue/EthCtrlConfigIngressQueueIdx",
+                        "value": 0
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "EthConfigSet/EthCtrlConfig/EthCtrlConfigIngress/EthCtrlConfigIngressQueue/EthCtrlEnableIngressQueueInterrupt",
+                        "value": false
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "EthConfigSet/EthCtrlConfig/EthCtrlConfigIngress/EthCtrlConfigIngressQueue/EthCtrlConfigIngressQueueOverwriteEnabled",
+                        "value": false
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "EthConfigSet/EthCtrlConfig/EthCtrlConfigIngress/EthCtrlConfigIngressQueue/EthCtrlConfigIngressQueueBufTotal",
+                        "value": 8
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

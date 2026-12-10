@@ -1,0 +1,250 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "EcuC",
+    "definition": "EcuC",
+    "ecu": "BCM",
+    "containers": [
+      {
+        "definition": "EcucConfigSet",
+        "name": "EcucConfigSet",
+        "containers": [
+          {
+            "definition": "EcucConfigSet/EcucPduCollection",
+            "name": "EcucPduCollection",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "EcucConfigSet/EcucPduCollection/PduIdTypeEnum",
+                "value": "UINT16"
+              },
+              {
+                "type": "enum",
+                "definition": "EcucConfigSet/EcucPduCollection/PduLengthTypeEnum",
+                "value": "UINT32"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PduBacklightRequest",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 1
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Lin/LinBody/LinBodyChannel/PT_PduBacklightRequest",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PduLampEvent",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 2
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Lin/LinBody/LinBodyChannel/PT_PduLampEvent",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PduLampStatus",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 2
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Lin/LinBody/LinBodyChannel/PT_PduLampStatus",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PduLightCommand",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 2
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Lin/LinBody/LinBodyChannel/PT_PduLightCommand",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PduSelfTestRequest",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 1
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Lin/LinBody/LinBodyChannel/PT_PduSelfTestRequest",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PduSwitchEvent",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 2
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Lin/LinBody/LinBodyChannel/PT_PduSwitchEvent",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PduSwitchStatus",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 2
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Lin/LinBody/LinBodyChannel/PT_PduSwitchStatus",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "DiagRequestCan",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 32
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "DiagRequestCan_NPdu",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 8
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "DiagRequestLin",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 32
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "DiagResponseCan",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 32
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "DiagResponseCan_NPdu",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 8
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "DiagResponseLin",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 32
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "EcucHardware",
+        "name": "EcucHardware",
+        "containers": [
+          {
+            "definition": "EcucHardware/EcucCoreDefinition",
+            "name": "Core0",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "EcucHardware/EcucCoreDefinition/EcucCoreId",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

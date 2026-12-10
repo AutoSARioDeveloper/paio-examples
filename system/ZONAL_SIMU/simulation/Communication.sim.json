@@ -1,0 +1,135 @@
+{
+  "format": "paio-simulation-setup",
+  "version": 1,
+  "services": [
+    {
+      "instance": "Provider_Door_FR",
+      "role": "provided",
+      "element-kind": "event",
+      "element": "LockStatus",
+      "values": [
+        {
+          "path": "value",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "instance": "Consumer_Door",
+      "role": "required",
+      "element-kind": "method",
+      "element": "Open",
+      "values": [
+        {
+          "path": "position",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "instance": "Provider_Steering",
+      "role": "provided",
+      "element-kind": "event",
+      "element": "SteeringAngle",
+      "values": [
+        {
+          "path": "value",
+          "value": 150
+        }
+      ]
+    },
+    {
+      "instance": "Provider_Steering",
+      "role": "provided",
+      "element-kind": "event",
+      "element": "EpsStatus",
+      "values": [
+        {
+          "path": "value",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "instance": "Consumer_Door_FR",
+      "role": "required",
+      "element-kind": "method",
+      "element": "Open",
+      "values": [
+        {
+          "path": "position",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "instance": "Consumer_Door_FR",
+      "role": "required",
+      "element-kind": "method",
+      "element": "Close",
+      "values": [
+        {
+          "path": "position",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "signal": "EPS_SteeringAngle",
+      "value": 150
+    },
+    {
+      "signal": "EPS_Status",
+      "value": 0
+    }
+  ],
+  "frames": [
+    {
+      "bus": "CanCluster_West",
+      "frame": "CanFrame_0x101",
+      "period": 0.1
+    }
+  ],
+  "stimuli": [
+    {
+      "at": 3,
+      "action": "call-method",
+      "bus": "EthernetCluster_Backbone",
+      "consumer": "Consumer_Door",
+      "method": "Open"
+    },
+    {
+      "at": 4,
+      "action": "call-method",
+      "bus": "EthernetCluster_Backbone",
+      "consumer": "Consumer_Door_FR",
+      "method": "Open"
+    },
+    {
+      "at": 6,
+      "action": "call-method",
+      "bus": "EthernetCluster_Backbone",
+      "consumer": "Consumer_Door",
+      "method": "Close"
+    },
+    {
+      "at": 7,
+      "action": "call-method",
+      "bus": "EthernetCluster_Backbone",
+      "consumer": "Consumer_Door_FR",
+      "method": "Close"
+    }
+  ],
+  "nodes": [
+    {
+      "node": "WEST_ZONE",
+      "runs-as": "vecu"
+    },
+    {
+      "node": "EAST_ZONE",
+      "runs-as": "vecu"
+    }
+  ]
+}

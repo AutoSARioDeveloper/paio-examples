@@ -1,0 +1,194 @@
+{
+  "$schema": "https://autosar.io/schemas/signal.schema.json",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "Signal Dictionary",
+    "description": "Imported from ARXML",
+    "created": "2026-11-10T11:40:05.303Z",
+    "modified": "2026-11-10T11:40:05.303Z"
+  },
+  "signals": {
+    "signals": [
+      {
+        "name": "SensorRaw",
+        "bit-length": 16,
+        "init-value": 0,
+        "value-type": {
+          "base-type": "signed"
+        },
+        "system-signal-name": "SensorRaw"
+      },
+      {
+        "name": "SensorAlive",
+        "bit-length": 8,
+        "init-value": 0,
+        "value-type": {
+          "base-type": "unsigned"
+        },
+        "system-signal-name": "SensorAlive"
+      },
+      {
+        "name": "CalibGain",
+        "bit-length": 16,
+        "init-value": 1000,
+        "value-type": {
+          "base-type": "unsigned"
+        },
+        "system-signal-name": "CalibGain"
+      },
+      {
+        "name": "CalibOffset",
+        "bit-length": 16,
+        "init-value": 0,
+        "value-type": {
+          "base-type": "signed"
+        },
+        "system-signal-name": "CalibOffset"
+      },
+      {
+        "name": "ActuatorState",
+        "bit-length": 8,
+        "init-value": 0,
+        "value-type": {
+          "base-type": "unsigned"
+        },
+        "system-signal-name": "ActuatorState"
+      },
+      {
+        "name": "ActuatorLevel",
+        "bit-length": 16,
+        "init-value": 0,
+        "value-type": {
+          "base-type": "signed"
+        },
+        "system-signal-name": "ActuatorLevel"
+      },
+      {
+        "name": "ActuatorAlive",
+        "bit-length": 8,
+        "init-value": 0,
+        "value-type": {
+          "base-type": "unsigned"
+        },
+        "system-signal-name": "ActuatorAlive"
+      }
+    ],
+    "signal-groups": [],
+    "text-tables": [],
+    "pdus": [
+      {
+        "name": "PduSensorValue",
+        "length": 8,
+        "signals": [
+          {
+            "signal": "SensorRaw",
+            "start-bit-position": 0,
+            "byte-order": "little-endian"
+          },
+          {
+            "signal": "SensorAlive",
+            "start-bit-position": 16,
+            "byte-order": "little-endian"
+          }
+        ],
+        "unused-bit-pattern": 0,
+        "timing": {
+          "cycle-time": 100
+        }
+      },
+      {
+        "name": "PduSensorCalibration",
+        "length": 8,
+        "signals": [
+          {
+            "signal": "CalibGain",
+            "start-bit-position": 0,
+            "byte-order": "little-endian"
+          },
+          {
+            "signal": "CalibOffset",
+            "start-bit-position": 16,
+            "byte-order": "little-endian"
+          }
+        ],
+        "unused-bit-pattern": 0,
+        "timing": {
+          "cycle-time": 1000
+        }
+      },
+      {
+        "name": "PduActuatorCommand",
+        "length": 8,
+        "signals": [
+          {
+            "signal": "ActuatorState",
+            "start-bit-position": 0,
+            "byte-order": "little-endian"
+          },
+          {
+            "signal": "ActuatorLevel",
+            "start-bit-position": 8,
+            "byte-order": "little-endian"
+          },
+          {
+            "signal": "ActuatorAlive",
+            "start-bit-position": 24,
+            "byte-order": "little-endian"
+          }
+        ],
+        "unused-bit-pattern": 0,
+        "timing": {
+          "cycle-time": 100
+        }
+      }
+    ],
+    "general-purpose-pdus": [],
+    "can-frames": [
+      {
+        "frame-type": "can-frame",
+        "name": "FrmSensorValue",
+        "id": 256,
+        "dlc": 8,
+        "addressing-mode": "standard",
+        "pdu": "PduSensorValue"
+      },
+      {
+        "frame-type": "can-frame",
+        "name": "FrmSensorCalibration",
+        "id": 257,
+        "dlc": 8,
+        "addressing-mode": "standard",
+        "pdu": "PduSensorCalibration"
+      },
+      {
+        "frame-type": "can-frame",
+        "name": "FrmActuatorCommand",
+        "id": 512,
+        "dlc": 8,
+        "addressing-mode": "standard",
+        "pdu": "PduActuatorCommand"
+      }
+    ],
+    "ethernet-frames": [],
+    "lin-frames": [],
+    "flexray-frames": [],
+    "ipdu-groups": [
+      {
+        "name": "IpgEcuRx",
+        "direction": "in",
+        "pdus": [
+          "PduSensorValue",
+          "PduSensorCalibration"
+        ]
+      },
+      {
+        "name": "IpgEcuTx",
+        "direction": "out",
+        "pdus": [
+          "PduActuatorCommand"
+        ]
+      }
+    ],
+    "pdur-i-pdu-groups": []
+  }
+}

@@ -1,0 +1,429 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "ChargeSessionControl",
+  "type": "application",
+  "description": "DC charging session with the station: the CAAM charging indication, the current within the battery limits, the end at the charge limit. (ChargeControl, rear right charging port).",
+  "ports": [
+    {
+      "name": "ChgSession",
+      "direction": "provided",
+      "port-interface": "IfChgSession",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfChgSession/Indicator",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfChgSession/Charging",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfChgSession/ChargeCurrent",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfChgSession/ChargeVoltage",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfChgSession/StationMaxCurrent",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfChgSession/TimeToComplete",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfChgSession/ChargeLimit",
+          "init-value": {
+            "kind": "numerical",
+            "value": 80
+          }
+        }
+      ]
+    },
+    {
+      "name": "BmsPack",
+      "direction": "required",
+      "port-interface": "IfBmsPack",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsPack/StateOfCharge",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsPack/StateOfChargeDisplayed",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsPack/StateOfHealth",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsPack/PackVoltage",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsPack/PackCurrent",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsPack/MaxChargePower",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsPack/MaxDischargePower",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsPack/MaxChargeCurrent",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsPack/MaxChargeVoltage",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBmsPack/ChargeAllowed",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "ChgSessionCommand",
+      "direction": "required",
+      "port-interface": "IfChgSessionCommand",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfChgSessionCommand/ChargeRequest",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfChgSessionCommand/ChargeLimit",
+          "init-value": {
+            "kind": "numerical",
+            "value": 80
+          }
+        }
+      ]
+    },
+    {
+      "name": "ChargePortState",
+      "direction": "required",
+      "port-interface": "ChargePortState",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "ChargePortState/FlapOpen",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "ChargePortState/CableConnected",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "ChargePortState/CableLocked",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "ChargeSessionControl_Init",
+        "symbol": "ChargeSessionControl_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "ChargeSessionControl_Main",
+        "symbol": "ChargeSessionControl_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsPack_StateOfCharge",
+            "data-element": "StateOfCharge",
+            "r-port-prototype": "BmsPack"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsPack_StateOfChargeDisplayed",
+            "data-element": "StateOfChargeDisplayed",
+            "r-port-prototype": "BmsPack"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsPack_StateOfHealth",
+            "data-element": "StateOfHealth",
+            "r-port-prototype": "BmsPack"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsPack_PackVoltage",
+            "data-element": "PackVoltage",
+            "r-port-prototype": "BmsPack"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsPack_PackCurrent",
+            "data-element": "PackCurrent",
+            "r-port-prototype": "BmsPack"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsPack_MaxChargePower",
+            "data-element": "MaxChargePower",
+            "r-port-prototype": "BmsPack"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsPack_MaxDischargePower",
+            "data-element": "MaxDischargePower",
+            "r-port-prototype": "BmsPack"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsPack_MaxChargeCurrent",
+            "data-element": "MaxChargeCurrent",
+            "r-port-prototype": "BmsPack"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsPack_MaxChargeVoltage",
+            "data-element": "MaxChargeVoltage",
+            "r-port-prototype": "BmsPack"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BmsPack_ChargeAllowed",
+            "data-element": "ChargeAllowed",
+            "r-port-prototype": "BmsPack"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ChgSessionCommand_ChargeRequest",
+            "data-element": "ChargeRequest",
+            "r-port-prototype": "ChgSessionCommand"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ChgSessionCommand_ChargeLimit",
+            "data-element": "ChargeLimit",
+            "r-port-prototype": "ChgSessionCommand"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ChargePortState_FlapOpen",
+            "data-element": "FlapOpen",
+            "r-port-prototype": "ChargePortState"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ChargePortState_CableConnected",
+            "data-element": "CableConnected",
+            "r-port-prototype": "ChargePortState"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ChargePortState_CableLocked",
+            "data-element": "CableLocked",
+            "r-port-prototype": "ChargePortState"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_ChgSession_Indicator",
+            "data-element": "Indicator",
+            "p-port-prototype": "ChgSession"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_ChgSession_Charging",
+            "data-element": "Charging",
+            "p-port-prototype": "ChgSession"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_ChgSession_ChargeCurrent",
+            "data-element": "ChargeCurrent",
+            "p-port-prototype": "ChgSession"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_ChgSession_ChargeVoltage",
+            "data-element": "ChargeVoltage",
+            "p-port-prototype": "ChgSession"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_ChgSession_StationMaxCurrent",
+            "data-element": "StationMaxCurrent",
+            "p-port-prototype": "ChgSession"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_ChgSession_TimeToComplete",
+            "data-element": "TimeToComplete",
+            "p-port-prototype": "ChgSession"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_ChgSession_ChargeLimit",
+            "data-element": "ChargeLimit",
+            "p-port-prototype": "ChgSession"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "ChargeSessionControlInitEvent",
+        "start-on-event": "ChargeSessionControl_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "ChargeSessionControlMainTiming",
+        "start-on-event": "ChargeSessionControl_Main",
+        "period": 0.01,
+        "offset": 0
+      }
+    ]
+  }
+}

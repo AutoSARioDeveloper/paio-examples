@@ -1,0 +1,420 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "PduR",
+    "definition": "PduR",
+    "ecu": "LAMP",
+    "containers": [
+      {
+        "definition": "PduRGeneral",
+        "name": "PduRGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "PduRGeneral/PduRDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "PduRGeneral/PduRVersionInfoApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "PduRGeneral/PduRZeroCostOperation",
+            "value": false
+          }
+        ]
+      },
+      {
+        "definition": "PduRRoutingPaths",
+        "name": "PduRRoutingPaths",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "PduRRoutingPaths/PduRConfigurationId",
+            "value": 0
+          }
+        ],
+        "containers": [
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPathGroup",
+            "name": "RpgAll",
+            "conf-param-values": [
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRRoutingPathGroup/PduRIsEnabledAtInit",
+                "value": true
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRRoutingPathGroup/PduRRoutingPathGroupId",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "PduLampEvent_FromCom",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduLampEvent"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "PduLampEvent_ToLinIf",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduHandleId",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduLampEvent"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "PduLampEvent",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduLampEvent_ToLinIf"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRRoutingPathGroupRef",
+                "value": "PduR/PduRRoutingPaths/RpgAll"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduLampEvent_FromCom"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "PduLampStatus_FromCom",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduLampStatus"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "PduLampStatus_ToLinIf",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduHandleId",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduLampStatus"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "PduLampStatus",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduLampStatus_ToLinIf"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRRoutingPathGroupRef",
+                "value": "PduR/PduRRoutingPaths/RpgAll"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduLampStatus_FromCom"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "PduLightCommand_FromLinIf",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduLightCommand"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "PduLightCommand_ToCom",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduHandleId",
+                "value": 2
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduLightCommand"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "PduLightCommand",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduLightCommand_ToCom"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRRoutingPathGroupRef",
+                "value": "PduR/PduRRoutingPaths/RpgAll"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduLightCommand_FromLinIf"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "PduSelfTestRequest_FromLinIf",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduSelfTestRequest"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "PduSelfTestRequest_ToCom",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduHandleId",
+                "value": 3
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduSelfTestRequest"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "PduSelfTestRequest",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduSelfTestRequest_ToCom"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRRoutingPathGroupRef",
+                "value": "PduR/PduRRoutingPaths/RpgAll"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduSelfTestRequest_FromLinIf"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "PduSwitchToLamp_FromLinIf",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 2
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduSwitchToLamp"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "PduSwitchToLamp_ToCom",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduHandleId",
+                "value": 4
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduSwitchToLamp"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "PduSwitchToLamp",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduSwitchToLamp_ToCom"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRRoutingPathGroupRef",
+                "value": "PduR/PduRRoutingPaths/RpgAll"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/PduSwitchToLamp_FromLinIf"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

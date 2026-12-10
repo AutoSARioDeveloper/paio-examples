@@ -1,0 +1,1552 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "Rte",
+    "definition": "Rte",
+    "containers": [
+      {
+        "definition": "RteSwComponentType",
+        "name": "BswM",
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "RteSwComponentType/RteComponentTypeRef",
+            "value": "SwComponentType/Atomic/Service/BswM",
+            "dest": "SW-COMPONENT-TYPE"
+          }
+        ]
+      },
+      {
+        "definition": "RteSwComponentType",
+        "name": "ComM",
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "RteSwComponentType/RteComponentTypeRef",
+            "value": "SwComponentType/Atomic/Service/ComM",
+            "dest": "SW-COMPONENT-TYPE"
+          }
+        ]
+      },
+      {
+        "definition": "RteSwComponentType",
+        "name": "Det",
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "RteSwComponentType/RteComponentTypeRef",
+            "value": "SwComponentType/Atomic/Service/Det",
+            "dest": "SW-COMPONENT-TYPE"
+          }
+        ]
+      },
+      {
+        "definition": "RteSwComponentType",
+        "name": "Dlt",
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "RteSwComponentType/RteComponentTypeRef",
+            "value": "SwComponentType/Atomic/Service/Dlt",
+            "dest": "SW-COMPONENT-TYPE"
+          }
+        ]
+      },
+      {
+        "definition": "RteSwComponentType",
+        "name": "EcuM",
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "RteSwComponentType/RteComponentTypeRef",
+            "value": "SwComponentType/Atomic/Service/EcuM",
+            "dest": "SW-COMPONENT-TYPE"
+          }
+        ]
+      },
+      {
+        "definition": "RteSwComponentType",
+        "name": "CellMonitor",
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "RteSwComponentType/RteComponentTypeRef",
+            "value": "SwComponentType/Atomic/Application/CellMonitor",
+            "dest": "SW-COMPONENT-TYPE"
+          }
+        ]
+      },
+      {
+        "definition": "RteSwComponentType",
+        "name": "StateEstimator",
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "RteSwComponentType/RteComponentTypeRef",
+            "value": "SwComponentType/Atomic/Application/StateEstimator",
+            "dest": "SW-COMPONENT-TYPE"
+          }
+        ]
+      },
+      {
+        "definition": "RteSwComponentType",
+        "name": "ContactorControl",
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "RteSwComponentType/RteComponentTypeRef",
+            "value": "SwComponentType/Atomic/Application/ContactorControl",
+            "dest": "SW-COMPONENT-TYPE"
+          }
+        ]
+      },
+      {
+        "definition": "RteGeneration",
+        "name": "RteGeneration",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "RteGeneration/RteCodeVendorId",
+            "value": 79
+          },
+          {
+            "type": "boolean",
+            "definition": "RteGeneration/RteDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "RteGeneration/RteDevErrorDetectUninit",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "RteGeneration/RteInExclusiveAreaCheckEnabled",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "RteGeneration/RteValueRangeCheckEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "RteGeneration/RteVfbTraceAnonymousClientEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "RteGeneration/RteVfbTraceEnabled",
+            "value": false
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": []
+      },
+      {
+        "definition": "RteBswGeneral",
+        "name": "RteBswGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "RteBswGeneral/RteSchMVersionInfoApi",
+            "value": false
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": []
+      },
+      {
+        "definition": "RteInitializationBehavior",
+        "name": "DefaultInit",
+        "conf-param-values": [
+          {
+            "type": "enum",
+            "definition": "RteInitializationBehavior/RteInitializationStrategy",
+            "value": "RTE_INITIALIZATION_STRATEGY_AT_DATA_DECLARATION"
+          },
+          {
+            "type": "string",
+            "definition": "RteInitializationBehavior/RteSectionInitializationPolicy",
+            "value": "INIT"
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": []
+      },
+      {
+        "definition": "RteOsInteraction",
+        "name": "RteOsInteraction",
+        "conf-param-values": [],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "RteOsInteraction/RteUsedOsActivation",
+            "name": "RteUsedOsActivation_OsAlarm_10ms",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "RteOsInteraction/RteUsedOsActivation/RteExpectedActivationOffset",
+                "value": 0
+              },
+              {
+                "type": "float",
+                "definition": "RteOsInteraction/RteUsedOsActivation/RteExpectedTickDuration",
+                "value": 0.01
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "RteOsInteraction/RteUsedOsActivation/RteActivationOsAlarmRef",
+                "value": "Os/OsAlarm_10ms"
+              }
+            ],
+            "containers": []
+          },
+          {
+            "definition": "RteOsInteraction/RteUsedOsActivation",
+            "name": "RteUsedOsActivation_OsAlarm_Bsw_10ms",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "RteOsInteraction/RteUsedOsActivation/RteExpectedActivationOffset",
+                "value": 0
+              },
+              {
+                "type": "float",
+                "definition": "RteOsInteraction/RteUsedOsActivation/RteExpectedTickDuration",
+                "value": 0.01
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "RteOsInteraction/RteUsedOsActivation/RteActivationOsAlarmRef",
+                "value": "Os/OsAlarm_Bsw_10ms"
+              }
+            ],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "RteSwComponentInstance",
+        "name": "CellMonitorInstance",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "definition": "RteSwComponentInstance/RteSoftwareComponentInstanceRef",
+            "value": "SwComponentType/Composition/BatteryManagement/CellMonitor",
+            "type": "foreign-reference",
+            "dest": "SW-COMPONENT-PROTOTYPE"
+          }
+        ],
+        "containers": [
+          {
+            "definition": "RteSwComponentInstance/RteEventToTaskMapping",
+            "name": "CellMonitorInitEvent",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RtePositionInTask",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteEventIsMappedToTask",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteEventRef",
+                "value": "SwComponentType/Atomic/Application/CellMonitor/InternalBehavior/CellMonitorInitEvent",
+                "type": "foreign-reference",
+                "dest": "INIT-EVENT"
+              },
+              {
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteMappedToTaskRef",
+                "value": "Os/OsTask_Init",
+                "type": "reference"
+              }
+            ],
+            "containers": []
+          },
+          {
+            "definition": "RteSwComponentInstance/RteEventToTaskMapping",
+            "name": "CellMonitorMainTiming",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RtePositionInTask",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteEventIsMappedToTask",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteEventRef",
+                "value": "SwComponentType/Atomic/Application/CellMonitor/InternalBehavior/CellMonitorMainTiming",
+                "type": "foreign-reference",
+                "dest": "TIMING-EVENT"
+              },
+              {
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteMappedToTaskRef",
+                "value": "Os/OsTask_10ms",
+                "type": "reference"
+              },
+              {
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteUsedOsAlarmRef",
+                "value": "Os/OsAlarm_10ms",
+                "type": "reference"
+              }
+            ],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "RteSwComponentInstance",
+        "name": "StateEstimatorInstance",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "definition": "RteSwComponentInstance/RteSoftwareComponentInstanceRef",
+            "value": "SwComponentType/Composition/BatteryManagement/StateEstimator",
+            "type": "foreign-reference",
+            "dest": "SW-COMPONENT-PROTOTYPE"
+          }
+        ],
+        "containers": [
+          {
+            "definition": "RteSwComponentInstance/RteEventToTaskMapping",
+            "name": "StateEstimatorInitEvent",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RtePositionInTask",
+                "value": 2
+              },
+              {
+                "type": "boolean",
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteEventIsMappedToTask",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteEventRef",
+                "value": "SwComponentType/Atomic/Application/StateEstimator/InternalBehavior/StateEstimatorInitEvent",
+                "type": "foreign-reference",
+                "dest": "INIT-EVENT"
+              },
+              {
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteMappedToTaskRef",
+                "value": "Os/OsTask_Init",
+                "type": "reference"
+              }
+            ],
+            "containers": []
+          },
+          {
+            "definition": "RteSwComponentInstance/RteEventToTaskMapping",
+            "name": "StateEstimatorMainTiming",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RtePositionInTask",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteEventIsMappedToTask",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteEventRef",
+                "value": "SwComponentType/Atomic/Application/StateEstimator/InternalBehavior/StateEstimatorMainTiming",
+                "type": "foreign-reference",
+                "dest": "TIMING-EVENT"
+              },
+              {
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteMappedToTaskRef",
+                "value": "Os/OsTask_10ms",
+                "type": "reference"
+              },
+              {
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteUsedOsAlarmRef",
+                "value": "Os/OsAlarm_10ms",
+                "type": "reference"
+              }
+            ],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "RteSwComponentInstance",
+        "name": "ContactorControlInstance",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "definition": "RteSwComponentInstance/RteSoftwareComponentInstanceRef",
+            "value": "SwComponentType/Composition/BatteryManagement/ContactorControl",
+            "type": "foreign-reference",
+            "dest": "SW-COMPONENT-PROTOTYPE"
+          }
+        ],
+        "containers": [
+          {
+            "definition": "RteSwComponentInstance/RteEventToTaskMapping",
+            "name": "ContactorControlInitEvent",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RtePositionInTask",
+                "value": 3
+              },
+              {
+                "type": "boolean",
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteEventIsMappedToTask",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteEventRef",
+                "value": "SwComponentType/Atomic/Application/ContactorControl/InternalBehavior/ContactorControlInitEvent",
+                "type": "foreign-reference",
+                "dest": "INIT-EVENT"
+              },
+              {
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteMappedToTaskRef",
+                "value": "Os/OsTask_Init",
+                "type": "reference"
+              }
+            ],
+            "containers": []
+          },
+          {
+            "definition": "RteSwComponentInstance/RteEventToTaskMapping",
+            "name": "ContactorControlMainTiming",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RtePositionInTask",
+                "value": 2
+              },
+              {
+                "type": "boolean",
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteEventIsMappedToTask",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteEventRef",
+                "value": "SwComponentType/Atomic/Application/ContactorControl/InternalBehavior/ContactorControlMainTiming",
+                "type": "foreign-reference",
+                "dest": "TIMING-EVENT"
+              },
+              {
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteMappedToTaskRef",
+                "value": "Os/OsTask_10ms",
+                "type": "reference"
+              },
+              {
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteUsedOsAlarmRef",
+                "value": "Os/OsAlarm_10ms",
+                "type": "reference"
+              }
+            ],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "RteSwComponentInstance",
+        "name": "BswMInstance",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "definition": "RteSwComponentInstance/RteSoftwareComponentInstanceRef",
+            "value": "SwComponentType/Composition/PRTE_BatteryManagement/BswM",
+            "type": "foreign-reference",
+            "dest": "SW-COMPONENT-PROTOTYPE"
+          }
+        ],
+        "containers": [
+          {
+            "definition": "RteSwComponentInstance/RteEventToTaskMapping",
+            "name": "BswMPollTiming",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RtePositionInTask",
+                "value": 3
+              },
+              {
+                "type": "boolean",
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteEventIsMappedToTask",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteEventRef",
+                "value": "SwComponentType/Atomic/Service/BswM/BswMServiceBehavior/BswMPollTiming",
+                "type": "foreign-reference",
+                "dest": "TIMING-EVENT"
+              },
+              {
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteMappedToTaskRef",
+                "value": "Os/OsTask_10ms",
+                "type": "reference"
+              },
+              {
+                "definition": "RteSwComponentInstance/RteEventToTaskMapping/RteUsedOsAlarmRef",
+                "value": "Os/OsAlarm_10ms",
+                "type": "reference"
+              }
+            ],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "RteSwComponentInstance",
+        "name": "ComMInstance",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "definition": "RteSwComponentInstance/RteSoftwareComponentInstanceRef",
+            "value": "SwComponentType/Composition/PRTE_BatteryManagement/ComM",
+            "type": "foreign-reference",
+            "dest": "SW-COMPONENT-PROTOTYPE"
+          }
+        ],
+        "containers": [
+          {
+            "definition": "RteSwComponentInstance/RteModeMachineInstanceConfig",
+            "name": "UM_UsrBswM_ModeMachine",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "RteSwComponentInstance/RteModeMachineInstanceConfig/RteModeMachineQueueLength",
+                "value": 1
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "instance-reference",
+                "definition": "RteSwComponentInstance/RteModeMachineInstanceConfig/RteSwcModeManagerRef",
+                "value": "PortInterface/ModeSwitch/ComM_CurrentMode/currentMode",
+                "dest": "MODE-DECLARATION-GROUP-PROTOTYPE",
+                "context-refs": [
+                  {
+                    "value": "SwComponentType/Composition/PRTE_BatteryManagement/ComM",
+                    "dest": "SW-COMPONENT-PROTOTYPE"
+                  },
+                  {
+                    "value": "SwComponentType/Atomic/Service/ComM/UM_UsrBswM",
+                    "dest": "P-PORT-PROTOTYPE"
+                  }
+                ]
+              }
+            ],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "RteSwComponentInstance",
+        "name": "DetInstance",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "definition": "RteSwComponentInstance/RteSoftwareComponentInstanceRef",
+            "value": "SwComponentType/Composition/PRTE_BatteryManagement/Det",
+            "type": "foreign-reference",
+            "dest": "SW-COMPONENT-PROTOTYPE"
+          }
+        ],
+        "containers": []
+      },
+      {
+        "definition": "RteSwComponentInstance",
+        "name": "DltInstance",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "definition": "RteSwComponentInstance/RteSoftwareComponentInstanceRef",
+            "value": "SwComponentType/Composition/PRTE_BatteryManagement/Dlt",
+            "type": "foreign-reference",
+            "dest": "SW-COMPONENT-PROTOTYPE"
+          }
+        ],
+        "containers": []
+      },
+      {
+        "definition": "RteSwComponentInstance",
+        "name": "EcuMInstance",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "definition": "RteSwComponentInstance/RteSoftwareComponentInstanceRef",
+            "value": "SwComponentType/Composition/PRTE_BatteryManagement/EcuM",
+            "type": "foreign-reference",
+            "dest": "SW-COMPONENT-PROTOTYPE"
+          }
+        ],
+        "containers": [
+          {
+            "definition": "RteSwComponentInstance/RteModeMachineInstanceConfig",
+            "name": "currentMode_ModeMachine",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "RteSwComponentInstance/RteModeMachineInstanceConfig/RteModeMachineQueueLength",
+                "value": 1
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "instance-reference",
+                "definition": "RteSwComponentInstance/RteModeMachineInstanceConfig/RteSwcModeManagerRef",
+                "value": "PortInterface/ModeSwitch/EcuM_CurrentMode/currentMode",
+                "dest": "MODE-DECLARATION-GROUP-PROTOTYPE",
+                "context-refs": [
+                  {
+                    "value": "SwComponentType/Composition/PRTE_BatteryManagement/EcuM",
+                    "dest": "SW-COMPONENT-PROTOTYPE"
+                  },
+                  {
+                    "value": "SwComponentType/Atomic/Service/EcuM/currentMode",
+                    "dest": "P-PORT-PROTOTYPE"
+                  }
+                ]
+              }
+            ],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "RteBswModuleInstance",
+        "name": "BswMBswInstance",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "RteBswModuleInstance/RteBswImplementationRef",
+            "value": "BswModuleDescription/BswM/BswMImplementation",
+            "dest": "BSW-IMPLEMENTATION"
+          },
+          {
+            "type": "foreign-reference",
+            "definition": "RteBswModuleInstance/RteBswModuleConfigurationRef",
+            "value": "EcucConfigVal/BatteryManagement/BswM",
+            "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+          }
+        ],
+        "containers": [
+          {
+            "definition": "RteBswModuleInstance/RteBswEventToTaskMapping",
+            "name": "BswMMainTimingEventMapping",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswActivationOffset",
+                "value": 0
+              },
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventPeriod",
+                "value": 0.01
+              },
+              {
+                "type": "integer",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswPositionInTask",
+                "value": 1
+              },
+              {
+                "type": "enum",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteOsSchedulePoint",
+                "value": "NONE"
+              },
+              {
+                "type": "boolean",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventIsMappedToTask",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventRef",
+                "value": "BswModuleDescription/BswM/BswM/BswMInternalBehavior/BswMMainTimingEvent",
+                "dest": "BSW-TIMING-EVENT"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswMappedToTaskRef",
+                "value": "Os/OsTask_Bsw_10ms"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswUsedOsAlarmRef",
+                "value": "Os/OsAlarm_Bsw_10ms"
+              }
+            ],
+            "containers": []
+          },
+          {
+            "definition": "RteBswModuleInstance/RteBswExclusiveAreaImpl",
+            "name": "EXCLUSIVE_AREA_0Impl",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "RteBswModuleInstance/RteBswExclusiveAreaImpl/RteExclusiveAreaImplMechanism",
+                "value": "ALL_INTERRUPT_BLOCKING"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "RteBswModuleInstance/RteBswExclusiveAreaImpl/RteBswExclusiveAreaRef",
+                "value": "BswModuleDescription/BswM/BswM/BswMInternalBehavior/EXCLUSIVE_AREA_0",
+                "dest": "EXCLUSIVE-AREA"
+              }
+            ],
+            "containers": []
+          },
+          {
+            "definition": "RteBswModuleInstance/RteBswModeMachineInstanceConfig",
+            "name": "VecuModeMachine",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "RteBswModuleInstance/RteBswModeMachineInstanceConfig/RteBswModeMachineQueueLength",
+                "value": 1
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "RteBswModuleInstance/RteBswModeMachineInstanceConfig/RteBswModeManagerRef",
+                "value": "BswModuleDescription/BswM/BswM/VecuMode",
+                "dest": "MODE-DECLARATION-GROUP-PROTOTYPE"
+              }
+            ],
+            "containers": []
+          },
+          {
+            "definition": "RteBswModuleInstance/RteBswRequiredModeGroupConnection",
+            "name": "VecuModeSelfConnection",
+            "conf-param-values": [],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "RteBswModuleInstance/RteBswRequiredModeGroupConnection/RteBswProvidedModeGroupRef",
+                "value": "BswModuleDescription/BswM/BswM/VecuMode",
+                "dest": "MODE-DECLARATION-GROUP-PROTOTYPE"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswRequiredModeGroupConnection/RteBswProvidedModeGrpModInstRef",
+                "value": "Rte/BswMBswInstance"
+              },
+              {
+                "type": "foreign-reference",
+                "definition": "RteBswModuleInstance/RteBswRequiredModeGroupConnection/RteBswRequiredModeGroupRef",
+                "value": "BswModuleDescription/BswM/BswM/VecuModeUser",
+                "dest": "MODE-DECLARATION-GROUP-PROTOTYPE"
+              }
+            ],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "RteBswModuleInstance",
+        "name": "CanBswInstance",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "RteBswModuleInstance/RteBswImplementationRef",
+            "value": "BswModuleDescription/Can/CanImplementation",
+            "dest": "BSW-IMPLEMENTATION"
+          },
+          {
+            "type": "foreign-reference",
+            "definition": "RteBswModuleInstance/RteBswModuleConfigurationRef",
+            "value": "EcucConfigVal/BatteryManagement/Can",
+            "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+          }
+        ],
+        "containers": [
+          {
+            "definition": "RteBswModuleInstance/RteBswEventToTaskMapping",
+            "name": "CanMainWriteTimingEventMapping",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswActivationOffset",
+                "value": 0
+              },
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventPeriod",
+                "value": 0.01
+              },
+              {
+                "type": "integer",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswPositionInTask",
+                "value": 2
+              },
+              {
+                "type": "enum",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteOsSchedulePoint",
+                "value": "NONE"
+              },
+              {
+                "type": "boolean",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventIsMappedToTask",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventRef",
+                "value": "BswModuleDescription/Can/Can/CanInternalBehavior/CanMainWriteTimingEvent",
+                "dest": "BSW-TIMING-EVENT"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswMappedToTaskRef",
+                "value": "Os/OsTask_Bsw_10ms"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswUsedOsAlarmRef",
+                "value": "Os/OsAlarm_Bsw_10ms"
+              }
+            ],
+            "containers": []
+          },
+          {
+            "definition": "RteBswModuleInstance/RteBswEventToTaskMapping",
+            "name": "CanMainReadTimingEventMapping",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswActivationOffset",
+                "value": 0
+              },
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventPeriod",
+                "value": 0.01
+              },
+              {
+                "type": "integer",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswPositionInTask",
+                "value": 3
+              },
+              {
+                "type": "enum",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteOsSchedulePoint",
+                "value": "NONE"
+              },
+              {
+                "type": "boolean",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventIsMappedToTask",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventRef",
+                "value": "BswModuleDescription/Can/Can/CanInternalBehavior/CanMainReadTimingEvent",
+                "dest": "BSW-TIMING-EVENT"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswMappedToTaskRef",
+                "value": "Os/OsTask_Bsw_10ms"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswUsedOsAlarmRef",
+                "value": "Os/OsAlarm_Bsw_10ms"
+              }
+            ],
+            "containers": []
+          },
+          {
+            "definition": "RteBswModuleInstance/RteBswEventToTaskMapping",
+            "name": "CanMainModeTimingEventMapping",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswActivationOffset",
+                "value": 0
+              },
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventPeriod",
+                "value": 0.01
+              },
+              {
+                "type": "integer",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswPositionInTask",
+                "value": 4
+              },
+              {
+                "type": "enum",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteOsSchedulePoint",
+                "value": "NONE"
+              },
+              {
+                "type": "boolean",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventIsMappedToTask",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventRef",
+                "value": "BswModuleDescription/Can/Can/CanInternalBehavior/CanMainModeTimingEvent",
+                "dest": "BSW-TIMING-EVENT"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswMappedToTaskRef",
+                "value": "Os/OsTask_Bsw_10ms"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswUsedOsAlarmRef",
+                "value": "Os/OsAlarm_Bsw_10ms"
+              }
+            ],
+            "containers": []
+          },
+          {
+            "definition": "RteBswModuleInstance/RteBswEventToTaskMapping",
+            "name": "CanMainBusOffTimingEventMapping",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswActivationOffset",
+                "value": 0
+              },
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventPeriod",
+                "value": 0.01
+              },
+              {
+                "type": "integer",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswPositionInTask",
+                "value": 5
+              },
+              {
+                "type": "enum",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteOsSchedulePoint",
+                "value": "NONE"
+              },
+              {
+                "type": "boolean",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventIsMappedToTask",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventRef",
+                "value": "BswModuleDescription/Can/Can/CanInternalBehavior/CanMainBusOffTimingEvent",
+                "dest": "BSW-TIMING-EVENT"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswMappedToTaskRef",
+                "value": "Os/OsTask_Bsw_10ms"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswUsedOsAlarmRef",
+                "value": "Os/OsAlarm_Bsw_10ms"
+              }
+            ],
+            "containers": []
+          },
+          {
+            "definition": "RteBswModuleInstance/RteBswEventToTaskMapping",
+            "name": "CanMainWakeupTimingEventMapping",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswActivationOffset",
+                "value": 0
+              },
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventPeriod",
+                "value": 0.01
+              },
+              {
+                "type": "integer",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswPositionInTask",
+                "value": 6
+              },
+              {
+                "type": "enum",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteOsSchedulePoint",
+                "value": "NONE"
+              },
+              {
+                "type": "boolean",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventIsMappedToTask",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventRef",
+                "value": "BswModuleDescription/Can/Can/CanInternalBehavior/CanMainWakeupTimingEvent",
+                "dest": "BSW-TIMING-EVENT"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswMappedToTaskRef",
+                "value": "Os/OsTask_Bsw_10ms"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswUsedOsAlarmRef",
+                "value": "Os/OsAlarm_Bsw_10ms"
+              }
+            ],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "RteBswModuleInstance",
+        "name": "CanIfBswInstance",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "RteBswModuleInstance/RteBswImplementationRef",
+            "value": "BswModuleDescription/CanIf/CanIfImplementation",
+            "dest": "BSW-IMPLEMENTATION"
+          },
+          {
+            "type": "foreign-reference",
+            "definition": "RteBswModuleInstance/RteBswModuleConfigurationRef",
+            "value": "EcucConfigVal/BatteryManagement/CanIf",
+            "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+          }
+        ],
+        "containers": [
+          {
+            "definition": "RteBswModuleInstance/RteBswExclusiveAreaImpl",
+            "name": "CANIF_EXCLUSIVE_AREA_0Impl",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "RteBswModuleInstance/RteBswExclusiveAreaImpl/RteExclusiveAreaImplMechanism",
+                "value": "ALL_INTERRUPT_BLOCKING"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "RteBswModuleInstance/RteBswExclusiveAreaImpl/RteBswExclusiveAreaRef",
+                "value": "BswModuleDescription/CanIf/CanIf/CanIfInternalBehavior/CANIF_EXCLUSIVE_AREA_0",
+                "dest": "EXCLUSIVE-AREA"
+              }
+            ],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "RteBswModuleInstance",
+        "name": "CanSMBswInstance",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "RteBswModuleInstance/RteBswImplementationRef",
+            "value": "BswModuleDescription/CanSM/CanSMImplementation",
+            "dest": "BSW-IMPLEMENTATION"
+          },
+          {
+            "type": "foreign-reference",
+            "definition": "RteBswModuleInstance/RteBswModuleConfigurationRef",
+            "value": "EcucConfigVal/BatteryManagement/CanSM",
+            "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+          }
+        ],
+        "containers": [
+          {
+            "definition": "RteBswModuleInstance/RteBswEventToTaskMapping",
+            "name": "CanSMMainTimingEventMapping",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswActivationOffset",
+                "value": 0
+              },
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventPeriod",
+                "value": 0.01
+              },
+              {
+                "type": "integer",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswPositionInTask",
+                "value": 7
+              },
+              {
+                "type": "enum",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteOsSchedulePoint",
+                "value": "NONE"
+              },
+              {
+                "type": "boolean",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventIsMappedToTask",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventRef",
+                "value": "BswModuleDescription/CanSM/CanSM/CanSMInternalBehavior/CanSMMainTimingEvent",
+                "dest": "BSW-TIMING-EVENT"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswMappedToTaskRef",
+                "value": "Os/OsTask_Bsw_10ms"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswUsedOsAlarmRef",
+                "value": "Os/OsAlarm_Bsw_10ms"
+              }
+            ],
+            "containers": []
+          },
+          {
+            "definition": "RteBswModuleInstance/RteBswExclusiveAreaImpl",
+            "name": "CANSM_EXCLUSIVE_AREA_0Impl",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "RteBswModuleInstance/RteBswExclusiveAreaImpl/RteExclusiveAreaImplMechanism",
+                "value": "ALL_INTERRUPT_BLOCKING"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "RteBswModuleInstance/RteBswExclusiveAreaImpl/RteBswExclusiveAreaRef",
+                "value": "BswModuleDescription/CanSM/CanSM/CanSMInternalBehavior/CANSM_EXCLUSIVE_AREA_0",
+                "dest": "EXCLUSIVE-AREA"
+              }
+            ],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "RteBswModuleInstance",
+        "name": "ComBswInstance",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "RteBswModuleInstance/RteBswImplementationRef",
+            "value": "BswModuleDescription/Com/ComImplementation",
+            "dest": "BSW-IMPLEMENTATION"
+          },
+          {
+            "type": "foreign-reference",
+            "definition": "RteBswModuleInstance/RteBswModuleConfigurationRef",
+            "value": "EcucConfigVal/BatteryManagement/Com",
+            "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+          }
+        ],
+        "containers": [
+          {
+            "definition": "RteBswModuleInstance/RteBswEventToTaskMapping",
+            "name": "ComMainFunctionRxTimingEvent_ComMainFunctionRxMapping",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswActivationOffset",
+                "value": 0
+              },
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventPeriod",
+                "value": 0.01
+              },
+              {
+                "type": "integer",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswPositionInTask",
+                "value": 8
+              },
+              {
+                "type": "enum",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteOsSchedulePoint",
+                "value": "NONE"
+              },
+              {
+                "type": "boolean",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventIsMappedToTask",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventRef",
+                "value": "BswModuleDescription/Com/Com/ComInternalBehavior/ComMainFunctionRxTimingEvent_ComMainFunctionRx",
+                "dest": "BSW-TIMING-EVENT"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswMappedToTaskRef",
+                "value": "Os/OsTask_Bsw_10ms"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswUsedOsAlarmRef",
+                "value": "Os/OsAlarm_Bsw_10ms"
+              }
+            ],
+            "containers": []
+          },
+          {
+            "definition": "RteBswModuleInstance/RteBswEventToTaskMapping",
+            "name": "ComMainFunctionTxTimingEvent_ComMainFunctionTxMapping",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswActivationOffset",
+                "value": 0
+              },
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventPeriod",
+                "value": 0.01
+              },
+              {
+                "type": "integer",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswPositionInTask",
+                "value": 9
+              },
+              {
+                "type": "enum",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteOsSchedulePoint",
+                "value": "NONE"
+              },
+              {
+                "type": "boolean",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventIsMappedToTask",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventRef",
+                "value": "BswModuleDescription/Com/Com/ComInternalBehavior/ComMainFunctionTxTimingEvent_ComMainFunctionTx",
+                "dest": "BSW-TIMING-EVENT"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswMappedToTaskRef",
+                "value": "Os/OsTask_Bsw_10ms"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswUsedOsAlarmRef",
+                "value": "Os/OsAlarm_Bsw_10ms"
+              }
+            ],
+            "containers": []
+          },
+          {
+            "definition": "RteBswModuleInstance/RteBswExclusiveAreaImpl",
+            "name": "COM_EXCLUSIVE_AREA_0Impl",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "RteBswModuleInstance/RteBswExclusiveAreaImpl/RteExclusiveAreaImplMechanism",
+                "value": "ALL_INTERRUPT_BLOCKING"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "RteBswModuleInstance/RteBswExclusiveAreaImpl/RteBswExclusiveAreaRef",
+                "value": "BswModuleDescription/Com/Com/ComInternalBehavior/COM_EXCLUSIVE_AREA_0",
+                "dest": "EXCLUSIVE-AREA"
+              }
+            ],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "RteBswModuleInstance",
+        "name": "ComMBswInstance",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "RteBswModuleInstance/RteBswImplementationRef",
+            "value": "BswModuleDescription/ComM/ComMImplementation",
+            "dest": "BSW-IMPLEMENTATION"
+          },
+          {
+            "type": "foreign-reference",
+            "definition": "RteBswModuleInstance/RteBswModuleConfigurationRef",
+            "value": "EcucConfigVal/BatteryManagement/ComM",
+            "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+          }
+        ],
+        "containers": [
+          {
+            "definition": "RteBswModuleInstance/RteBswEventToTaskMapping",
+            "name": "ComMMainFunctionTimingEvent_EastZoneCanMapping",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswActivationOffset",
+                "value": 0
+              },
+              {
+                "type": "integer",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswPositionInTask",
+                "value": 10
+              },
+              {
+                "type": "enum",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteOsSchedulePoint",
+                "value": "NONE"
+              },
+              {
+                "type": "boolean",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventIsMappedToTask",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventRef",
+                "value": "BswModuleDescription/ComM/ComM/ComMInternalBehavior/ComMMainFunctionTimingEvent_EastZoneCan",
+                "dest": "BSW-TIMING-EVENT"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswMappedToTaskRef",
+                "value": "Os/OsTask_Bsw_10ms"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswUsedOsAlarmRef",
+                "value": "Os/OsAlarm_Bsw_10ms"
+              }
+            ],
+            "containers": []
+          },
+          {
+            "definition": "RteBswModuleInstance/RteBswExclusiveAreaImpl",
+            "name": "COMM_EXCLUSIVE_AREA_0Impl",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "RteBswModuleInstance/RteBswExclusiveAreaImpl/RteExclusiveAreaImplMechanism",
+                "value": "ALL_INTERRUPT_BLOCKING"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "RteBswModuleInstance/RteBswExclusiveAreaImpl/RteBswExclusiveAreaRef",
+                "value": "BswModuleDescription/ComM/ComM/ComMInternalBehavior/COMM_EXCLUSIVE_AREA_0",
+                "dest": "EXCLUSIVE-AREA"
+              }
+            ],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "RteBswModuleInstance",
+        "name": "DltBswInstance",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "RteBswModuleInstance/RteBswImplementationRef",
+            "value": "BswModuleDescription/Dlt/DltImplementation",
+            "dest": "BSW-IMPLEMENTATION"
+          },
+          {
+            "type": "foreign-reference",
+            "definition": "RteBswModuleInstance/RteBswModuleConfigurationRef",
+            "value": "EcucConfigVal/BatteryManagement/Dlt",
+            "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+          }
+        ],
+        "containers": [
+          {
+            "definition": "RteBswModuleInstance/RteBswEventToTaskMapping",
+            "name": "DltTxTimingEventMapping",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswActivationOffset",
+                "value": 0
+              },
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventPeriod",
+                "value": 0.01
+              },
+              {
+                "type": "integer",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswPositionInTask",
+                "value": 11
+              },
+              {
+                "type": "enum",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteOsSchedulePoint",
+                "value": "NONE"
+              },
+              {
+                "type": "boolean",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventIsMappedToTask",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventRef",
+                "value": "BswModuleDescription/Dlt/Dlt/DltInternalBehavior/DltTxTimingEvent",
+                "dest": "BSW-TIMING-EVENT"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswMappedToTaskRef",
+                "value": "Os/OsTask_Bsw_10ms"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswUsedOsAlarmRef",
+                "value": "Os/OsAlarm_Bsw_10ms"
+              }
+            ],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "RteBswModuleInstance",
+        "name": "EcuMBswInstance",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "RteBswModuleInstance/RteBswImplementationRef",
+            "value": "BswModuleDescription/EcuM/EcuMImplementation",
+            "dest": "BSW-IMPLEMENTATION"
+          },
+          {
+            "type": "foreign-reference",
+            "definition": "RteBswModuleInstance/RteBswModuleConfigurationRef",
+            "value": "EcucConfigVal/BatteryManagement/EcuM",
+            "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+          }
+        ],
+        "containers": [
+          {
+            "definition": "RteBswModuleInstance/RteBswEventToTaskMapping",
+            "name": "EcuMMainTimingEventMapping",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswActivationOffset",
+                "value": 0
+              },
+              {
+                "type": "float",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventPeriod",
+                "value": 0.01
+              },
+              {
+                "type": "integer",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswPositionInTask",
+                "value": 12
+              },
+              {
+                "type": "enum",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteOsSchedulePoint",
+                "value": "NONE"
+              },
+              {
+                "type": "boolean",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventIsMappedToTask",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswEventRef",
+                "value": "BswModuleDescription/EcuM/EcuM/EcuMInternalBehavior/EcuMMainTimingEvent",
+                "dest": "BSW-TIMING-EVENT"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswMappedToTaskRef",
+                "value": "Os/OsTask_Bsw_10ms"
+              },
+              {
+                "type": "reference",
+                "definition": "RteBswModuleInstance/RteBswEventToTaskMapping/RteBswUsedOsAlarmRef",
+                "value": "Os/OsAlarm_Bsw_10ms"
+              }
+            ],
+            "containers": []
+          }
+        ]
+      }
+    ],
+    "ecu": "BatteryManagement"
+  }
+}

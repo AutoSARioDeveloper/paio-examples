@@ -1,0 +1,191 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "BatteryManagement",
+  "type": "composition",
+  "description": "ECU composition of BatteryManagement on EastZoneCan: Battery management: the cell monitoring, the state estimation and the contactors of the traction battery.",
+  "ports": [
+    {
+      "name": "BmsHv",
+      "direction": "provided",
+      "port-interface": "IfBmsHv",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "BmsPack",
+      "direction": "provided",
+      "port-interface": "IfBmsPack",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "BmsCell",
+      "direction": "provided",
+      "port-interface": "IfBmsCell",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "EzVehicleState",
+      "direction": "required",
+      "port-interface": "IfVehicleState",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "BmsCommand",
+      "direction": "required",
+      "port-interface": "IfBmsCommand",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "ChgSession",
+      "direction": "required",
+      "port-interface": "IfChgSession",
+      "port-interface-category": "sender-receiver"
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "CellMonitor",
+      "swc-ref": "Application/CellMonitor"
+    },
+    {
+      "name": "StateEstimator",
+      "swc-ref": "Application/StateEstimator"
+    },
+    {
+      "name": "ContactorControl",
+      "swc-ref": "Application/ContactorControl"
+    },
+    {
+      "name": "PRTE",
+      "swc-ref": "Composition/PRTE_BatteryManagement"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Delegation_BmsHv_ContactorControl",
+      "category": "delegation",
+      "outer-port": "BmsHv",
+      "inner": {
+        "prototype": "ContactorControl",
+        "port": "BmsHv"
+      }
+    },
+    {
+      "name": "Delegation_BmsPack_StateEstimator",
+      "category": "delegation",
+      "outer-port": "BmsPack",
+      "inner": {
+        "prototype": "StateEstimator",
+        "port": "BmsPack"
+      }
+    },
+    {
+      "name": "Delegation_BmsCell_CellMonitor",
+      "category": "delegation",
+      "outer-port": "BmsCell",
+      "inner": {
+        "prototype": "CellMonitor",
+        "port": "BmsCell"
+      }
+    },
+    {
+      "name": "Delegation_EzVehicleState_StateEstimator",
+      "category": "delegation",
+      "outer-port": "EzVehicleState",
+      "inner": {
+        "prototype": "StateEstimator",
+        "port": "EzVehicleState"
+      }
+    },
+    {
+      "name": "Delegation_BmsCommand_ContactorControl",
+      "category": "delegation",
+      "outer-port": "BmsCommand",
+      "inner": {
+        "prototype": "ContactorControl",
+        "port": "BmsCommand"
+      }
+    },
+    {
+      "name": "Delegation_ChgSession_StateEstimator",
+      "category": "delegation",
+      "outer-port": "ChgSession",
+      "inner": {
+        "prototype": "StateEstimator",
+        "port": "ChgSession"
+      }
+    },
+    {
+      "name": "Assembly_ContactorControl_HvState_StateEstimator_HvState",
+      "category": "assembly",
+      "provider": {
+        "prototype": "ContactorControl",
+        "port": "HvState"
+      },
+      "requester": {
+        "prototype": "StateEstimator",
+        "port": "HvState"
+      }
+    },
+    {
+      "name": "Assembly_StateEstimator_PackState_CellMonitor_PackState",
+      "category": "assembly",
+      "provider": {
+        "prototype": "StateEstimator",
+        "port": "PackState"
+      },
+      "requester": {
+        "prototype": "CellMonitor",
+        "port": "PackState"
+      }
+    },
+    {
+      "name": "Assembly_StateEstimator_PackState_ContactorControl_PackState",
+      "category": "assembly",
+      "provider": {
+        "prototype": "StateEstimator",
+        "port": "PackState"
+      },
+      "requester": {
+        "prototype": "ContactorControl",
+        "port": "PackState"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_CellMonitor_CellMonitor_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_CellMonitor"
+      },
+      "requester": {
+        "prototype": "CellMonitor",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_StateEstimator_StateEstimator_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_StateEstimator"
+      },
+      "requester": {
+        "prototype": "StateEstimator",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_ContactorControl_ContactorControl_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_ContactorControl"
+      },
+      "requester": {
+        "prototype": "ContactorControl",
+        "port": "RpDltLog"
+      }
+    }
+  ]
+}

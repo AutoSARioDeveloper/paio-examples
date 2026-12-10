@@ -1,0 +1,251 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "PROVIDER",
+  "type": "composition",
+  "ports": [
+    {
+      "name": "PpTele",
+      "direction": "provided",
+      "port-interface": "SvcTelemetry_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "SvcTelemetry_SR/tpMsg"
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "SvcTelemetry_SR/ev"
+        }
+      ]
+    },
+    {
+      "name": "PpCalc",
+      "direction": "provided",
+      "port-interface": "SvcCalc_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "SvcCalc_CS/Calc",
+          "queue-length": 1
+        },
+        {
+          "type": "server",
+          "operation": "SvcCalc_CS/ping",
+          "queue-length": 1
+        }
+      ]
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "PRTE",
+      "swc-ref": "Composition/PRTE_PROVIDER"
+    },
+    {
+      "name": "SwcProvider",
+      "swc-ref": "Application/SwcProvider"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Delegation_PpTele_SwcProvider",
+      "category": "delegation",
+      "outer-port": "PpTele",
+      "inner": {
+        "prototype": "SwcProvider",
+        "port": "PpTele"
+      }
+    },
+    {
+      "name": "Delegation_PpCalc_SwcProvider",
+      "category": "delegation",
+      "outer-port": "PpCalc",
+      "inner": {
+        "prototype": "SwcProvider",
+        "port": "PpCalc"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_UR_UsrNode_SwcProvider_UR_UsrNode",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "UR_UsrNode"
+      },
+      "requester": {
+        "prototype": "SwcProvider",
+        "port": "UR_UsrNode"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_UM_UsrNode_SwcProvider_UM_UsrNode",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "UM_UsrNode"
+      },
+      "requester": {
+        "prototype": "SwcProvider",
+        "port": "UM_UsrNode"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_SwcProvider_SwcProvider_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SwcProvider"
+      },
+      "requester": {
+        "prototype": "SwcProvider",
+        "port": "RpDltLog"
+      }
+    }
+  ],
+  "ecu": {
+    "os-tasks": [
+      {
+        "name": "OsTask_10ms",
+        "priority": 1,
+        "schedule": "FULL",
+        "activation": 2,
+        "period": 0.01,
+        "resource-refs": [
+          "Os/RES_AUTOSAR_ECUM"
+        ]
+      },
+      {
+        "name": "OsTask_100ms",
+        "priority": 2,
+        "schedule": "FULL",
+        "activation": 2,
+        "period": 0.1,
+        "resource-refs": [
+          "Os/RES_AUTOSAR_ECUM"
+        ]
+      },
+      {
+        "name": "OsTask_Init",
+        "priority": 3,
+        "schedule": "FULL",
+        "activation": 1,
+        "resource-refs": [
+          "Os/RES_AUTOSAR_ECUM"
+        ]
+      },
+      {
+        "name": "OsTask_Bsw_5ms",
+        "priority": 4,
+        "schedule": "FULL",
+        "activation": 2,
+        "period": 0.005,
+        "resource-refs": [
+          "Os/RES_AUTOSAR_ECUM"
+        ]
+      },
+      {
+        "name": "OsTask_Bsw_10ms",
+        "priority": 5,
+        "schedule": "FULL",
+        "activation": 2,
+        "period": 0.01,
+        "resource-refs": [
+          "Os/RES_AUTOSAR_ECUM"
+        ]
+      },
+      {
+        "name": "OsTask_Bsw_20ms",
+        "priority": 6,
+        "schedule": "FULL",
+        "activation": 2,
+        "period": 0.02,
+        "resource-refs": [
+          "Os/RES_AUTOSAR_ECUM"
+        ]
+      }
+    ],
+    "os-alarms": [
+      {
+        "name": "OsAlarm_10ms",
+        "counter-ref": "Os/OsCounter",
+        "activate-task-ref": "Os/OsTask_10ms"
+      },
+      {
+        "name": "OsAlarm_100ms",
+        "counter-ref": "Os/OsCounter",
+        "activate-task-ref": "Os/OsTask_100ms"
+      },
+      {
+        "name": "OsAlarm_Bsw_5ms",
+        "counter-ref": "Os/OsCounter",
+        "activate-task-ref": "Os/OsTask_Bsw_5ms"
+      },
+      {
+        "name": "OsAlarm_Bsw_10ms",
+        "counter-ref": "Os/OsCounter",
+        "activate-task-ref": "Os/OsTask_Bsw_10ms"
+      },
+      {
+        "name": "OsAlarm_Bsw_20ms",
+        "counter-ref": "Os/OsCounter",
+        "activate-task-ref": "Os/OsTask_Bsw_20ms"
+      }
+    ],
+    "os-counters": [
+      {
+        "name": "OsCounter",
+        "max-allowed-value": 1000000,
+        "ticks-per-base": 1,
+        "min-cycle": 1,
+        "type": "HARDWARE",
+        "seconds-per-tick": 0.005
+      }
+    ],
+    "os-events": [],
+    "rte-event-mappings": [
+      {
+        "swc-instance-name": "BswM",
+        "swc-ref": "Service/BswM",
+        "rte-event-name": "BswMPollTiming",
+        "rte-event-type": "timing-event",
+        "runnable-name": "",
+        "mapped-task-ref": "Os/OsTask_10ms",
+        "position-in-task": 0,
+        "used-os-alarm-ref": "Os/OsAlarm_10ms",
+        "used-os-event-ref": "",
+        "wait-point-timeout-os-alarm-ref": "",
+        "immediate-restart": false
+      },
+      {
+        "swc-instance-name": "SwcProvider",
+        "swc-ref": "Application/SwcProvider",
+        "rte-event-name": "SwcProviderInitEvent",
+        "rte-event-type": "init-event",
+        "runnable-name": "",
+        "mapped-task-ref": "Os/OsTask_Init",
+        "position-in-task": 1,
+        "used-os-alarm-ref": "",
+        "used-os-event-ref": "",
+        "wait-point-timeout-os-alarm-ref": "",
+        "immediate-restart": false
+      },
+      {
+        "swc-instance-name": "SwcProvider",
+        "swc-ref": "Application/SwcProvider",
+        "rte-event-name": "SwcProviderStepTiming",
+        "rte-event-type": "timing-event",
+        "runnable-name": "",
+        "mapped-task-ref": "Os/OsTask_100ms",
+        "position-in-task": 0,
+        "used-os-alarm-ref": "Os/OsAlarm_100ms",
+        "used-os-event-ref": "",
+        "wait-point-timeout-os-alarm-ref": "",
+        "immediate-restart": false
+      }
+    ],
+    "ecu-ref": "PROVIDER"
+  }
+}

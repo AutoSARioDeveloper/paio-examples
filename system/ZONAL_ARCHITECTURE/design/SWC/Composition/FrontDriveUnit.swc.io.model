@@ -1,0 +1,133 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "FrontDriveUnit",
+  "type": "composition",
+  "description": "ECU composition of FrontDriveUnit on WestZoneCan: Front drive unit: the traction inverter and the motor of the front axle.",
+  "ports": [
+    {
+      "name": "FduStatus",
+      "direction": "provided",
+      "port-interface": "IfDriveUnitStatus",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "FduThermal",
+      "direction": "provided",
+      "port-interface": "IfDriveUnitThermal",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "WzVehicleState",
+      "direction": "required",
+      "port-interface": "IfVehicleState",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "FduCommand",
+      "direction": "required",
+      "port-interface": "IfDriveUnitCommand",
+      "port-interface-category": "sender-receiver"
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "FrontInverterControl",
+      "swc-ref": "Application/FrontInverterControl"
+    },
+    {
+      "name": "FrontMotorMonitor",
+      "swc-ref": "Application/FrontMotorMonitor"
+    },
+    {
+      "name": "PRTE",
+      "swc-ref": "Composition/PRTE_FrontDriveUnit"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Delegation_FduStatus_FrontInverterControl",
+      "category": "delegation",
+      "outer-port": "FduStatus",
+      "inner": {
+        "prototype": "FrontInverterControl",
+        "port": "FduStatus"
+      }
+    },
+    {
+      "name": "Delegation_FduThermal_FrontMotorMonitor",
+      "category": "delegation",
+      "outer-port": "FduThermal",
+      "inner": {
+        "prototype": "FrontMotorMonitor",
+        "port": "FduThermal"
+      }
+    },
+    {
+      "name": "Delegation_WzVehicleState_FrontInverterControl",
+      "category": "delegation",
+      "outer-port": "WzVehicleState",
+      "inner": {
+        "prototype": "FrontInverterControl",
+        "port": "WzVehicleState"
+      }
+    },
+    {
+      "name": "Delegation_FduCommand_FrontInverterControl",
+      "category": "delegation",
+      "outer-port": "FduCommand",
+      "inner": {
+        "prototype": "FrontInverterControl",
+        "port": "FduCommand"
+      }
+    },
+    {
+      "name": "Assembly_FrontInverterControl_FrontMotorState_FrontMotorMonitor_FrontMotorState",
+      "category": "assembly",
+      "provider": {
+        "prototype": "FrontInverterControl",
+        "port": "FrontMotorState"
+      },
+      "requester": {
+        "prototype": "FrontMotorMonitor",
+        "port": "FrontMotorState"
+      }
+    },
+    {
+      "name": "Assembly_FrontMotorMonitor_FrontMotorLimits_FrontInverterControl_FrontMotorLimits",
+      "category": "assembly",
+      "provider": {
+        "prototype": "FrontMotorMonitor",
+        "port": "FrontMotorLimits"
+      },
+      "requester": {
+        "prototype": "FrontInverterControl",
+        "port": "FrontMotorLimits"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_FrontInverterControl_FrontInverterControl_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_FrontInverterControl"
+      },
+      "requester": {
+        "prototype": "FrontInverterControl",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_FrontMotorMonitor_FrontMotorMonitor_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_FrontMotorMonitor"
+      },
+      "requester": {
+        "prototype": "FrontMotorMonitor",
+        "port": "RpDltLog"
+      }
+    }
+  ]
+}

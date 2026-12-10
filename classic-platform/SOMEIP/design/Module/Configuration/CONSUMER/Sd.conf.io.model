@@ -1,0 +1,300 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "Sd",
+    "definition": "Sd",
+    "ecu": "CONSUMER",
+    "containers": [
+      {
+        "definition": "SdConfig",
+        "name": "SdConfig",
+        "containers": [
+          {
+            "definition": "SdConfig/SdInstance",
+            "name": "EthNet",
+            "containers": [
+              {
+                "definition": "SdConfig/SdInstance/SdInstanceTxPdu",
+                "name": "SdInstanceTxPdu",
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdInstanceTxPdu/SdTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/CONSUMER_SD_Tx_PDU"
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdInstanceUnicastRxPdu",
+                "name": "SdInstanceUnicastRxPdu",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdInstanceUnicastRxPdu/SdRxPduId",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdInstanceUnicastRxPdu/SdRxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/CONSUMER_SD_Rx_PDU"
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdInstanceMulticastRxPdu",
+                "name": "SdInstanceMulticastRxPdu",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdInstanceMulticastRxPdu/SdRxPduId",
+                    "value": 1
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdInstanceMulticastRxPdu/SdRxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/CONSUMER_SD_Rx_PDU_Multicast"
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdClientService",
+                "name": "CltCalc",
+                "conf-param-values": [
+                  {
+                    "type": "boolean",
+                    "definition": "SdConfig/SdInstance/SdClientService/SdClientServiceAutoRequire",
+                    "value": false
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdClientService/SdClientServiceHandleId",
+                    "value": 0
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdClientService/SdClientServiceId",
+                    "value": 4661
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdClientService/SdClientServiceInstanceId",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdClientService/SdClientServiceMajorVersion",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdClientService/SdClientServiceMinorVersion",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdClientService/SdClientServiceTimerRef",
+                    "value": "Sd/SdConfig/EthNet/CltTelemetry_SdClientConfig"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdClientService/SdClientServiceUdpRef",
+                    "value": "SoAd/SoAdConfig/CltCalc_UDP"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "SdConfig/SdInstance/SdClientService/SdConsumedMethods",
+                    "name": "SdConsumedMethods",
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdClientService/SdConsumedMethods/SdClientServiceActivationRef",
+                        "value": "SoAd/SoAdConfig/CltCalc_MethodRG"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdClientService",
+                "name": "CltTelemetry",
+                "conf-param-values": [
+                  {
+                    "type": "boolean",
+                    "definition": "SdConfig/SdInstance/SdClientService/SdClientServiceAutoRequire",
+                    "value": false
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdClientService/SdClientServiceHandleId",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdClientService/SdClientServiceId",
+                    "value": 4660
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdClientService/SdClientServiceInstanceId",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdClientService/SdClientServiceMajorVersion",
+                    "value": 1
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdClientService/SdClientServiceMinorVersion",
+                    "value": 2
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdClientService/SdClientServiceTimerRef",
+                    "value": "Sd/SdConfig/EthNet/CltTelemetry_SdClientConfig"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "SdConfig/SdInstance/SdClientService/SdClientServiceUdpRef",
+                    "value": "SoAd/SoAdConfig/CltTelemetry_UDP"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "SdConfig/SdInstance/SdClientService/SdConsumedEventGroup",
+                    "name": "Eh0",
+                    "conf-param-values": [
+                      {
+                        "type": "boolean",
+                        "definition": "SdConfig/SdInstance/SdClientService/SdConsumedEventGroup/SdConsumedEventGroupAutoRequire",
+                        "value": false
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdClientService/SdConsumedEventGroup/SdConsumedEventGroupHandleId",
+                        "value": 0
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SdConfig/SdInstance/SdClientService/SdConsumedEventGroup/SdConsumedEventGroupId",
+                        "value": 16
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdClientService/SdConsumedEventGroup/SdConsumedEventGroupTimerRef",
+                        "value": "Sd/SdConfig/EthNet/CltTelemetry_SdClientConfig"
+                      },
+                      {
+                        "type": "reference",
+                        "definition": "SdConfig/SdInstance/SdClientService/SdConsumedEventGroup/SdConsumedEventGroupUdpActivationRef",
+                        "value": "SoAd/SoAdConfig/CltTelemetry_Eh0_RG"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "SdConfig/SdInstance/SdClientTimer",
+                "name": "CltTelemetry_SdClientConfig",
+                "conf-param-values": [
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdClientTimer/SdClientTimerInitialFindDelayMax",
+                    "value": 0.1
+                  },
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdClientTimer/SdClientTimerInitialFindDelayMin",
+                    "value": 0.01
+                  },
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdClientTimer/SdClientTimerInitialFindRepetitionsBaseDelay",
+                    "value": 0.2
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdClientTimer/SdClientTimerInitialFindRepetitionsMax",
+                    "value": 3
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdClientTimer/SdClientTimerTTL",
+                    "value": 16777215
+                  },
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdClientTimer/SdClientTimerRequestResponseMaxDelay",
+                    "value": 0
+                  },
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdClientTimer/SdClientTimerRequestResponseMinDelay",
+                    "value": 0
+                  },
+                  {
+                    "type": "float",
+                    "definition": "SdConfig/SdInstance/SdClientTimer/SdSubscribeEventgroupRetryDelay",
+                    "value": 0.5
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "SdConfig/SdInstance/SdClientTimer/SdSubscribeEventgroupRetryMax",
+                    "value": 3
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "SdGeneral",
+        "name": "SdGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "SdGeneral/SdSubscribeEventgroupRetryEnable",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "SdGeneral/SdDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "SdGeneral/SdEnableAclPolicyCheck",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "SdGeneral/SdSetRemAddrOfClientRxMulticastSoCon",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "SdGeneral/SdVersionInfoApi",
+            "value": false
+          },
+          {
+            "type": "float",
+            "definition": "SdGeneral/SdMainFunctionCycleTime",
+            "value": 0.02
+          }
+        ]
+      }
+    ]
+  }
+}

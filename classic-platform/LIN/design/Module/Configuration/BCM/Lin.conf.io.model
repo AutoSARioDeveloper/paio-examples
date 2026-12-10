@@ -1,0 +1,80 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "Lin",
+    "definition": "Lin",
+    "ecu": "BCM",
+    "containers": [
+      {
+        "definition": "LinGeneral",
+        "name": "LinGeneral",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "LinGeneral/LinIndex",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "definition": "LinGeneral/LinTimeoutDuration",
+            "value": 200
+          },
+          {
+            "type": "boolean",
+            "definition": "LinGeneral/LinDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "LinGeneral/LinVersionInfoApi",
+            "value": true
+          }
+        ]
+      },
+      {
+        "definition": "LinGlobalConfig",
+        "name": "LinGlobalConfig",
+        "containers": [
+          {
+            "definition": "LinGlobalConfig/LinChannel",
+            "name": "LinBody",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "LinGlobalConfig/LinChannel/LinChannelBaudRate",
+                "value": 19200
+              },
+              {
+                "type": "boolean",
+                "definition": "LinGlobalConfig/LinChannel/LinChannelWakeupSupport",
+                "value": true
+              },
+              {
+                "type": "enum",
+                "definition": "LinGlobalConfig/LinChannel/LinNodeType",
+                "value": "MASTER"
+              },
+              {
+                "type": "integer",
+                "definition": "LinGlobalConfig/LinChannel/LinChannelId",
+                "value": 0
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "LinGlobalConfig/LinChannel/LinClockRef",
+                "value": "Mcu/McuModuleConfiguration/Default/CoreClock"
+              },
+              {
+                "type": "reference",
+                "definition": "LinGlobalConfig/LinChannel/LinChannelEcuMWakeupSource",
+                "value": "EcuM/EcuMConfiguration/EcuMCommonConfiguration/WakeupSource_LinBody"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

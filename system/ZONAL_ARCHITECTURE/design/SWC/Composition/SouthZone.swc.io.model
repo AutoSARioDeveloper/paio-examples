@@ -1,0 +1,768 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "SouthZone",
+  "type": "composition",
+  "description": "ECU composition of the SouthZone controller: one software component per service it provides.",
+  "ports": [
+    {
+      "name": "BodyLightsStatus",
+      "direction": "provided",
+      "port-interface": "BodyLights_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BodyLights_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BodyLightsCommand",
+      "direction": "provided",
+      "port-interface": "BodyLights_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetLightSwitch",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetIsHighBeamSwitchOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetBeamIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetRunningIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetBackupIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetParkingIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetFogIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetLicensePlateIsOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetBrakeIsActive",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetHazardIsSignaling",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyLights_CS/SetDirectionIndicatorIsSignaling",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "BodyWindshieldStatus",
+      "direction": "provided",
+      "port-interface": "BodyWindshield_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BodyWindshield_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BodyWindshieldCommand",
+      "direction": "provided",
+      "port-interface": "BodyWindshield_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BodyWindshield_CS/SetIsHeatingOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyWindshield_CS/SetWipingMode",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyWindshield_CS/SetWipingIntensity",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyWindshield_CS/SetWiperSystemMode",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyWindshield_CS/SetWiperSystemFrequency",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyWindshield_CS/SetWiperSystemTargetPosition",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyWindshield_CS/SetWiperSystemActualPosition",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "BodyTrunkStatus",
+      "direction": "provided",
+      "port-interface": "BodyTrunk_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BodyTrunk_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BodyTrunkCommand",
+      "direction": "provided",
+      "port-interface": "BodyTrunk_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BodyTrunk_CS/SetIsOpen",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyTrunk_CS/SetPosition",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyTrunk_CS/SetSwitch",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyTrunk_CS/SetIsLocked",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BodyTrunk_CS/SetIsLightOn",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "BodyRearMainSpoilerStatus",
+      "direction": "provided",
+      "port-interface": "BodyRearMainSpoiler_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BodyRearMainSpoiler_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BodyRearMainSpoilerCommand",
+      "direction": "provided",
+      "port-interface": "BodyRearMainSpoiler_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BodyRearMainSpoiler_CS/SetRearMainSpoilerPosition",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "CabinRearShadeStatus",
+      "direction": "provided",
+      "port-interface": "CabinRearShade_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "CabinRearShade_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "CabinRearShadeCommand",
+      "direction": "provided",
+      "port-interface": "CabinRearShade_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "CabinRearShade_CS/SetIsOpen",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinRearShade_CS/SetPosition",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinRearShade_CS/SetSwitch",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "CabinConvertibleStatus",
+      "direction": "provided",
+      "port-interface": "CabinConvertible_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "CabinConvertible_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "ZonePowerOptimizeStatus",
+      "direction": "provided",
+      "port-interface": "ZonePowerOptimize_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "ZonePowerOptimize_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "ZonePowerOptimizeCommand",
+      "direction": "provided",
+      "port-interface": "ZonePowerOptimize_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "ZonePowerOptimize_CS/SetPowerOptimizeLevel",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "ZonePowerOptimize_CS/SetIsAutoPowerOptimize",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "DriveMotorStatus",
+      "direction": "provided",
+      "port-interface": "DriveMotor_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "DriveMotor_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "DriveMotorCommand",
+      "direction": "provided",
+      "port-interface": "DriveMotor_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "DriveMotor_CS/SetTorque",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "DriveMotor_CS/SetMode",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "DriveMotor_CS/MaxPower_Get",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "DriveMotor_CS/MaxTorque_Get",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "DriveMotor_CS/MaxRegenTorque_Get",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "ParkingBrakeStatus",
+      "direction": "provided",
+      "port-interface": "ParkingBrake_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "ParkingBrake_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "ParkingBrakeCommand",
+      "direction": "provided",
+      "port-interface": "ParkingBrake_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "ParkingBrake_CS/SetIsEngaged",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "ParkingBrake_CS/SetIsAutoApplyEnabled",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "SzVehicleState",
+      "direction": "provided",
+      "port-interface": "IfVehicleState",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "RduCommand",
+      "direction": "provided",
+      "port-interface": "IfDriveUnitCommand",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "EpbCommand",
+      "direction": "provided",
+      "port-interface": "IfEpbCommand",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "RduStatus",
+      "direction": "required",
+      "port-interface": "IfDriveUnitStatus",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "RduThermal",
+      "direction": "required",
+      "port-interface": "IfDriveUnitThermal",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "EpbStatus",
+      "direction": "required",
+      "port-interface": "IfEpbStatus",
+      "port-interface-category": "sender-receiver"
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "SouthZoneExteriorLight",
+      "swc-ref": "Application/SouthZoneExteriorLight"
+    },
+    {
+      "name": "SouthZoneWindshield",
+      "swc-ref": "Application/SouthZoneWindshield"
+    },
+    {
+      "name": "SouthZoneTrunk",
+      "swc-ref": "Application/SouthZoneTrunk"
+    },
+    {
+      "name": "SouthZoneRearSpoiler",
+      "swc-ref": "Application/SouthZoneRearSpoiler"
+    },
+    {
+      "name": "SouthZoneRearShade",
+      "swc-ref": "Application/SouthZoneRearShade"
+    },
+    {
+      "name": "SouthZoneConvertible",
+      "swc-ref": "Application/SouthZoneConvertible"
+    },
+    {
+      "name": "SouthZonePowerManager",
+      "swc-ref": "Application/SouthZonePowerManager"
+    },
+    {
+      "name": "SouthZoneDriveMotor",
+      "swc-ref": "Application/SouthZoneDriveMotor"
+    },
+    {
+      "name": "SouthZoneParkingBrake",
+      "swc-ref": "Application/SouthZoneParkingBrake"
+    },
+    {
+      "name": "PRTE",
+      "swc-ref": "Composition/PRTE_SouthZone"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Delegation_BodyLightsStatus_SouthZoneExteriorLight",
+      "category": "delegation",
+      "outer-port": "BodyLightsStatus",
+      "inner": {
+        "prototype": "SouthZoneExteriorLight",
+        "port": "BodyLightsStatus"
+      }
+    },
+    {
+      "name": "Delegation_BodyLightsCommand_SouthZoneExteriorLight",
+      "category": "delegation",
+      "outer-port": "BodyLightsCommand",
+      "inner": {
+        "prototype": "SouthZoneExteriorLight",
+        "port": "BodyLightsCommand"
+      }
+    },
+    {
+      "name": "Delegation_BodyWindshieldStatus_SouthZoneWindshield",
+      "category": "delegation",
+      "outer-port": "BodyWindshieldStatus",
+      "inner": {
+        "prototype": "SouthZoneWindshield",
+        "port": "BodyWindshieldStatus"
+      }
+    },
+    {
+      "name": "Delegation_BodyWindshieldCommand_SouthZoneWindshield",
+      "category": "delegation",
+      "outer-port": "BodyWindshieldCommand",
+      "inner": {
+        "prototype": "SouthZoneWindshield",
+        "port": "BodyWindshieldCommand"
+      }
+    },
+    {
+      "name": "Delegation_BodyTrunkStatus_SouthZoneTrunk",
+      "category": "delegation",
+      "outer-port": "BodyTrunkStatus",
+      "inner": {
+        "prototype": "SouthZoneTrunk",
+        "port": "BodyTrunkStatus"
+      }
+    },
+    {
+      "name": "Delegation_BodyTrunkCommand_SouthZoneTrunk",
+      "category": "delegation",
+      "outer-port": "BodyTrunkCommand",
+      "inner": {
+        "prototype": "SouthZoneTrunk",
+        "port": "BodyTrunkCommand"
+      }
+    },
+    {
+      "name": "Delegation_BodyRearMainSpoilerStatus_SouthZoneRearSpoiler",
+      "category": "delegation",
+      "outer-port": "BodyRearMainSpoilerStatus",
+      "inner": {
+        "prototype": "SouthZoneRearSpoiler",
+        "port": "BodyRearMainSpoilerStatus"
+      }
+    },
+    {
+      "name": "Delegation_BodyRearMainSpoilerCommand_SouthZoneRearSpoiler",
+      "category": "delegation",
+      "outer-port": "BodyRearMainSpoilerCommand",
+      "inner": {
+        "prototype": "SouthZoneRearSpoiler",
+        "port": "BodyRearMainSpoilerCommand"
+      }
+    },
+    {
+      "name": "Delegation_CabinRearShadeStatus_SouthZoneRearShade",
+      "category": "delegation",
+      "outer-port": "CabinRearShadeStatus",
+      "inner": {
+        "prototype": "SouthZoneRearShade",
+        "port": "CabinRearShadeStatus"
+      }
+    },
+    {
+      "name": "Delegation_CabinRearShadeCommand_SouthZoneRearShade",
+      "category": "delegation",
+      "outer-port": "CabinRearShadeCommand",
+      "inner": {
+        "prototype": "SouthZoneRearShade",
+        "port": "CabinRearShadeCommand"
+      }
+    },
+    {
+      "name": "Delegation_CabinConvertibleStatus_SouthZoneConvertible",
+      "category": "delegation",
+      "outer-port": "CabinConvertibleStatus",
+      "inner": {
+        "prototype": "SouthZoneConvertible",
+        "port": "CabinConvertibleStatus"
+      }
+    },
+    {
+      "name": "Delegation_ZonePowerOptimizeStatus_SouthZonePowerManager",
+      "category": "delegation",
+      "outer-port": "ZonePowerOptimizeStatus",
+      "inner": {
+        "prototype": "SouthZonePowerManager",
+        "port": "ZonePowerOptimizeStatus"
+      }
+    },
+    {
+      "name": "Delegation_ZonePowerOptimizeCommand_SouthZonePowerManager",
+      "category": "delegation",
+      "outer-port": "ZonePowerOptimizeCommand",
+      "inner": {
+        "prototype": "SouthZonePowerManager",
+        "port": "ZonePowerOptimizeCommand"
+      }
+    },
+    {
+      "name": "Delegation_DriveMotorStatus_SouthZoneDriveMotor",
+      "category": "delegation",
+      "outer-port": "DriveMotorStatus",
+      "inner": {
+        "prototype": "SouthZoneDriveMotor",
+        "port": "DriveMotorStatus"
+      }
+    },
+    {
+      "name": "Delegation_DriveMotorCommand_SouthZoneDriveMotor",
+      "category": "delegation",
+      "outer-port": "DriveMotorCommand",
+      "inner": {
+        "prototype": "SouthZoneDriveMotor",
+        "port": "DriveMotorCommand"
+      }
+    },
+    {
+      "name": "Delegation_ParkingBrakeStatus_SouthZoneParkingBrake",
+      "category": "delegation",
+      "outer-port": "ParkingBrakeStatus",
+      "inner": {
+        "prototype": "SouthZoneParkingBrake",
+        "port": "ParkingBrakeStatus"
+      }
+    },
+    {
+      "name": "Delegation_ParkingBrakeCommand_SouthZoneParkingBrake",
+      "category": "delegation",
+      "outer-port": "ParkingBrakeCommand",
+      "inner": {
+        "prototype": "SouthZoneParkingBrake",
+        "port": "ParkingBrakeCommand"
+      }
+    },
+    {
+      "name": "Assembly_SouthZonePowerManager_ScenarioClock_SouthZoneTrunk_ScenarioClock",
+      "category": "assembly",
+      "provider": {
+        "prototype": "SouthZonePowerManager",
+        "port": "ScenarioClock"
+      },
+      "requester": {
+        "prototype": "SouthZoneTrunk",
+        "port": "ScenarioClock"
+      }
+    },
+    {
+      "name": "Delegation_SzVehicleState_SouthZonePowerManager",
+      "category": "delegation",
+      "outer-port": "SzVehicleState",
+      "inner": {
+        "prototype": "SouthZonePowerManager",
+        "port": "SzVehicleState"
+      }
+    },
+    {
+      "name": "Delegation_RduCommand_SouthZoneDriveMotor",
+      "category": "delegation",
+      "outer-port": "RduCommand",
+      "inner": {
+        "prototype": "SouthZoneDriveMotor",
+        "port": "RduCommand"
+      }
+    },
+    {
+      "name": "Delegation_EpbCommand_SouthZoneParkingBrake",
+      "category": "delegation",
+      "outer-port": "EpbCommand",
+      "inner": {
+        "prototype": "SouthZoneParkingBrake",
+        "port": "EpbCommand"
+      }
+    },
+    {
+      "name": "Delegation_RduStatus_SouthZoneDriveMotor",
+      "category": "delegation",
+      "outer-port": "RduStatus",
+      "inner": {
+        "prototype": "SouthZoneDriveMotor",
+        "port": "RduStatus"
+      }
+    },
+    {
+      "name": "Delegation_RduThermal_SouthZoneDriveMotor",
+      "category": "delegation",
+      "outer-port": "RduThermal",
+      "inner": {
+        "prototype": "SouthZoneDriveMotor",
+        "port": "RduThermal"
+      }
+    },
+    {
+      "name": "Delegation_EpbStatus_SouthZoneParkingBrake",
+      "category": "delegation",
+      "outer-port": "EpbStatus",
+      "inner": {
+        "prototype": "SouthZoneParkingBrake",
+        "port": "EpbStatus"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_SouthZoneExteriorLight_SouthZoneExteriorLight_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SouthZoneExteriorLight"
+      },
+      "requester": {
+        "prototype": "SouthZoneExteriorLight",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_SouthZoneWindshield_SouthZoneWindshield_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SouthZoneWindshield"
+      },
+      "requester": {
+        "prototype": "SouthZoneWindshield",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_SouthZoneTrunk_SouthZoneTrunk_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SouthZoneTrunk"
+      },
+      "requester": {
+        "prototype": "SouthZoneTrunk",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_SouthZoneRearSpoiler_SouthZoneRearSpoiler_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SouthZoneRearSpoiler"
+      },
+      "requester": {
+        "prototype": "SouthZoneRearSpoiler",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_SouthZoneRearShade_SouthZoneRearShade_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SouthZoneRearShade"
+      },
+      "requester": {
+        "prototype": "SouthZoneRearShade",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_SouthZoneConvertible_SouthZoneConvertible_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SouthZoneConvertible"
+      },
+      "requester": {
+        "prototype": "SouthZoneConvertible",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_SouthZonePowerManager_SouthZonePowerManager_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SouthZonePowerManager"
+      },
+      "requester": {
+        "prototype": "SouthZonePowerManager",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_SouthZoneDriveMotor_SouthZoneDriveMotor_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SouthZoneDriveMotor"
+      },
+      "requester": {
+        "prototype": "SouthZoneDriveMotor",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_SouthZoneParkingBrake_SouthZoneParkingBrake_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SouthZoneParkingBrake"
+      },
+      "requester": {
+        "prototype": "SouthZoneParkingBrake",
+        "port": "RpDltLog"
+      }
+    }
+  ]
+}

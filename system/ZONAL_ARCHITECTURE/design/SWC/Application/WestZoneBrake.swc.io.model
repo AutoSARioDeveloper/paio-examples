@@ -1,0 +1,508 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "WestZoneBrake",
+  "type": "application",
+  "description": "BrakeSystem of the WestZone (left side of the vehicle (driver side)): brake system BrakeControl on WestZoneCan.",
+  "ports": [
+    {
+      "name": "BrakeSystemStatus",
+      "direction": "provided",
+      "port-interface": "BrakeSystem_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BrakeSystem_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BrakeSystemCommand",
+      "direction": "provided",
+      "port-interface": "BrakeSystem_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BrakeSystem_CS/SetAbsIsEnabled",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BrakeSystem_CS/SetEscIsEnabled",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BrakeSystem_CS/SetTcsIsEnabled",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "BrkCommand",
+      "direction": "provided",
+      "port-interface": "IfBrkCommand",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBrkCommand/AbsEnable",
+          "init-value": {
+            "kind": "numerical",
+            "value": 1
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBrkCommand/EscEnable",
+          "init-value": {
+            "kind": "numerical",
+            "value": 1
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBrkCommand/TcsEnable",
+          "init-value": {
+            "kind": "numerical",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "BrkWheelSpeed",
+      "direction": "required",
+      "port-interface": "IfBrkWheelSpeed",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkWheelSpeed/VehicleSpeed",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkWheelSpeed/WheelSpeedFrontLeft",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkWheelSpeed/WheelSpeedFrontRight",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkWheelSpeed/WheelSpeedRearLeft",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkWheelSpeed/WheelSpeedRearRight",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "BrkPedal",
+      "direction": "required",
+      "port-interface": "IfBrkPedal",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkPedal/PedalPosition",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkPedal/MasterCylinderPressure",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkPedal/EmergencyBraking",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "BrkStability",
+      "direction": "required",
+      "port-interface": "IfBrkStability",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkStability/AbsEnabled",
+          "init-value": {
+            "kind": "numerical",
+            "value": 1
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkStability/AbsEngaged",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkStability/AbsError",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkStability/EscEnabled",
+          "init-value": {
+            "kind": "numerical",
+            "value": 1
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkStability/EscEngaged",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkStability/EscError",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkStability/TcsEnabled",
+          "init-value": {
+            "kind": "numerical",
+            "value": 1
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkStability/TcsEngaged",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkStability/TcsError",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "WestZoneBrake_Init",
+        "symbol": "WestZoneBrake_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneBrake_Main",
+        "symbol": "WestZoneBrake_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BrakeSystemStatus_Status",
+            "data-element": "Status",
+            "p-port-prototype": "BrakeSystemStatus"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkWheelSpeed_VehicleSpeed",
+            "data-element": "VehicleSpeed",
+            "r-port-prototype": "BrkWheelSpeed"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkWheelSpeed_WheelSpeedFrontLeft",
+            "data-element": "WheelSpeedFrontLeft",
+            "r-port-prototype": "BrkWheelSpeed"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkWheelSpeed_WheelSpeedFrontRight",
+            "data-element": "WheelSpeedFrontRight",
+            "r-port-prototype": "BrkWheelSpeed"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkWheelSpeed_WheelSpeedRearLeft",
+            "data-element": "WheelSpeedRearLeft",
+            "r-port-prototype": "BrkWheelSpeed"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkWheelSpeed_WheelSpeedRearRight",
+            "data-element": "WheelSpeedRearRight",
+            "r-port-prototype": "BrkWheelSpeed"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkPedal_PedalPosition",
+            "data-element": "PedalPosition",
+            "r-port-prototype": "BrkPedal"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkPedal_MasterCylinderPressure",
+            "data-element": "MasterCylinderPressure",
+            "r-port-prototype": "BrkPedal"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkPedal_EmergencyBraking",
+            "data-element": "EmergencyBraking",
+            "r-port-prototype": "BrkPedal"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkStability_AbsEnabled",
+            "data-element": "AbsEnabled",
+            "r-port-prototype": "BrkStability"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkStability_AbsEngaged",
+            "data-element": "AbsEngaged",
+            "r-port-prototype": "BrkStability"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkStability_AbsError",
+            "data-element": "AbsError",
+            "r-port-prototype": "BrkStability"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkStability_EscEnabled",
+            "data-element": "EscEnabled",
+            "r-port-prototype": "BrkStability"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkStability_EscEngaged",
+            "data-element": "EscEngaged",
+            "r-port-prototype": "BrkStability"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkStability_EscError",
+            "data-element": "EscError",
+            "r-port-prototype": "BrkStability"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkStability_TcsEnabled",
+            "data-element": "TcsEnabled",
+            "r-port-prototype": "BrkStability"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkStability_TcsEngaged",
+            "data-element": "TcsEngaged",
+            "r-port-prototype": "BrkStability"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkStability_TcsError",
+            "data-element": "TcsError",
+            "r-port-prototype": "BrkStability"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BrkCommand_AbsEnable",
+            "data-element": "AbsEnable",
+            "p-port-prototype": "BrkCommand"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BrkCommand_EscEnable",
+            "data-element": "EscEnable",
+            "p-port-prototype": "BrkCommand"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BrkCommand_TcsEnable",
+            "data-element": "TcsEnable",
+            "p-port-prototype": "BrkCommand"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneBrake_BrakeSystem_SetAbsIsEnabled",
+        "symbol": "WestZoneBrake_BrakeSystem_SetAbsIsEnabled",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneBrake_BrakeSystem_SetEscIsEnabled",
+        "symbol": "WestZoneBrake_BrakeSystem_SetEscIsEnabled",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneBrake_BrakeSystem_SetTcsIsEnabled",
+        "symbol": "WestZoneBrake_BrakeSystem_SetTcsIsEnabled",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "WestZoneBrakeInitEvent",
+        "start-on-event": "WestZoneBrake_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "WestZoneBrakeMainTiming",
+        "start-on-event": "WestZoneBrake_Main",
+        "period": 0.01,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneBrake_BrakeSystem_SetAbsIsEnabled",
+        "start-on-event": "WestZoneBrake_BrakeSystem_SetAbsIsEnabled",
+        "p-port-prototype": "BrakeSystemCommand",
+        "data-element": "SetAbsIsEnabled"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneBrake_BrakeSystem_SetEscIsEnabled",
+        "start-on-event": "WestZoneBrake_BrakeSystem_SetEscIsEnabled",
+        "p-port-prototype": "BrakeSystemCommand",
+        "data-element": "SetEscIsEnabled"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneBrake_BrakeSystem_SetTcsIsEnabled",
+        "start-on-event": "WestZoneBrake_BrakeSystem_SetTcsIsEnabled",
+        "p-port-prototype": "BrakeSystemCommand",
+        "data-element": "SetTcsIsEnabled"
+      }
+    ]
+  }
+}

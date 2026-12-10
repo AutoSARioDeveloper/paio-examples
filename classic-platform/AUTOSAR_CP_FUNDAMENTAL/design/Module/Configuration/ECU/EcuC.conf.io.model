@@ -1,0 +1,108 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "EcuC",
+    "definition": "EcuC",
+    "ecu": "ECU",
+    "containers": [
+      {
+        "definition": "EcucConfigSet",
+        "name": "EcucConfigSet",
+        "containers": [
+          {
+            "definition": "EcucConfigSet/EcucPduCollection",
+            "name": "EcucPduCollection",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "EcucConfigSet/EcucPduCollection/PduIdTypeEnum",
+                "value": "UINT16"
+              },
+              {
+                "type": "enum",
+                "definition": "EcucConfigSet/EcucPduCollection/PduLengthTypeEnum",
+                "value": "UINT32"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PduActuatorCommand",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 8
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Can/CanCluster/CanChannel/PT_PduActuatorCommand",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PduSensorCalibration",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 8
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Can/CanCluster/CanChannel/PT_PduSensorCalibration",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PduSensorValue",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 8
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Can/CanCluster/CanChannel/PT_PduSensorValue",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "EcucHardware",
+        "name": "EcucHardware",
+        "containers": [
+          {
+            "definition": "EcucHardware/EcucCoreDefinition",
+            "name": "Core0",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "EcucHardware/EcucCoreDefinition/EcucCoreId",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "EcuC",
+    "definition": "EcuC",
+    "ecu": "RearDriveUnit",
+    "containers": [
+      {
+        "definition": "EcucConfigSet",
+        "name": "EcucConfigSet",
+        "containers": [
+          {
+            "definition": "EcucConfigSet/EcucPduCollection",
+            "name": "EcucPduCollection",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "EcucConfigSet/EcucPduCollection/PduIdTypeEnum",
+                "value": "UINT16"
+              },
+              {
+                "type": "enum",
+                "definition": "EcucConfigSet/EcucPduCollection/PduLengthTypeEnum",
+                "value": "UINT32"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PduRduCommand",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 8
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/PT_PduRduCommand",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PduRduStatus",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 8
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/PT_PduRduStatus",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PduRduThermal",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 8
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/PT_PduRduThermal",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              },
+              {
+                "definition": "EcucConfigSet/EcucPduCollection/Pdu",
+                "name": "PduSzVehicleState",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/PduLength",
+                    "value": 8
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "foreign-reference",
+                    "definition": "EcucConfigSet/EcucPduCollection/Pdu/SysTPduToPduTriggeringRef",
+                    "value": "System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/PT_PduSzVehicleState",
+                    "dest": "PDU-TRIGGERING"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "EcucHardware",
+        "name": "EcucHardware",
+        "containers": [
+          {
+            "definition": "EcucHardware/EcucCoreDefinition",
+            "name": "Core0",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "EcucHardware/EcucCoreDefinition/EcucCoreId",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

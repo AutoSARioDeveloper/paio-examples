@@ -1,0 +1,308 @@
+{
+  "module": {
+    "name": "LinSM",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "LinSMConfigSet",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the configuration parameters and sub containers of the AUTOSAR LinSm module.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "integer",
+            "name": "LinSMModeRequestRepetitionMax",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies the maximum amount of wakeup repetitions without a respective wakeup confirmation from the LinIf module until the LinSM module reports a runtime Error to DET. In case the channel is configured as slave it also specifies after how many retries the silence-after-wakeup is started.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 255
+          },
+          {
+            "type": "boolean",
+            "name": "LinSMOverwritePendingScheduleRequest",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Select the handling of a pending schedule requests processing, if a new schedule request is requested.\n\n* FALSE: Reject a new schedule request, if a schedule request processing is pending. * TRUE: Overwrite a pending request processing with the new schedule request.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "LinSMChannel",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "Describes each LIN channel the LinSM is connected to.",
+            "origin": "AUTOSAR_ECUC",
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "float",
+                "name": "LinSMConfirmationTimeout",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Wakeup Confirmation Timeout in seconds. The timeout must be longer than a wakeup command on the bus (i.e. it is bit rate dependent).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "CLOSED",
+                "max": 3600,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "enum",
+                "name": "LinSMNodeType",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies the LIN node type of this channel.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "MASTER",
+                  "SLAVE"
+                ],
+                "literals": [
+                  {
+                    "name": "MASTER",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "SLAVE",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "float",
+                "name": "LinSMSilenceAfterWakeupTimeout",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Timeout in seconds after a failed wakeup sequence until a new wakeup process is started.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "CLOSED",
+                "max": 3600,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "boolean",
+                "name": "LinSMTransceiverPassiveMode",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Selects STANDBY (true) or SLEEP (false) transceiver mode when entering LINSM_NO_COM.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "LinSMComMNetworkHandleRef",
+                "destination": "ComM/ComMConfigSet/ComMChannel",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Unique handle to identify one certain LIN network. Reference to one of the network handles configured in the ComM.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "LinSMSchedule",
+                "mult-min": 0,
+                "mult-max": 255,
+                "description": "The schedule references to a schedule that is located in the LinIf configuration. Moreover, the PDU groups are located in the COM configuration. Note that there are two references to PDU groups. The simple reason is that a PDU group is only allowed to contain one direction (TX or RX).\n\nOnly applicable to LIN master nodes.",
+                "origin": "AUTOSAR_ECUC",
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "LinSMScheduleIndex",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "This index parameter can be used by the BswM as a SymbolicNameReference target. The LinSM just forwards the request from the BswM to LinIf. Note that the value of the LinSMScheduleIndex shall be the same as the value from the LinIf.",
+                    "origin": "AUTOSAR_ECUC",
+                    "with-auto": true,
+                    "symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "LinSMScheduleIndexRef",
+                    "destination": "LinIf/LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Reference to a schedule table in the LinIf configuration",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "LinSMGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains general parameters of LIN State Manager module.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "LinSMDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.\n\n* true: detection and notification is enabled. * false: detection and notification is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "float",
+            "name": "LinSMMainProcessingPeriod",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Fixed period that the MainFunction shall be called.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "min-interval-type": "OPEN",
+            "max": 3600,
+            "max-interval-type": "OPEN"
+          },
+          {
+            "type": "boolean",
+            "name": "LinSMVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the LinSM_GetVersionInfo function ON or OFF.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the Lin State Manager module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

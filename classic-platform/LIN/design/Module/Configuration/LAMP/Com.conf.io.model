@@ -1,0 +1,751 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "Com",
+    "definition": "Com",
+    "ecu": "LAMP",
+    "containers": [
+      {
+        "definition": "ComConfig",
+        "name": "ComConfig",
+        "containers": [
+          {
+            "definition": "ComConfig/ComMainFunctionRx",
+            "name": "ComMainFunctionRx",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "ComConfig/ComMainFunctionRx/ComMainRxTimeBase",
+                "value": 0.01
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComMainFunctionTx",
+            "name": "ComMainFunctionTx",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "ComConfig/ComMainFunctionTx/ComMainTxTimeBase",
+                "value": 0.01
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComSignal",
+            "name": "CommandCounter",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitPosition",
+                "value": 8
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitSize",
+                "value": 8
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComHandleId",
+                "value": 0
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalEndianness",
+                "value": "LITTLE_ENDIAN"
+              },
+              {
+                "type": "string",
+                "definition": "ComConfig/ComSignal/ComSignalInitValue",
+                "value": "0"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalType",
+                "value": "UINT8"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComTransferProperty",
+                "value": "PENDING"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "ComConfig/ComSignal/ComSystemTemplateSystemSignalRef",
+                "value": "System/Pdu/ISignalIPdu/PduLightCommand/SigToPdu_CommandCounter",
+                "dest": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComSignal",
+            "name": "DimRequest",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitPosition",
+                "value": 0
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitSize",
+                "value": 8
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComHandleId",
+                "value": 1
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalEndianness",
+                "value": "LITTLE_ENDIAN"
+              },
+              {
+                "type": "string",
+                "definition": "ComConfig/ComSignal/ComSignalInitValue",
+                "value": "0"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalType",
+                "value": "UINT8"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComTransferProperty",
+                "value": "PENDING"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "ComConfig/ComSignal/ComSystemTemplateSystemSignalRef",
+                "value": "System/Pdu/ISignalIPdu/PduSwitchToLamp/SigToPdu_DimRequest",
+                "dest": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComSignal",
+            "name": "LampBrightness",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitPosition",
+                "value": 0
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitSize",
+                "value": 8
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComHandleId",
+                "value": 2
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalEndianness",
+                "value": "LITTLE_ENDIAN"
+              },
+              {
+                "type": "string",
+                "definition": "ComConfig/ComSignal/ComSignalInitValue",
+                "value": "0"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalType",
+                "value": "UINT8"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComTransferProperty",
+                "value": "PENDING"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "ComConfig/ComSignal/ComSystemTemplateSystemSignalRef",
+                "value": "System/Pdu/ISignalIPdu/PduLampStatus/SigToPdu_LampBrightness",
+                "dest": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComSignal",
+            "name": "LampFaultCode",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitPosition",
+                "value": 8
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitSize",
+                "value": 8
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComHandleId",
+                "value": 3
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalEndianness",
+                "value": "LITTLE_ENDIAN"
+              },
+              {
+                "type": "string",
+                "definition": "ComConfig/ComSignal/ComSignalInitValue",
+                "value": "0"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalType",
+                "value": "UINT8"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComTransferProperty",
+                "value": "TRIGGERED"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "ComConfig/ComSignal/ComSystemTemplateSystemSignalRef",
+                "value": "System/Pdu/ISignalIPdu/PduLampEvent/SigToPdu_LampFaultCode",
+                "dest": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComSignal",
+            "name": "LampResponseError",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitPosition",
+                "value": 8
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitSize",
+                "value": 1
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComHandleId",
+                "value": 4
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalEndianness",
+                "value": "LITTLE_ENDIAN"
+              },
+              {
+                "type": "string",
+                "definition": "ComConfig/ComSignal/ComSignalInitValue",
+                "value": "0"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalType",
+                "value": "UINT8"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComTransferProperty",
+                "value": "PENDING"
+              },
+              {
+                "type": "boolean",
+                "definition": "ComConfig/ComSignal/ComInitialValueOnly",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "ComConfig/ComSignal/ComSystemTemplateSystemSignalRef",
+                "value": "System/Pdu/ISignalIPdu/PduLampStatus/SigToPdu_LampResponseError",
+                "dest": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComSignal",
+            "name": "LightMode",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitPosition",
+                "value": 0
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitSize",
+                "value": 8
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComHandleId",
+                "value": 5
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalEndianness",
+                "value": "LITTLE_ENDIAN"
+              },
+              {
+                "type": "string",
+                "definition": "ComConfig/ComSignal/ComSignalInitValue",
+                "value": "0"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalType",
+                "value": "UINT8"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComTransferProperty",
+                "value": "PENDING"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "ComConfig/ComSignal/ComSystemTemplateSystemSignalRef",
+                "value": "System/Pdu/ISignalIPdu/PduLightCommand/SigToPdu_LightMode",
+                "dest": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComSignal",
+            "name": "SelfTestCode",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitPosition",
+                "value": 0
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitSize",
+                "value": 8
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComHandleId",
+                "value": 6
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalEndianness",
+                "value": "LITTLE_ENDIAN"
+              },
+              {
+                "type": "string",
+                "definition": "ComConfig/ComSignal/ComSignalInitValue",
+                "value": "0"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalType",
+                "value": "UINT8"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComTransferProperty",
+                "value": "TRIGGERED"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "ComConfig/ComSignal/ComSystemTemplateSystemSignalRef",
+                "value": "System/Pdu/ISignalIPdu/PduSelfTestRequest/SigToPdu_SelfTestCode",
+                "dest": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComIPdu",
+            "name": "PduLampEvent",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduDirection",
+                "value": "SEND"
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComIPdu/ComIPduHandleId",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "ComConfig/ComIPdu/ComIPduLargeData",
+                "value": false
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalProcessing",
+                "value": "IMMEDIATE"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduType",
+                "value": "NORMAL"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "choice-reference",
+                "definition": "ComConfig/ComIPdu/ComIPduMainFunctionRef",
+                "value": "Com/ComConfig/ComMainFunctionTx"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalRef",
+                "value": "Com/ComConfig/LampFaultCode"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComPduIdRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduLampEvent"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "ComConfig/ComIPdu/ComTxIPdu",
+                "name": "ComTxIPdu",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxIPduUnusedAreasDefault",
+                    "value": 0
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxModeTrue",
+                    "name": "ComTxModeTrue",
+                    "containers": [
+                      {
+                        "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxModeTrue/ComTxMode",
+                        "name": "ComTxMode",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxModeTrue/ComTxMode/ComTxModeMode",
+                            "value": "DIRECT"
+                          },
+                          {
+                            "type": "integer",
+                            "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxModeTrue/ComTxMode/ComTxModeNumberOfRepetitions",
+                            "value": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComIPdu",
+            "name": "PduLampStatus",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduDirection",
+                "value": "SEND"
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComIPdu/ComIPduHandleId",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "ComConfig/ComIPdu/ComIPduLargeData",
+                "value": false
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalProcessing",
+                "value": "IMMEDIATE"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduType",
+                "value": "NORMAL"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "choice-reference",
+                "definition": "ComConfig/ComIPdu/ComIPduMainFunctionRef",
+                "value": "Com/ComConfig/ComMainFunctionTx"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalRef",
+                "value": "Com/ComConfig/LampBrightness"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalRef",
+                "value": "Com/ComConfig/LampResponseError"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComPduIdRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduLampStatus"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "ComConfig/ComIPdu/ComTxIPdu",
+                "name": "ComTxIPdu",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxIPduUnusedAreasDefault",
+                    "value": 0
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxModeTrue",
+                    "name": "ComTxModeTrue",
+                    "containers": [
+                      {
+                        "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxModeTrue/ComTxMode",
+                        "name": "ComTxMode",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxModeTrue/ComTxMode/ComTxModeMode",
+                            "value": "DIRECT"
+                          },
+                          {
+                            "type": "integer",
+                            "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxModeTrue/ComTxMode/ComTxModeNumberOfRepetitions",
+                            "value": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComIPdu",
+            "name": "PduLightCommand",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduDirection",
+                "value": "RECEIVE"
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComIPdu/ComIPduHandleId",
+                "value": 2
+              },
+              {
+                "type": "boolean",
+                "definition": "ComConfig/ComIPdu/ComIPduLargeData",
+                "value": false
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalProcessing",
+                "value": "DEFERRED"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduType",
+                "value": "NORMAL"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "choice-reference",
+                "definition": "ComConfig/ComIPdu/ComIPduMainFunctionRef",
+                "value": "Com/ComConfig/ComMainFunctionRx"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalRef",
+                "value": "Com/ComConfig/CommandCounter"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalRef",
+                "value": "Com/ComConfig/LightMode"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComPduIdRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduLightCommand"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComIPdu",
+            "name": "PduSelfTestRequest",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduDirection",
+                "value": "RECEIVE"
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComIPdu/ComIPduHandleId",
+                "value": 3
+              },
+              {
+                "type": "boolean",
+                "definition": "ComConfig/ComIPdu/ComIPduLargeData",
+                "value": false
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalProcessing",
+                "value": "DEFERRED"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduType",
+                "value": "NORMAL"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "choice-reference",
+                "definition": "ComConfig/ComIPdu/ComIPduMainFunctionRef",
+                "value": "Com/ComConfig/ComMainFunctionRx"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalRef",
+                "value": "Com/ComConfig/SelfTestCode"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComPduIdRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduSelfTestRequest"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComIPdu",
+            "name": "PduSwitchToLamp",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduDirection",
+                "value": "RECEIVE"
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComIPdu/ComIPduHandleId",
+                "value": 4
+              },
+              {
+                "type": "boolean",
+                "definition": "ComConfig/ComIPdu/ComIPduLargeData",
+                "value": false
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalProcessing",
+                "value": "DEFERRED"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduType",
+                "value": "NORMAL"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "choice-reference",
+                "definition": "ComConfig/ComIPdu/ComIPduMainFunctionRef",
+                "value": "Com/ComConfig/ComMainFunctionRx"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalRef",
+                "value": "Com/ComConfig/DimRequest"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComPduIdRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduSwitchToLamp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "ComGeneral",
+        "name": "ComGeneral",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "ComGeneral/ComSupportedIPduGroups",
+            "value": 0
+          },
+          {
+            "type": "boolean",
+            "definition": "ComGeneral/ComCancellationSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "ComGeneral/ComConfigurationUseDet",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "ComGeneral/ComEnableMDTForCyclicTransmission",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "ComGeneral/ComEnableSecurityEventReporting",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "ComGeneral/ComEnableSignalGroupArrayApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "ComGeneral/ComVersionInfoApi",
+            "value": false
+          }
+        ]
+      }
+    ]
+  }
+}

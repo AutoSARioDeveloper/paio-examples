@@ -1,0 +1,133 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "RearDriveUnit",
+  "type": "composition",
+  "description": "ECU composition of RearDriveUnit on SouthZoneCan: Rear drive unit: the traction inverter and the motor of the rear axle.",
+  "ports": [
+    {
+      "name": "RduStatus",
+      "direction": "provided",
+      "port-interface": "IfDriveUnitStatus",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "RduThermal",
+      "direction": "provided",
+      "port-interface": "IfDriveUnitThermal",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "SzVehicleState",
+      "direction": "required",
+      "port-interface": "IfVehicleState",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "RduCommand",
+      "direction": "required",
+      "port-interface": "IfDriveUnitCommand",
+      "port-interface-category": "sender-receiver"
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "RearInverterControl",
+      "swc-ref": "Application/RearInverterControl"
+    },
+    {
+      "name": "RearMotorMonitor",
+      "swc-ref": "Application/RearMotorMonitor"
+    },
+    {
+      "name": "PRTE",
+      "swc-ref": "Composition/PRTE_RearDriveUnit"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Delegation_RduStatus_RearInverterControl",
+      "category": "delegation",
+      "outer-port": "RduStatus",
+      "inner": {
+        "prototype": "RearInverterControl",
+        "port": "RduStatus"
+      }
+    },
+    {
+      "name": "Delegation_RduThermal_RearMotorMonitor",
+      "category": "delegation",
+      "outer-port": "RduThermal",
+      "inner": {
+        "prototype": "RearMotorMonitor",
+        "port": "RduThermal"
+      }
+    },
+    {
+      "name": "Delegation_SzVehicleState_RearInverterControl",
+      "category": "delegation",
+      "outer-port": "SzVehicleState",
+      "inner": {
+        "prototype": "RearInverterControl",
+        "port": "SzVehicleState"
+      }
+    },
+    {
+      "name": "Delegation_RduCommand_RearInverterControl",
+      "category": "delegation",
+      "outer-port": "RduCommand",
+      "inner": {
+        "prototype": "RearInverterControl",
+        "port": "RduCommand"
+      }
+    },
+    {
+      "name": "Assembly_RearInverterControl_RearMotorState_RearMotorMonitor_RearMotorState",
+      "category": "assembly",
+      "provider": {
+        "prototype": "RearInverterControl",
+        "port": "RearMotorState"
+      },
+      "requester": {
+        "prototype": "RearMotorMonitor",
+        "port": "RearMotorState"
+      }
+    },
+    {
+      "name": "Assembly_RearMotorMonitor_RearMotorLimits_RearInverterControl_RearMotorLimits",
+      "category": "assembly",
+      "provider": {
+        "prototype": "RearMotorMonitor",
+        "port": "RearMotorLimits"
+      },
+      "requester": {
+        "prototype": "RearInverterControl",
+        "port": "RearMotorLimits"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_RearInverterControl_RearInverterControl_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_RearInverterControl"
+      },
+      "requester": {
+        "prototype": "RearInverterControl",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_RearMotorMonitor_RearMotorMonitor_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_RearMotorMonitor"
+      },
+      "requester": {
+        "prototype": "RearMotorMonitor",
+        "port": "RpDltLog"
+      }
+    }
+  ]
+}

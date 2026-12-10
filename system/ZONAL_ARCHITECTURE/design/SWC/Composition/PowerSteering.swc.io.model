@@ -1,0 +1,136 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "PowerSteering",
+  "type": "composition",
+  "description": "ECU composition of PowerSteering on WestZoneCan: Electric power steering: the steering angle and torque sensors and the assist motor.",
+  "ports": [
+    {
+      "name": "EpsAngle",
+      "direction": "provided",
+      "port-interface": "IfEpsAngle",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "EpsStatus",
+      "direction": "provided",
+      "port-interface": "IfEpsStatus",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "WzVehicleState",
+      "direction": "required",
+      "port-interface": "IfVehicleState",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "EpsCommand",
+      "direction": "required",
+      "port-interface": "IfEpsCommand",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "BrkWheelSpeed",
+      "direction": "required",
+      "port-interface": "IfBrkWheelSpeed",
+      "port-interface-category": "sender-receiver"
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "SteeringAngleSensing",
+      "swc-ref": "Application/SteeringAngleSensing"
+    },
+    {
+      "name": "SteeringAssistControl",
+      "swc-ref": "Application/SteeringAssistControl"
+    },
+    {
+      "name": "PRTE",
+      "swc-ref": "Composition/PRTE_PowerSteering"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Delegation_EpsAngle_SteeringAngleSensing",
+      "category": "delegation",
+      "outer-port": "EpsAngle",
+      "inner": {
+        "prototype": "SteeringAngleSensing",
+        "port": "EpsAngle"
+      }
+    },
+    {
+      "name": "Delegation_EpsStatus_SteeringAssistControl",
+      "category": "delegation",
+      "outer-port": "EpsStatus",
+      "inner": {
+        "prototype": "SteeringAssistControl",
+        "port": "EpsStatus"
+      }
+    },
+    {
+      "name": "Delegation_WzVehicleState_SteeringAngleSensing",
+      "category": "delegation",
+      "outer-port": "WzVehicleState",
+      "inner": {
+        "prototype": "SteeringAngleSensing",
+        "port": "WzVehicleState"
+      }
+    },
+    {
+      "name": "Delegation_EpsCommand_SteeringAssistControl",
+      "category": "delegation",
+      "outer-port": "EpsCommand",
+      "inner": {
+        "prototype": "SteeringAssistControl",
+        "port": "EpsCommand"
+      }
+    },
+    {
+      "name": "Delegation_BrkWheelSpeed_SteeringAssistControl",
+      "category": "delegation",
+      "outer-port": "BrkWheelSpeed",
+      "inner": {
+        "prototype": "SteeringAssistControl",
+        "port": "BrkWheelSpeed"
+      }
+    },
+    {
+      "name": "Assembly_SteeringAssistControl_SteeringOverlay_SteeringAngleSensing_SteeringOverlay",
+      "category": "assembly",
+      "provider": {
+        "prototype": "SteeringAssistControl",
+        "port": "SteeringOverlay"
+      },
+      "requester": {
+        "prototype": "SteeringAngleSensing",
+        "port": "SteeringOverlay"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_SteeringAngleSensing_SteeringAngleSensing_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SteeringAngleSensing"
+      },
+      "requester": {
+        "prototype": "SteeringAngleSensing",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_SteeringAssistControl_SteeringAssistControl_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SteeringAssistControl"
+      },
+      "requester": {
+        "prototype": "SteeringAssistControl",
+        "port": "RpDltLog"
+      }
+    }
+  ]
+}

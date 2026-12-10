@@ -1,0 +1,126 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "SwcLampSupervisor",
+  "type": "application",
+  "ports": [
+    {
+      "name": "RpSelfTestRequest",
+      "direction": "required",
+      "port-interface": "IfCode",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfCode/code",
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "PpLampFault",
+      "direction": "provided",
+      "port-interface": "IfCode",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfCode/code",
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "name": "SwcLampSupervisorBehavior",
+    "runnable-entities": [
+      {
+        "name": "SwcLampSupervisor_Init",
+        "symbol": "SwcLampSupervisor_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "SwcLampSupervisor_Step",
+        "symbol": "SwcLampSupervisor_Step",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "DspLampFaultCode",
+            "data-element": "code",
+            "p-port-prototype": "PpLampFault"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "DrpSelfTestRequestCode",
+            "data-element": "code",
+            "r-port-prototype": "RpSelfTestRequest"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "timing-event",
+        "name": "SwcLampSupervisorStepTiming",
+        "start-on-event": "SwcLampSupervisor_Step",
+        "period": 0.01
+      },
+      {
+        "type": "init-event",
+        "name": "SwcLampSupervisorInitEvent",
+        "start-on-event": "SwcLampSupervisor_Init"
+      }
+    ]
+  }
+}

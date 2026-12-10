@@ -1,0 +1,451 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "EastZoneCharging",
+  "type": "application",
+  "description": "BatteryCharging of the EastZone (right side of the vehicle (passenger side)): rear right charging port and DC charging ChargeControl on EastZoneCan.",
+  "ports": [
+    {
+      "name": "BatteryChargingStatus",
+      "direction": "provided",
+      "port-interface": "BatteryCharging_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "BatteryCharging_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "BatteryChargingCommand",
+      "direction": "provided",
+      "port-interface": "BatteryCharging_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "BatteryCharging_CS/SetStartStopCharging",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BatteryCharging_CS/SetChargeLimit",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BatteryCharging_CS/SetIsFlapOpen",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "BatteryCharging_CS/SetIsChargingCableLocked",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "ChgPortCommand",
+      "direction": "provided",
+      "port-interface": "IfChgPortCommand",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfChgPortCommand/FlapOpenRequest",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfChgPortCommand/CableLockRequest",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "ChgSessionCommand",
+      "direction": "provided",
+      "port-interface": "IfChgSessionCommand",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfChgSessionCommand/ChargeRequest",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfChgSessionCommand/ChargeLimit",
+          "init-value": {
+            "kind": "numerical",
+            "value": 80
+          }
+        }
+      ]
+    },
+    {
+      "name": "ChgPort",
+      "direction": "required",
+      "port-interface": "IfChgPort",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfChgPort/FlapOpen",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfChgPort/CableConnected",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfChgPort/CableLocked",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "ChgSession",
+      "direction": "required",
+      "port-interface": "IfChgSession",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfChgSession/Indicator",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfChgSession/Charging",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfChgSession/ChargeCurrent",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfChgSession/ChargeVoltage",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfChgSession/StationMaxCurrent",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfChgSession/TimeToComplete",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfChgSession/ChargeLimit",
+          "init-value": {
+            "kind": "numerical",
+            "value": 80
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "EastZoneCharging_Init",
+        "symbol": "EastZoneCharging_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneCharging_Main",
+        "symbol": "EastZoneCharging_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BatteryChargingStatus_Status",
+            "data-element": "Status",
+            "p-port-prototype": "BatteryChargingStatus"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ChgPort_FlapOpen",
+            "data-element": "FlapOpen",
+            "r-port-prototype": "ChgPort"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ChgPort_CableConnected",
+            "data-element": "CableConnected",
+            "r-port-prototype": "ChgPort"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ChgPort_CableLocked",
+            "data-element": "CableLocked",
+            "r-port-prototype": "ChgPort"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ChgSession_Indicator",
+            "data-element": "Indicator",
+            "r-port-prototype": "ChgSession"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ChgSession_Charging",
+            "data-element": "Charging",
+            "r-port-prototype": "ChgSession"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ChgSession_ChargeCurrent",
+            "data-element": "ChargeCurrent",
+            "r-port-prototype": "ChgSession"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ChgSession_ChargeVoltage",
+            "data-element": "ChargeVoltage",
+            "r-port-prototype": "ChgSession"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ChgSession_StationMaxCurrent",
+            "data-element": "StationMaxCurrent",
+            "r-port-prototype": "ChgSession"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ChgSession_TimeToComplete",
+            "data-element": "TimeToComplete",
+            "r-port-prototype": "ChgSession"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ChgSession_ChargeLimit",
+            "data-element": "ChargeLimit",
+            "r-port-prototype": "ChgSession"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_ChgPortCommand_FlapOpenRequest",
+            "data-element": "FlapOpenRequest",
+            "p-port-prototype": "ChgPortCommand"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_ChgPortCommand_CableLockRequest",
+            "data-element": "CableLockRequest",
+            "p-port-prototype": "ChgPortCommand"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_ChgSessionCommand_ChargeRequest",
+            "data-element": "ChargeRequest",
+            "p-port-prototype": "ChgSessionCommand"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_ChgSessionCommand_ChargeLimit",
+            "data-element": "ChargeLimit",
+            "p-port-prototype": "ChgSessionCommand"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneCharging_BatteryCharging_SetStartStopCharging",
+        "symbol": "EastZoneCharging_BatteryCharging_SetStartStopCharging",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneCharging_BatteryCharging_SetChargeLimit",
+        "symbol": "EastZoneCharging_BatteryCharging_SetChargeLimit",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneCharging_BatteryCharging_SetIsFlapOpen",
+        "symbol": "EastZoneCharging_BatteryCharging_SetIsFlapOpen",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneCharging_BatteryCharging_SetIsChargingCableLocked",
+        "symbol": "EastZoneCharging_BatteryCharging_SetIsChargingCableLocked",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "EastZoneChargingInitEvent",
+        "start-on-event": "EastZoneCharging_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "EastZoneChargingMainTiming",
+        "start-on-event": "EastZoneCharging_Main",
+        "period": 0.01,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneCharging_BatteryCharging_SetStartStopCharging",
+        "start-on-event": "EastZoneCharging_BatteryCharging_SetStartStopCharging",
+        "p-port-prototype": "BatteryChargingCommand",
+        "data-element": "SetStartStopCharging"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneCharging_BatteryCharging_SetChargeLimit",
+        "start-on-event": "EastZoneCharging_BatteryCharging_SetChargeLimit",
+        "p-port-prototype": "BatteryChargingCommand",
+        "data-element": "SetChargeLimit"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneCharging_BatteryCharging_SetIsFlapOpen",
+        "start-on-event": "EastZoneCharging_BatteryCharging_SetIsFlapOpen",
+        "p-port-prototype": "BatteryChargingCommand",
+        "data-element": "SetIsFlapOpen"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneCharging_BatteryCharging_SetIsChargingCableLocked",
+        "start-on-event": "EastZoneCharging_BatteryCharging_SetIsChargingCableLocked",
+        "p-port-prototype": "BatteryChargingCommand",
+        "data-element": "SetIsChargingCableLocked"
+      }
+    ]
+  }
+}

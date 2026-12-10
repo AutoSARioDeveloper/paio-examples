@@ -1,0 +1,468 @@
+{
+  "module": {
+    "name": "Mem",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "MemGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "Container for general configuration parameters of the Mem driver. These parameters are always pre-compile.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "MemDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "integer",
+            "name": "MemIndex",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies the InstanceId of this module instance. Shall have the Id 0 if only one instance is present.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": true,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 254
+          },
+          {
+            "type": "enum",
+            "name": "MemInvocation",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Defines how the Mem driver services are accessed and how the Mem driver is scheduled and activated/initialized.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "DIRECT_STATIC",
+              "INDIRECT_DYNAMIC",
+              "INDIRECT_STATIC"
+            ],
+            "literals": [
+              {
+                "name": "DIRECT_STATIC",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "INDIRECT_DYNAMIC",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "INDIRECT_STATIC",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ],
+            "default": "DIRECT_STATIC"
+          },
+          {
+            "type": "float",
+            "name": "MemMainFunctionPeriod",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies the fixed call cycle for Mem_MainFunction() in seconds. Mem does not rely on a fixed cycle time and can be triggered at an arbitrary rate; the configured value shall equal the Schedule Manager setting.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "min-interval-type": "OPEN",
+            "max": 3600,
+            "max-interval-type": "OPEN",
+            "default": 0.005
+          },
+          {
+            "type": "string",
+            "name": "MemNamePrefix",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Depending on the MemInvocation configuration, this prefix is used to reference the Mem driver header structure or the according Mem API functions.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "MemVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Pre-compile switch that enables or disables the Mem_GetVersionInfo API. true: the API is available. false: the API is not available. SWS_BSW_00051 requires the availability of the Get Version Information API to be pre-compile configurable per module under the parameter name VersionInfoApi and SWS_BSW_00236 fixes the default as API not available; the Mem standard module definition defines no such parameter, so this vendor parameter supplies the switch.",
+            "origin": "POPCORNSAR",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "MemEcucPartitionRef",
+            "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "Maps the Mem driver to zero or multiple ECUC partitions to make the driver API available in the according partition(s).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "MemInstance",
+        "mult-min": 1,
+        "mult-max": 65535,
+        "description": "This container contains Mem driver instance specific configuration parameters. Its multiplicity describes the number of Mem driver instances of this Mem driver.",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "multiplicity-config-classes": [
+          {
+            "class": "PRE-COMPILE",
+            "variant": "VARIANT-PRE-COMPILE"
+          }
+        ],
+        "params": [
+          {
+            "type": "integer",
+            "name": "MemInstanceId",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Unique numeric identifier used to reference the Mem driver instance in case several devices of the same type are addressed by one Mem driver. The value is assigned to the symbolic name derived from the MemInstance container short name.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535,
+            "default": 0
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "MemSectorBatch",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "Configuration description of a programmable sector or sector batch. Sector batch means that uniform, contiguous sectors can be configured with one MemSector element. It is recommended to group as many identical sectors as possible.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "integer",
+                "name": "MemEraseSectorSize",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Size of this sector in bytes. A sector is the smallest erasable unit.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 4294967295
+              },
+              {
+                "type": "integer",
+                "name": "MemMinReadSize",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Smallest readable unit in bytes.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 4294967295
+              },
+              {
+                "type": "integer",
+                "name": "MemNumberOfSectors",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Number of contiguous sectors with identical values for MemSectorSize and MemPageSize. If this parameter is set greater than 1, the sectors are grouped to one sector batch.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 4294967295,
+                "default": 1
+              },
+              {
+                "type": "integer",
+                "name": "MemSpecifiedEraseCycles",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Number of specified erase cycles for the memory device (usually given in the device data sheet).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 4294967295
+              },
+              {
+                "type": "integer",
+                "name": "MemStartAddress",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Physical start address of the sector (batch). In case of a sector batch, the physical start address is the address of the first sector; the physical start addresses of the other sectors can be calculated with the MemSectorSize parameter.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": "18446744073709551615"
+              },
+              {
+                "type": "integer",
+                "name": "MemWritePageSize",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Size of a write page of this sector in bytes. A write page is the smallest writable unit.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 4294967295
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "MemSectorBatchEcucPartitionRef",
+                "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Maps the memory area defined by the sector batch to zero or one ECUC partition.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "MemBurstSettings",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Container for burst setting configuration parameters of the Mem driver. Sector bursts can be used for improved performance.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "MemEraseBurstSize",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Size of a sector erase burst in bytes. To use the sector erase burst feature, the physical start address of the sector batch shall be aligned to the sector erase burst size.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 1,
+                    "max": 4294967295
+                  },
+                  {
+                    "type": "integer",
+                    "name": "MemMaxReadSize",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Specifies the maximum number of bytes the MemAcc module requests within one Mem read request.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 1,
+                    "max": 4294967295
+                  },
+                  {
+                    "type": "integer",
+                    "name": "MemWriteBurstSize",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Size of a page write/program burst in bytes. To use the write burst feature, the physical start address shall be aligned to the write burst size.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 1,
+                    "max": 4294967295
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "MemPublishedInformation",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "Additional published parameters not covered by CommonPublishedInformation container. Note that these parameters do not have any configuration class settings, since they are published information.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "integer",
+            "name": "MemErasedValue",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "The contents of an erased memory cell.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PUBLISHED-INFORMATION",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 4294967295
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the Mem driver (internal or external memory driver) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

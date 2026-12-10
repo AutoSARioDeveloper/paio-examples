@@ -1,0 +1,845 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "BswM",
+    "definition": "BswM",
+    "containers": [
+      {
+        "definition": "BswMGeneral",
+        "name": "BswMGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMDevErrorDetect",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMVersionInfoApi",
+            "value": true
+          },
+          {
+            "type": "float",
+            "definition": "BswMGeneral/BswMMainFunctionPeriod",
+            "value": 0.01
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMSdControlEnabled",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMEcuMEnabled",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMSoAdEnabled",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMGenericRequestEnabled",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMSdEnabled",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMComMEnabled",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMEthSMEnabled",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMCanSMEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMDcmEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMEthIfEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMNmEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMNvMEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMLinSMEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "BswMGeneral/BswMLinTPEnabled",
+            "value": false
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": []
+      },
+      {
+        "definition": "BswMConfig",
+        "name": "BswMConfig",
+        "conf-param-values": [],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "BswMConfig/BswMArbitration",
+            "name": "BswMArbitration",
+            "conf-param-values": [],
+            "conf-refer-values": [],
+            "containers": [
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort",
+                "name": "EcuMCurrentState",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMRequestProcessing",
+                    "value": "BSWM_DEFERRED"
+                  }
+                ],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource",
+                    "name": "BswMModeRequestSource",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource/BswMEcuMIndication",
+                        "name": "EcuMState",
+                        "conf-param-values": [],
+                        "conf-refer-values": [],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort",
+                "name": "ComMChMode",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMRequestProcessing",
+                    "value": "BSWM_DEFERRED"
+                  }
+                ],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource",
+                    "name": "BswMModeRequestSource",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource/BswMComMIndication",
+                        "name": "ChEthMode",
+                        "conf-param-values": [],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource/BswMComMIndication/BswMComMChannelRef",
+                            "value": "ComM/ComMConfigSet/ChEth"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort",
+                "name": "EthSMChMode",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMRequestProcessing",
+                    "value": "BSWM_DEFERRED"
+                  }
+                ],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource",
+                    "name": "BswMModeRequestSource",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource/BswMEthSMIndication",
+                        "name": "ChEthState",
+                        "conf-param-values": [],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource/BswMEthSMIndication/BswMEthSMChannelRef",
+                            "value": "ComM/ComMConfigSet/ChEth"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMModeCondition",
+                "name": "CondEcuMStartup",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionType",
+                    "value": "BSWM_EQUALS"
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionMode",
+                    "value": "BswM/BswMConfig/BswMArbitration/EcuMCurrentState"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionValue",
+                    "name": "BswMConditionValue",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionValue/BswMBswMode",
+                        "name": "Value",
+                        "conf-param-values": [
+                          {
+                            "type": "string",
+                            "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionValue/BswMBswMode/BswMBswRequestedMode",
+                            "value": "ECUM_STATE_STARTUP"
+                          }
+                        ],
+                        "conf-refer-values": [],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMModeCondition",
+                "name": "CondSdSubscriber",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionType",
+                    "value": "BSWM_EQUALS"
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionMode",
+                    "value": "BswM/BswMConfig/BswMArbitration/SdEhState"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionValue",
+                    "name": "BswMConditionValue",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionValue/BswMBswMode",
+                        "name": "Value",
+                        "conf-param-values": [
+                          {
+                            "type": "string",
+                            "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionValue/BswMBswMode/BswMBswRequestedMode",
+                            "value": "SD_EVENT_HANDLER_REQUESTED"
+                          }
+                        ],
+                        "conf-refer-values": [],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMModeCondition",
+                "name": "CondEthOnline",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionType",
+                    "value": "BSWM_EQUALS"
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionMode",
+                    "value": "BswM/BswMConfig/BswMArbitration/EthSMChMode"
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionValue",
+                    "name": "BswMConditionValue",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionValue/BswMBswMode",
+                        "name": "Value",
+                        "conf-param-values": [
+                          {
+                            "type": "string",
+                            "definition": "BswMConfig/BswMArbitration/BswMModeCondition/BswMConditionValue/BswMBswMode/BswMBswRequestedMode",
+                            "value": "ETHSM_STATE_ONLINE"
+                          }
+                        ],
+                        "conf-refer-values": [],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMLogicalExpression",
+                "name": "ExprEthOnline",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMLogicalExpression/BswMArgumentRef",
+                    "value": "BswM/BswMConfig/BswMArbitration/CondEthOnline"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMLogicalExpression",
+                "name": "ExprEcuMStartup",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMLogicalExpression/BswMArgumentRef",
+                    "value": "BswM/BswMConfig/BswMArbitration/CondEcuMStartup"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMLogicalExpression",
+                "name": "ExprSdSubscriber",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMLogicalExpression/BswMArgumentRef",
+                    "value": "BswM/BswMConfig/BswMArbitration/CondSdSubscriber"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMRule",
+                "name": "RuleBswInit",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMRuleInitState",
+                    "value": "BSWM_FALSE"
+                  },
+                  {
+                    "type": "boolean",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMNestedExecutionOnly",
+                    "value": false
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMRuleExpressionRef",
+                    "value": "BswM/BswMConfig/BswMArbitration/ExprEcuMStartup"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMRuleTrueActionList",
+                    "value": "BswM/BswMConfig/BswMModeControl/AlBswInit"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMRule",
+                "name": "RuleEthOnline",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMRuleInitState",
+                    "value": "BSWM_FALSE"
+                  },
+                  {
+                    "type": "boolean",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMNestedExecutionOnly",
+                    "value": false
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMRuleExpressionRef",
+                    "value": "BswM/BswMConfig/BswMArbitration/ExprEthOnline"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "BswMConfig/BswMArbitration/BswMRule/BswMRuleTrueActionList",
+                    "value": "BswM/BswMConfig/BswMModeControl/AlEthOnline"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort",
+                "name": "SdEhState",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMRequestProcessing",
+                    "value": "BSWM_DEFERRED"
+                  }
+                ],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource",
+                    "name": "BswMModeRequestSource",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource/BswMSdEventHandlerCurrentState",
+                        "name": "Eh0State",
+                        "conf-param-values": [],
+                        "conf-refer-values": [
+                          {
+                            "definition": "BswMConfig/BswMArbitration/BswMModeRequestPort/BswMModeRequestSource/BswMSdEventHandlerCurrentState/BswMSdEventHandlerRef",
+                            "value": "Sd/SdConfig/EthNet/SrvTelemetry/Eh0",
+                            "type": "reference"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "BswMConfig/BswMModeControl",
+            "name": "BswMModeControl",
+            "conf-param-values": [],
+            "conf-refer-values": [],
+            "containers": [
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "ComStackInit",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMEcuMDriverInitListBswM",
+                        "name": "Kind",
+                        "conf-param-values": [],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMEcuMDriverInitListBswM/BswMEcuMDriverInitListBswMRef",
+                            "value": "EcuM/EcuMConfiguration/EcuMFlexConfiguration/ComStack"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "AllowComEth",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMComMAllowCom",
+                        "name": "Kind",
+                        "conf-param-values": [
+                          {
+                            "type": "boolean",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMComMAllowCom/BswMComAllowed",
+                            "value": true
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMComMAllowCom/BswMComMAllowChannelRef",
+                            "value": "ComM/ComMConfigSet/ChEth"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "ReqFullBswM",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMComMModeSwitch",
+                        "name": "Kind",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMComMModeSwitch/BswMComMRequestedMode",
+                            "value": "BSWM_COMM_FULL_COMMUNICATION"
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMComMModeSwitch/BswMComMUserRef",
+                            "value": "ComM/ComMConfigSet/UsrBswM"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "RteStartAction",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMRteStart",
+                        "name": "Kind",
+                        "conf-param-values": [],
+                        "conf-refer-values": [],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "SdServerAvailable",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest",
+                        "name": "Kind",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerServiceState",
+                            "value": "BSWM_SD_SERVER_SERVICE_AVAILABLE"
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerMethodsRef",
+                            "value": "Sd/SdConfig/EthNet/SrvTelemetry"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMAction",
+                "name": "SdCalcServerAvailable",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions",
+                    "name": "BswMAvailableActions",
+                    "conf-param-values": [],
+                    "conf-refer-values": [],
+                    "containers": [
+                      {
+                        "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest",
+                        "name": "Kind",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerServiceState",
+                            "value": "BSWM_SD_SERVER_SERVICE_AVAILABLE"
+                          }
+                        ],
+                        "conf-refer-values": [
+                          {
+                            "type": "reference",
+                            "definition": "BswMConfig/BswMModeControl/BswMAction/BswMAvailableActions/BswMSdServerServiceModeRequest/BswMSdServerMethodsRef",
+                            "value": "Sd/SdConfig/EthNet/SrvCalc"
+                          }
+                        ],
+                        "containers": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMActionList",
+                "name": "AlBswInit",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListExecution",
+                    "value": "BSWM_TRIGGER"
+                  }
+                ],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item0",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 0
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/ComStackInit"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item1",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 1
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/RteStartAction"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item2",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 2
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/AllowComEth"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item3",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 3
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/ReqFullBswM"
+                      }
+                    ],
+                    "containers": []
+                  }
+                ]
+              },
+              {
+                "definition": "BswMConfig/BswMModeControl/BswMActionList",
+                "name": "AlEthOnline",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListExecution",
+                    "value": "BSWM_TRIGGER"
+                  }
+                ],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item2",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 0
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/SdServerAvailable"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem",
+                    "name": "Item3",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemIndex",
+                        "value": 1
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMAbortOnFail",
+                        "value": false
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "BswMConfig/BswMModeControl/BswMActionList/BswMActionListItem/BswMActionListItemRef",
+                        "value": "BswM/BswMConfig/BswMModeControl/SdCalcServerAvailable"
+                      }
+                    ],
+                    "containers": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "ecu": "PROVIDER"
+  }
+}

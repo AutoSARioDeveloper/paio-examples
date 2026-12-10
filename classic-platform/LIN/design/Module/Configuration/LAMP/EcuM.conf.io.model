@@ -1,0 +1,545 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "EcuM",
+    "definition": "EcuM",
+    "ecu": "LAMP",
+    "containers": [
+      {
+        "definition": "EcuMConfiguration",
+        "name": "EcuMConfiguration",
+        "containers": [
+          {
+            "definition": "EcuMConfiguration/EcuMCommonConfiguration",
+            "name": "EcuMCommonConfiguration",
+            "containers": [
+              {
+                "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource",
+                "name": "WakeupSource_LinBody",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource/EcuMWakeupSourceId",
+                    "value": 6
+                  },
+                  {
+                    "type": "boolean",
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource/EcuMWakeupSourcePolling",
+                    "value": false
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource/EcuMComMChannelRef",
+                    "value": "ComM/ComMConfigSet/LinBody"
+                  }
+                ]
+              },
+              {
+                "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMDefaultShutdownTarget",
+                "name": "EcuMDefaultShutdownTarget",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMDefaultShutdownTarget/EcuMDefaultShutdownTarget",
+                    "value": "EcuMShutdownTargetOff"
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMDefaultShutdownTarget/EcuMDefaultResetModeRef",
+                    "value": "EcuM/EcuMConfiguration/EcuMFlexConfiguration/McuReset"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMDefaultShutdownTarget/EcuMDefaultSleepModeRef",
+                    "value": "EcuM/EcuMConfiguration/EcuMCommonConfiguration/Halt"
+                  }
+                ]
+              },
+              {
+                "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMSleepMode",
+                "name": "Poll",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMSleepMode/EcuMSleepModeId",
+                    "value": 1
+                  },
+                  {
+                    "type": "boolean",
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMSleepMode/EcuMSleepModeSuspend",
+                    "value": false
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMSleepMode/EcuMSleepModeMcuModeRef",
+                    "value": "Mcu/McuModuleConfiguration/Normal"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMSleepMode/EcuMWakeupSourceMask",
+                    "value": "EcuM/EcuMConfiguration/EcuMCommonConfiguration/WakeupSource_LinBody"
+                  }
+                ]
+              },
+              {
+                "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMDriverInitListOne",
+                "name": "EcuMDriverInitListOne",
+                "containers": [
+                  {
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMDriverInitListOne/EcuMDriverInitItem",
+                    "name": "McuInit",
+                    "conf-param-values": [
+                      {
+                        "type": "enum",
+                        "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMDriverInitListOne/EcuMDriverInitItem/EcuMModuleParameter",
+                        "value": "POSTBUILD_PTR"
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "foreign-reference",
+                        "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMDriverInitListOne/EcuMDriverInitItem/EcuMModuleRef",
+                        "value": "EcucConfigVal/LAMP/Mcu",
+                        "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMDriverInitListOne/EcuMDriverInitItem",
+                    "name": "BswMPreInit",
+                    "conf-param-values": [
+                      {
+                        "type": "enum",
+                        "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMDriverInitListOne/EcuMDriverInitItem/EcuMModuleParameter",
+                        "value": "POSTBUILD_PTR"
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "foreign-reference",
+                        "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMDriverInitListOne/EcuMDriverInitItem/EcuMModuleRef",
+                        "value": "EcucConfigVal/LAMP/BswM",
+                        "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+                      }
+                    ]
+                  },
+                  {
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMDriverInitListOne/EcuMDriverInitItem",
+                    "name": "DltInit",
+                    "conf-param-values": [
+                      {
+                        "type": "enum",
+                        "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMDriverInitListOne/EcuMDriverInitItem/EcuMModuleParameter",
+                        "value": "POSTBUILD_PTR"
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "foreign-reference",
+                        "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMDriverInitListOne/EcuMDriverInitItem/EcuMModuleRef",
+                        "value": "EcucConfigVal/LAMP/Dlt",
+                        "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMPredefinedWakeupSource",
+                "name": "Power",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMPredefinedWakeupSource/EcuMPredefinedWakeupSource",
+                    "value": "POWER"
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMPredefinedWakeupSource/EcuMResetReasonRef",
+                    "value": "Mcu/McuPublishedInformation/PowerOn",
+                    "type": "reference"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMPredefinedWakeupSource",
+                "name": "Reset",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMPredefinedWakeupSource/EcuMPredefinedWakeupSource",
+                    "value": "RESET"
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMPredefinedWakeupSource/EcuMResetReasonRef",
+                    "value": "Mcu/McuPublishedInformation/Software",
+                    "type": "reference"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource",
+                "name": "WakeupPin",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource/EcuMWakeupSourceId",
+                    "value": 5
+                  },
+                  {
+                    "type": "float",
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource/EcuMValidationTimeout",
+                    "value": 0.02
+                  },
+                  {
+                    "type": "boolean",
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource/EcuMWakeupSourcePolling",
+                    "value": true
+                  }
+                ],
+                "conf-refer-values": [],
+                "containers": []
+              },
+              {
+                "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMSleepMode",
+                "name": "Halt",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMSleepMode/EcuMSleepModeId",
+                    "value": 0
+                  },
+                  {
+                    "type": "boolean",
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMSleepMode/EcuMSleepModeSuspend",
+                    "value": true
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMSleepMode/EcuMSleepModeMcuModeRef",
+                    "value": "Mcu/McuModuleConfiguration/Sleep",
+                    "type": "reference"
+                  },
+                  {
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMSleepMode/EcuMWakeupSourceMask",
+                    "value": "EcuM/EcuMConfiguration/EcuMCommonConfiguration/WakeupPin",
+                    "type": "reference"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMDriverInitListZero",
+                "name": "EcuMDriverInitListZero",
+                "containers": [
+                  {
+                    "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMDriverInitListZero/EcuMDriverInitItem",
+                    "name": "DetInit",
+                    "conf-param-values": [
+                      {
+                        "type": "enum",
+                        "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMDriverInitListZero/EcuMDriverInitItem/EcuMModuleParameter",
+                        "value": "POSTBUILD_PTR"
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "type": "foreign-reference",
+                        "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMDriverInitListZero/EcuMDriverInitItem/EcuMModuleRef",
+                        "value": "EcucConfigVal/LAMP/Det",
+                        "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMDefaultAppMode",
+                "value": "Os/OSDEFAULTAPPMODE"
+              },
+              {
+                "type": "reference",
+                "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMOSResource",
+                "value": "Os/RES_AUTOSAR_ECUM"
+              }
+            ],
+            "conf-param-values": [
+              {
+                "type": "boolean",
+                "definition": "EcuMConfiguration/EcuMCommonConfiguration/EcuMIgnoreWakeupEvValOffPreOS",
+                "value": false
+              }
+            ]
+          },
+          {
+            "definition": "EcuMConfiguration/EcuMFlexConfiguration",
+            "name": "EcuMFlexConfiguration",
+            "containers": [
+              {
+                "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMResetMode",
+                "name": "McuReset",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMResetMode/EcuMResetModeId",
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMShutdownCause",
+                "name": "ECUM_CAUSE_ECU_STATE",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMShutdownCause/EcuMShutdownCauseId",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMFlexUserConfig",
+                "name": "VecuMaster",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMFlexUserConfig/EcuMFlexUser",
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMGoDownAllowedUsers",
+                "name": "GoDownUsers",
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMGoDownAllowedUsers/EcuMGoDownAllowedUserRef",
+                    "value": "EcuM/EcuMConfiguration/EcuMFlexConfiguration/VecuMaster"
+                  }
+                ]
+              },
+              {
+                "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM",
+                "name": "ComStack",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM/EcuMDriverInitItem",
+                    "name": "ComInit",
+                    "conf-param-values": [
+                      {
+                        "type": "enum",
+                        "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM/EcuMDriverInitItem/EcuMModuleParameter",
+                        "value": "POSTBUILD_PTR"
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM/EcuMDriverInitItem/EcuMModuleRef",
+                        "value": "EcucConfigVal/LAMP/Com",
+                        "type": "foreign-reference",
+                        "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM/EcuMDriverInitItem",
+                    "name": "LinIfInit",
+                    "conf-param-values": [
+                      {
+                        "type": "enum",
+                        "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM/EcuMDriverInitItem/EcuMModuleParameter",
+                        "value": "POSTBUILD_PTR"
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM/EcuMDriverInitItem/EcuMModuleRef",
+                        "value": "EcucConfigVal/LAMP/LinIf",
+                        "type": "foreign-reference",
+                        "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM/EcuMDriverInitItem",
+                    "name": "LSduRInit",
+                    "conf-param-values": [
+                      {
+                        "type": "enum",
+                        "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM/EcuMDriverInitItem/EcuMModuleParameter",
+                        "value": "POSTBUILD_PTR"
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM/EcuMDriverInitItem/EcuMModuleRef",
+                        "value": "EcucConfigVal/LAMP/LSduR",
+                        "type": "foreign-reference",
+                        "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM/EcuMDriverInitItem",
+                    "name": "PduRInit",
+                    "conf-param-values": [
+                      {
+                        "type": "enum",
+                        "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM/EcuMDriverInitItem/EcuMModuleParameter",
+                        "value": "POSTBUILD_PTR"
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM/EcuMDriverInitItem/EcuMModuleRef",
+                        "value": "EcucConfigVal/LAMP/PduR",
+                        "type": "foreign-reference",
+                        "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM/EcuMDriverInitItem",
+                    "name": "LinSMInit",
+                    "conf-param-values": [
+                      {
+                        "type": "enum",
+                        "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM/EcuMDriverInitItem/EcuMModuleParameter",
+                        "value": "POSTBUILD_PTR"
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM/EcuMDriverInitItem/EcuMModuleRef",
+                        "value": "EcucConfigVal/LAMP/LinSM",
+                        "type": "foreign-reference",
+                        "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM/EcuMDriverInitItem",
+                    "name": "ComMInit",
+                    "conf-param-values": [
+                      {
+                        "type": "enum",
+                        "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM/EcuMDriverInitItem/EcuMModuleParameter",
+                        "value": "POSTBUILD_PTR"
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM/EcuMDriverInitItem/EcuMModuleRef",
+                        "value": "EcucConfigVal/LAMP/ComM",
+                        "type": "foreign-reference",
+                        "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+                      }
+                    ],
+                    "containers": []
+                  },
+                  {
+                    "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM/EcuMDriverInitItem",
+                    "name": "LinInit",
+                    "conf-param-values": [
+                      {
+                        "type": "enum",
+                        "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM/EcuMDriverInitItem/EcuMModuleParameter",
+                        "value": "POSTBUILD_PTR"
+                      }
+                    ],
+                    "conf-refer-values": [
+                      {
+                        "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMDriverInitListBswM/EcuMDriverInitItem/EcuMModuleRef",
+                        "value": "EcucConfigVal/LAMP/Lin",
+                        "type": "foreign-reference",
+                        "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+                      }
+                    ],
+                    "containers": []
+                  }
+                ]
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "EcuMConfiguration/EcuMFlexConfiguration/EcuMNormalMcuModeRef",
+                "value": "Mcu/McuModuleConfiguration/Normal"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "EcuMGeneral",
+        "name": "EcuMGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "EcuMGeneral/EcuMDevErrorDetect",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "EcuMGeneral/EcuMVersionInfoApi",
+            "value": false
+          },
+          {
+            "type": "float",
+            "definition": "EcuMGeneral/EcuMMainFunctionPeriod",
+            "value": 0.01
+          }
+        ]
+      },
+      {
+        "definition": "EcuMFlexGeneral",
+        "name": "EcuMFlexGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "EcuMFlexGeneral/EcuMAlarmClockPresent",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EcuMFlexGeneral/EcuMModeHandling",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "EcuMFlexGeneral/EcuMResetLoopDetection",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "EcuMFlexGeneral/EcuMSetProgrammableInterrupts",
+            "value": false
+          }
+        ]
+      }
+    ]
+  }
+}

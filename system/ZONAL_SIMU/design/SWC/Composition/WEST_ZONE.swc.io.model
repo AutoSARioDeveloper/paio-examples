@@ -1,0 +1,136 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "WEST_ZONE",
+  "type": "composition",
+  "ports": [
+    {
+      "name": "DoorStatus",
+      "direction": "provided",
+      "port-interface": "Door_SR",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "DoorOperation",
+      "direction": "provided",
+      "port-interface": "Door_CS",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "EpsCan",
+      "direction": "required",
+      "port-interface": "EpsCan_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "EpsCan_SR/SteeringAngle",
+          "data-update-period": 0,
+          "timeout": 0,
+          "alive-timeout": 0,
+          "enable-update": false,
+          "handle-data-status": false,
+          "handle-never-received": false
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "EpsCan_SR/EpsStatus",
+          "data-update-period": 0,
+          "timeout": 0,
+          "alive-timeout": 0,
+          "enable-update": false,
+          "handle-data-status": false,
+          "handle-never-received": false
+        }
+      ]
+    },
+    {
+      "name": "SteeringStatus",
+      "direction": "provided",
+      "port-interface": "Steering_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "Steering_SR/SteeringAngle",
+          "data-update-period": 0,
+          "minimum-send-interval": 0,
+          "transmission-ack-timeout": 0,
+          "use-e2e-protection": false
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "Steering_SR/EpsStatus",
+          "data-update-period": 0,
+          "minimum-send-interval": 0,
+          "transmission-ack-timeout": 0,
+          "use-e2e-protection": false
+        }
+      ]
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "PRTE",
+      "swc-ref": "Composition/PRTE_WEST_ZONE"
+    },
+    {
+      "name": "WestDoorCtrl",
+      "swc-ref": "Application/WestDoorCtrl"
+    },
+    {
+      "name": "WestSteering",
+      "swc-ref": "Application/WestSteering"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Delegation_DoorStatus_WestDoorCtrl",
+      "category": "delegation",
+      "outer-port": "DoorStatus",
+      "inner": {
+        "prototype": "WestDoorCtrl",
+        "port": "DoorStatus"
+      }
+    },
+    {
+      "name": "Delegation_DoorOperation_WestDoorCtrl",
+      "category": "delegation",
+      "outer-port": "DoorOperation",
+      "inner": {
+        "prototype": "WestDoorCtrl",
+        "port": "DoorOperation"
+      }
+    },
+    {
+      "name": "Delegation_EpsCan_WestSteering",
+      "category": "delegation",
+      "outer-port": "EpsCan",
+      "inner": {
+        "prototype": "WestSteering",
+        "port": "EpsCan"
+      }
+    },
+    {
+      "name": "Delegation_SteeringStatus_WestSteering",
+      "category": "delegation",
+      "outer-port": "SteeringStatus",
+      "inner": {
+        "prototype": "WestSteering",
+        "port": "SteeringStatus"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_UR_WestZone_WestDoorCtrl_UR_WestZone",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "UR_WestZone"
+      },
+      "requester": {
+        "prototype": "WestDoorCtrl",
+        "port": "UR_WestZone"
+      }
+    }
+  ]
+}

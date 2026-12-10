@@ -1,0 +1,87 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "ECU",
+  "type": "composition",
+  "ports": [],
+  "prototypes": [
+    {
+      "name": "Sensor",
+      "swc-ref": "Application/Sensor"
+    },
+    {
+      "name": "Processor",
+      "swc-ref": "Application/Processor"
+    },
+    {
+      "name": "Actuator",
+      "swc-ref": "Application/Actuator"
+    },
+    {
+      "name": "PRTE",
+      "swc-ref": "Composition/PRTE_ECU"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "SensorData",
+      "category": "assembly",
+      "provider": {
+        "prototype": "Sensor",
+        "port": "PpSensorData"
+      },
+      "requester": {
+        "prototype": "Processor",
+        "port": "RpSensorData"
+      }
+    },
+    {
+      "name": "ProcessedData",
+      "category": "assembly",
+      "provider": {
+        "prototype": "Processor",
+        "port": "PpProcessedData"
+      },
+      "requester": {
+        "prototype": "Actuator",
+        "port": "RpProcessedData"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_Sensor_Sensor_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_Sensor"
+      },
+      "requester": {
+        "prototype": "Sensor",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_Processor_Processor_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_Processor"
+      },
+      "requester": {
+        "prototype": "Processor",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_Actuator_Actuator_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_Actuator"
+      },
+      "requester": {
+        "prototype": "Actuator",
+        "port": "RpDltLog"
+      }
+    }
+  ]
+}

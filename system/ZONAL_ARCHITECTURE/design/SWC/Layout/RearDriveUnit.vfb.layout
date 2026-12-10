@@ -1,0 +1,344 @@
+{
+  "version": "1.0.0",
+  "composition-name": "RearDriveUnit",
+  "canvas-viewport": {
+    "x": -34.222222222222214,
+    "y": 35.7962962962963,
+    "zoom": 1.4037037037037037
+  },
+  "composition-layout": {
+    "position": {
+      "x": 60,
+      "y": 32
+    },
+    "size": {
+      "width": 1080,
+      "height": 586
+    }
+  },
+  "boundary-port-positions": [
+    {
+      "port": "RduStatus",
+      "side": "right",
+      "offset": 238
+    },
+    {
+      "port": "RduThermal",
+      "side": "right",
+      "offset": 171
+    },
+    {
+      "port": "SzVehicleState",
+      "side": "left",
+      "offset": 238
+    },
+    {
+      "port": "RduCommand",
+      "side": "left",
+      "offset": 266
+    }
+  ],
+  "prototype-layouts": [
+    {
+      "name": "RearInverterControl",
+      "position": {
+        "x": 874,
+        "y": 228
+      },
+      "size": {
+        "width": 168,
+        "height": 128
+      },
+      "port-positions": [
+        {
+          "port": "RduStatus",
+          "x": 168,
+          "y": 42
+        },
+        {
+          "port": "SzVehicleState",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "RduCommand",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "RearMotorState",
+          "x": 168,
+          "y": 70
+        },
+        {
+          "port": "RearMotorLimits",
+          "x": 0,
+          "y": 98
+        },
+        {
+          "port": "RpDltLog",
+          "x": 168,
+          "y": 98
+        }
+      ]
+    },
+    {
+      "name": "RearMotorMonitor",
+      "position": {
+        "x": 586,
+        "y": 161
+      },
+      "size": {
+        "width": 160,
+        "height": 128
+      },
+      "port-positions": [
+        {
+          "port": "RduThermal",
+          "x": 160,
+          "y": 42
+        },
+        {
+          "port": "RearMotorLimits",
+          "x": 160,
+          "y": 70
+        },
+        {
+          "port": "RearMotorState",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "RpDltLog",
+          "x": 160,
+          "y": 98
+        }
+      ]
+    },
+    {
+      "name": "PRTE",
+      "position": {
+        "x": 158,
+        "y": 337
+      },
+      "size": {
+        "width": 300,
+        "height": 212
+      },
+      "port-positions": [
+        {
+          "port": "UR_UsrBswM",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "UM_UsrBswM",
+          "x": 300,
+          "y": 42
+        },
+        {
+          "port": "SwcMessageService_RearInverterControl",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "SwcMessageService_RearMotorMonitor",
+          "x": 0,
+          "y": 98
+        },
+        {
+          "port": "currentMode",
+          "x": 300,
+          "y": 70
+        },
+        {
+          "port": "StateRequest_VecuMaster",
+          "x": 0,
+          "y": 126
+        },
+        {
+          "port": "ShutdownTarget_VecuMaster",
+          "x": 0,
+          "y": 154
+        },
+        {
+          "port": "BootTarget_VecuMaster",
+          "x": 0,
+          "y": 182
+        }
+      ]
+    }
+  ],
+  "interface-mapping-layouts": [],
+  "connector-layouts": [
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_RearInverterControl"
+      },
+      "requester": {
+        "prototype": "RearInverterControl",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 114,
+          "y": 407
+        },
+        {
+          "x": 114,
+          "y": 573
+        },
+        {
+          "x": 1076,
+          "y": 573
+        },
+        {
+          "x": 1076,
+          "y": 326
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_RearMotorMonitor"
+      },
+      "requester": {
+        "prototype": "RearMotorMonitor",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 124,
+          "y": 435
+        },
+        {
+          "x": 124,
+          "y": 313
+        },
+        {
+          "x": 780,
+          "y": 313
+        },
+        {
+          "x": 780,
+          "y": 259
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "RearInverterControl",
+        "port": "RearMotorState"
+      },
+      "requester": {
+        "prototype": "RearMotorMonitor",
+        "port": "RearMotorState"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 1086,
+          "y": 298
+        },
+        {
+          "x": 1086,
+          "y": 380
+        },
+        {
+          "x": 492,
+          "y": 380
+        },
+        {
+          "x": 492,
+          "y": 203
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "RearMotorMonitor",
+        "port": "RearMotorLimits"
+      },
+      "requester": {
+        "prototype": "RearInverterControl",
+        "port": "RearMotorLimits"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 790,
+          "y": 231
+        },
+        {
+          "x": 790,
+          "y": 326
+        }
+      ]
+    },
+    {
+      "category": "delegation",
+      "outer-port": "RduCommand",
+      "inner": {
+        "prototype": "RearInverterControl",
+        "port": "RduCommand"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "RduStatus",
+      "inner": {
+        "prototype": "RearInverterControl",
+        "port": "RduStatus"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "RduThermal",
+      "inner": {
+        "prototype": "RearMotorMonitor",
+        "port": "RduThermal"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "SzVehicleState",
+      "inner": {
+        "prototype": "RearInverterControl",
+        "port": "SzVehicleState"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 793,
+          "y": 270
+        },
+        {
+          "x": 746,
+          "y": 317
+        },
+        {
+          "x": 586,
+          "y": 317
+        },
+        {
+          "x": 539,
+          "y": 270
+        }
+      ]
+    }
+  ]
+}

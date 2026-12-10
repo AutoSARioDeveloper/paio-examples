@@ -1,0 +1,419 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "Dlt",
+    "definition": "Dlt",
+    "ecu": "BatteryManagement",
+    "containers": [
+      {
+        "definition": "DltGeneral",
+        "name": "DltGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "DltGeneral/DltGeneralDevErrorDetect",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "DltGeneral/DltGeneralTimeStampSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "DltGeneral/DltGeneralTrafficShapingSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "DltGeneral/DltGeneralVersionInfoApi",
+            "value": true
+          },
+          {
+            "type": "integer",
+            "definition": "DltGeneral/DltMaxNumberOfChannels",
+            "value": 1
+          },
+          {
+            "type": "integer",
+            "definition": "DltGeneral/DltProtocolVersion",
+            "value": 2
+          },
+          {
+            "type": "boolean",
+            "definition": "DltGeneral/DltGeneralInjectionSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "DltGeneral/DltGeneralNvRAMSupport",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "DltGeneral/DltGeneralRegisterContextNotification",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "DltGeneral/DltGeneralRxDataPathSupport",
+            "value": false
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": []
+      },
+      {
+        "definition": "DltConfigSet",
+        "name": "DltConfigSet",
+        "conf-param-values": [],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "DltConfigSet/DltProtocol",
+            "name": "DltProtocol",
+            "conf-param-values": [
+              {
+                "type": "boolean",
+                "definition": "DltConfigSet/DltProtocol/DltHeaderUseEcuId",
+                "value": true
+              },
+              {
+                "type": "boolean",
+                "definition": "DltConfigSet/DltProtocol/DltHeaderUseSessionID",
+                "value": true
+              },
+              {
+                "type": "boolean",
+                "definition": "DltConfigSet/DltProtocol/DltHeaderUseTimestamp",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "DltConfigSet/DltProtocol/DltUseExtHeaderInNonVerbMode",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "DltConfigSet/DltProtocol/DltUseVerboseMode",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": [
+              {
+                "definition": "DltConfigSet/DltProtocol/DltEcuId",
+                "name": "DltEcuId",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "DltConfigSet/DltProtocol/DltEcuId/DltEcuIdValueChoice",
+                    "name": "DltEcuIdValueChoice",
+                    "conf-param-values": [
+                      {
+                        "type": "string",
+                        "definition": "DltConfigSet/DltProtocol/DltEcuId/DltEcuIdValueChoice/DltEcuIdValue",
+                        "value": "BMSC"
+                      }
+                    ],
+                    "conf-refer-values": [],
+                    "containers": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "DltConfigSet/DltLogLevelSetting",
+            "name": "DltLogLevelSetting",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "DltConfigSet/DltLogLevelSetting/DltDefaultLogLevel",
+                "value": "DLT_LOG_INFO"
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          },
+          {
+            "definition": "DltConfigSet/DltTraceStatusSetting",
+            "name": "DltTraceStatusSetting",
+            "conf-param-values": [
+              {
+                "type": "boolean",
+                "definition": "DltConfigSet/DltTraceStatusSetting/DltDefaultTraceStatus",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          },
+          {
+            "definition": "DltConfigSet/DltLogOutput",
+            "name": "DltLogOutput",
+            "conf-param-values": [],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "DltConfigSet/DltLogOutput/DltDefaultLogChannelRef",
+                "value": "Dlt/DltConfigSet/DltLogOutput/ConsoleChannel"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "DltConfigSet/DltLogOutput/DltLogChannel",
+                "name": "ConsoleChannel",
+                "conf-param-values": [
+                  {
+                    "type": "float",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannel/DltLogChannelBufferOverflowTimer",
+                    "value": 0.05
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannel/DltLogChannelBufferSize",
+                    "value": 8192
+                  },
+                  {
+                    "type": "string",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannel/DltLogChannelId",
+                    "value": "CONS"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannel/DltLogChannelMaxMessageLength",
+                    "value": 256
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannel/DltLogChannelMaxNumOfRetries",
+                    "value": 1
+                  },
+                  {
+                    "type": "boolean",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannel/DltLogChannelSegmentationSupported",
+                    "value": false
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannel/DltLogChannelThreshold",
+                    "value": "DLT_LOG_INFO"
+                  },
+                  {
+                    "type": "float",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannel/DltLogChannelTransmitCycle",
+                    "value": 0.01
+                  },
+                  {
+                    "type": "boolean",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannel/DltLogTraceStatusFlag",
+                    "value": false
+                  }
+                ],
+                "conf-refer-values": [],
+                "containers": []
+              },
+              {
+                "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment",
+                "name": "AssignCellMonitor",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelAssignmentSwcContextRef",
+                    "value": "Dlt/CellMonitor/MainContext"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelRef",
+                    "value": "Dlt/DltConfigSet/DltLogOutput/ConsoleChannel"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment",
+                "name": "AssignStateEstimator",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelAssignmentSwcContextRef",
+                    "value": "Dlt/StateEstimator/MainContext"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelRef",
+                    "value": "Dlt/DltConfigSet/DltLogOutput/ConsoleChannel"
+                  }
+                ],
+                "containers": []
+              },
+              {
+                "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment",
+                "name": "AssignContactorControl",
+                "conf-param-values": [],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelAssignmentSwcContextRef",
+                    "value": "Dlt/ContactorControl/MainContext"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "DltConfigSet/DltLogOutput/DltLogChannelAssignment/DltLogChannelRef",
+                    "value": "Dlt/DltConfigSet/DltLogOutput/ConsoleChannel"
+                  }
+                ],
+                "containers": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "DltSwc",
+        "name": "CellMonitor",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "DltSwc/DltSwcSessionId",
+            "value": 4096
+          },
+          {
+            "type": "boolean",
+            "definition": "DltSwc/DltSwcSupportLogLevelAndTraceStatusChangeNotification",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcLogMessageLength",
+            "value": 200
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcTraceMessageLength",
+            "value": 128
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "DltSwc/DltSwcContext",
+            "name": "MainContext",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcApplicationId",
+                "value": 1112363843
+              },
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcContextId",
+                "value": 1128614988
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "DltSwc",
+        "name": "StateEstimator",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "DltSwc/DltSwcSessionId",
+            "value": 4097
+          },
+          {
+            "type": "boolean",
+            "definition": "DltSwc/DltSwcSupportLogLevelAndTraceStatusChangeNotification",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcLogMessageLength",
+            "value": 200
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcTraceMessageLength",
+            "value": 128
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "DltSwc/DltSwcContext",
+            "name": "MainContext",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcApplicationId",
+                "value": 1112363843
+              },
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcContextId",
+                "value": 1397703493
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          }
+        ]
+      },
+      {
+        "definition": "DltSwc",
+        "name": "ContactorControl",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "DltSwc/DltSwcSessionId",
+            "value": 4098
+          },
+          {
+            "type": "boolean",
+            "definition": "DltSwc/DltSwcSupportLogLevelAndTraceStatusChangeNotification",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcLogMessageLength",
+            "value": 200
+          },
+          {
+            "type": "integer",
+            "definition": "DltSwc/MaxSwcTraceMessageLength",
+            "value": 128
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": [
+          {
+            "definition": "DltSwc/DltSwcContext",
+            "name": "MainContext",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcApplicationId",
+                "value": 1112363843
+              },
+              {
+                "type": "integer",
+                "definition": "DltSwc/DltSwcContext/DltSwcContextId",
+                "value": 1129270868
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          }
+        ]
+      }
+    ]
+  }
+}

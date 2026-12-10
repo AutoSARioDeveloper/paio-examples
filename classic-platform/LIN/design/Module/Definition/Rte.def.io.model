@@ -1,0 +1,3473 @@
+{
+  "module": {
+    "name": "Rte",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "RteBswGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "RteSchMVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "RteBswModuleInstance",
+        "mult-min": 0,
+        "mult-max": 65535,
+        "origin": "AUTOSAR_ECUC",
+        "refers": [
+          {
+            "type": "foreign-reference",
+            "name": "RteBswImplementationRef",
+            "destination": "BSW-IMPLEMENTATION",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "destination-type": "BSW-IMPLEMENTATION"
+          },
+          {
+            "type": "foreign-reference",
+            "name": "RteBswModuleConfigurationRef",
+            "destination": "ECUC-MODULE-CONFIGURATION-VALUES",
+            "mult-min": 0,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "destination-type": "ECUC-MODULE-CONFIGURATION-VALUES"
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "RteBswEventToIsrMapping",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "Maps a BswModuleEntity onto an OsIsr based on the activating BswEvent.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "RteBswPositionInIsr",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Each BswSchedulableEntity activation mapped to an OsIsr has a specific position within the ISR2 execution.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              }
+            ],
+            "refers": [
+              {
+                "type": "foreign-reference",
+                "name": "RteBswIsrEventRef",
+                "destination": "BSW-EVENT",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to the BswEvent.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "BSW-EVENT"
+              },
+              {
+                "type": "reference",
+                "name": "RteBswMappedToIsrRef",
+                "destination": "Os/OsIsr",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to the OsISR the BswModuleEntity activated by the RteBswEventRef is mapped to.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "RteBswRipsFillRoutineRef",
+                "destination": "",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "Reference to a Buffer-Fill Routine implemented by an RTE Implementation Plug-In. This routine gets invoked directly before the ExecutableEntity is started.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-index": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "RteBswRipsFlushRoutineRef",
+                "destination": "",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "Reference to a Buffer-Flush Routine implemented by an RTE Implementation Plug-In. This routine gets invoked directly after the ExecutableEntity has terminated.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-index": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "RteBswEventToTaskMapping",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "float",
+                "name": "RteBswActivationOffset",
+                "mult-min": 0,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "CLOSED",
+                "max": 3600,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "boolean",
+                "name": "RteBswEventIsMappedToTask",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Defines whether the BswEvent of this RteBswEventToTaskMapping is mapped to an OsTask. true: RteBswMappedToTaskRef is applicable and shall be provided. false, or the parameter absent (default false): RteBswMappedToTaskRef is not applicable and shall not be provided; a row that references an OsTask without this parameter set to true is rejected (SWS_Rte_CONSTR_08937, SWS_Rte_CONSTR_08938, SWS_Rte_08939).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "float",
+                "name": "RteBswEventPeriod",
+                "mult-min": 0,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "integer",
+                "name": "RteBswPositionInTask",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "For periodic activation this is the order of execution. For event driver activation this is the order of evaluation which actual BswSchedulableEntity has to be executed. In case of direct or trusted function calls this parameter is necessary to provide an ordering of events when several ExecutableEntities are invoked by the same RTE API.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              },
+              {
+                "type": "integer",
+                "name": "RteBswServerNumberOfRequestProcessing",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies the maximum number of queued requests that can be handled within one OsTask execution.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 65535
+              },
+              {
+                "type": "integer",
+                "name": "RteBswServerQueueLength",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies the length of the queue for the server call serialization.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              },
+              {
+                "type": "enum",
+                "name": "RteOsSchedulePoint",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Introduce a schedule point by explicitly calling Os Schedule service after the execution of the ExecutableEntity. The Rte generator is allowed to optimize several consecutive calls to Os schedule into one single call if the ExecutableEntity executions in between have been skipped.\n\nThe absence of this parameter is interpreted as \"NONE\". It shall be considered an invalid configuration if the task is preemptable and the value of this parameter is not set to \"NONE\" or the parameter is absent.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "CONDITIONAL",
+                  "NONE",
+                  "UNCONDITIONAL"
+                ],
+                "literals": [
+                  {
+                    "name": "CONDITIONAL",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "NONE",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "UNCONDITIONAL",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "RteBswEventPredecessorSyncPointRef",
+                "destination": "Rte/RteOsInteraction/RteSyncPoint",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "type": "foreign-reference",
+                "name": "RteBswEventRef",
+                "destination": "BSW-EVENT",
+                "mult-min": 1,
+                "mult-max": 65535,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "BSW-EVENT"
+              },
+              {
+                "type": "reference",
+                "name": "RteBswEventSuccessorSyncPointRef",
+                "destination": "Rte/RteOsInteraction/RteSyncPoint",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "type": "reference",
+                "name": "RteBswMappedToTaskRef",
+                "destination": "Os/OsTask",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "If no reference to the OsTask is specified the BswSchedulableEntity activated by this BswEvent is executed in the context of the caller.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "RteBswUsedOsAlarmRef",
+                "destination": "Os/OsAlarm",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "RteBswUsedOsEventRef",
+                "destination": "Os/OsEvent",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "RteBswUsedOsSchTblExpiryPointRef",
+                "destination": "Os/OsScheduleTable/OsScheduleTableExpiryPoint",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "RteRipsFillRoutineRef",
+                "destination": "",
+                "mult-min": 0,
+                "mult-max": 0,
+                "origin": "AUTOSAR_ECUC",
+                "requires-index": true
+              },
+              {
+                "type": "reference",
+                "name": "RteRipsFlushRoutineRef",
+                "destination": "",
+                "mult-min": 0,
+                "mult-max": 0,
+                "origin": "AUTOSAR_ECUC",
+                "requires-index": true
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "RteBswExclusiveAreaImpl",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "enum",
+                "name": "RteExclusiveAreaImplMechanism",
+                "mult-min": 1,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "ALL_INTERRUPT_BLOCKING",
+                  "NONE",
+                  "OS_INTERRUPT_BLOCKING",
+                  "OS_RESOURCE",
+                  "OS_SPINLOCK",
+                  "RTE_PLUGIN"
+                ],
+                "literals": [
+                  {
+                    "name": "ALL_INTERRUPT_BLOCKING",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "NONE",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "OS_INTERRUPT_BLOCKING",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "OS_RESOURCE",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "OS_SPINLOCK",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "RTE_PLUGIN",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "RteBswExclusiveAreaOsResourceRef",
+                "destination": "Os/OsResource",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Optional reference to an OsResource in case RteExclusiveAreaImplMechanism is configured to OS_RESOURCE for this ExclusiveArea.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "RteBswExclusiveAreaOsSpinlockRef",
+                "destination": "Os/OsSpinlock",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "type": "foreign-reference",
+                "name": "RteBswExclusiveAreaRef",
+                "destination": "EXCLUSIVE-AREA",
+                "mult-min": 1,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "EXCLUSIVE-AREA"
+              },
+              {
+                "type": "reference",
+                "name": "RteBswExclusiveAreaResponsibleRipsPluginRef",
+                "destination": "",
+                "mult-min": 0,
+                "mult-max": 0,
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "RteBswExternalTriggerConfig",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "RteBswTriggerSourceQueueLength",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The queue is implemented by the RTE. A value greater or equal to 1 requests an queued behavior. Setting the value of RteTriggerSourceQueueLength to 0 requests an none queued implementation of the trigger communication. If there is no RteBswTriggerSourceQueueLength configured for a Trigger Emitter the default value of 0 applies as well.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 4294967295,
+                "default": 0
+              }
+            ],
+            "refers": [
+              {
+                "type": "foreign-reference",
+                "name": "RteBswTriggerSourceRef",
+                "destination": "TRIGGER",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The referenced Trigger has to belong to the same BSW Module instance as the RteBswModuleInstance owning this parameter configures.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "TRIGGER"
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "RteBswInternalTriggerConfig",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "RteBswTriggerSourceQueueLength",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The queue is implemented by the RTE. If there is no RteBswTriggerSourceQueueLength configured for a Trigger Emitter the default value of 1 is used.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 4294967295,
+                "default": 1
+              }
+            ],
+            "refers": [
+              {
+                "type": "foreign-reference",
+                "name": "RteBswTriggerSourceRef",
+                "destination": "BSW-INTERNAL-TRIGGERING-POINT",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The referenced BswInternalTriggeringPoint has to belong to the same BSW Module instance as the RteBswModuleInstance owning this parameter configures.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "BSW-INTERNAL-TRIGGERING-POINT"
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "RteBswModeMachineInstanceConfig",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "RteBswModeMachineQueueLength",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "If there is no RteBswModeMachineQueueLength configured for a mode machine instance the value given in the BswModeSenderPolicy.queueLength applies.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 4294967295,
+                "default": 1
+              }
+            ],
+            "refers": [
+              {
+                "type": "foreign-reference",
+                "name": "RteBswModeManagerRef",
+                "destination": "MODE-DECLARATION-GROUP-PROTOTYPE",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The referenced ModeDeclarationGroupPrototype has to belong to the same BSW Module instance as the RteBswModuleInstance owning this parameter configures.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "MODE-DECLARATION-GROUP-PROTOTYPE"
+              },
+              {
+                "type": "reference",
+                "name": "RteModeMachineInstanceResponsibleRipsPluginRef",
+                "destination": "",
+                "mult-min": 0,
+                "mult-max": 0,
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "RteBswRequiredClientServerConnection",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "Defines the connection between one requiredClientServerEntry and one providedClientServerEntry of a BswModuleDescription. This container shall be provided on the client side of the connection.",
+            "origin": "AUTOSAR_ECUC",
+            "refers": [
+              {
+                "type": "reference",
+                "name": "RteBswProvidedClientServerEntryModInstRef",
+                "destination": "Rte/RteBswModuleInstance",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to the RteBswModuleInstance configuration container which identifies the instance of the BSW Module.\n\nUsed with the RteBswProvidedClientServerEntryRef to unambiguously identify the BswModuleClientServerEntry instance.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "foreign-reference",
+                "name": "RteBswProvidedClientServerEntryRef",
+                "destination": "BSW-MODULE-CLIENT-SERVER-ENTRY",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference the providedClientServerEntry for this connection.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "BSW-MODULE-CLIENT-SERVER-ENTRY"
+              },
+              {
+                "type": "foreign-reference",
+                "name": "RteBswRequiredClientServerEntryRef",
+                "destination": "BSW-MODULE-CLIENT-SERVER-ENTRY",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference the requiredClientServerEntry for this connection.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "BSW-MODULE-CLIENT-SERVER-ENTRY"
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "RteBswRequiredModeGroupConnection",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "origin": "AUTOSAR_ECUC",
+            "refers": [
+              {
+                "type": "foreign-reference",
+                "name": "RteBswProvidedModeGroupRef",
+                "destination": "MODE-DECLARATION-GROUP-PROTOTYPE",
+                "mult-min": 1,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "MODE-DECLARATION-GROUP-PROTOTYPE"
+              },
+              {
+                "type": "reference",
+                "name": "RteBswProvidedModeGrpModInstRef",
+                "destination": "Rte/RteBswModuleInstance",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Used with the RteBswProvidedModeGroupRef to unambiguously identify the ModeDeclarationGroupPrototype instance.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "foreign-reference",
+                "name": "RteBswRequiredModeGroupRef",
+                "destination": "MODE-DECLARATION-GROUP-PROTOTYPE",
+                "mult-min": 1,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "MODE-DECLARATION-GROUP-PROTOTYPE"
+              },
+              {
+                "type": "foreign-reference",
+                "name": "RteModeDeclarationMappingSetRef",
+                "destination": "MODE-DECLARATION-MAPPING-SET",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This defines the effective ModeDeclarationMappingSet in the case that the provided ModeDeclarationGroupPrototype and the required ModeDeclarationGroupPrototype are not compatible.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "MODE-DECLARATION-MAPPING-SET"
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "RteBswRequiredSenderReceiverConnection",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "Defines the connection between one requiredData and one providedData of a BswModuleDescription. This container shall be provided on the receiver side of the connection.",
+            "origin": "AUTOSAR_ECUC",
+            "refers": [
+              {
+                "type": "reference",
+                "name": "RteBswProvidedDataModInstRef",
+                "destination": "Rte/RteBswModuleInstance",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to the RteBswModuleInstance configuration container which identifies the instance of the BSW Module.\n\nUsed with the RteBswProvidedVariableDataPrototypeRef to unambiguously identify the VariableDataPrototype instance.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "foreign-reference",
+                "name": "RteBswProvidedVariableDataPrototypeRef",
+                "destination": "VARIABLE-DATA-PROTOTYPE",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference the providedData for this connection.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "VARIABLE-DATA-PROTOTYPE"
+              },
+              {
+                "type": "foreign-reference",
+                "name": "RteBswRequiredVariableDataPrototypeRef",
+                "destination": "VARIABLE-DATA-PROTOTYPE",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference the requiredData for this connection.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "VARIABLE-DATA-PROTOTYPE"
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "RteBswRequiredTriggerConnection",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "origin": "AUTOSAR_ECUC",
+            "refers": [
+              {
+                "type": "reference",
+                "name": "RteBswReleasedTriggerModInstRef",
+                "destination": "Rte/RteBswModuleInstance",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Used with the RteBswReleasedTriggerRef to unambiguously identify the Trigger instance.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "foreign-reference",
+                "name": "RteBswReleasedTriggerRef",
+                "destination": "TRIGGER",
+                "mult-min": 1,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "TRIGGER"
+              },
+              {
+                "type": "foreign-reference",
+                "name": "RteBswRequiredTriggerRef",
+                "destination": "TRIGGER",
+                "mult-min": 1,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "TRIGGER"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "RteComDataMapping",
+        "mult-min": 0,
+        "mult-max": 65535,
+        "description": "Maps a set of VariableDataPrototypes (which are mapped to ComSignals or ComSignalGroups using DataMappings) onto one OsTask.",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "multiplicity-config-classes": [
+          {
+            "class": "PRE-COMPILE",
+            "variant": "VARIANT-PRE-COMPILE"
+          }
+        ],
+        "params": [
+          {
+            "type": "integer",
+            "name": "RteComDataE2EXfNNDExtensionFactor",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Configuring the jitter factor of no new data reception cycle time. The generator accepts the authored value and does not read it: PRTE ships no E2E transformer, so no E2E transformation is configured for any ComData and the waiting period of SWS_Rte_04661 and SWS_Rte_04662 never applies.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 1,
+            "max": 65535,
+            "default": 1
+          },
+          {
+            "type": "float",
+            "name": "RteComDataE2EXfOverSamplingPeriod",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "The Oversampling Cycle Time for the cyclic processing of the mapped VariableDataPrototypes. The generator reads the authored value only for its relation to RteComDataMainFunctionPeriod (SWS_Rte_CONSTR_08939): PRTE ships no E2E transformer, so no E2E transformation is configured for any ComData and the effective period is RteComDataMainFunctionPeriod (SWS_Rte_04655).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "min-interval-type": "OPEN",
+            "max": 3600,
+            "max-interval-type": "CLOSED"
+          },
+          {
+            "type": "float",
+            "name": "RteComDataMainFunctionPeriod",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "The period in seconds of the cyclic processing of the mapped VariableDataPrototypes (SWS_Rte_04655); an integer multiple of the OsTaskPeriod of the referenced OsTask (SWS_Rte_CONSTR_08940).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "min-interval-type": "OPEN",
+            "max": 3600,
+            "max-interval-type": "CLOSED"
+          },
+          {
+            "type": "integer",
+            "name": "RteComDataMainFunctionPositionInTask",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Each set of VariableDataPrototypes mapped to an OsTask has a specific position within the task execution.\n\nIf more than one VariableDataPrototype is mapped, then the handling of these VariableDataPrototypes is executed in an arbitrary order.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "RteComDataMainFunctionOsTaskRef",
+            "destination": "Os/OsTask",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Reference to the OsTask in which the ComSignals or ComSignalGroups shall be read cyclically.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "instance-reference",
+            "name": "RteComDataVariableDataPrototypeInstanceRef",
+            "destination": "VARIABLE-DATA-PROTOTYPE",
+            "destination-context": "ROOT-SW-COMPOSITION-PROTOTYPE SW-COMPONENT-PROTOTYPE PORT-PROTOTYPE",
+            "mult-min": 1,
+            "mult-max": 65535,
+            "description": "Reference to the set of VariableDataPrototypes which are mapped to ComSignals or ComSignalGroups that will be read cyclically.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "destination-type": "VARIABLE-DATA-PROTOTYPE"
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "RteComUser",
+        "mult-min": 0,
+        "mult-max": 65535,
+        "description": "Defines a ComUser instance in the Rte.\n\nOne ComUser instance can either server for ComSignals and ComSignalGroups on multiple EcucPartitons or exactly one EcucPartiton. How many ComUser instances an Rte requires is vendor specific.",
+        "origin": "AUTOSAR_ECUC",
+        "multiplicity-config-classes": [
+          {
+            "class": "PRE-COMPILE",
+            "variant": "VARIANT-PRE-COMPILE"
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "RteComUserEcucPartitionRef",
+            "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "Reference(s) to the EcucPartitions for which this RteComUser instance is applicable.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": true,
+            "post-build-variant-multiplicity": true,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "ComUserModuleCnf",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Contains the configuration parameters of the Com user module.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "string",
+                "name": "ComUserHeaderInclude",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Defines the header file where the Com user provides the function declarations for configured callbacks.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "ComUserCallback",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "This container defines a Com callback function for ComSignals, ComSignalGroups, and ComIPdus.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": true,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "function-name",
+                    "name": "ComUserCallbackName",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The name of the callback function to be called.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "name": "ComUserCallbackType",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The type of the Com callback",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "COM_RX_ACK",
+                      "COM_RX_INDICATION",
+                      "COM_RX_INV",
+                      "COM_RX_START_OF_RECEPTION",
+                      "COM_RX_TOUT",
+                      "COM_TP_COPY_RX_DATA",
+                      "COM_TP_COPY_TX_DATA",
+                      "COM_TP_RX_INDICATION",
+                      "COM_TP_TX_CONFIRMATION",
+                      "COM_TX_ACK",
+                      "COM_TX_CONFIRMATION",
+                      "COM_TX_ERR",
+                      "COM_TX_TOUT",
+                      "COM_TX_TRIGGER_TRANSMIT"
+                    ],
+                    "literals": [
+                      {
+                        "name": "COM_RX_ACK",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "COM_RX_INDICATION",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "COM_RX_INV",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "COM_RX_START_OF_RECEPTION",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "COM_RX_TOUT",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "COM_TP_COPY_RX_DATA",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "COM_TP_COPY_TX_DATA",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "COM_TP_RX_INDICATION",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "COM_TP_TX_CONFIRMATION",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "COM_TX_ACK",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "COM_TX_CONFIRMATION",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "COM_TX_ERR",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "COM_TX_TOUT",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "COM_TX_TRIGGER_TRANSMIT",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "ComUserIPdu",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "Contains the configuration parameters for the ComIPdu with Large Data Path support inside a Com user module.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": true,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "ComUserCbkHandleId",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "The numerical value used as the Com user callback handle Id.\n\nThis ID identifies signals and signal groups in the COM callbacks using ComUserCbkHandleId parameter respectively.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "ComUserCallbackRef",
+                    "destination": "Rte/RteComUser/ComUserModuleCnf/ComUserCallback",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 65535,
+                    "description": "Reference(s) to all callback(s) of this signal or signal group or IPdu.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": true,
+                    "post-build-variant-multiplicity": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "foreign-reference",
+                    "name": "ComUserSystemTemplateSystemSignalRef",
+                    "destination": "I-SIGNAL-TO-I-PDU-MAPPING",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the ISignalToIPduMapping that contains a reference to the ISignal (System Template) which this ComUserSignal (or ComUserGroupSignal) represents.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": true,
+                    "post-build-variant-multiplicity": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "destination-type": "I-SIGNAL-TO-I-PDU-MAPPING"
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "ComUserSignal",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "Contains the configuration parameters of a signal inside a Com user module.\n\nPlease note that it is valid to define ComUserSignal without any callback function.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": true,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "ComUserCbkHandleId",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "The numerical value used as the Com user callback handle Id.\n\nThis ID identifies signals and signal groups in the COM callbacks using ComUserCbkHandleId parameter respectively.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "ComUserCallbackRef",
+                    "destination": "Rte/RteComUser/ComUserModuleCnf/ComUserCallback",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 65535,
+                    "description": "Reference(s) to all callback(s) of this signal or signal group or IPdu.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": true,
+                    "post-build-variant-multiplicity": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "foreign-reference",
+                    "name": "ComUserSystemTemplateSystemSignalRef",
+                    "destination": "I-SIGNAL-TO-I-PDU-MAPPING",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the ISignalToIPduMapping that contains a reference to the ISignal (System Template) which this ComUserSignal (or ComUserGroupSignal) represents.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": true,
+                    "post-build-variant-multiplicity": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "destination-type": "I-SIGNAL-TO-I-PDU-MAPPING"
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "ComUserSignalGroup",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "Contains the configuration parameters of a signal group inside a Com user module.\n\nPlease note that it is valid to define ComUserSignalGroup without any callback function.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": true,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "ComUserCbkHandleId",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "The numerical value used as the Com user callback handle Id.\n\nThis ID identifies signals and signal groups in the COM callbacks using ComUserCbkHandleId parameter respectively.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "ComUserCallbackRef",
+                    "destination": "Rte/RteComUser/ComUserModuleCnf/ComUserCallback",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 65535,
+                    "description": "Reference(s) to all callback(s) of this signal or signal group or IPdu.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": true,
+                    "post-build-variant-multiplicity": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "foreign-reference",
+                    "name": "ComUserSystemTemplateSignalGroupRef",
+                    "destination": "I-SIGNAL-TO-I-PDU-MAPPING",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the ISignalToIPduMapping that contains a reference to the ISignalGroup (SystemTemplate) which this ComUserSignalGroup represents.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": true,
+                    "post-build-variant-multiplicity": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "destination-type": "I-SIGNAL-TO-I-PDU-MAPPING"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "RteDistributedSharedModeQueue",
+        "mult-min": 0,
+        "mult-max": 0,
+        "origin": "AUTOSAR_ECUC"
+      },
+      {
+        "type": "param-def-container",
+        "name": "RteExclusiveAccessOptimization",
+        "mult-min": 0,
+        "mult-max": 0,
+        "origin": "AUTOSAR_ECUC"
+      },
+      {
+        "type": "param-def-container",
+        "name": "RteGeneration",
+        "mult-min": 1,
+        "mult-max": 1,
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "enum",
+            "name": "RteBypassSupport",
+            "mult-min": 0,
+            "mult-max": 0,
+            "origin": "AUTOSAR_ECUC"
+          },
+          {
+            "type": "enum",
+            "name": "RteCalibrationSupport",
+            "mult-min": 0,
+            "mult-max": 0,
+            "origin": "AUTOSAR_ECUC"
+          },
+          {
+            "type": "integer",
+            "name": "RteCodeVendorId",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535
+          },
+          {
+            "type": "boolean",
+            "name": "RteDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "* true: detection and notification is enabled. * false: detection and notification is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "RteDevErrorDetectUninit",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "RteInExclusiveAreaCheckEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables the check for RTE_E_IN_EXCLUSIVE_AREA (for blocking APIs). With false the generator omits the check and return of SWS_Rte_02740 to SWS_Rte_02745 (SWS_Rte_08318 to SWS_Rte_08322).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": true
+          },
+          {
+            "type": "boolean",
+            "name": "RteMeasurementSupport",
+            "mult-min": 0,
+            "mult-max": 0,
+            "origin": "AUTOSAR_ECUC"
+          },
+          {
+            "type": "integer",
+            "name": "RteToolChainSignificantCharacters",
+            "mult-min": 0,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535,
+            "default": 31
+          },
+          {
+            "type": "boolean",
+            "name": "RteValueRangeCheckEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "If set to true the RTE generator shall enable the value range checking for the specified VariableDataPrototypes.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "RteVfbTraceAnonymousClientEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "The RTE generator shall globally enable VFB trace functions without client prefix when RteVfbTraceAnonymousClientEnabled is set to \"true\".",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "RteVfbTraceEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "The RTE generator shall globally enable VFB tracing when RteVfbTrace is set to \"true\".",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "RteVfbTraceClient",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "The RTE shall add the VFB Trace client with the ShortName of this container as the client's prefix.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "integer",
+                "name": "RteVfbTraceClientPosition",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Defines the position within all trace clients at which to call the trace functions of this trace client. The bigger the number the later the start trace functions and the sooner the stop trace functions will be called.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              },
+              {
+                "type": "function-name",
+                "name": "RteVfbTraceFunction",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "The RTE generator shall enable VFB tracing for a given hook function when its name starts with the string configured here.\n\nExample: If Rte_Dbg_WriteHook_i2 is configured, Rte_Dbg_WriteHook_i1_p1_a_Start will be enabled.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "RteVfbTraceHooksRef",
+                "destination": "",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "Reference to the container in the VFB Trace client's configuration to which the RTE shall add the descriptions of the trace hooks created for this client. The target container RteVfbTraceHooks belongs to the ARTI module configuration (ArtiRteVfbTraceHooks), which the product does not ship, so the element is sealed at upper multiplicity 0 in the reference form; the StMD defines it as a URI reference onto the destination URI RteVfbTraceUriDefSet/RteVfbTraceHooksClient, which a PRTE VSMD never authors.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "RteImplicitCommunication",
+        "mult-min": 0,
+        "mult-max": 65535,
+        "description": "Configuration of the Implicit Communication behavior to be generated.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "RteCoherentAccess",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "If set to true the referenced VariableAccess'es of this RteImplicitCommunication container are in one CoherencyGroup.\n\nData values for Coherent Implicit Read Access'es are read before the first reading RunnableEntity starts and are stable during the execution of all the reading RunnableEntitys; except Coherent Implicit Write Access'es belongs to the same Coherency Group. Data values written by Coherent Implicit Write Access'es are available for readers not belonging to the Coherency Group after the last writing RunnableEntity has terminated. Please note that a Coherent Implicit Data Access can be defined for VariableAccess'es to same and different data element. Nevertheless all Coherent Implicit Data Access'es of one Coherency Group have to be executed in the same task.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "RteImmediateBufferUpdate",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "If set to true the RTE will perform preemption area specific buffer update immediately before (for VariableAccess in the role dataReadAccess) resp. after (for VariableAccess in the role dataWriteAccess) Runnable execution.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ],
+        "refers": [
+          {
+            "type": "instance-reference",
+            "name": "RteSoftwareComponentInstanceRef",
+            "destination": "SW-COMPONENT-PROTOTYPE",
+            "destination-context": "ROOT-SW-COMPOSITION-PROTOTYPE",
+            "mult-min": 1,
+            "mult-max": 65535,
+            "description": "Reference to a SwComponentPrototype.\n\nThis denotes the instances of the VariableAccess belonging to the RteImplicitCommunication.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "destination-type": "SW-COMPONENT-PROTOTYPE"
+          },
+          {
+            "type": "foreign-reference",
+            "name": "RteVariableReadAccessRef",
+            "destination": "VARIABLE-ACCESS",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "Reference to the VariableAccess in the dataReadAccess role.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "destination-type": "VARIABLE-ACCESS"
+          },
+          {
+            "type": "foreign-reference",
+            "name": "RteVariableWriteAccessRef",
+            "destination": "VARIABLE-ACCESS",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "Reference to the VariableAccess in the dataWriteAccess role.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "destination-type": "VARIABLE-ACCESS"
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "RteInitializationBehavior",
+        "mult-min": 1,
+        "mult-max": 255,
+        "description": "The container defines a set of RteSectionInitializationPolicys and one RteInitializationStrategy which is applicable for this set.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "enum",
+            "name": "RteInitializationStrategy",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "RTE_INITIALIZATION_STRATEGY_AT_DATA_DECLARATION",
+              "RTE_INITIALIZATION_STRATEGY_NONE"
+            ],
+            "literals": [
+              {
+                "name": "RTE_INITIALIZATION_STRATEGY_AT_DATA_DECLARATION",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "RTE_INITIALIZATION_STRATEGY_NONE",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          },
+          {
+            "type": "string",
+            "name": "RteSectionInitializationPolicy",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "The SectionInitializationPolicy describes the intended initialization of MemorySections. The values are defined according to AUTOSAR Methodology defined \"SectionInitializationPolicyType\": * '''INIT''': To be used for data that are initialized by every reset to the specified value (initValue). * '''CLEARED''': To be used for data that are initialized by every reset to zero. * '''POWER-ON-CLEARED''': To be used for data that are initialized by \"Power On\" to zero. Note: there might be several resets between power on resets.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "RteInitializationRunnableBatch",
+        "mult-min": 0,
+        "mult-max": 65535,
+        "description": "This container corresponds to an Rte_Init_<shortName of this container> function invoking the mapped RunnableEntities.",
+        "origin": "AUTOSAR_ECUC"
+      },
+      {
+        "type": "param-def-container",
+        "name": "RteOsInteraction",
+        "mult-min": 0,
+        "mult-max": 1,
+        "origin": "AUTOSAR_ECUC",
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "RteModeToScheduleTableMapping",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "Provides configuration input in which Modes of a ModeDeclarionGroupPrototype of a Mode Manager a OsScheudleTable shall be active.\n\nThe Mode Manager is either specified as a SwComponentPrototype (RteModeSchtblMapSwc) or as a BSW-Module (RteModeSchtblMapBsw).",
+            "origin": "AUTOSAR_ECUC",
+            "refers": [
+              {
+                "type": "reference",
+                "name": "RteModeScheduleTableRef",
+                "destination": "Os/OsScheduleTable",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to the OsScheduleTable which shall be active in the specified RteModeSchblMapModeDeclarationRefs.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "foreign-reference",
+                "name": "RteModeSchtblMapModeDeclarationRef",
+                "destination": "MODE-DECLARATION",
+                "mult-min": 1,
+                "mult-max": 255,
+                "description": "Reference to the ModeDeclarations.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "MODE-DECLARATION"
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "RteModeSchtblMapBsw",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies an instance of a ModeDeclarationGroupPrototype of a Bsw-Module.",
+                "origin": "AUTOSAR_ECUC",
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "RteModeSchtblMapBswInstanceRef",
+                    "destination": "Rte/RteBswModuleInstance",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Reference to an instance specification of a Bsw-Module.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "foreign-reference",
+                    "name": "RteModeSchtblMapBswProvidedModeGroupRef",
+                    "destination": "MODE-DECLARATION-GROUP-PROTOTYPE",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Reference to an instance of a ModeDeclarationGroupPrototype of a Bsw-Module.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "destination-type": "MODE-DECLARATION-GROUP-PROTOTYPE"
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "RteModeSchtblMapSwc",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies an instance of a ModeDeclarationGroupPrototype of a SwComponentPrototype.",
+                "origin": "AUTOSAR_ECUC",
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "RteModeSchtblMapSwcInstanceRef",
+                    "destination": "Rte/RteSwComponentInstance",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Reference to an instance specification of a SwComponentPrototype.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "foreign-reference",
+                    "name": "RteModeSchtblMapSwcPortRef",
+                    "destination": "ABSTRACT-PROVIDED-PORT-PROTOTYPE",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Reference to the PPortPrototype of a SwComponentPrototype.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "destination-type": "ABSTRACT-PROVIDED-PORT-PROTOTYPE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "RteOsTaskChain",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "This container holds the configuration of one task chain configuration.",
+            "origin": "AUTOSAR_ECUC",
+            "refers": [
+              {
+                "type": "reference",
+                "name": "RtePredecessorOsTaskRef",
+                "destination": "Os/OsTask",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "OsTask which shall chain another OsTask when it terminates.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "RteSuccessorOsTaskRef",
+                "destination": "Os/OsTask",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "OsTask which shall be chained from the predecessor OsTask.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "RteSyncPoint",
+            "mult-min": 0,
+            "mult-max": 0,
+            "origin": "AUTOSAR_ECUC"
+          },
+          {
+            "type": "param-def-container",
+            "name": "RteUsedOsActivation",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "float",
+                "name": "RteExpectedActivationOffset",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Important: This is a requirement from the Rte towards the Os/Mcu setup. The Rte Generator shall assume this activation offset to be fulfilled.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "CLOSED",
+                "max": 3600,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "float",
+                "name": "RteExpectedTickDuration",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Important: This is a requirement from the Rte towards the Os/Mcu setup. The Rte Generator shall assume this tick duration to be fulfilled.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "CLOSED",
+                "max": 3600,
+                "max-interval-type": "CLOSED"
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "RteActivationOsAlarmRef",
+                "destination": "Os/OsAlarm",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "RteActivationOsSchTblRef",
+                "destination": "Os/OsScheduleTable",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "RteActivationOsTaskRef",
+                "destination": "Os/OsTask",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "RteRips",
+        "mult-min": 0,
+        "mult-max": 0,
+        "origin": "AUTOSAR_ECUC"
+      },
+      {
+        "type": "param-def-container",
+        "name": "RteSwComponentInstance",
+        "mult-min": 0,
+        "mult-max": 65535,
+        "description": "The RteSwComponentInstance can be associated with either a AtomicSwComponentType or ParameterSwComponentType.",
+        "origin": "AUTOSAR_ECUC",
+        "refers": [
+          {
+            "type": "foreign-reference",
+            "name": "RteSoftwareComponentInstanceRef",
+            "destination": "SW-COMPONENT-PROTOTYPE",
+            "mult-min": 0,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "destination-type": "SW-COMPONENT-PROTOTYPE"
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "RteEventToIsrMapping",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "Maps a RunnableEntity onto one OsIsr based on the activating ExternalTriggerOccurredEvent or TimingEvent.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "RtePositionInIsr",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Each RunnableEntity mapped to an OsIsr has a specific position within the ISR2 execution. For event driven activation this is the order of evaluation which actual RunnableEntity has to be executed.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              }
+            ],
+            "refers": [
+              {
+                "type": "foreign-reference",
+                "name": "RteIsrEventRef",
+                "destination": "RTE-EVENT",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to the description of the ExternalTriggerOccurredEvent or TimingEvent which is pointing to the RunnableEntity being mapped. This allows a fine grained mapping of RunnableEntites based on the activating RTEEvent.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "RTE-EVENT"
+              },
+              {
+                "type": "reference",
+                "name": "RteMappedToIsrRef",
+                "destination": "Os/OsIsr",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to the OsISR the RunnableEntity activated by the RteEventRef is mapped to.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "RteRipsFillRoutineRef",
+                "destination": "",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "Reference to a Buffer-Fill Routine implemented by an RTE Implementation Plug-In. This routine gets invoked directly before the ExecutableEntity is started.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-index": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "RteRipsFlushRoutineRef",
+                "destination": "",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "Reference to a Buffer-Flush Routine implemented by an RTE Implementation Plug-In. This routine gets invoked directly after the ExecutableEntity has terminated.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-index": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "RteEventToTaskMapping",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "In the case of a RunnableEntity executed via a direct or trusted function call this RteEventToTaskMapping is still specified but no RteMappedToTask element is included. The RtePositionInTask parameter is necessary to provide an ordering of events invoked by the same RTE API.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "float",
+                "name": "RteActivationOffset",
+                "mult-min": 0,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "CLOSED",
+                "max": 3600,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "boolean",
+                "name": "RteEventIsMappedToTask",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Defines whether the RteEvent of this RteEventToTaskMapping is mapped to an OsTask. true: RteMappedToTaskRef is applicable and shall be provided. false, or the parameter absent (default false): RteMappedToTaskRef is not applicable and shall not be provided; a row that references an OsTask without this parameter set to true is rejected (SWS_Rte_CONSTR_08935, SWS_Rte_CONSTR_08936, SWS_Rte_08939).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "integer",
+                "name": "RteModeSenderQueueLength",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies the length of mode queue on the mode manager side. This value overwrites the queueLength specified at the ModeSwitchSenderComSpec.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 65535
+              },
+              {
+                "type": "enum",
+                "name": "RteOsSchedulePoint",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "The absence of this parameter is interpreted as \"NONE\". It shall be considered an invalid configuration if the task is preemptable and the value of this parameter is not set to \"NONE\" or the parameter is absent.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "CONDITIONAL",
+                  "NONE",
+                  "UNCONDITIONAL"
+                ],
+                "literals": [
+                  {
+                    "name": "CONDITIONAL",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "NONE",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "UNCONDITIONAL",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "integer",
+                "name": "RtePositionInTask",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "For periodic activation this is the order of execution. For event driver activation this is the order of evaluation which actual RunnableEntity has to be executed. In case of direct or trusted function calls this parameter is necessary to provide an ordering of events when several ExecutableEntities are invoked by the same RTE API.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              },
+              {
+                "type": "integer",
+                "name": "RteQueuedReceiverQueueLength",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies the length of the event queue on receiver side. This value overwrites the queueLength specified at the QueuedReceiverComSpec.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 65535
+              },
+              {
+                "type": "integer",
+                "name": "RteServerNumberOfRequestProcessing",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies the maximum number of queued requests that can be handled within one OsTask execution.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 65535
+              },
+              {
+                "type": "integer",
+                "name": "RteServerQueueLength",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies the length of the queue for the server call serialization. This value overwrites the queueLength specified at the ServerComSpec.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 65535
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "RteEventPredecessorSyncPointRef",
+                "destination": "Rte/RteOsInteraction/RteSyncPoint",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "type": "foreign-reference",
+                "name": "RteEventRef",
+                "destination": "RTE-EVENT",
+                "mult-min": 1,
+                "mult-max": 65535,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "RTE-EVENT"
+              },
+              {
+                "type": "reference",
+                "name": "RteEventSuccessorSyncPointRef",
+                "destination": "Rte/RteOsInteraction/RteSyncPoint",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "type": "reference",
+                "name": "RteMappedToTaskRef",
+                "destination": "Os/OsTask",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "If no reference to the OsTask is specified the RunnableEntity shall be executed via a direct or trusted function call. The fact that no reference to an OsTask is specified for a RunnableEntity does not necessarily imply that every RTE generator has to support the implementation of this RunnableEntity as a direct or trusted function call. The standard set of use cases for direct or trusted function calls that has to be supported by every RTE generator is explicitly stated as requirements in this document. For further optimization RTE vendors are free to support additional scenarios of direct or trusted function call implementations that are not explicitly required in this document.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "RteRipsFillRoutineRef",
+                "destination": "",
+                "mult-min": 0,
+                "mult-max": 0,
+                "origin": "AUTOSAR_ECUC",
+                "requires-index": true
+              },
+              {
+                "type": "reference",
+                "name": "RteRipsFlushRoutineRef",
+                "destination": "",
+                "mult-min": 0,
+                "mult-max": 0,
+                "origin": "AUTOSAR_ECUC",
+                "requires-index": true
+              },
+              {
+                "type": "reference",
+                "name": "RteRipsInvocationHandlerRef",
+                "destination": "",
+                "mult-min": 0,
+                "mult-max": 0,
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "type": "reference",
+                "name": "RteUsedOsAlarmRef",
+                "destination": "Os/OsAlarm",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "RteUsedOsEventRef",
+                "destination": "Os/OsEvent",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "The wakeUpFromWaitPoint OsEvent channel: a task-ref-less RteEventToTaskMapping referencing a WaitPoint trigger RTEEvent names the wakeup OsEvent here (SWS_Rte_05082 - wakeup OsEvents are never activation mappings). OsEvent-based task activation stays unsupported.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "RteUsedOsSchTblExpiryPointRef",
+                "destination": "Os/OsScheduleTable/OsScheduleTableExpiryPoint",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "RteVirtuallyMappedToTaskRef",
+                "destination": "Os/OsTask",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Optional reference to an OsTask where the activation of this RteEvent shall be evaluated. The actual execution of the Runnable Entity shall happen in the OsTask referenced by RteMappedToTaskRef.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "RteExclusiveAreaImplementation",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "The exclusive-area realization surface: per-area implementation mechanism choice (ECUC_Rte_09029) plus the ExclusiveArea reference. The generator accepts ALL_INTERRUPT_BLOCKING / OS_INTERRUPT_BLOCKING / NONE and OS_RESOURCE with its OsResource reference; OS_SPINLOCK and RTE_PLUGIN are rejected as unsupported (RTE_EA_MECHANISM_UNSUPPORTED).",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "enum",
+                "name": "RteExclusiveAreaImplMechanism",
+                "mult-min": 1,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "ALL_INTERRUPT_BLOCKING",
+                  "NONE",
+                  "OS_INTERRUPT_BLOCKING",
+                  "OS_RESOURCE",
+                  "OS_SPINLOCK",
+                  "RTE_PLUGIN"
+                ],
+                "literals": [
+                  {
+                    "name": "ALL_INTERRUPT_BLOCKING",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "NONE",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "OS_INTERRUPT_BLOCKING",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "OS_RESOURCE",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "OS_SPINLOCK",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "RTE_PLUGIN",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "RteExclusiveAreaOsResourceRef",
+                "destination": "Os/OsResource",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "foreign-reference",
+                "name": "RteExclusiveAreaRef",
+                "destination": "EXCLUSIVE-AREA",
+                "mult-min": 1,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "EXCLUSIVE-AREA"
+              },
+              {
+                "type": "reference",
+                "name": "RteExclusiveAreaResponsibleRipsPluginRef",
+                "destination": "",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "Sealed (upperMultiplicity 0): RTE Implementation Plug-ins are out of PRTE scope, so the RTE_PLUGIN mechanism this reference serves is rejected by the generator.",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "RteExternalTriggerConfig",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "RteTriggerSourceQueueLength",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The queue is implemented by the RTE. A value greater or equal to 1 requests an queued behavior. Setting the value of RteTriggerSourceQueueLength to 0 requests an none queued implementation of the trigger communication. If there is no RteTriggerSourceQueueLength configured for a Trigger Emitter the default value of 0 applies as well.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 4294967295,
+                "default": 0
+              }
+            ],
+            "refers": [
+              {
+                "type": "instance-reference",
+                "name": "RteSwcTriggerSourceRef",
+                "destination": "TRIGGER",
+                "destination-context": "ABSTRACT-PROVIDED-PORT-PROTOTYPE",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The referenced Trigger instance has to belong to the same software component instance as the RteSwComponentInstance owning this parameter configures.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "TRIGGER"
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "RteInitializationRunnableBatchMapping",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "Maps the initialization batch container Rte_Init_<InitContainer> function",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "params": [
+              {
+                "type": "integer",
+                "name": "RtePositionInBatch",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Each RunnableEntity mapped to a RteInitializationRunnableBatch container has a specific position within the container execution.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              }
+            ],
+            "refers": [
+              {
+                "type": "foreign-reference",
+                "name": "RteEventRef",
+                "destination": "RTE-EVENT",
+                "mult-min": 1,
+                "mult-max": 65535,
+                "description": "Reference to the description of the RTEEvent which is pointing to the RunnableEntity being mapped. This allows a fine grained mapping of RunnableEntites based on the activating RTEEvent.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "RTE-EVENT"
+              },
+              {
+                "type": "reference",
+                "name": "RteUsedInitFnc",
+                "destination": "Rte/RteInitializationRunnableBatch",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The RunnableEntity is executed during initialization in the context of the Rte_Init_<InitContainer> function.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "RteInternalTriggerConfig",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "RteTriggerSourceQueueLength",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The queue is implemented by the RTE. If there is no RteTriggerSourceQueueLength configured for a Trigger Emitter the default value of 1 is used.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 4294967295,
+                "default": 1
+              }
+            ],
+            "refers": [
+              {
+                "type": "foreign-reference",
+                "name": "RteSwcTriggerSourceRef",
+                "destination": "INTERNAL-TRIGGERING-POINT",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The referenced InternalTriggeringPoint has to belong to the same software component instance as the RteSwComponentInstance owning this parameter configures.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "INTERNAL-TRIGGERING-POINT"
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "RteModeMachineInstanceConfig",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "RteModeMachineQueueLength",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "If there is no RteModeMachineQueueLength configured for a mode machine instance the value given in the ModeSwitchSenderComSpec.queueLength applies.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 4294967295,
+                "default": 1
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "RteModeMachineInstanceResponsibleRipsPluginRef",
+                "destination": "",
+                "mult-min": 0,
+                "mult-max": 0,
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "type": "instance-reference",
+                "name": "RteSwcModeManagerRef",
+                "destination": "MODE-DECLARATION-GROUP-PROTOTYPE",
+                "destination-context": "ABSTRACT-PROVIDED-PORT-PROTOTYPE",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The referenced ModeDeclarationGroupPrototype instance has to belong to the same software component instance as the RteSwComponentInstance owning this parameter configures.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "MODE-DECLARATION-GROUP-PROTOTYPE"
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "RteNvRamAllocation",
+            "mult-min": 0,
+            "mult-max": 0,
+            "origin": "AUTOSAR_ECUC"
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "RteSwComponentType",
+        "mult-min": 0,
+        "mult-max": 65535,
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "RteBypassSupportEnabled",
+            "mult-min": 0,
+            "mult-max": 0,
+            "origin": "AUTOSAR_ECUC"
+          }
+        ],
+        "refers": [
+          {
+            "type": "foreign-reference",
+            "name": "RteComponentTypeRef",
+            "destination": "SW-COMPONENT-TYPE",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "destination-type": "SW-COMPONENT-TYPE"
+          },
+          {
+            "type": "foreign-reference",
+            "name": "RteImplementationRef",
+            "destination": "SWC-IMPLEMENTATION",
+            "mult-min": 0,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "destination-type": "SWC-IMPLEMENTATION"
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "RteComponentTypeCalibration",
+            "mult-min": 0,
+            "mult-max": 0,
+            "origin": "AUTOSAR_ECUC"
+          },
+          {
+            "type": "param-def-container",
+            "name": "RteComponentTypeParameterGroup",
+            "mult-min": 0,
+            "mult-max": 0,
+            "origin": "AUTOSAR_ECUC"
+          }
+        ]
+      }
+    ],
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

@@ -1,0 +1,625 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "BodyStateMonitor",
+  "type": "adaptive-application",
+  "description": "Subscribes to every body service of the zones and combines the zone states into the body state of the vehicle; reads the body configuration; logs the vehicle situation.",
+  "ports": [
+    {
+      "name": "CabinDoorWestZone",
+      "direction": "required",
+      "port-interface": "CabinDoor",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinDoorEastZone",
+      "direction": "required",
+      "port-interface": "CabinDoor",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyMirrorWestZone",
+      "direction": "required",
+      "port-interface": "BodyMirror",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyMirrorEastZone",
+      "direction": "required",
+      "port-interface": "BodyMirror",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyLightsWestZone",
+      "direction": "required",
+      "port-interface": "BodyLights",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyLightsEastZone",
+      "direction": "required",
+      "port-interface": "BodyLights",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyLightsSouthZone",
+      "direction": "required",
+      "port-interface": "BodyLights",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyWindshieldEastZone",
+      "direction": "required",
+      "port-interface": "BodyWindshield",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyWindshieldSouthZone",
+      "direction": "required",
+      "port-interface": "BodyWindshield",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyTrunkEastZone",
+      "direction": "required",
+      "port-interface": "BodyTrunk",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyTrunkSouthZone",
+      "direction": "required",
+      "port-interface": "BodyTrunk",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyHoodWestZone",
+      "direction": "required",
+      "port-interface": "BodyHood",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyHornWestZone",
+      "direction": "required",
+      "port-interface": "BodyHorn",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "RainLightSensorEastZone",
+      "direction": "required",
+      "port-interface": "RainLightSensor",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyRearMainSpoilerSouthZone",
+      "direction": "required",
+      "port-interface": "BodyRearMainSpoiler",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinLightWestZone",
+      "direction": "required",
+      "port-interface": "CabinLight",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinLightEastZone",
+      "direction": "required",
+      "port-interface": "CabinLight",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinSunroofEastZone",
+      "direction": "required",
+      "port-interface": "CabinSunroof",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinRearShadeSouthZone",
+      "direction": "required",
+      "port-interface": "CabinRearShade",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinRearviewMirrorEastZone",
+      "direction": "required",
+      "port-interface": "CabinRearviewMirror",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinConvertibleSouthZone",
+      "direction": "required",
+      "port-interface": "CabinConvertible",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "CabinWindowChildLockWestZone",
+      "direction": "required",
+      "port-interface": "CabinWindowChildLock",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "VehicleBodyConfigurationWestZone",
+      "direction": "required",
+      "port-interface": "VehicleBodyConfiguration",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "ZonePowerOptimizeWestZone",
+      "direction": "required",
+      "port-interface": "ZonePowerOptimize",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "ZonePowerOptimizeEastZone",
+      "direction": "required",
+      "port-interface": "ZonePowerOptimize",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "ZonePowerOptimizeSouthZone",
+      "direction": "required",
+      "port-interface": "ZonePowerOptimize",
+      "port-interface-category": "service"
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [],
+    "rte-events": []
+  },
+  "executable": {
+    "name": "BodyStateMonitor",
+    "root-swc-prototype": "AA",
+    "version": "1.0.0",
+    "category": "APPLICATION_LEVEL",
+    "reporting-behavior": "REPORTS-EXECUTION-STATE"
+  },
+  "processes": [
+    {
+      "name": "BodyStateMonitor",
+      "startup-configs": [
+        {
+          "function-group-states": [
+            {
+              "function-group": "UserFG",
+              "state": "On"
+            }
+          ],
+          "resource-group": {
+            "cpu-usage": 0,
+            "mem-usage": 0
+          },
+          "scheduling-policy": "SCHED_OTHER",
+          "scheduling-priority": 0,
+          "enter-timeout": 1,
+          "exit-timeout": 1,
+          "execution-dependencies": []
+        }
+      ],
+      "log-config": {
+        "application-id": "BSMN",
+        "default-log-level": "INFO",
+        "log-mode": "CONSOLE",
+        "dlt-contexts": [],
+        "application-description": "Subscribes to every body service of the zones and combines the zone states into the body state of the vehicle; reads the body configuration; logs the vehicle situation."
+      }
+    }
+  ],
+  "service-instance-mappings": [
+    {
+      "name": "BodyStateMonitor_AA_CabinDoorWestZone",
+      "port-ref": "CabinDoorWestZone",
+      "service-instance-ref": "CabinDoor_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 1,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 40
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_CabinDoorEastZone",
+      "port-ref": "CabinDoorEastZone",
+      "service-instance-ref": "CabinDoor_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 2,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 84
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_BodyMirrorWestZone",
+      "port-ref": "BodyMirrorWestZone",
+      "service-instance-ref": "BodyMirror_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 3,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 128
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_BodyMirrorEastZone",
+      "port-ref": "BodyMirrorEastZone",
+      "service-instance-ref": "BodyMirror_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 4,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 172
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_BodyLightsWestZone",
+      "port-ref": "BodyLightsWestZone",
+      "service-instance-ref": "BodyLights_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 5,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 216
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_BodyLightsEastZone",
+      "port-ref": "BodyLightsEastZone",
+      "service-instance-ref": "BodyLights_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 6,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 260
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_BodyLightsSouthZone",
+      "port-ref": "BodyLightsSouthZone",
+      "service-instance-ref": "BodyLights_SouthZone_Client",
+      "instance-type": "someip",
+      "client-id": 7,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 304
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_BodyWindshieldEastZone",
+      "port-ref": "BodyWindshieldEastZone",
+      "service-instance-ref": "BodyWindshield_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 8,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 348
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_BodyWindshieldSouthZone",
+      "port-ref": "BodyWindshieldSouthZone",
+      "service-instance-ref": "BodyWindshield_SouthZone_Client",
+      "instance-type": "someip",
+      "client-id": 9,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 392
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_BodyTrunkEastZone",
+      "port-ref": "BodyTrunkEastZone",
+      "service-instance-ref": "BodyTrunk_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 10,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 436
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_BodyTrunkSouthZone",
+      "port-ref": "BodyTrunkSouthZone",
+      "service-instance-ref": "BodyTrunk_SouthZone_Client",
+      "instance-type": "someip",
+      "client-id": 11,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 480
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_BodyHoodWestZone",
+      "port-ref": "BodyHoodWestZone",
+      "service-instance-ref": "BodyHood_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 12,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 524
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_BodyHornWestZone",
+      "port-ref": "BodyHornWestZone",
+      "service-instance-ref": "BodyHorn_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 13,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 568
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_RainLightSensorEastZone",
+      "port-ref": "RainLightSensorEastZone",
+      "service-instance-ref": "RainLightSensor_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 14,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 612
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_BodyRearMainSpoilerSouthZone",
+      "port-ref": "BodyRearMainSpoilerSouthZone",
+      "service-instance-ref": "BodyRearMainSpoiler_SouthZone_Client",
+      "instance-type": "someip",
+      "client-id": 15,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 656
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_CabinLightWestZone",
+      "port-ref": "CabinLightWestZone",
+      "service-instance-ref": "CabinLight_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 16,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 700
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_CabinLightEastZone",
+      "port-ref": "CabinLightEastZone",
+      "service-instance-ref": "CabinLight_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 17,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 744
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_CabinSunroofEastZone",
+      "port-ref": "CabinSunroofEastZone",
+      "service-instance-ref": "CabinSunroof_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 18,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 788
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_CabinRearShadeSouthZone",
+      "port-ref": "CabinRearShadeSouthZone",
+      "service-instance-ref": "CabinRearShade_SouthZone_Client",
+      "instance-type": "someip",
+      "client-id": 19,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 832
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_CabinRearviewMirrorEastZone",
+      "port-ref": "CabinRearviewMirrorEastZone",
+      "service-instance-ref": "CabinRearviewMirror_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 20,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 876
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_CabinConvertibleSouthZone",
+      "port-ref": "CabinConvertibleSouthZone",
+      "service-instance-ref": "CabinConvertible_SouthZone_Client",
+      "instance-type": "someip",
+      "client-id": 21,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 920
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_CabinWindowChildLockWestZone",
+      "port-ref": "CabinWindowChildLockWestZone",
+      "service-instance-ref": "CabinWindowChildLock_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 22,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 964
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_VehicleBodyConfigurationWestZone",
+      "port-ref": "VehicleBodyConfigurationWestZone",
+      "service-instance-ref": "VehicleBodyConfiguration_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 23,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 1008
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_ZonePowerOptimizeWestZone",
+      "port-ref": "ZonePowerOptimizeWestZone",
+      "service-instance-ref": "ZonePowerOptimize_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 24,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 1052
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_ZonePowerOptimizeEastZone",
+      "port-ref": "ZonePowerOptimizeEastZone",
+      "service-instance-ref": "ZonePowerOptimize_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 25,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 1096
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "BodyStateMonitor_AA_ZonePowerOptimizeSouthZone",
+      "port-ref": "ZonePowerOptimizeSouthZone",
+      "service-instance-ref": "ZonePowerOptimize_SouthZone_Client",
+      "instance-type": "someip",
+      "client-id": 26,
+      "process-ref": "BodyStateMonitor",
+      "position": {
+        "x": 60,
+        "y": 1140
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    }
+  ]
+}

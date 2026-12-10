@@ -1,0 +1,420 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "PduR",
+    "definition": "PduR",
+    "ecu": "EAST_ZONE",
+    "containers": [
+      {
+        "definition": "PduRGeneral",
+        "name": "PduRGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "PduRGeneral/PduRDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "PduRGeneral/PduRVersionInfoApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "PduRGeneral/PduRZeroCostOperation",
+            "value": false
+          }
+        ]
+      },
+      {
+        "definition": "PduRRoutingPaths",
+        "name": "PduRRoutingPaths",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "PduRRoutingPaths/PduRConfigurationId",
+            "value": 0
+          }
+        ],
+        "containers": [
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPathGroup",
+            "name": "RpgAll",
+            "conf-param-values": [
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRRoutingPathGroup/PduRIsEnabledAtInit",
+                "value": true
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRRoutingPathGroup/PduRRoutingPathGroupId",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "Door_Close_Call_PDU_FromSoAd",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/Door_Close_Call_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "Door_Close_Call_PDU_ToCom",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduHandleId",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/Door_Close_Call_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "Door_Close_Call_PDU",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/Door_Close_Call_PDU_ToCom"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRRoutingPathGroupRef",
+                "value": "PduR/PduRRoutingPaths/RpgAll"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/Door_Close_Call_PDU_FromSoAd"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "Door_Close_Return_PDU_FromCom",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/Door_Close_Return_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "Door_Close_Return_PDU_ToSoAd",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduHandleId",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/Door_Close_Return_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "Door_Close_Return_PDU",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/Door_Close_Return_PDU_ToSoAd"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRRoutingPathGroupRef",
+                "value": "PduR/PduRRoutingPaths/RpgAll"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/Door_Close_Return_PDU_FromCom"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "Door_LockStatus_PDU_FromCom",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 2
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/Door_LockStatus_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "Door_LockStatus_PDU_ToSoAd",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduHandleId",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/Door_LockStatus_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "Door_LockStatus_PDU",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/Door_LockStatus_PDU_ToSoAd"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRRoutingPathGroupRef",
+                "value": "PduR/PduRRoutingPaths/RpgAll"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/Door_LockStatus_PDU_FromCom"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "Door_Open_Call_PDU_FromSoAd",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/Door_Open_Call_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "Door_Open_Call_PDU_ToCom",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduHandleId",
+                "value": 3
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/Door_Open_Call_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "Door_Open_Call_PDU",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/Door_Open_Call_PDU_ToCom"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRRoutingPathGroupRef",
+                "value": "PduR/PduRRoutingPaths/RpgAll"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/Door_Open_Call_PDU_FromSoAd"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRSrcPdu",
+            "name": "Door_Open_Return_PDU_FromCom",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSourcePduHandleId",
+                "value": 4
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduUpTxConf",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRSrcPdu/PduRSrcPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/Door_Open_Return_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRDestPdu",
+            "name": "Door_Open_Return_PDU_ToSoAd",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduDataProvision",
+                "value": "PDUR_DIRECT"
+              },
+              {
+                "type": "integer",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduHandleId",
+                "value": 2
+              },
+              {
+                "type": "boolean",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRTransmissionConfirmation",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRDestPdu/PduRDestPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/Door_Open_Return_PDU"
+              }
+            ]
+          },
+          {
+            "definition": "PduRRoutingPaths/PduRRoutingPath",
+            "name": "Door_Open_Return_PDU",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRDestPduRRef",
+                "value": "PduR/PduRRoutingPaths/Door_Open_Return_PDU_ToSoAd"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRRoutingPathGroupRef",
+                "value": "PduR/PduRRoutingPaths/RpgAll"
+              },
+              {
+                "type": "reference",
+                "definition": "PduRRoutingPaths/PduRRoutingPath/PduRSrcPduRRef",
+                "value": "PduR/PduRRoutingPaths/Door_Open_Return_PDU_FromCom"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,480 @@
+{
+  "module": {
+    "name": "CanSM",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "CanSMConfiguration",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the global parameters of the CanSM and the CAN network configurations.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "integer",
+            "name": "CanSMModeRequestRepetitionMax",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies the maximal amount of mode request repetitions without a respective mode indication until the CanSM module reports a development error and tries to go back to no communication.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 255
+          },
+          {
+            "type": "float",
+            "name": "CanSMModeRequestRepetitionTime",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies in which time duration (in seconds) the CanSM module repeats mode requests, if the required mode indications remain absent.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "min-interval-type": "CLOSED",
+            "max": 65.535,
+            "max-interval-type": "CLOSED"
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "CanSMManagerNetwork",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "This container contains the configuration parameters of one CAN network, which is managed by the CanSM.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "CanSMBorCounterL1ToL2",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This threshold defines the count of bus-offs until the bus-off recovery switches from level 1 (short recovery time) to level 2 (long recovery time).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              },
+              {
+                "type": "float",
+                "name": "CanSMBorTimeL1",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter defines the duration (in seconds) of the bus-off recovery time in level 1.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "CLOSED",
+                "max": 65.535,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "float",
+                "name": "CanSMBorTimeL2",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter defines the duration (in seconds) of the bus-off recovery time in level 2.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "CLOSED",
+                "max": 65.535,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "float",
+                "name": "CanSMBorTimeTxEnsured",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter defines the duration (in seconds) of the bus-off event check, if the bus-off recovery was successful.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "CLOSED",
+                "max": 65.535,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "boolean",
+                "name": "CanSMBorTxConfirmationPolling",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter defines if the bus-off recovery of the network uses the TxConfirmation polling to detect a successful transmission. The generator requires CanIfPublicTxConfirmPollingSupport of the CanIf to be true when this value is true, because the bus-off recovery guard polls CanIf_GetTxConfirmationState (SWS_CanSM_00496, SWS_CANIF_00738).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "CanSMEnableBusOffDelay",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "If this parameter is set to true, the <User_GetBusOffDelay> callout is invoked on bus-off to extend the recovery time by a configurable delay.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "CanSMComMNetworkHandleRef",
+                "destination": "ComM/ComMConfigSet/ComMChannel",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Unique handle to identify one certain CAN network. Reference to one of the network handles configured for the ComM.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "CanSMTransceiverId",
+                "destination": "CanIf/CanIfTrcvDrvCfg/CanIfTrcvCfg",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "ID of the CAN transceiver assigned to the configured network handle.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "CanSMController",
+                "mult-min": 1,
+                "mult-max": 255,
+                "description": "This container contains the controller IDs assigned to the CAN network.",
+                "origin": "AUTOSAR_ECUC",
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "CanSMControllerId",
+                    "destination": "CanIf/CanIfCtrlDrvCfg/CanIfCtrlCfg",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "CAN controller ID assigned to the configured network handle. Reference to one of the CanIf controller configurations.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "CanSMDemEventParameterRefs",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. CANSM_E_BUS_OFF is reported PRE_FAILED on every bus-off effect and PASSED on bus-off passive through the Dem adapter of the generated configuration; CANSM_E_MODE_REQUEST_TIMEOUT is accepted and not read because the SWS states the event is no longer used (the mode request timeout is a Det runtime error).",
+                "origin": "AUTOSAR_ECUC",
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "CANSM_E_BUS_OFF",
+                    "destination": "Dem/DemConfigSet/DemEventParameter",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "CANSM_E_MODE_REQUEST_TIMEOUT",
+                    "destination": "Dem/DemConfigSet/DemEventParameter",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "CanSMGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the general configuration parameters of the CanSM module.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "CanSMDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "function-name",
+            "name": "CanSMGetBusOffDelayFunction",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Name of the <User_GetBusOffDelay> callout function invoked on bus-off when CanSMEnableBusOffDelay is set for a network. The generator requires this value when any CanSMManagerNetwork sets CanSMEnableBusOffDelay (ECUC_CanSM_00346): the function is called for those networks (ECUC_CanSM_00347 description, SWS_CanSM_00637).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "string",
+            "name": "CanSMGetBusOffDelayHeader",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Name of the header file declaring the <User_GetBusOffDelay> callout function.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "float",
+            "name": "CanSMMainFunctionTimePeriod",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This parameter defines the cycle time of the function CanSM_MainFunction in seconds.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "min-interval-type": "OPEN",
+            "max": 3600,
+            "max-interval-type": "OPEN"
+          },
+          {
+            "type": "boolean",
+            "name": "CanSMPncSupport",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Enables or disables support of partial networking. The CanSM partial network behaviour (the DeinitPnSupported sub state machine and CanSM_ConfirmPnAvailability) is selected per transceiver by CanTrcvPnEnabled (SWS_CanSM_00437); this switch is authored as in the standard and read by no generated code.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanSMSetBaudrateApi",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Enables or disables the CanSM_SetBaudrate API. The generator requires CanIfSetBaudrateApi of the CanIf to be true when this value is true, because CanSM_SetBaudrate calls CanIf_SetBaudrate (SWS_CanSM_00639, SWS_CANIF_00871).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanSMTxOfflineActiveSupport",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Enables or disables the support of the communication mode CANSM_BSWM_SILENT_COMMUNICATION.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "CanSMVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the possibility to read the version information with the service CanSM_GetVersionInfo().",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the CanSM (CAN State Manager) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

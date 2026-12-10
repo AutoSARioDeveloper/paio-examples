@@ -1,0 +1,2904 @@
+{
+  "$schema": "https://autosar.io/schemas/interface.schema.json",
+  "version": "2.0.0",
+  "metadata": {
+    "name": "Interface Dictionary",
+    "created": "2026-12-09T05:22:51.502Z",
+    "modified": "2026-12-10T01:43:43.691Z"
+  },
+  "sender-receivers": [
+    {
+      "name": "Door_SR",
+      "is-service": false,
+      "data-elements": [
+        {
+          "name": "LockStatus",
+          "type": "DoorStatus"
+        }
+      ],
+      "derived-by": "cp-soa",
+      "derivation-key": "cp-soa:Door:sr"
+    },
+    {
+      "name": "Steering_SR",
+      "description": "",
+      "is-service": false,
+      "data-elements": [
+        {
+          "name": "SteeringAngle",
+          "type": "sint16",
+          "description": ""
+        },
+        {
+          "name": "EpsStatus",
+          "type": "uint8",
+          "description": ""
+        }
+      ],
+      "derived-by": "cp-soa",
+      "derivation-key": "cp-soa:Steering:sr"
+    },
+    {
+      "name": "EpsCan_SR",
+      "data-elements": [
+        {
+          "name": "SteeringAngle",
+          "type": "sint16"
+        },
+        {
+          "name": "EpsStatus",
+          "type": "uint8"
+        }
+      ]
+    }
+  ],
+  "client-servers": [
+    {
+      "name": "ComM_ChannelLimitation",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "GetInhibitionStatus",
+          "arguments": [
+            {
+              "name": "Status",
+              "type": "ComM_InhibitionStatusType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "LimitChannelToNoComMode",
+          "arguments": [
+            {
+              "name": "Status",
+              "type": "boolean",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "ComM_ChannelWakeup",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "GetInhibitionStatus",
+          "arguments": [
+            {
+              "name": "Status",
+              "type": "ComM_InhibitionStatusType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "PreventWakeUp",
+          "arguments": [
+            {
+              "name": "Status",
+              "type": "boolean",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "ComM_ECUModeLimitation",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "LimitECUToNoComMode",
+          "arguments": [
+            {
+              "name": "Status",
+              "type": "boolean",
+              "direction": "in"
+            }
+          ]
+        },
+        {
+          "name": "ReadInhibitCounter",
+          "arguments": [
+            {
+              "name": "CounterValue",
+              "type": "uint16",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "ResetInhibitCounter",
+          "arguments": []
+        },
+        {
+          "name": "SetECUGroupClassification",
+          "arguments": [
+            {
+              "name": "Status",
+              "type": "ComM_InhibitionStatusType",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "ComM_UserRequest",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "GetCurrentComMode",
+          "arguments": [
+            {
+              "name": "ComMode",
+              "type": "ComM_ModeType",
+              "direction": "out"
+            }
+          ],
+          "possible-errors": [
+            "E_NOT_OK"
+          ]
+        },
+        {
+          "name": "GetCurrentPNCComMode",
+          "arguments": [
+            {
+              "name": "ComMode",
+              "type": "ComM_ModeType",
+              "direction": "out"
+            }
+          ],
+          "possible-errors": [
+            "COMM_E_MULTIPLE_PNC_ASSIGNED",
+            "COMM_E_NO_PNC_ASSIGNED",
+            "E_NOT_OK"
+          ]
+        },
+        {
+          "name": "GetMaxComMode",
+          "arguments": [
+            {
+              "name": "ComMode",
+              "type": "ComM_ModeType",
+              "direction": "out"
+            }
+          ],
+          "possible-errors": [
+            "E_NOT_OK"
+          ]
+        },
+        {
+          "name": "GetRequestedComMode",
+          "arguments": [
+            {
+              "name": "ComMode",
+              "type": "ComM_ModeType",
+              "direction": "out"
+            }
+          ],
+          "possible-errors": [
+            "E_NOT_OK"
+          ]
+        },
+        {
+          "name": "RequestComMode",
+          "arguments": [
+            {
+              "name": "ComMode",
+              "type": "ComM_ModeType",
+              "direction": "in"
+            }
+          ],
+          "possible-errors": [
+            "COMM_E_MODE_LIMITATION",
+            "E_NOT_OK"
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "COMM_E_MODE_LIMITATION",
+          "error-code": 2
+        },
+        {
+          "name": "COMM_E_MULTIPLE_PNC_ASSIGNED",
+          "error-code": 3
+        },
+        {
+          "name": "COMM_E_NO_PNC_ASSIGNED",
+          "error-code": 4
+        },
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "ClearDTC",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "ClearDTC",
+          "arguments": []
+        },
+        {
+          "name": "SelectDTC",
+          "arguments": [
+            {
+              "name": "DTC",
+              "type": "Dem_DTCValueType",
+              "direction": "in"
+            },
+            {
+              "name": "DTCFormat",
+              "type": "Dem_DTCFormatType",
+              "direction": "in"
+            },
+            {
+              "name": "DTCOrigin",
+              "type": "Dem_DTCOriginType",
+              "direction": "in"
+            }
+          ],
+          "possible-errors": [
+            "E_OK",
+            "DEM_BUSY"
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_OK",
+          "error-code": 0
+        },
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        },
+        {
+          "name": "DEM_PENDING",
+          "error-code": 4
+        },
+        {
+          "name": "DEM_CLEAR_BUSY",
+          "error-code": 5
+        },
+        {
+          "name": "DEM_CLEAR_MEMORY_ERROR",
+          "error-code": 6
+        },
+        {
+          "name": "DEM_CLEAR_FAILED",
+          "error-code": 7
+        },
+        {
+          "name": "DEM_WRONG_DTC",
+          "error-code": 8
+        },
+        {
+          "name": "DEM_WRONG_DTCORIGIN",
+          "error-code": 9
+        },
+        {
+          "name": "DEM_BUSY",
+          "error-code": 22
+        }
+      ]
+    },
+    {
+      "name": "DiagnosticMonitor",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "ResetEventDebounceStatus",
+          "arguments": [
+            {
+              "name": "DebounceResetStatus",
+              "type": "Dem_DebounceResetStatusType",
+              "direction": "in"
+            }
+          ]
+        },
+        {
+          "name": "ResetEventStatus",
+          "arguments": []
+        },
+        {
+          "name": "SetEventStatus",
+          "arguments": [
+            {
+              "name": "EventStatus",
+              "type": "Dem_EventStatusType",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_OK",
+          "error-code": 0
+        },
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "DETService",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "ReportError",
+          "arguments": [
+            {
+              "name": "ApiId",
+              "type": "Det_ApiIdType",
+              "direction": "in"
+            },
+            {
+              "name": "ErrorId",
+              "type": "Det_ErrorIdType",
+              "direction": "in"
+            }
+          ]
+        },
+        {
+          "name": "ReportRuntimeError",
+          "arguments": [
+            {
+              "name": "ApiId",
+              "type": "Det_ApiIdType",
+              "direction": "in"
+            },
+            {
+              "name": "ErrorId",
+              "type": "Det_ErrorIdType",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_OK",
+          "error-code": 0
+        }
+      ]
+    },
+    {
+      "name": "DltSwcMessageService",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "RegisterContext",
+          "arguments": [
+            {
+              "name": "appId",
+              "type": "Dlt_ApplicationIDType",
+              "direction": "in"
+            },
+            {
+              "name": "contextId",
+              "type": "Dlt_ContextIDType",
+              "direction": "in"
+            },
+            {
+              "name": "appDescription",
+              "type": "Dlt_DescriptionType",
+              "direction": "in"
+            },
+            {
+              "name": "appDescLen",
+              "type": "Dlt_DescriptionLengthType",
+              "direction": "in"
+            },
+            {
+              "name": "contextDescription",
+              "type": "Dlt_DescriptionType",
+              "direction": "in"
+            },
+            {
+              "name": "contextDescLen",
+              "type": "Dlt_DescriptionLengthType",
+              "direction": "in"
+            }
+          ],
+          "possible-errors": [
+            "DLT_E_CONTEXT_ALREADY_REG",
+            "DLT_E_UNKNOWN_SESSION_ID"
+          ]
+        },
+        {
+          "name": "SendLogMessage",
+          "arguments": [
+            {
+              "name": "logInfo",
+              "type": "Dlt_MessageLogInfoType",
+              "direction": "in"
+            },
+            {
+              "name": "logData",
+              "type": "Dlt_MessagePayloadType",
+              "direction": "in"
+            },
+            {
+              "name": "logDataLength",
+              "type": "Dlt_MessageDataLengthType",
+              "direction": "in"
+            }
+          ],
+          "possible-errors": [
+            "DLT_E_MSG_TOO_LARGE",
+            "DLT_E_NO_BUFFER",
+            "DLT_E_UNKNOWN_SESSION_ID"
+          ]
+        },
+        {
+          "name": "SendLogMessageWithAttributes",
+          "arguments": [
+            {
+              "name": "logInfo",
+              "type": "Dlt_MessageLogInfoType",
+              "direction": "in"
+            },
+            {
+              "name": "logData",
+              "type": "Dlt_MessagePayloadType",
+              "direction": "in"
+            },
+            {
+              "name": "logDataLength",
+              "type": "Dlt_MessageDataLengthType",
+              "direction": "in"
+            },
+            {
+              "name": "attributes",
+              "type": "Dlt_MessageAttributesType",
+              "direction": "in"
+            }
+          ],
+          "possible-errors": [
+            "DLT_E_MSG_TOO_LARGE",
+            "DLT_E_NOT_SUPPORTED",
+            "DLT_E_NO_BUFFER",
+            "DLT_E_UNKNOWN_SESSION_ID"
+          ]
+        },
+        {
+          "name": "SendTraceMessage",
+          "arguments": [
+            {
+              "name": "traceInfo",
+              "type": "Dlt_MessageTraceInfoType",
+              "direction": "in"
+            },
+            {
+              "name": "traceData",
+              "type": "Dlt_MessagePayloadType",
+              "direction": "in"
+            },
+            {
+              "name": "traceDataLength",
+              "type": "Dlt_MessageDataLengthType",
+              "direction": "in"
+            }
+          ],
+          "possible-errors": [
+            "DLT_E_MSG_TOO_LARGE",
+            "DLT_E_NO_BUFFER",
+            "DLT_E_UNKNOWN_SESSION_ID"
+          ]
+        },
+        {
+          "name": "SendTraceMessageWithAttributes",
+          "arguments": [
+            {
+              "name": "traceInfo",
+              "type": "Dlt_MessageTraceInfoType",
+              "direction": "in"
+            },
+            {
+              "name": "traceData",
+              "type": "Dlt_MessagePayloadType",
+              "direction": "in"
+            },
+            {
+              "name": "traceDataLength",
+              "type": "Dlt_MessageDataLengthType",
+              "direction": "in"
+            },
+            {
+              "name": "attributes",
+              "type": "Dlt_MessageAttributesType",
+              "direction": "in"
+            }
+          ],
+          "possible-errors": [
+            "DLT_E_MSG_TOO_LARGE",
+            "DLT_E_NOT_SUPPORTED",
+            "DLT_E_NO_BUFFER",
+            "DLT_E_UNKNOWN_SESSION_ID"
+          ]
+        },
+        {
+          "name": "UnregisterContext",
+          "arguments": [
+            {
+              "name": "appId",
+              "type": "Dlt_ApplicationIDType",
+              "direction": "in"
+            },
+            {
+              "name": "contextId",
+              "type": "Dlt_ContextIDType",
+              "direction": "in"
+            }
+          ],
+          "possible-errors": [
+            "DLT_E_CONTEXT_NOT_YET_REG",
+            "DLT_E_UNKNOWN_SESSION_ID"
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "DLT_E_MSG_TOO_LARGE",
+          "error-code": 2
+        },
+        {
+          "name": "DLT_E_CONTEXT_ALREADY_REG",
+          "error-code": 3
+        },
+        {
+          "name": "DLT_E_UNKNOWN_SESSION_ID",
+          "error-code": 4
+        },
+        {
+          "name": "DLT_E_NO_BUFFER",
+          "error-code": 5
+        },
+        {
+          "name": "DLT_E_CONTEXT_NOT_YET_REG",
+          "error-code": 6
+        },
+        {
+          "name": "DLT_E_NOT_SUPPORTED",
+          "error-code": 7
+        }
+      ]
+    },
+    {
+      "name": "LogTraceSessionControl",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "LogLevelChangedNotification",
+          "arguments": [
+            {
+              "name": "appId",
+              "type": "Dlt_ApplicationIDType",
+              "direction": "in"
+            },
+            {
+              "name": "contextId",
+              "type": "Dlt_ContextIDType",
+              "direction": "in"
+            },
+            {
+              "name": "logLevel",
+              "type": "Dlt_MessageLogLevelType",
+              "direction": "in"
+            }
+          ]
+        },
+        {
+          "name": "TraceStatusChangedNotification",
+          "arguments": [
+            {
+              "name": "appId",
+              "type": "Dlt_ApplicationIDType",
+              "direction": "in"
+            },
+            {
+              "name": "contextId",
+              "type": "Dlt_ContextIDType",
+              "direction": "in"
+            },
+            {
+              "name": "newTraceStatus",
+              "type": "boolean",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": []
+    },
+    {
+      "name": "EcuM_AlarmClock",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "AbortWakeupAlarm",
+          "arguments": [],
+          "possible-errors": [
+            "E_NOT_OK",
+            "ECUM_E_NOT_ACTIVE"
+          ]
+        },
+        {
+          "name": "SetAbsWakeupAlarm",
+          "arguments": [
+            {
+              "name": "time",
+              "type": "EcuM_TimeType",
+              "direction": "in"
+            }
+          ],
+          "possible-errors": [
+            "E_NOT_OK",
+            "ECUM_E_EARLIER_ACTIVE",
+            "ECUM_E_PAST"
+          ]
+        },
+        {
+          "name": "SetClock",
+          "arguments": [
+            {
+              "name": "time",
+              "type": "EcuM_TimeType",
+              "direction": "in"
+            }
+          ],
+          "possible-errors": [
+            "E_NOT_OK"
+          ]
+        },
+        {
+          "name": "SetRelWakeupAlarm",
+          "arguments": [
+            {
+              "name": "time",
+              "type": "EcuM_TimeType",
+              "direction": "in"
+            }
+          ],
+          "possible-errors": [
+            "E_NOT_OK",
+            "ECUM_E_EARLIER_ACTIVE"
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        },
+        {
+          "name": "ECUM_E_EARLIER_ACTIVE",
+          "error-code": 3
+        },
+        {
+          "name": "ECUM_E_PAST",
+          "error-code": 4
+        },
+        {
+          "name": "ECUM_E_NOT_ACTIVE",
+          "error-code": 5
+        }
+      ]
+    },
+    {
+      "name": "EcuM_BootTarget",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "GetBootTarget",
+          "arguments": [
+            {
+              "name": "target",
+              "type": "EcuM_BootTargetType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "SelectBootTarget",
+          "arguments": [
+            {
+              "name": "target",
+              "type": "EcuM_BootTargetType",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "EcuM_ShutdownTarget",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "GetLastShutdownTarget",
+          "arguments": [
+            {
+              "name": "shutdownTarget",
+              "type": "EcuM_ShutdownTargetType",
+              "direction": "out"
+            },
+            {
+              "name": "shutdownMode",
+              "type": "EcuM_ShutdownModeType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "GetShutdownCause",
+          "arguments": [
+            {
+              "name": "shutdownCause",
+              "type": "EcuM_ShutdownCauseType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "GetShutdownTarget",
+          "arguments": [
+            {
+              "name": "shutdownTarget",
+              "type": "EcuM_ShutdownTargetType",
+              "direction": "out"
+            },
+            {
+              "name": "shutdownMode",
+              "type": "EcuM_ShutdownModeType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "SelectShutdownCause",
+          "arguments": [
+            {
+              "name": "shutdownCause",
+              "type": "EcuM_ShutdownCauseType",
+              "direction": "in"
+            }
+          ]
+        },
+        {
+          "name": "SelectShutdownTarget",
+          "arguments": [
+            {
+              "name": "shutdownTarget",
+              "type": "EcuM_ShutdownTargetType",
+              "direction": "in"
+            },
+            {
+              "name": "shutdownMode",
+              "type": "EcuM_ShutdownModeType",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "EcuM_StateRequest",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "ReleasePOSTRUN",
+          "arguments": []
+        },
+        {
+          "name": "ReleaseRUN",
+          "arguments": []
+        },
+        {
+          "name": "RequestPOSTRUN",
+          "arguments": []
+        },
+        {
+          "name": "RequestRUN",
+          "arguments": []
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "EcuM_Time",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "GetCurrentTime",
+          "arguments": [
+            {
+              "name": "time",
+              "type": "EcuM_TimeType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "GetWakeupTime",
+          "arguments": [
+            {
+              "name": "time",
+              "type": "EcuM_TimeType",
+              "direction": "out"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "NvMNotifyInitBlock",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "InitBlock",
+          "arguments": [
+            {
+              "name": "InitBlockRequest",
+              "type": "NvM_InitBlockRequestType",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "RTE_E_RAM_UNCHANGED",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "NvMNotifyJobFinished",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "JobFinished",
+          "arguments": [
+            {
+              "name": "BlockRequest",
+              "type": "NvM_BlockRequestType",
+              "direction": "in"
+            },
+            {
+              "name": "JobResult",
+              "type": "NvM_RequestResultType",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": []
+    },
+    {
+      "name": "NvMService",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "EraseBlock",
+          "arguments": []
+        },
+        {
+          "name": "GetDataIndex",
+          "arguments": [
+            {
+              "name": "DataIndex",
+              "type": "NvM_DataIndexType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "GetErrorStatus",
+          "arguments": [
+            {
+              "name": "RequestResult",
+              "type": "NvM_RequestResultType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "InvalidateNvBlock",
+          "arguments": []
+        },
+        {
+          "name": "ReadBlock",
+          "arguments": [
+            {
+              "name": "DstPtr",
+              "type": "VoidPtr",
+              "direction": "in"
+            }
+          ]
+        },
+        {
+          "name": "ReadPRAMBlock",
+          "arguments": []
+        },
+        {
+          "name": "RestoreBlockDefaults",
+          "arguments": [
+            {
+              "name": "DstPtr",
+              "type": "VoidPtr",
+              "direction": "in"
+            }
+          ]
+        },
+        {
+          "name": "RestorePRAMBlockDefaults",
+          "arguments": []
+        },
+        {
+          "name": "SetDataIndex",
+          "arguments": [
+            {
+              "name": "DataIndex",
+              "type": "NvM_DataIndexType",
+              "direction": "in"
+            }
+          ]
+        },
+        {
+          "name": "SetRamBlockStatus",
+          "arguments": [
+            {
+              "name": "BlockChanged",
+              "type": "NvM_BooleanFlagType",
+              "direction": "in"
+            }
+          ]
+        },
+        {
+          "name": "WriteBlock",
+          "arguments": [
+            {
+              "name": "SrcPtr",
+              "type": "ConstVoidPtr",
+              "direction": "in"
+            }
+          ]
+        },
+        {
+          "name": "WritePRAMBlock",
+          "arguments": []
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "NvMAdmin",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "SetBlockProtection",
+          "arguments": [
+            {
+              "name": "ProtectionEnabled",
+              "type": "NvM_BooleanFlagType",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "WdgM_LocalSupervision",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "CheckpointReached",
+          "arguments": []
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "WdgM_LocalSupervisionStatus",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "GetLocalStatus",
+          "arguments": [
+            {
+              "name": "Status",
+              "type": "WdgM_LocalStatusType",
+              "direction": "out"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "WdgM_GlobalSupervision",
+      "is-service": true,
+      "operations": [
+        {
+          "name": "GetFirstExpiredSEID",
+          "arguments": [
+            {
+              "name": "SEID",
+              "type": "WdgM_SupervisedEntityIdType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "GetGlobalStatus",
+          "arguments": [
+            {
+              "name": "Status",
+              "type": "WdgM_GlobalStatusType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "GetMode",
+          "arguments": [
+            {
+              "name": "Mode",
+              "type": "WdgM_ModeType",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "PerformReset",
+          "arguments": [],
+          "possible-errors": []
+        },
+        {
+          "name": "SetMode",
+          "arguments": [
+            {
+              "name": "Mode",
+              "type": "WdgM_ModeType",
+              "direction": "in"
+            }
+          ]
+        }
+      ],
+      "application-errors": [
+        {
+          "name": "E_NOT_OK",
+          "error-code": 1
+        }
+      ]
+    },
+    {
+      "name": "Door_CS",
+      "is-service": false,
+      "operations": [
+        {
+          "name": "Open",
+          "arguments": [
+            {
+              "name": "position",
+              "type": "DoorDirection",
+              "direction": "in"
+            },
+            {
+              "name": "success",
+              "type": "boolean",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "Close",
+          "arguments": [
+            {
+              "name": "position",
+              "type": "DoorDirection",
+              "direction": "in"
+            },
+            {
+              "name": "success",
+              "type": "boolean",
+              "direction": "out"
+            }
+          ]
+        }
+      ],
+      "application-errors": [],
+      "derived-by": "cp-soa",
+      "derivation-key": "cp-soa:Door:cs"
+    }
+  ],
+  "service-interfaces": [
+    {
+      "name": "UpdateRequest",
+      "description": "To be used by Update And Configuration Management to request State Management to perform steps for updating SoftwareClusters. The UpdateRequest interface is intended to be used by UCM to interact with StateManagement to perform updates, installation and removal of SoftwareClusters.",
+      "major-version": 1,
+      "minor-version": 0,
+      "cpp-namespace": "ara::sm",
+      "events": [],
+      "methods": [
+        {
+          "name": "ResetMachine",
+          "fire-and-forget": true,
+          "description": "To be set by State Management to inform UCM about changes during and after processing the method ResetMachine().",
+          "arguments": []
+        },
+        {
+          "name": "StopUpdateSession",
+          "fire-and-forget": false,
+          "description": "Has to be called by Update And Configuration Management once the update is finished to let State Management know that the update is done and the Machine is in a stable state. Request will be rejected when RequestUpdateSession was not called successfully before.",
+          "arguments": [],
+          "possible-ap-errors": [
+            "SmErrorDomain/kOperationRejected"
+          ]
+        },
+        {
+          "name": "RequestUpdateSession",
+          "fire-and-forget": false,
+          "description": "Has to be called by Update And Configuration Management once it has to start interaction with State Management. State Management might decline this request when machine is not in a state to be updated.",
+          "arguments": [],
+          "possible-ap-errors": [
+            "SmErrorDomain/kOperationRejected",
+            "SmErrorDomain/kNotAllowedMultipleUpdateSessions"
+          ]
+        },
+        {
+          "name": "PrepareUpdate",
+          "fire-and-forget": false,
+          "description": "Has to be called by Update And Configuration Management after State Management allowed to update. State Management will decline this request when RequestUpdateSession was not called before successfully.",
+          "arguments": [
+            {
+              "name": "functionGroupList",
+              "type": "FunctionGroupListType",
+              "direction": "in",
+              "description": "The list of FunctionGroups within the SoftwareCluster to be prepared to be updated."
+            }
+          ],
+          "possible-ap-errors": [
+            "SmErrorDomain/kOperationRejected",
+            "SmErrorDomain/kOperationFailed"
+          ]
+        },
+        {
+          "name": "VerifyUpdate",
+          "fire-and-forget": false,
+          "description": "Has to be called by Update And Configuration Management after State Management allowed to update and the update preparation has been done. State Management will decline this request when PrepareUpdate was not called before successfully.",
+          "arguments": [
+            {
+              "name": "functionGroupList",
+              "type": "FunctionGroupListType",
+              "direction": "in",
+              "description": "The list of FunctionGroups within the SoftwareCluster to be verified."
+            }
+          ],
+          "possible-ap-errors": [
+            "SmErrorDomain/kOperationRejected",
+            "SmErrorDomain/kOperationFailed"
+          ]
+        },
+        {
+          "name": "PrepareRollback",
+          "fire-and-forget": false,
+          "description": "Has to be called by Update And Configuration Management after State Management allowed to update.",
+          "arguments": [
+            {
+              "name": "functionGroupList",
+              "type": "FunctionGroupListType",
+              "direction": "in",
+              "description": "The list of FunctionGroups within the SoftwareCluster to be prepared to roll back."
+            }
+          ],
+          "possible-ap-errors": [
+            "SmErrorDomain/kOperationRejected",
+            "SmErrorDomain/kOperationFailed"
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "ResetMachineNotifier",
+          "type": "UpdateStatusType",
+          "getter": true,
+          "setter": false,
+          "notifier": true
+        }
+      ]
+    },
+    {
+      "name": "StateMachineService",
+      "description": "The StateMachineService interface is intended to be used by SMControlApplication to interact with State Management’s StateMachine to request StateMachineState changes. To be used by SMControlApplications to request a change in the referenced StateMachine.",
+      "major-version": 1,
+      "minor-version": 0,
+      "cpp-namespace": "ara::sm",
+      "events": [],
+      "methods": [
+        {
+          "name": "RequestTransition",
+          "fire-and-forget": false,
+          "description": "Has to be called by a SMControlApplication to request a change in the referenced StateMachine.",
+          "arguments": [
+            {
+              "name": "TransitionRequest",
+              "type": "TransitionRequestType",
+              "direction": "in",
+              "description": "Represents the value to be used as TransitionRequest value in the TransitionRequestTable."
+            }
+          ],
+          "possible-ap-errors": [
+            "SmErrorDomain/kInvalidValue",
+            "SmErrorDomain/kTransitionNotAllowed",
+            "SmErrorDomain/kRecoveryTransitionOngoing",
+            "SmErrorDomain/kTransitionFailed",
+            "SmErrorDomain/kOperationCanceled",
+            "SmErrorDomain/kUpdateInProgress"
+          ]
+        }
+      ],
+      "fields": []
+    },
+    {
+      "name": "StateMachineNotification",
+      "major-version": 1,
+      "minor-version": 0,
+      "cpp-namespace": "ara::sm",
+      "events": [],
+      "methods": [],
+      "fields": [
+        {
+          "name": "CurrentState",
+          "type": "StateMachineStateNameType",
+          "description": "This field represents the current state of StateMachine: the value the state management module of the Machine gives that state, which PARA's State Management sets once the action list of the state has run. Adaptive Applications can use this field for notifications if they are interested in state changes of a particular StateMachine.",
+          "getter": true,
+          "setter": false,
+          "notifier": true
+        }
+      ]
+    },
+    {
+      "name": "UpdateAllowedService",
+      "description": "To be used by SMControlApplications to allow or deny update session.",
+      "major-version": 1,
+      "minor-version": 0,
+      "cpp-namespace": "ara::sm",
+      "events": [],
+      "methods": [],
+      "fields": [
+        {
+          "name": "UpdateAllowed",
+          "type": "UpdateAllowedType",
+          "description": "To be set by SMControlApplication to signal if update is allowed or not.",
+          "getter": true,
+          "setter": true,
+          "notifier": true
+        }
+      ]
+    },
+    {
+      "name": "PackageManagement",
+      "description": "Provide services like receiving, processing and activating Software Packages. Providing history, update status and Software Package and Software Cluster information.",
+      "major-version": 1,
+      "minor-version": 0,
+      "cpp-namespace": "ara::ucm",
+      "events": [],
+      "methods": [
+        {
+          "name": "GetId",
+          "fire-and-forget": false,
+          "description": "Get the UCM Instance Identifier.",
+          "arguments": [
+            {
+              "name": "id",
+              "type": "UCMIdentifierType",
+              "direction": "out",
+              "description": "UCM Module Instantiation Identifier."
+            }
+          ]
+        },
+        {
+          "name": "RegisterSoftwarePackage",
+          "fire-and-forget": false,
+          "description": "registers a package that could already be in Machine’s file system or to be downloaded.",
+          "arguments": [
+            {
+              "name": "uri",
+              "type": "UriString",
+              "direction": "in",
+              "description": "uri pointing to software package."
+            },
+            {
+              "name": "transferId",
+              "type": "TransferIdType",
+              "direction": "out",
+              "description": "transfer identifier."
+            }
+          ],
+          "possible-ap-errors": [
+            "UcmErrorDomain/kInvalidUri"
+          ]
+        },
+        {
+          "name": "TransferStart",
+          "fire-and-forget": false,
+          "description": "Start the transfer of a Software Package after having received a Vehicle Package. The size of the Software Package to be transferred to UCM must be provided. UCM will generate a Transfer ID for subsequent calls to TransferData, TransferExit, ProcessSwPackage, DeleteTransfer.",
+          "arguments": [
+            {
+              "name": "size",
+              "type": "uint64",
+              "direction": "in",
+              "description": "Size (in bytes) of the Software Package to be transferred."
+            },
+            {
+              "name": "id",
+              "type": "TransferIdType",
+              "direction": "out",
+              "description": "Return TransferId."
+            },
+            {
+              "name": "blockSize",
+              "type": "uint32",
+              "direction": "out",
+              "description": "Size of the blocks to be received with TransferData method."
+            }
+          ],
+          "possible-ap-errors": [
+            "UcmErrorDomain/kMemoryInsufficient"
+          ]
+        },
+        {
+          "name": "TransferData",
+          "fire-and-forget": false,
+          "description": "Block-wise transfer of a Software Package to UCM.",
+          "arguments": [
+            {
+              "name": "id",
+              "type": "TransferIdType",
+              "direction": "in",
+              "description": "Transfer ID."
+            },
+            {
+              "name": "data",
+              "type": "ByteVectorType",
+              "direction": "in",
+              "description": "Data block of the Software Package."
+            },
+            {
+              "name": "blockCounter",
+              "type": "uint64",
+              "direction": "in",
+              "description": "Block counter value of the current block."
+            }
+          ],
+          "possible-ap-errors": [
+            "UcmErrorDomain/kOperationNotPermitted",
+            "UcmErrorDomain/kTransferIdInvalid",
+            "UcmErrorDomain/kBlockIncorrect",
+            "UcmErrorDomain/kBlockSizeIncorrect",
+            "UcmErrorDomain/kSizeIncorrect",
+            "UcmErrorDomain/kMemoryInsufficient",
+            "UcmErrorDomain/kTransferFailed",
+            "UcmErrorDomain/kBlockInconsistent",
+            "UcmErrorDomain/kPackageFormatUnsupported",
+            "UcmErrorDomain/kAuthenticationFailed",
+            "UcmErrorDomain/kPackageManifestInvalid",
+            "UcmErrorDomain/kPackageVersionIncompatible",
+            "UcmErrorDomain/kPackageInconsistent",
+            "UcmErrorDomain/kSwclRemovalDenied",
+            "UcmErrorDomain/kOldVersion"
+          ]
+        },
+        {
+          "name": "TransferExit",
+          "fire-and-forget": false,
+          "description": "Finish the transfer of a Software Package to UCM.",
+          "arguments": [
+            {
+              "name": "id",
+              "type": "TransferIdType",
+              "direction": "in",
+              "description": "Transfer ID of the currently running request."
+            }
+          ],
+          "possible-ap-errors": [
+            "UcmErrorDomain/kOperationNotPermitted",
+            "UcmErrorDomain/kTransferIdInvalid",
+            "UcmErrorDomain/kDataInsufficient",
+            "UcmErrorDomain/kAuthenticationFailed",
+            "UcmErrorDomain/kPackageFormatUnsupported",
+            "UcmErrorDomain/kPackageInconsistent",
+            "UcmErrorDomain/kPackageVersionIncompatible",
+            "UcmErrorDomain/kPackageManifestInvalid",
+            "UcmErrorDomain/kSwclRemovalDenied",
+            "UcmErrorDomain/kOldVersion"
+          ]
+        },
+        {
+          "name": "DeleteTransfer",
+          "fire-and-forget": false,
+          "description": "Delete a transferred Software Package.",
+          "arguments": [
+            {
+              "name": "id",
+              "type": "TransferIdType",
+              "direction": "in",
+              "description": "Transfer ID of the currently running request."
+            }
+          ],
+          "possible-ap-errors": [
+            "UcmErrorDomain/kTransferIdInvalid",
+            "UcmErrorDomain/kOperationNotPermitted"
+          ]
+        },
+        {
+          "name": "ProcessSwPackage",
+          "fire-and-forget": false,
+          "description": "Process a previously transferred Software Package or a partly transferred Software Package from a stream.",
+          "arguments": [
+            {
+              "name": "id",
+              "type": "TransferIdType",
+              "direction": "in",
+              "description": "The Transfer ID of the Software Package which should be processed."
+            }
+          ],
+          "possible-ap-errors": [
+            "UcmErrorDomain/kOperationNotPermitted",
+            "UcmErrorDomain/kServiceBusy",
+            "UcmErrorDomain/kTransferIdInvalid",
+            "UcmErrorDomain/kAuthenticationFailed",
+            "UcmErrorDomain/kPackageVersionIncompatible",
+            "UcmErrorDomain/kPackageManifestInvalid",
+            "UcmErrorDomain/kSoftwareClusterMissing",
+            "UcmErrorDomain/kDeltaIncompatible",
+            "UcmErrorDomain/kMemoryInsufficient",
+            "UcmErrorDomain/kChecksumDescriptionInvalid",
+            "UcmErrorDomain/kProcessedSoftwarePackageInconsistent",
+            "UcmErrorDomain/kSwclRemovalDenied",
+            "UcmErrorDomain/kOldVersion",
+            "UcmErrorDomain/kProcessSwPackageCanceled"
+          ]
+        },
+        {
+          "name": "RevertProcessedSwPackages",
+          "fire-and-forget": false,
+          "description": "Revert the changes done by processing (ProcessSwPackage) of one or several software packages.",
+          "arguments": [],
+          "possible-ap-errors": [
+            "UcmErrorDomain/kOperationNotPermitted",
+            "UcmErrorDomain/kNotAbleToRevertPackages"
+          ]
+        },
+        {
+          "name": "Cancel",
+          "fire-and-forget": false,
+          "description": "This method aborts an ongoing processing of a Software Package.",
+          "arguments": [
+            {
+              "name": "id",
+              "type": "TransferIdType",
+              "direction": "in",
+              "description": "The Transfer ID."
+            }
+          ],
+          "possible-ap-errors": [
+            "UcmErrorDomain/kOperationNotPermitted",
+            "UcmErrorDomain/kTransferIdInvalid"
+          ]
+        },
+        {
+          "name": "Activate",
+          "fire-and-forget": false,
+          "description": "This method activates the Software Clusters extracted from the processed Software Packages.",
+          "arguments": [],
+          "possible-ap-errors": [
+            "UcmErrorDomain/kOperationNotPermitted",
+            "UcmErrorDomain/kDependencyMissing",
+            "UcmErrorDomain/kPersistencyAllocationFailed",
+            "UcmErrorDomain/kUpdateSessionRejected",
+            "UcmErrorDomain/kPrepareUpdateFailed",
+            "UcmErrorDomain/kVerificationFailed"
+          ]
+        },
+        {
+          "name": "Rollback",
+          "fire-and-forget": false,
+          "description": "Rollback the system to the state before the packages were processed.",
+          "arguments": [],
+          "possible-ap-errors": [
+            "UcmErrorDomain/kOperationNotPermitted"
+          ]
+        },
+        {
+          "name": "Finish",
+          "fire-and-forget": false,
+          "description": "This method finishes the processing for the current set of processed Software Packages. It does a cleanup of all data of the processing including the sources of the Software Packages.",
+          "arguments": [],
+          "possible-ap-errors": [
+            "UcmErrorDomain/kOperationNotPermitted"
+          ]
+        },
+        {
+          "name": "GetHistory",
+          "fire-and-forget": false,
+          "description": "Getter method to retrieve all actions that have been performed by UCM.",
+          "arguments": [
+            {
+              "name": "timestampGE",
+              "type": "uint64",
+              "direction": "in",
+              "description": "Earliest timestamp (inclusive)"
+            },
+            {
+              "name": "timestampLT",
+              "type": "uint64",
+              "direction": "in",
+              "description": "Latest timestamp (exclusive)"
+            },
+            {
+              "name": "history",
+              "type": "HistoryVectorType",
+              "direction": "out",
+              "description": "The history of all actions that have been performed by UCM."
+            }
+          ]
+        },
+        {
+          "name": "GetSwClusterChangeInfo",
+          "fire-and-forget": false,
+          "description": "This method returns a list pending changes to the set of SoftwareClusters on the adaptive platform. The returned list includes all SoftwareClusters that are to be added, updated or removed. The list of changes is extended in the course of processing Software Packages.",
+          "arguments": [
+            {
+              "name": "swInfo",
+              "type": "SwClusterInfoVectorType",
+              "direction": "out",
+              "description": "List of SoftwareClusters that are in state kAdded,kUpdating or kRemoved."
+            }
+          ]
+        },
+        {
+          "name": "GetSwClusterInfo",
+          "fire-and-forget": false,
+          "description": "This method returns a list with information of all SoftwareClusters that are in state kPresent.",
+          "arguments": [
+            {
+              "name": "swInfo",
+              "type": "SwClusterInfoVectorType",
+              "direction": "out",
+              "description": "List of installed SoftwareClusters that are in state kPresent."
+            }
+          ]
+        },
+        {
+          "name": "GetSwClusterManifestInfo",
+          "fire-and-forget": false,
+          "description": "This method returns the general information of a Software Cluster that are in state kPresent.",
+          "arguments": [
+            {
+              "name": "swClusterName",
+              "type": "SwClusterNameType",
+              "direction": "in",
+              "description": "Name of the Software Cluster that is in state kPresent."
+            },
+            {
+              "name": "swInfo",
+              "type": "SwClusterManifestInfoType",
+              "direction": "out",
+              "description": "Manifest information of Software Cluster at state kPresent."
+            }
+          ]
+        },
+        {
+          "name": "GetSwPackages",
+          "fire-and-forget": false,
+          "description": "This method returns the Software Packages that available in UCM.",
+          "arguments": [
+            {
+              "name": "packages",
+              "type": "SwPackageInfoVectorType",
+              "direction": "out",
+              "description": "List of Software Packages."
+            }
+          ]
+        },
+        {
+          "name": "GetProgress",
+          "fire-and-forget": false,
+          "description": "Get the progress information of the currently active state in the Package Management state machine.",
+          "arguments": [
+            {
+              "name": "progressInformation",
+              "type": "ProgressInformationType",
+              "direction": "out",
+              "description": "The progress information of the current active state in the Package Management state machine."
+            }
+          ]
+        },
+        {
+          "name": "Suspend",
+          "fire-and-forget": false,
+          "description": "This method suspends ongoing time consuming actions or actions related to specific states.",
+          "arguments": [],
+          "possible-ap-errors": [
+            "UcmErrorDomain/kOperationNotPermitted"
+          ]
+        },
+        {
+          "name": "Resume",
+          "fire-and-forget": false,
+          "description": "This method resumes ongoing time consuming actions or actions related to specific states.",
+          "arguments": [],
+          "possible-ap-errors": [
+            "UcmErrorDomain/kOperationNotPermitted"
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "CurrentStatus",
+          "type": "CurrentStatusType",
+          "description": "The current status of UCM.",
+          "getter": true,
+          "setter": false,
+          "notifier": true
+        }
+      ]
+    },
+    {
+      "name": "VehiclePackageManagement",
+      "description": "Provide services like receiving and dispatching packages, provide history and status of update campaigns, generally used by OTA Client.",
+      "major-version": 1,
+      "minor-version": 0,
+      "cpp-namespace": "ara::vucm",
+      "events": [],
+      "methods": [
+        {
+          "name": "CancelCampaign",
+          "fire-and-forget": false,
+          "description": "This method aborts an ongoing campaign processing of a Vehicle Package.",
+          "arguments": [
+            {
+              "name": "disableCampaign",
+              "type": "boolean",
+              "direction": "in",
+              "description": "To forbid new campaign"
+            }
+          ],
+          "possible-ap-errors": [
+            "VucmErrorDomain/kOperationNotPermitted",
+            "VucmErrorDomain/kCancelFailed"
+          ]
+        },
+        {
+          "name": "AllowCampaign",
+          "fire-and-forget": false,
+          "description": "To allow a new campaign to start",
+          "arguments": []
+        },
+        {
+          "name": "DeleteTransfer",
+          "fire-and-forget": false,
+          "description": "Delete a transferred Software or Vehicle Package.",
+          "arguments": [
+            {
+              "name": "id",
+              "type": "TransferIdType",
+              "direction": "in",
+              "description": "Transfer ID of the currently running request."
+            }
+          ],
+          "possible-ap-errors": [
+            "VucmErrorDomain/kTransferIdInvalid",
+            "VucmErrorDomain/kOperationNotPermitted"
+          ]
+        },
+        {
+          "name": "GetCampaignHistory",
+          "fire-and-forget": false,
+          "description": "Getter method to retrieve all actions that have been performed by V-UCM.",
+          "arguments": [
+            {
+              "name": "timestampGE",
+              "type": "uint64",
+              "direction": "in",
+              "description": "Earliest timestamp (inclusive)"
+            },
+            {
+              "name": "timestampLT",
+              "type": "uint64",
+              "direction": "in",
+              "description": "Latest timestamp (exclusive)"
+            },
+            {
+              "name": "campaignHistory",
+              "type": "CampaignHistoryVectorType",
+              "direction": "out",
+              "description": "The history of all actions that have been performed by V-UCM."
+            }
+          ],
+          "possible-ap-errors": [
+            "VucmErrorDomain/kUCMNotAvailableOnTheNetwork"
+          ]
+        },
+        {
+          "name": "GetSwClusterInfo",
+          "fire-and-forget": false,
+          "description": "This method returns the information of the Software Clusters present in the Adaptive Platform, aggregated from UCM Subordinates or Flashing Adapters.",
+          "arguments": [
+            {
+              "name": "swInfo",
+              "type": "SwClusterInfoVectorType",
+              "direction": "out",
+              "description": "List of installed SoftwareClusters that are in state kPresent."
+            }
+          ],
+          "possible-ap-errors": [
+            "VucmErrorDomain/kUCMNotAvailableOnTheNetwork"
+          ]
+        },
+        {
+          "name": "GetSwPackages",
+          "fire-and-forget": false,
+          "description": "This method returns the Software Packages that are part of current campaign handled by V-UCM.",
+          "arguments": [
+            {
+              "name": "packages",
+              "type": "SwPackageInfoVectorType",
+              "direction": "out",
+              "description": "List of Software Packages."
+            }
+          ],
+          "possible-ap-errors": [
+            "VucmErrorDomain/kUCMNotAvailableOnTheNetwork"
+          ]
+        },
+        {
+          "name": "GetVehicleUCMInfo",
+          "fire-and-forget": false,
+          "description": "This method returns Vehicle UCM version and list of UCM Indentifiers and Versions.",
+          "arguments": [
+            {
+              "name": "vehicleUCMInfo",
+              "type": "VehicleUCMInfo",
+              "direction": "out",
+              "description": "version of available Vehicle UCM and UCM subordinates."
+            }
+          ]
+        },
+        {
+          "name": "SwPackageInventory",
+          "fire-and-forget": false,
+          "arguments": [
+            {
+              "name": "availableSoftwarePackages",
+              "type": "SwNameVersionVectorType",
+              "direction": "in",
+              "description": "List of available Software Packages in Backend corresponding to VIN."
+            },
+            {
+              "name": "requiredSoftwarePackages",
+              "type": "SwNameVersionVectorType",
+              "direction": "out",
+              "description": "List of Software Packages to be sent to V-UCM."
+            }
+          ],
+          "possible-ap-errors": [
+            "VucmErrorDomain/kUCMNotAvailableOnTheNetwork"
+          ]
+        },
+        {
+          "name": "TransferData",
+          "fire-and-forget": false,
+          "description": "Block-wise transfer of a Software or Vehicle Package to V-UCM.",
+          "arguments": [
+            {
+              "name": "id",
+              "type": "TransferIdType",
+              "direction": "in",
+              "description": "Transfer ID."
+            },
+            {
+              "name": "data",
+              "type": "ByteVectorType",
+              "direction": "in",
+              "description": "Data block of the Software or Vehicle Package."
+            },
+            {
+              "name": "blockCounter",
+              "type": "uint64",
+              "direction": "in",
+              "description": "Block counter value of the current block."
+            }
+          ],
+          "possible-ap-errors": [
+            "VucmErrorDomain/kOperationNotPermitted",
+            "VucmErrorDomain/kTransferIdInvalid",
+            "VucmErrorDomain/kBlockIncorrect",
+            "VucmErrorDomain/kBlockSizeIncorrect",
+            "VucmErrorDomain/kSizeIncorrect",
+            "VucmErrorDomain/kMemoryInsufficient",
+            "VucmErrorDomain/kTransferFailed",
+            "VucmErrorDomain/kBlockInconsistent",
+            "VucmErrorDomain/kPackageFormatUnsupported",
+            "VucmErrorDomain/kAuthenticationFailed",
+            "VucmErrorDomain/kPackageVersionIncompatible",
+            "VucmErrorDomain/kPackageManifestInvalid",
+            "VucmErrorDomain/kPackageInconsistent",
+            "VucmErrorDomain/kOldVersion"
+          ]
+        },
+        {
+          "name": "TransferExit",
+          "fire-and-forget": false,
+          "description": "Finish the transfer of a Software or Vehicle Package to V-UCM.",
+          "arguments": [
+            {
+              "name": "id",
+              "type": "TransferIdType",
+              "direction": "in",
+              "description": "Transfer ID of the currently running request."
+            }
+          ],
+          "possible-ap-errors": [
+            "VucmErrorDomain/kOperationNotPermitted",
+            "VucmErrorDomain/kTransferIdInvalid",
+            "VucmErrorDomain/kDataInsufficient",
+            "VucmErrorDomain/kAuthenticationFailed",
+            "VucmErrorDomain/kPackageFormatUnsupported",
+            "VucmErrorDomain/kPackageInconsistent",
+            "VucmErrorDomain/kPackageVersionIncompatible",
+            "VucmErrorDomain/kPackageManifestInvalid",
+            "VucmErrorDomain/kDependencyMissing",
+            "VucmErrorDomain/kOldVersion"
+          ]
+        },
+        {
+          "name": "TransferStart",
+          "fire-and-forget": false,
+          "description": "Start the transfer of a Software Package. The name of the Software Package to be transferred to V-UCM must be provided. V-UCM will generate a Transfer ID for subsequent calls to TransferData, TransferExit, DeleteTransfer. Size of Software Package to be used to transfer to UCM subordinate is available in the Vehicle Package and its contained Software Package Manifests.",
+          "arguments": [
+            {
+              "name": "softwarePackageName",
+              "type": "SwPackageNameType",
+              "direction": "in",
+              "description": "Software Package Short Name of the Software Package to be transferred."
+            },
+            {
+              "name": "id",
+              "type": "TransferIdType",
+              "direction": "out",
+              "description": "Return TransferId."
+            },
+            {
+              "name": "blockSize",
+              "type": "uint32",
+              "direction": "out",
+              "description": "Size of the blocks to be received with TransferData method."
+            }
+          ],
+          "possible-ap-errors": [
+            "VucmErrorDomain/kPackageUnexpected",
+            "VucmErrorDomain/kMemoryInsufficient"
+          ]
+        },
+        {
+          "name": "TransferVehiclePackage",
+          "fire-and-forget": false,
+          "description": "Start the transfer of a Vehicle Package. The size of the Vehicle Package to be transferred to V-UCM must be provided. V-UCM will generate a Transfer ID for subsequent calls to TransferData, TransferExit, ProcessSwPackage, DeleteTransfer. This call starts a new campaign.",
+          "arguments": [
+            {
+              "name": "size",
+              "type": "uint64",
+              "direction": "in",
+              "description": "Size (in bytes) of the Vehicle Package to be transferred."
+            },
+            {
+              "name": "id",
+              "type": "TransferIdType",
+              "direction": "out",
+              "description": "Return TransferId."
+            },
+            {
+              "name": "blockSize",
+              "type": "uint32",
+              "direction": "out",
+              "description": "Size of the blocks to be received with TransferData method."
+            }
+          ],
+          "possible-ap-errors": [
+            "VucmErrorDomain/kBusyWithCampaign",
+            "VucmErrorDomain/kNewCampaignDisabled",
+            "VucmErrorDomain/kMemoryInsufficient"
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "TransferState",
+          "type": "VUCMTransferStateType",
+          "description": "The current status of Campaign from an OTA Client perspective.",
+          "getter": true,
+          "setter": false,
+          "notifier": true
+        },
+        {
+          "name": "CampaignState",
+          "type": "CampaignStateProgressInfoType",
+          "description": "The current status of Campaign.",
+          "getter": true,
+          "setter": false,
+          "notifier": true
+        },
+        {
+          "name": "RequestedPackage",
+          "type": "SwNameVersionType",
+          "description": "Software Package to be transferred to V-UCM, containing Software Package name and version as defined in Vehicle Package.",
+          "getter": true,
+          "setter": false,
+          "notifier": true
+        },
+        {
+          "name": "VehicleConditionCollection",
+          "type": "VehicleConditionCollectionType",
+          "description": "A set of safety conditions along with their corresponding states.",
+          "getter": true,
+          "setter": false,
+          "notifier": true
+        }
+      ]
+    },
+    {
+      "name": "VehicleDriverApplicationInterface",
+      "description": "To be used by Vehicle Driver Interface Adaptive Application in order to interact with human user.",
+      "major-version": 1,
+      "minor-version": 0,
+      "cpp-namespace": "ara::vucm",
+      "events": [],
+      "methods": [
+        {
+          "name": "CancelCampaign",
+          "fire-and-forget": false,
+          "description": "This method aborts an ongoing campaign processing of a Vehicle Package.",
+          "arguments": [
+            {
+              "name": "disableCampaign",
+              "type": "boolean",
+              "direction": "in",
+              "description": "To forbid new campaign"
+            }
+          ],
+          "possible-ap-errors": [
+            "VucmErrorDomain/kOperationNotPermitted",
+            "VucmErrorDomain/kCancelFailed"
+          ]
+        },
+        {
+          "name": "AllowCampaign",
+          "fire-and-forget": false,
+          "description": "To allow a new campaign to start",
+          "arguments": []
+        },
+        {
+          "name": "Approve",
+          "fire-and-forget": false,
+          "description": "Called by Adaptive Application to inform V-UCM of the driver’s notification approval",
+          "arguments": []
+        },
+        {
+          "name": "ReportUnsupportedSafetyConditions",
+          "fire-and-forget": false,
+          "description": "Called by Adaptive Application to inform V-UCM on all unsupported safety conditions",
+          "arguments": [
+            {
+              "name": "UnsupportedSafetyConditions",
+              "type": "VehicleConditionCollectionType",
+              "direction": "in",
+              "description": "Called by Adaptive Application to inform V-UCM on all unsupported safety conditions"
+            }
+          ]
+        },
+        {
+          "name": "GetCampaignHistory",
+          "fire-and-forget": false,
+          "description": "Getter method to retrieve all actions that have been performed by V-UCM.",
+          "arguments": [
+            {
+              "name": "timestampGE",
+              "type": "uint64",
+              "direction": "in",
+              "description": "Earliest timestamp (inclusive)"
+            },
+            {
+              "name": "timestampLT",
+              "type": "uint64",
+              "direction": "in",
+              "description": "Latest timestamp (exclusive)"
+            },
+            {
+              "name": "history",
+              "type": "CampaignHistoryVectorType",
+              "direction": "out",
+              "description": "The history of all actions that have been performed by V-UCM."
+            }
+          ],
+          "possible-ap-errors": [
+            "VucmErrorDomain/kUCMNotAvailableOnTheNetwork"
+          ]
+        },
+        {
+          "name": "GetSwClusterInfo",
+          "fire-and-forget": false,
+          "description": "This method returns the information of the Software Clusters present in the Adaptive Platform, aggregated from UCM Subordinates or Flashing Adapters.",
+          "arguments": [
+            {
+              "name": "swInfo",
+              "type": "SwClusterInfoVectorType",
+              "direction": "out",
+              "description": "List of installed SoftwareClusters that are in state kPresent."
+            }
+          ],
+          "possible-ap-errors": [
+            "VucmErrorDomain/kUCMNotAvailableOnTheNetwork"
+          ]
+        },
+        {
+          "name": "GetSwPackageDescription",
+          "fire-and-forget": false,
+          "description": "This method returns the general information of the Software Packages that are part of current campaign handled by V-UCM.",
+          "arguments": [
+            {
+              "name": "packages",
+              "type": "SwPackageDescVectorType",
+              "direction": "out",
+              "description": "List of Software Packages."
+            }
+          ]
+        },
+        {
+          "name": "GetVehiclePackageDescription",
+          "fire-and-forget": false,
+          "description": "This method returns the Vehicle Package relevant for communication with user according to UN ECE 156.",
+          "arguments": [
+            {
+              "name": "vehiclePackageDescription",
+              "type": "VehiclePackageDescriptionType",
+              "direction": "out",
+              "description": "Vehicle Package metadata."
+            }
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "ApprovalRequired",
+          "type": "boolean",
+          "description": "Flag to inform Adaptive Application if approval from Vehicle Driver is required at current state based on Vehicle Package Manifest.",
+          "getter": true,
+          "setter": false,
+          "notifier": true
+        },
+        {
+          "name": "CampaignState",
+          "type": "CampaignStateProgressInfoType",
+          "description": "The current status of Campaign.",
+          "getter": true,
+          "setter": false,
+          "notifier": true
+        },
+        {
+          "name": "VehicleConditionCollection",
+          "type": "VehicleConditionCollectionType",
+          "description": "A set of safety conditions along with its corresponding states.",
+          "getter": true,
+          "setter": false,
+          "notifier": true
+        }
+      ]
+    },
+    {
+      "name": "VehicleStateManagerInterface",
+      "description": "To receive the vehicle safety states from Vehicle State Manager Adaptive Application.",
+      "major-version": 1,
+      "minor-version": 0,
+      "cpp-namespace": "ara::vucm",
+      "events": [],
+      "methods": [
+        {
+          "name": "PublishSafetyState",
+          "fire-and-forget": false,
+          "description": "Method called by Vehicle State Manager Adaptive Application when safety state is changed",
+          "arguments": [
+            {
+              "name": "safetyStates",
+              "type": "VehicleConditionCollectionType",
+              "direction": "in",
+              "description": "Safety conditions computed by the Vehicle State Manager Adaptive Application."
+            }
+          ]
+        },
+        {
+          "name": "VehicleCheck",
+          "fire-and-forget": false,
+          "description": "Method for Vehicle State Manager to inform V-UCM of vehicle check resolution",
+          "arguments": [
+            {
+              "name": "vehicleCheckResolution",
+              "type": "boolean",
+              "direction": "in",
+              "description": "Vehicle check resolution. True if check succeeded."
+            }
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "CampaignState",
+          "type": "CampaignStateType",
+          "description": "The current status of Campaign.",
+          "getter": true,
+          "setter": false,
+          "notifier": true
+        },
+        {
+          "name": "VehicleConditionCollection",
+          "type": "VehicleConditionCollectionType",
+          "description": "A set of safety conditions, for which values are available in the Vehicle Package, to be computed by the Vehicle State Manager Adaptive Application, along with its corresponding computed state.",
+          "getter": true,
+          "setter": false,
+          "notifier": true
+        }
+      ]
+    },
+    {
+      "name": "Door",
+      "major-version": 1,
+      "minor-version": 0,
+      "cpp-namespace": "",
+      "description": "이 서비스는 차량 도어에 대한 데이터 제공 및 제어 기능을 제공한다.",
+      "events": [
+        {
+          "name": "LockStatus",
+          "type": "DoorStatus"
+        }
+      ],
+      "methods": [
+        {
+          "name": "Open",
+          "fire-and-forget": false,
+          "arguments": [
+            {
+              "name": "position",
+              "type": "DoorDirection",
+              "direction": "in"
+            },
+            {
+              "name": "success",
+              "type": "boolean",
+              "direction": "out"
+            }
+          ]
+        },
+        {
+          "name": "Close",
+          "fire-and-forget": false,
+          "arguments": [
+            {
+              "name": "position",
+              "type": "DoorDirection",
+              "direction": "in"
+            },
+            {
+              "name": "success",
+              "type": "boolean",
+              "direction": "out"
+            }
+          ]
+        }
+      ],
+      "fields": []
+    },
+    {
+      "name": "Steering",
+      "major-version": 1,
+      "minor-version": 0,
+      "cpp-namespace": "",
+      "events": [
+        {
+          "name": "SteeringAngle",
+          "type": "sint16"
+        },
+        {
+          "name": "EpsStatus",
+          "type": "uint8"
+        }
+      ],
+      "methods": [],
+      "fields": []
+    }
+  ],
+  "mode-switches": [
+    {
+      "name": "ComM_CurrentMode",
+      "mode-group": {
+        "state-machine": {
+          "name": "currentMode",
+          "type-name": "ComMMode",
+          "category": "ALPHABETIC_ORDER",
+          "initial-mode": "COMM_NO_COMMUNICATION",
+          "mode-declarations": [
+            {
+              "name": "COMM_FULL_COMMUNICATION"
+            },
+            {
+              "name": "COMM_NO_COMMUNICATION"
+            },
+            {
+              "name": "COMM_SILENT_COMMUNICATION"
+            }
+          ],
+          "transitions": []
+        }
+      }
+    },
+    {
+      "name": "Dcm_EcuResetModeSwitchInterface",
+      "mode-group": {
+        "state-machine": {
+          "name": "DcmEcuReset",
+          "type-name": "DcmEcuReset",
+          "category": "EXPLICIT_ORDER",
+          "initial-mode": "DCM_NONE",
+          "mode-declarations": [
+            {
+              "name": "DCM_NONE",
+              "value": 0
+            },
+            {
+              "name": "DCM_HARD",
+              "value": 1
+            },
+            {
+              "name": "DCM_KEYONOFF",
+              "value": 2
+            },
+            {
+              "name": "DCM_SOFT",
+              "value": 3
+            },
+            {
+              "name": "DCM_JUMPTOBOOTLOADER",
+              "value": 4
+            },
+            {
+              "name": "DCM_JUMPTOSYSSUPPLIERBOOTLOADER",
+              "value": 5
+            },
+            {
+              "name": "DCM_EXECUTE",
+              "value": 6
+            }
+          ],
+          "transitions": [],
+          "on-transition-value": 255
+        }
+      }
+    },
+    {
+      "name": "Dcm_ModeRapidPowerShutDownModeSwitchInterface",
+      "mode-group": {
+        "state-machine": {
+          "name": "DcmModeRapidPowerShutDown",
+          "type-name": "DcmModeRapidPowerShutDown",
+          "category": "EXPLICIT_ORDER",
+          "initial-mode": "DCM_ENABLE_RAPIDPOWERSHUTDOWN",
+          "mode-declarations": [
+            {
+              "name": "DCM_ENABLE_RAPIDPOWERSHUTDOWN",
+              "value": 0
+            },
+            {
+              "name": "DCM_DISABLE_RAPIDPOWERSHUTDOWN",
+              "value": 1
+            }
+          ],
+          "transitions": [],
+          "on-transition-value": 255
+        }
+      }
+    },
+    {
+      "name": "Dcm_ControlDTCSettingModeSwitchInterface",
+      "mode-group": {
+        "state-machine": {
+          "name": "DcmControlDTCSetting",
+          "type-name": "DcmControlDTCSetting",
+          "category": "EXPLICIT_ORDER",
+          "initial-mode": "DCM_ENABLEDTCSETTING",
+          "mode-declarations": [
+            {
+              "name": "DCM_ENABLEDTCSETTING",
+              "value": 0
+            },
+            {
+              "name": "DCM_DISABLEDTCSETTING",
+              "value": 1
+            }
+          ],
+          "transitions": [],
+          "on-transition-value": 255
+        }
+      }
+    },
+    {
+      "name": "EcuM_CurrentMode",
+      "mode-group": {
+        "state-machine": {
+          "name": "currentMode",
+          "type-name": "EcuM_Mode",
+          "category": "ALPHABETIC_ORDER",
+          "initial-mode": "STARTUP",
+          "mode-declarations": [
+            {
+              "name": "POST_RUN"
+            },
+            {
+              "name": "RUN"
+            },
+            {
+              "name": "SHUTDOWN"
+            },
+            {
+              "name": "SLEEP"
+            },
+            {
+              "name": "STARTUP"
+            }
+          ],
+          "transitions": []
+        }
+      }
+    },
+    {
+      "name": "WdgM_LocalMode",
+      "mode-group": {
+        "state-machine": {
+          "name": "currentMode",
+          "type-name": "WdgM_Mode",
+          "category": "EXPLICIT_ORDER",
+          "initial-mode": "SUPERVISION_OK",
+          "mode-declarations": [
+            {
+              "name": "SUPERVISION_OK",
+              "value": 0
+            },
+            {
+              "name": "SUPERVISION_FAILED",
+              "value": 1
+            },
+            {
+              "name": "SUPERVISION_EXPIRED",
+              "value": 2
+            },
+            {
+              "name": "SUPERVISION_STOPPED",
+              "value": 3
+            },
+            {
+              "name": "SUPERVISION_DEACTIVATED",
+              "value": 4
+            }
+          ],
+          "transitions": [],
+          "on-transition-value": 255
+        }
+      }
+    },
+    {
+      "name": "WdgM_GlobalMode",
+      "mode-group": {
+        "state-machine": {
+          "name": "currentMode",
+          "type-name": "WdgM_Mode",
+          "category": "EXPLICIT_ORDER",
+          "initial-mode": "SUPERVISION_OK",
+          "mode-declarations": [
+            {
+              "name": "SUPERVISION_OK",
+              "value": 0
+            },
+            {
+              "name": "SUPERVISION_FAILED",
+              "value": 1
+            },
+            {
+              "name": "SUPERVISION_EXPIRED",
+              "value": 2
+            },
+            {
+              "name": "SUPERVISION_STOPPED",
+              "value": 3
+            },
+            {
+              "name": "SUPERVISION_DEACTIVATED",
+              "value": 4
+            }
+          ],
+          "transitions": [],
+          "on-transition-value": 255
+        }
+      }
+    }
+  ],
+  "trigger-interfaces": [],
+  "log-and-trace-interfaces": [],
+  "state-management-interfaces": [
+    {
+      "name": "StateClient_VehicleComputer_MachineFG",
+      "sm-type": "state-client",
+      "cpp-namespace": "ara::sm::machine_fg",
+      "function-group-ref": "VehicleComputer/MachineFG"
+    }
+  ],
+  "error-domains": [
+    {
+      "name": "ComErrorDomain",
+      "cpp-namespace": "ara::com",
+      "value": "8000000000001267",
+      "application-errors": [
+        {
+          "name": "kFieldSetHandlerNotSet",
+          "error-code": 7
+        },
+        {
+          "name": "kFieldValueNotInitialized",
+          "error-code": 6
+        },
+        {
+          "name": "kInstanceIDNotResolvable",
+          "error-code": 15
+        },
+        {
+          "name": "kMaxSampleCountNotRealizable",
+          "error-code": 16
+        },
+        {
+          "name": "kMaxSamplesExceeded",
+          "error-code": 2
+        },
+        {
+          "name": "kServiceNotAvailable",
+          "error-code": 1
+        },
+        {
+          "name": "kServiceNotOffered",
+          "error-code": 11
+        },
+        {
+          "name": "kUnknownApplicationError",
+          "error-code": 22
+        }
+      ]
+    },
+    {
+      "name": "SmErrorDomain",
+      "cpp-namespace": "ara::sm",
+      "value": "8000000000000301",
+      "application-errors": [
+        {
+          "name": "kInvalidValue",
+          "error-code": 10
+        },
+        {
+          "name": "kNotAllowedMultipleUpdateSessions",
+          "error-code": 9
+        },
+        {
+          "name": "kOperationCanceled",
+          "error-code": 14
+        },
+        {
+          "name": "kOperationFailed",
+          "error-code": 6
+        },
+        {
+          "name": "kOperationRejected",
+          "error-code": 5
+        },
+        {
+          "name": "kRecoveryTransitionOngoing",
+          "error-code": 12
+        },
+        {
+          "name": "kTransitionFailed",
+          "error-code": 13
+        },
+        {
+          "name": "kTransitionNotAllowed",
+          "error-code": 11
+        },
+        {
+          "name": "kUpdateInProgress",
+          "error-code": 15
+        }
+      ]
+    },
+    {
+      "name": "UcmErrorDomain",
+      "cpp-namespace": "ara::ucm",
+      "value": "8000000000000701",
+      "application-errors": [
+        {
+          "name": "kAuthenticationFailed",
+          "error-code": 8
+        },
+        {
+          "name": "kBlockInconsistent",
+          "error-code": 25
+        },
+        {
+          "name": "kBlockIncorrect",
+          "error-code": 2
+        },
+        {
+          "name": "kBlockSizeIncorrect",
+          "error-code": 30
+        },
+        {
+          "name": "kChecksumDescriptionInvalid",
+          "error-code": 35
+        },
+        {
+          "name": "kDataInsufficient",
+          "error-code": 6
+        },
+        {
+          "name": "kDeltaIncompatible",
+          "error-code": 29
+        },
+        {
+          "name": "kDependencyMissing",
+          "error-code": 21
+        },
+        {
+          "name": "kInvalidUri",
+          "error-code": 43
+        },
+        {
+          "name": "kMemoryInsufficient",
+          "error-code": 1
+        },
+        {
+          "name": "kNotAbleToRevertPackages",
+          "error-code": 15
+        },
+        {
+          "name": "kOldVersion",
+          "error-code": 9
+        },
+        {
+          "name": "kOperationNotPermitted",
+          "error-code": 5
+        },
+        {
+          "name": "kPackageFormatUnsupported",
+          "error-code": 40
+        },
+        {
+          "name": "kPackageInconsistent",
+          "error-code": 7
+        },
+        {
+          "name": "kPackageManifestInvalid",
+          "error-code": 13
+        },
+        {
+          "name": "kPackageUnexpected",
+          "error-code": 32
+        },
+        {
+          "name": "kPackageVersionIncompatible",
+          "error-code": 24
+        },
+        {
+          "name": "kPersistencyAllocationFailed",
+          "error-code": 41
+        },
+        {
+          "name": "kPrepareUpdateFailed",
+          "error-code": 19
+        },
+        {
+          "name": "kProcessSwPackageCanceled",
+          "error-code": 22
+        },
+        {
+          "name": "kProcessedSoftwarePackageInconsistent",
+          "error-code": 23
+        },
+        {
+          "name": "kServiceBusy",
+          "error-code": 12
+        },
+        {
+          "name": "kSizeIncorrect",
+          "error-code": 3
+        },
+        {
+          "name": "kSoftwareClusterMissing",
+          "error-code": 37
+        },
+        {
+          "name": "kSwclRemovalDenied",
+          "error-code": 39
+        },
+        {
+          "name": "kTransferFailed",
+          "error-code": 38
+        },
+        {
+          "name": "kTransferIdInvalid",
+          "error-code": 4
+        },
+        {
+          "name": "kUpdateSessionRejected",
+          "error-code": 33
+        },
+        {
+          "name": "kVerificationFailed",
+          "error-code": 36
+        }
+      ]
+    },
+    {
+      "name": "VucmErrorDomain",
+      "cpp-namespace": "ara::vucm",
+      "value": "8000000000001301",
+      "application-errors": [
+        {
+          "name": "kAuthenticationFailed",
+          "error-code": 8
+        },
+        {
+          "name": "kBlockInconsistent",
+          "error-code": 25
+        },
+        {
+          "name": "kBlockIncorrect",
+          "error-code": 2
+        },
+        {
+          "name": "kBlockSizeIncorrect",
+          "error-code": 30
+        },
+        {
+          "name": "kBusyWithCampaign",
+          "error-code": 34
+        },
+        {
+          "name": "kCancelFailed",
+          "error-code": 16
+        },
+        {
+          "name": "kChecksumDescriptionInvalid",
+          "error-code": 35
+        },
+        {
+          "name": "kDataInsufficient",
+          "error-code": 6
+        },
+        {
+          "name": "kDeltaIncompatible",
+          "error-code": 29
+        },
+        {
+          "name": "kDependencyMissing",
+          "error-code": 21
+        },
+        {
+          "name": "kMemoryInsufficient",
+          "error-code": 1
+        },
+        {
+          "name": "kNewCampaignDisabled",
+          "error-code": 31
+        },
+        {
+          "name": "kNotAbleToRevertPackages",
+          "error-code": 15
+        },
+        {
+          "name": "kOldVersion",
+          "error-code": 9
+        },
+        {
+          "name": "kOperationNotPermitted",
+          "error-code": 5
+        },
+        {
+          "name": "kPackageFormatUnsupported",
+          "error-code": 40
+        },
+        {
+          "name": "kPackageInconsistent",
+          "error-code": 7
+        },
+        {
+          "name": "kPackageManifestInvalid",
+          "error-code": 13
+        },
+        {
+          "name": "kPackageUnexpected",
+          "error-code": 32
+        },
+        {
+          "name": "kPackageVersionIncompatible",
+          "error-code": 24
+        },
+        {
+          "name": "kPrepareUpdateFailed",
+          "error-code": 19
+        },
+        {
+          "name": "kProcessSwPackageCanceled",
+          "error-code": 22
+        },
+        {
+          "name": "kProcessedSoftwarePackageInconsistent",
+          "error-code": 23
+        },
+        {
+          "name": "kServiceBusy",
+          "error-code": 12
+        },
+        {
+          "name": "kSizeIncorrect",
+          "error-code": 3
+        },
+        {
+          "name": "kSoftwareClusterMissing",
+          "error-code": 37
+        },
+        {
+          "name": "kSwclRemovalDenied",
+          "error-code": 39
+        },
+        {
+          "name": "kTransferFailed",
+          "error-code": 38
+        },
+        {
+          "name": "kTransferIdInvalid",
+          "error-code": 4
+        },
+        {
+          "name": "kUCMNotAvailableOnTheNetwork",
+          "error-code": 42
+        },
+        {
+          "name": "kUpdateSessionRejected",
+          "error-code": 33
+        },
+        {
+          "name": "kVerificationFailed",
+          "error-code": 36
+        }
+      ]
+    }
+  ],
+  "phm-supervised-entity-interfaces": [],
+  "phm-supervision-recovery-notification-interfaces": [],
+  "network-management-interfaces": [],
+  "sync-time-base-consumer-interfaces": [],
+  "sync-time-base-provider-interfaces": [],
+  "crypto-key-slot-interfaces": [],
+  "crypto-key-slot-client-interfaces": [],
+  "crypto-certificate-interfaces": [],
+  "crypto-certificate-group-interfaces": [],
+  "crypto-provider-interfaces": [],
+  "raw-data-stream-client-interfaces": [],
+  "raw-data-stream-server-interfaces": [],
+  "ieee1722-raw-data-stream-consumer-interfaces": [],
+  "ieee1722-raw-data-stream-producer-interfaces": [],
+  "persistency-key-value-storage-interfaces": [],
+  "persistency-file-storage-interfaces": [],
+  "security-event-report-interfaces": [],
+  "idsm-timestamp-provider-interfaces": [],
+  "idsm-context-provider-interfaces": [],
+  "idsm-reporting-mode-provider-interfaces": [],
+  "idsm-qualified-event-receiver-interfaces": [],
+  "diagnostic-interfaces": []
+}

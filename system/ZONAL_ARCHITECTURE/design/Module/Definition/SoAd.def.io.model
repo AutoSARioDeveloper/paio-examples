@@ -1,0 +1,1877 @@
+{
+  "module": {
+    "name": "SoAd",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "SoAdBswModules",
+        "mult-min": 0,
+        "mult-max": 255,
+        "description": "Each container describes a specific BSW module that the SoAd shall interface to.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "SoAdIf",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if the BSW module supports the Communication Interface APIs or not. Value true means that the APIs are supported. A module can have both Communication Interface APIs and Transport Protocol APIs (e.g. the PduR module).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "SoAdIfTriggerTransmit",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if the BSW module supports the TriggerTransmit API or not. Value true means that the API is supported.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "SoAdIfTxConfirmation",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if the BSW module supports the TxConfirmation API or not. Value true means that the API is supported.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "SoAdLocalIpAddrAssigmentChg",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if the BSW module supports the LocalIpAddrAssigmentChg API or not. Value true means that the API is supported.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "SoAdSoConModeChg",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if the BSW module supports the SoConModeChg API or not. Value true means that the API is supported.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "SoAdTp",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if the BSW module supports the TransportProtocol APIs or not. Value true means that the APIs are supported. A module can have both Communication Interface APIs and Transport Protocol APIs (e.g. the PduR module).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "SoAdUseCallerInfix",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if SoAd shall use (TRUE) the infix \"SoAd\" when calling an upper layer module function or not (FALSE). E.g. if SoAdUseCallerInfix is TRUE for the upper layer \"ABC\" then SoAd will call ABC_SoAdIfRxIndication() otherwise SoAd would call ABC_IfRxIndication().",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": true
+          },
+          {
+            "type": "boolean",
+            "name": "SoAdUseTypeInfix",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies if SoAd shall use (TRUE) the API type infix \"Tp\" or \"If\" when calling an upper layer module function or not (FALSE). E.g. if SoAdUseTypeInfix is TRUE for the upper layer \"ABC\" then SoAd will call ABC_IfRxIndication(), otherwise SoAd would call ABC_RxIndication().",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": true
+          }
+        ],
+        "refers": [
+          {
+            "type": "foreign-reference",
+            "name": "SoAdBswModuleRef",
+            "destination": "ECUC-MODULE-CONFIGURATION-VALUES",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This is a reference to one BSW module's configuration (i.e. not the ECUC parameter definition template).\n\nExample, there could be several configurations of PduR and this reference selects one of them. SoAd has to figure out from the structure of the referenced BSW module's configuration, what kind of upper layer he deals with. In case of a CDD SoAd expects UL-APIs in form of _SoAd<If|Tp><function> and expects CDD Pdu configuration structures according to the Ecu Configuration specification (chapter CDD module\\Socket Adaptor). In case it is one of the standardized AUTOSAR BSW modules, the configuration structures and API names for interaction with SoAd are defined in the corresponding SWS.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "destination-type": "ECUC-MODULE-CONFIGURATION-VALUES"
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "SoAdConfig",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the configuration parameters and sub containers of the AUTOSAR SoAd module.",
+        "origin": "AUTOSAR_ECUC",
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "SoAdPduRoute",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "Describes the path of a PDU from an upper layer of the SoAd to the socket in the TCP/IP stack for transmission. This PDU can consume meta data items of type SOCKET_CONNECTION_ID_16.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "enum",
+                "name": "SoAdTxPduCollectionSemantics",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies if this PDU shall be collected using a queued or last-is-best semantics. This parameter is only relevant if the PDU collection feature is enabled. Shall only be set to SOAD_COLLECT_LAST_IS_BEST if the related upper layer is configured with SoAdIfTriggerTransmit set to TRUE.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "SOAD_COLLECT_LAST_IS_BEST",
+                  "SOAD_COLLECT_QUEUED"
+                ],
+                "literals": [
+                  {
+                    "name": "SOAD_COLLECT_LAST_IS_BEST",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "SOAD_COLLECT_QUEUED",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ],
+                "default": "SOAD_COLLECT_QUEUED"
+              },
+              {
+                "type": "integer",
+                "name": "SoAdTxPduId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Tx PDU ID of the PDU coming from the PDU Router.",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              },
+              {
+                "type": "enum",
+                "name": "SoAdTxUpperLayerType",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies the upper layer interface type (must be \"IF\" in case of multiple PduRoutes).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "IF",
+                  "TP"
+                ],
+                "literals": [
+                  {
+                    "name": "IF",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "TP",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "SoAdTxPduRef",
+                "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to the global PDU structure",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "SoAdPduRouteDest",
+                "mult-min": 1,
+                "mult-max": 255,
+                "description": "Specifies the PDU route destination.",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "SoAdTxPduHeaderId",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "ID to be sent on the TCP/IP connection if the PDU header option is enabled.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 4294967296
+                  },
+                  {
+                    "type": "enum",
+                    "name": "SoAdTxUdpTriggerMode",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Specifies whether a PDU triggers the transmission of the nPduUdpTxBuffer.\n\nIf this parameter is set to TRIGGER_NEVER, SoAd shall use an nPduUdpTxBuffer for the related socket connection. nPduUdpTxBuffer can only be used for upper layers with IF API, i.e. this parameter shall only be set to TRIGGER_NEVER if all upper layers belonging to the related socket connection have SoAdTxUpperLayerType set to \"IF\". This parameter is only relevant for UDP connections.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "TRIGGER_ALWAYS",
+                      "TRIGGER_NEVER"
+                    ],
+                    "literals": [
+                      {
+                        "name": "TRIGGER_ALWAYS",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "TRIGGER_NEVER",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "float",
+                    "name": "SoAdTxUdpTriggerTimeout",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Specifies the timeout in [s] the nPduUdpTxBuffer shall be transmitted at the latest after this PDU is put into the buffer. This optional parameter is only relevant if SoAdTxUdpTriggerMode is TRIGGER_NEVER.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "min-interval-type": "CLOSED",
+                    "max": 65535,
+                    "max-interval-type": "CLOSED"
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "SoAdTxRoutingGroupRef",
+                    "destination": "SoAd/SoAdConfig/SoAdRoutingGroup",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 255,
+                    "description": "Reference to the routing group.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "choice-reference",
+                    "name": "SoAdTxSocketConnOrSocketConnBundleRef",
+                    "destination": "SoAd/SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection, SoAd/SoAdConfig/SoAdSocketConnectionGroup",
+                    "dests": [
+                      "ECUC-PARAM-CONF-CONTAINER-DEF",
+                      "ECUC-PARAM-CONF-CONTAINER-DEF"
+                    ],
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Choice Reference to a SocketConnection or to a SocketConnectionGroup on which the PDU is to be sent on. The reference to a SocketConnectionGroup shall only be used for upper layers with IF API.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "destinations": [
+                      "SoAd/SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection",
+                      "SoAd/SoAdConfig/SoAdSocketConnectionGroup"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "SoAdRoutingGroup",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "Each container describes a specific routing group which can be enabled or disabled. A routing group consists of PDUs. Routing of PDUs can either be forwarding of PDUs from the upper layer to a TCP or UDP socket of the TCP/IP stack specified by a SoAdPduRoute or the other way around specified by a SoAdSocketRoute.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "SoAdRoutingGroupId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Unique ID of Routing Group",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              },
+              {
+                "type": "boolean",
+                "name": "SoAdRoutingGroupIsEnabledAtInit",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "If set to true this routing group will be enabled after initializing the SoAd module (i.e. enabled in the SoAd_Init function).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "SoAdRoutingGroupTxTriggerable",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies if the If-TxPDUs related to the PduRouteDest containers\n\nreferenced by this routing group can be triggered via SoAd_IfRoutingGroupTransmit (TRUE) or not (FALSE).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "SoAdSocketConnectionGroup",
+            "mult-min": 1,
+            "mult-max": 65535,
+            "description": "Specifies the configuration of a socket connection group, i.e. specifies the socket connections belonging to the group and the parameters which are common for all socket connections of the group. A socket connection specifies how data can be received and transmited via a TCP or UDP socket.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "boolean",
+                "name": "SoAdPduHeaderEnable",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables the transmission of the PDU header (ID, length) on this socket connection.\n\nTRUE: add SoAd PDU header before PDU data FALSE: No SoAd PDU header is used",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "SoAdSocketAutomaticSoConSetup",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies if the setup of the socket connection shall be done automatically (TRUE) or manually (FALSE) via SoAd_OpenSoCon() and SoAd_CloseSoCon().",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": true
+              },
+              {
+                "type": "integer",
+                "name": "SoAdSocketDifferentiatedServicesField",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "The 6-bit Differentiated Service Field in the IP headers may be used for classifying network traffic. If not set a value of zero is used to indicate packets that have not been classified.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 63
+              },
+              {
+                "type": "integer",
+                "name": "SoAdSocketFlowLabel",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "The 20-bit Flow Label field in the IPv6 header may be used by a source to label sequences of packets for which it requests special handling by the IPv6 routers, such as non-default quality of service. If not set a Flow Label of zero is used to indicate packets that have not been labeled.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 1048575
+              },
+              {
+                "type": "integer",
+                "name": "SoAdSocketFramePriority",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies the priority of the Ethernet frame.\n\nIf IEEE 802.1Q VLAN Tags are used, the specified priority will be used in the VLAN Tag PCP filed. If this optional parameter is not available the default priority specified in the TcpIp module is used.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 7
+              },
+              {
+                "type": "boolean",
+                "name": "SoAdSocketIpAddrAssignmentChgNotification",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies if the local IP address assignment change notification callback function of the upper layer shall be called if the assignment of the local IP address used by this socket connection changes.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "integer",
+                "name": "SoAdSocketLocalPort",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Local UDP or TCP port used for this connection. If this parameter set to 0 SoAd requests TcpIp to select an ephemeral port.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535,
+                "default": 0
+              },
+              {
+                "type": "boolean",
+                "name": "SoAdSocketMsgAcceptanceFilterEnabled",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies if the message acceptance filter is enabled (TRUE) or not (FALSE).\n\nNote: if a wildcard is used in SoAdSocketRemoteAddress AND SoAdSocketUdpListenOnly is FALSE, this parameter must be TRUE. Note: if multiple SoAdSocketConnections are configured for one SoAdSocketConnectionGroup, this parameter must be TRUE.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": true
+              },
+              {
+                "type": "boolean",
+                "name": "SoAdSocketSoConModeChgBswMNotification",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies if the BswM_SoAd_SoConModeChg notification shall be called in case of SoCon mode change An authored TRUE requires BswMSoAdEnabled TRUE in the loaded BswM configuration, because the generated SoAd_Cfg.h switch includes BswM_SoAd.h (SWS_SoAd_00767, SWS_BswM_00279).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "SoAdSocketSoConModeChgNotification",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies if the SoCon mode change notification callback function of the upper layer shall be called in case of SoCon mode change.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "integer",
+                "name": "SoAdSocketTimeToLive",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This parameter defines a value set in the header of an Internet Protocol (IP) packet that tells network devices the maximum number of router hops the packet can make before it is discarded. The TTL value is a counter that is decremented by 1 every time the packet passes through a router.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 255
+              },
+              {
+                "type": "integer",
+                "name": "SoAdSocketTpRxBufferMin",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies the amount of data in bytes (PDU data for the upper layer and PDU Header if used) the SoAd shall at least be able to buffer for data reception via each socket connection of the socket connection group and using an upper layer with TP. The generator sizes the TP receive buffer of the group from this value when it is authored; an absent value raises no diagnostic and the group gets no TP receive buffer (SWS_SoAd_00505).\n\nNote: in case of a TCP socket where PduHeaderMode is used and an upper layer with IF-API, the required buffer size can be determined automatically.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "SoAdSocketIpAddrAssignmentChgNotifUpperLayerRef",
+                "destination": "SoAd/SoAdBswModules",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Reference to an additional upper layer that shall be called if the assignment of the local IP address used by this socket connection changes (although it is not a direct upper layer of the socket connection).",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "SoAdSocketLocalAddressRef",
+                "destination": "TcpIp/TcpIpConfig/TcpIpLocalAddr",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Local IP address and interface used for this connection.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "SoAdSocketSoConModeChgNotifUpperLayerRef",
+                "destination": "SoAd/SoAdBswModules",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Reference to an additional upper layer that shall receive socket connection state changes (although it is not a direct upper layer of the socket connection).",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "SoAdSocketConnection",
+                "mult-min": 1,
+                "mult-max": 65535,
+                "description": "Specifies the socket connection (Id and remote address information).\n\nNote: Parameters which are common to all socket connections of a socket connection group are specified directly at the group.",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "SoAdSocketId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Socket connection identifier used as SoConId in the interaction with upper layers.",
+                    "origin": "AUTOSAR_ECUC",
+                    "with-auto": true,
+                    "symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "SoAdSocketRemoteAddress",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Subcontainer of SoAdSocketConnection to specify the remote address (IP address and port) for a socket connection.\n\nIf SoAdSocketRemoteAddress is not specified the remote address has to be set by the upper layer via SoAd_SetRemoteAddr().",
+                    "origin": "AUTOSAR_ECUC",
+                    "params": [
+                      {
+                        "type": "string",
+                        "name": "SoAdSocketRemoteIpAddress",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "IP address of remote node. The configured address must be of the same TcpIpDomainType (i.e. IPv4 or IPv6) as the TcpIpLocalAddr referred by SoAdSocketLocalAddressRef .\n\nTo accept any remote IP address, set SoAdSocketRemoteIpAddress to \"ANY\". See message acceptance policy for more details.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "integer",
+                        "name": "SoAdSocketRemotePort",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Remote UDP or TCP port used for this connection.\n\nTo accept any remote port, set SoAdSocketRemotePort to 0. See message acceptance policy for more details.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65535
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "choice-container",
+                "name": "SoAdSocketProtocol",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies the transport protocol and transport protocol specific parameters used for the socket connections of the socket connection group.",
+                "origin": "AUTOSAR_ECUC",
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "SoAdSocketTcp",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Specifies that TCP is used as transport protocol for the socket connection group and parameters only related to TCP socket connections.",
+                    "origin": "AUTOSAR_ECUC",
+                    "params": [
+                      {
+                        "type": "float",
+                        "name": "SoAdSocketTcpAutoConnectTimeout",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Specifies the time in seconds how long 'TCP connect attempts are repeated to reach SOAD_SOCON_ONLINE. This parameter is restricted to socket connection groups which are initiating a TCP connection and are under control of SoAd.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "min-interval-type": "CLOSED",
+                        "max": 65535,
+                        "max-interval-type": "CLOSED"
+                      },
+                      {
+                        "type": "boolean",
+                        "name": "SoAdSocketTcpImmediateTpTxConfirmation",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "If set to FALSE, SoAd notifies the TP upper layer via transmit confirmation after a Tcp Ack has been received. If set to TRUE, SoAd notifies the TP upper layer via transmit confirmation immediately after transmit has been accepted by TcpIp.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "default": false
+                      },
+                      {
+                        "type": "boolean",
+                        "name": "SoAdSocketTcpInitiate",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies the initiator for this TCP connection. It will not be defined for UDP sockets.\n\nTRUE: This TCP connection is initiated by this module. FALSE: This TCP connection is to be initiated in the listen mode.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "boolean",
+                        "name": "SoAdSocketTcpKeepAlive",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies to use the keep-alive mechanism for this connection. It will not be defined for UDP sockets.\n\nTRUE: This TCP connection will use the keep-alive mechanism. FALSE: This TCP connection will not use the keep-alive mechanism. Note: This parameter must not be set to TRUE if TcpIpTcpKeepAliveEnabled is set to FALSE.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "default": false
+                      },
+                      {
+                        "type": "float",
+                        "name": "SoAdSocketTcpKeepAliveInterval",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Specifies the interval in seconds between subsequent keepalive probes.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "min-interval-type": "CLOSED",
+                        "max": 65535,
+                        "max-interval-type": "CLOSED"
+                      },
+                      {
+                        "type": "integer",
+                        "name": "SoAdSocketTcpKeepAliveProbesMax",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Maximum number of times that TCP retransmits an individual data segment before aborting the connection.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65535
+                      },
+                      {
+                        "type": "float",
+                        "name": "SoAdSocketTcpKeepAliveTime",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Specifies the time in seconds between the last data packet sent and the first keepalive probe.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "min-interval-type": "CLOSED",
+                        "max": 65535,
+                        "max-interval-type": "CLOSED",
+                        "default": 7200
+                      },
+                      {
+                        "type": "integer",
+                        "name": "SoAdSocketTcpMaxRetransmissions",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Maximum number of times that a TCP segment is retransmitted before the TCP connection is closed. This parameter overrules TcpIpTcpMaxRtx for this SoAdSocketConnectionGroup.\n\nNote: This parameter also applies for FIN retransmissions.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 4294967295
+                      },
+                      {
+                        "type": "float",
+                        "name": "SoAdSocketTcpMaxRetransmissionTimeout",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Maximum value (clamp) of clamped exponential backoff timeout in [s] before an unacknowledged TCP segment is sent. This parameter overrules TcpIpTcpMaxRetransmissionTimeout for this SoAdSocketConnectionGroup.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0.001,
+                        "min-interval-type": "CLOSED",
+                        "max": 65535,
+                        "max-interval-type": "CLOSED"
+                      },
+                      {
+                        "type": "boolean",
+                        "name": "SoAdSocketTcpNoDelay",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Specifies not to use the congestion control mechanism for this connection. It will not be defined for UDP sockets.\n\nTRUE: This TCP connection will NOT use congestion control. FALSE: This TCP connection will use congestion control. If the optional parameter is not enabled, the default behavior configured for TcpIp via the parameter TcpIpTcpNagleEnabled is applied. Note: This parameter must not be set to FALSE if TcpIpTcpNagleEnabled is set to FALSE.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "float",
+                        "name": "SoAdSocketTcpRetransmissionTimeout",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Timeout in [s] before an unacknowledged TCP segment is sent again.\n\nThis parameter overrules TcpIpTcpRetransmissionTimeout for this SoAdSocketConnectionGroup. If this parameter is enabled together with a maximum like TcpIpTcpMaxRetransmissionTimeout or SoAdSocketTcpMaxRetransmissionTimeout then SoAdSocketTcpRetransmissionTimeout is considered as initial value for first retransmission before the next valid acknowledgment arrives.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0.001,
+                        "min-interval-type": "CLOSED",
+                        "max": 65535,
+                        "max-interval-type": "CLOSED"
+                      },
+                      {
+                        "type": "integer",
+                        "name": "SoAdSocketTcpTxQuota",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Specifies the maximum amount of bytes (PDU data provided by the upper layer and PDU Header if used) the SoAd may queue for transmission via TCP at the TcpIp module for each socket connection of this socket connection group.\n\nRationale: prohibits that a socket connection consumes all available transmit buffers at the TcpIp and blocks transmissions via other socket connections. If the optional parameter is not enabled, the amount of data is not limited.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 4294967295
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "SoAdSocketTCPOptionFilterRef",
+                        "destination": "TcpIp/TcpIpConfig/TcpIpTcpConfig/TcpIpTcpConfigOptionFilter",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Specifies which TCP option filter shall be applied on the related socket.",
+                        "origin": "AUTOSAR_ECUC",
+                        "requires-symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "reference",
+                        "name": "SoAdSocketTcpTlsConnectionRef",
+                        "destination": "TcpIp/TcpIpConfig/TcpIpTlsConfig/TcpIpTlsConnection",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 0,
+                        "mult-max": 0,
+                        "description": "If set the TCP socket is assigned to a TLS connection. The SoAd need to call Tcpip_ChangeParameter with the reference to the TLS connection as the parameter.",
+                        "origin": "AUTOSAR_ECUC",
+                        "requires-symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "SoAdSocketUdp",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Specifies that UDP is used as transport protocol for the socket connection group and parameters only related to UDP socket connections.",
+                    "origin": "AUTOSAR_ECUC",
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "SoAdSocketnPduUdpTxBufferMin",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Specifies the amount of data in bytes (PDU data provided by the upper layer and PDU Header if used) the SoAd shall be able to buffer for data transmission via this socket connection in case the UDP message shall be buffered for transmission of multiple PDUs per UDP. The generator requires this value when a SoAdPduRouteDest addressing the group uses SoAdTxUdpTriggerMode TRIGGER_NEVER (SWS_SoAd_00599).\n\nNote: in case of a UDP socket and an upper layer with TP API is configured, the required buffer size can be determined automatically. This optional parameter is only relevant if a nPduUdpTxBuffer is used.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65535
+                      },
+                      {
+                        "type": "float",
+                        "name": "SoAdSocketUdpAliveSupervisionTimeout",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Specifies the time in [s] a UDP socket connection remains in the mode SOAD_SOCON_ONLINE after the latest reception of a frame from the remote peer specified by the remote address. If this optional parameter is not enabled UDP Alive Supervision is deactivated for the related socket connection group.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "min-interval-type": "CLOSED",
+                        "max": 65535,
+                        "max-interval-type": "CLOSED"
+                      },
+                      {
+                        "type": "boolean",
+                        "name": "SoAdSocketUdpChecksumEnabled",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies if UDP checksum calculation shall be enabled (TRUE) or skipped (FALSE) on the related socket. FALSE implies that the upper layer of the socket connection is either capable to handle malformed messages or applies a checksum mechanism itself.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "default": true
+                      },
+                      {
+                        "type": "boolean",
+                        "name": "SoAdSocketUdpListenOnly",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies if the socket connection group is only used for reception (TRUE) or used for both reception and transmission (FALSE).",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "default": false
+                      },
+                      {
+                        "type": "boolean",
+                        "name": "SoAdSocketUdpStrictHeaderLenCheckEnabled",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies if UDP messages shall be dropped (TRUE) if the length of all contained PDUs does not match the length of the whole message or not (FALSE). Shall only be set to TRUE if SoAdPduHeaderEnable is also set to TRUE.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "default": false
+                      },
+                      {
+                        "type": "float",
+                        "name": "SoAdSocketUdpTriggerTimeout",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Specifies the timeout in [s] a nPduUdpTxBuffer is waiting for a PDU with TriggerMode = TRIGGER_ALWAYS, i.e. when the timeout expires the nPduUdpTxBuffer is transmitted. Timer is reset after each UDP transmission. This optional parameter is only relevant if a nPduUdpTxBuffer is used.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "min-interval-type": "CLOSED",
+                        "max": 65535,
+                        "max-interval-type": "CLOSED"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "SoAdSocketRoute",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "Describes the path of a PDU from a socket in the TCP/IP stack to an upper layer of the SoAd after reception in the TCP/IP Stack.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "SoAdRxPduHeaderId",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "ID contained in the packet received on the TCP/IP connection if the PDU header option is enabled.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 4294967296
+              }
+            ],
+            "refers": [
+              {
+                "type": "choice-reference",
+                "name": "SoAdRxSocketConnOrSocketConnBundleRef",
+                "destination": "SoAd/SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection, SoAd/SoAdConfig/SoAdSocketConnectionGroup",
+                "dests": [
+                  "ECUC-PARAM-CONF-CONTAINER-DEF",
+                  "ECUC-PARAM-CONF-CONTAINER-DEF"
+                ],
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Choice Reference to a SocketConnection or to a SocketConnectionGroup on which the PDU was received. The reference to a SocketConnectionGroup shall only be used for upper layers with IF API.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destinations": [
+                  "SoAd/SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection",
+                  "SoAd/SoAdConfig/SoAdSocketConnectionGroup"
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "SoAdSocketRouteDest",
+                "mult-min": 1,
+                "mult-max": 255,
+                "description": "Describes the upper layer destination PDU for a message received on a TcpIp socket. This PDU can produce meta data items of type SOCKET_CONNECTION_ID_16.\n\nMultiple socket route destinations in the SoAdSocketRoute can only be used for upper layers of interface type (IF) and only for SoAdSocketRoute referring a SocketConnectionGroup. In this case SoAdRoutingGroups shall be used to map each SoAdSocketRouteDest uniquely to different socket connections of the SocketConnectionGroup.",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "SoAdRxPduId",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "This unique identifier is used for a receive cancellation request from an upper layer of the SoAd. The generator requires this value for a SoAdSocketRouteDest of a TP upper layer (it identifies the reception in SoAd_TpCancelReceive, SWS_SoAd_00521); an IF socket route hands the upper layer the id its own configuration specifies for the PDU (SWS_SoAd_00567 item 2), so the value is not required there.",
+                    "origin": "AUTOSAR_ECUC",
+                    "with-auto": true,
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  },
+                  {
+                    "type": "enum",
+                    "name": "SoAdRxUpperLayerType",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Specifies the upper layer interface type (must be \"IF\" in case of multiple RxPdus).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "IF",
+                      "TP"
+                    ],
+                    "literals": [
+                      {
+                        "name": "IF",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "TP",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "SoAdRxPduRef",
+                    "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Reference to the global PDU structure",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "SoAdRxRoutingGroupRef",
+                    "destination": "SoAd/SoAdConfig/SoAdRoutingGroup",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 255,
+                    "description": "Reference to the routing group. Mandatory if the parent SoAdSocketRoute contains more than one SoAdSocketRouteDest.\"",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "SoAdGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains all global configuration parameters of SoAd.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "SoAdDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.\n\n* true: detection and notification is enabled. * false: detection and notification is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "SoAdEnableSecurityEventReporting",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Switches the reporting of security events to the IdsM:\n\n- true: reporting is enabled. - false: reporting is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "SoAdGetAndResetMeasurementDataApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables / Disables the Get and Reset Measurement Data API",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "SoAdIPv6AddressEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Allows for increased memory allocation to store IPv6 addresses.\n\nTRUE: Enables support for IPv6 addresses FALSE: Only IPv4 addresses are supported",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "float",
+            "name": "SoAdMainFunctionPeriod",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Determines the frequency at which the SoAd_MainFunction() is called in [s].",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "min-interval-type": "OPEN",
+            "max": 65.535,
+            "max-interval-type": "OPEN"
+          },
+          {
+            "type": "integer",
+            "name": "SoAdRoutingGroupMax",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies the maximum number of SoAd routing groups. Furthermore it defines the platform type used for RoutingGroupIdType. If SoAdRoutingGroupMax is not greater than 256, a uint8 is used,\n\notherwise a uint16.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535
+          },
+          {
+            "type": "integer",
+            "name": "SoAdSoConMax",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies the maximum number of SoAd socket connections.\n\nFurthermore it defines the platform type used for SoAd_SoConIdType. If SoAdSoConMax is not greater than 256, a uint8 is used, otherwise uint16.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535
+          },
+          {
+            "type": "boolean",
+            "name": "SoAdVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Activates the SoAd_GetVersionInfo() API.\n\nTRUE: Enables the SoAd_GetVersionInfo() API. FALSE: SoAd_GetVersionInfo() API is not included.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "SoAdSecurityEventRefs",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Container for the references to IdsMEvent elements representing the security events that the SoAd module shall report to the IdsM in case the coresponding security related event occurs (and if SoAdEnableSecurityEventReporting is set to \"true\"). The standardized security events in this container can be extended by vendor-specific security events.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "SEV_DROP_MSG_RX_UDP_LENGTH",
+                "destination": "IdsM/IdsMConfiguration/IdsMEvent",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "SoAd dropped a message. The message contains at least one PDU which violates stack configuration and was received via a UDP socket.\n\nThe violation relates to the length of the PDUs compared to the overall length of the message.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "SEV_DROP_MSG_RX_UDP_SOCKET",
+                "destination": "IdsM/IdsMConfiguration/IdsMEvent",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "SoAd received a UDP message which violates stack configuration and was dropped.\n\nNo suitable socket connection matching to configuration was found.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "SEV_DROP_PDU_RX_TCP",
+                "destination": "IdsM/IdsMConfiguration/IdsMEvent",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "SoAd dropped a PDU. The PDU violates stack configuration and was received via a TCP socket.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "SEV_DROP_PDU_RX_UDP",
+                "destination": "IdsM/IdsMConfiguration/IdsMEvent",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "SoAd dropped a PDU. The PDU violates stack configuration and was received via a UDP socket.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "SEV_REJECTED_TCP_CONNECTION",
+                "destination": "IdsM/IdsMConfiguration/IdsMEvent",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "SoAd rejected a TCP connection. The connection request violates stack configuration.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the SoAd (Socket Adaptor) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

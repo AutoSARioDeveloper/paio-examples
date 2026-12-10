@@ -1,0 +1,307 @@
+{
+  "version": "1.0.0",
+  "composition-name": "PowerSteering",
+  "canvas-viewport": {
+    "x": -32.540834845735034,
+    "y": 27.019963702359327,
+    "zoom": 1.3756805807622505
+  },
+  "composition-layout": {
+    "position": {
+      "x": 60,
+      "y": 32
+    },
+    "size": {
+      "width": 1102,
+      "height": 612
+    }
+  },
+  "boundary-port-positions": [
+    {
+      "port": "EpsAngle",
+      "side": "right",
+      "offset": 230
+    },
+    {
+      "port": "EpsStatus",
+      "side": "right",
+      "offset": 106
+    },
+    {
+      "port": "WzVehicleState",
+      "side": "left",
+      "offset": 230
+    },
+    {
+      "port": "EpsCommand",
+      "side": "left",
+      "offset": 106
+    },
+    {
+      "port": "BrkWheelSpeed",
+      "side": "left",
+      "offset": 134
+    }
+  ],
+  "prototype-layouts": [
+    {
+      "name": "SteeringAngleSensing",
+      "position": {
+        "x": 898,
+        "y": 220
+      },
+      "size": {
+        "width": 176,
+        "height": 120
+      },
+      "port-positions": [
+        {
+          "port": "EpsAngle",
+          "x": 176,
+          "y": 42
+        },
+        {
+          "port": "WzVehicleState",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "SteeringOverlay",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "RpDltLog",
+          "x": 176,
+          "y": 70
+        }
+      ]
+    },
+    {
+      "name": "SteeringAssistControl",
+      "position": {
+        "x": 586,
+        "y": 96
+      },
+      "size": {
+        "width": 184,
+        "height": 128
+      },
+      "port-positions": [
+        {
+          "port": "EpsStatus",
+          "x": 184,
+          "y": 42
+        },
+        {
+          "port": "EpsCommand",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "BrkWheelSpeed",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "SteeringOverlay",
+          "x": 184,
+          "y": 70
+        },
+        {
+          "port": "RpDltLog",
+          "x": 184,
+          "y": 98
+        }
+      ]
+    },
+    {
+      "name": "PRTE",
+      "position": {
+        "x": 158,
+        "y": 388
+      },
+      "size": {
+        "width": 300,
+        "height": 212
+      },
+      "port-positions": [
+        {
+          "port": "UR_UsrBswM",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "UM_UsrBswM",
+          "x": 300,
+          "y": 42
+        },
+        {
+          "port": "SwcMessageService_SteeringAngleSensing",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "SwcMessageService_SteeringAssistControl",
+          "x": 0,
+          "y": 98
+        },
+        {
+          "port": "currentMode",
+          "x": 300,
+          "y": 70
+        },
+        {
+          "port": "StateRequest_VecuMaster",
+          "x": 0,
+          "y": 126
+        },
+        {
+          "port": "ShutdownTarget_VecuMaster",
+          "x": 0,
+          "y": 154
+        },
+        {
+          "port": "BootTarget_VecuMaster",
+          "x": 0,
+          "y": 182
+        }
+      ]
+    }
+  ],
+  "interface-mapping-layouts": [],
+  "connector-layouts": [
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SteeringAngleSensing"
+      },
+      "requester": {
+        "prototype": "SteeringAngleSensing",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 124,
+          "y": 458
+        },
+        {
+          "x": 124,
+          "y": 364
+        },
+        {
+          "x": 1108,
+          "y": 364
+        },
+        {
+          "x": 1108,
+          "y": 290
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SteeringAssistControl"
+      },
+      "requester": {
+        "prototype": "SteeringAssistControl",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 114,
+          "y": 486
+        },
+        {
+          "x": 114,
+          "y": 248
+        },
+        {
+          "x": 804,
+          "y": 248
+        },
+        {
+          "x": 804,
+          "y": 194
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "SteeringAssistControl",
+        "port": "SteeringOverlay"
+      },
+      "requester": {
+        "prototype": "SteeringAngleSensing",
+        "port": "SteeringOverlay"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 814,
+          "y": 166
+        },
+        {
+          "x": 814,
+          "y": 290
+        }
+      ]
+    },
+    {
+      "category": "delegation",
+      "outer-port": "BrkWheelSpeed",
+      "inner": {
+        "prototype": "SteeringAssistControl",
+        "port": "BrkWheelSpeed"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "EpsAngle",
+      "inner": {
+        "prototype": "SteeringAngleSensing",
+        "port": "EpsAngle"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "EpsCommand",
+      "inner": {
+        "prototype": "SteeringAssistControl",
+        "port": "EpsCommand"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "EpsStatus",
+      "inner": {
+        "prototype": "SteeringAssistControl",
+        "port": "EpsStatus"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "WzVehicleState",
+      "inner": {
+        "prototype": "SteeringAngleSensing",
+        "port": "WzVehicleState"
+      },
+      "mode": "auto",
+      "waypoints": []
+    }
+  ]
+}

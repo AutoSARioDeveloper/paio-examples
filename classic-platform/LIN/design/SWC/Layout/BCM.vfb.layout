@@ -1,0 +1,355 @@
+{
+  "version": "1.0.0",
+  "composition-name": "BCM",
+  "canvas-viewport": {
+    "x": 243.3641618497109,
+    "y": 9.121387283236935,
+    "zoom": 1.277456647398844
+  },
+  "composition-layout": {
+    "position": {
+      "x": 60,
+      "y": 32
+    },
+    "size": {
+      "width": 764,
+      "height": 692
+    }
+  },
+  "boundary-port-positions": [
+    {
+      "port": "RpSwitchPosition",
+      "side": "left",
+      "offset": 106
+    },
+    {
+      "port": "RpLampBrightness",
+      "side": "left",
+      "offset": 134
+    },
+    {
+      "port": "PpLightCommand",
+      "side": "right",
+      "offset": 106
+    },
+    {
+      "port": "RpSwitchResponseError",
+      "side": "left",
+      "offset": 534
+    },
+    {
+      "port": "RpLampResponseError",
+      "side": "left",
+      "offset": 562
+    },
+    {
+      "port": "RpButtonEvent",
+      "side": "left",
+      "offset": 590
+    },
+    {
+      "port": "RpLampFault",
+      "side": "left",
+      "offset": 618
+    },
+    {
+      "port": "PpBacklightRequest",
+      "side": "right",
+      "offset": 534
+    },
+    {
+      "port": "PpSelfTestRequest",
+      "side": "right",
+      "offset": 562
+    }
+  ],
+  "prototype-layouts": [
+    {
+      "name": "SwcLightManager",
+      "position": {
+        "x": 576,
+        "y": 96
+      },
+      "size": {
+        "width": 160,
+        "height": 120
+      },
+      "port-positions": [
+        {
+          "port": "RpSwitchPosition",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "RpLampBrightness",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "PpLightCommand",
+          "x": 160,
+          "y": 42
+        },
+        {
+          "port": "RpDltLog",
+          "x": 160,
+          "y": 70
+        }
+      ]
+    },
+    {
+      "name": "SwcNodeMonitor",
+      "position": {
+        "x": 576,
+        "y": 524
+      },
+      "size": {
+        "width": 160,
+        "height": 156
+      },
+      "port-positions": [
+        {
+          "port": "RpSwitchResponseError",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "RpLampResponseError",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "RpButtonEvent",
+          "x": 0,
+          "y": 98
+        },
+        {
+          "port": "RpLampFault",
+          "x": 0,
+          "y": 126
+        },
+        {
+          "port": "PpBacklightRequest",
+          "x": 160,
+          "y": 42
+        },
+        {
+          "port": "PpSelfTestRequest",
+          "x": 160,
+          "y": 70
+        },
+        {
+          "port": "RpDltLog",
+          "x": 160,
+          "y": 98
+        }
+      ]
+    },
+    {
+      "name": "PRTE",
+      "position": {
+        "x": 148,
+        "y": 264
+      },
+      "size": {
+        "width": 300,
+        "height": 212
+      },
+      "port-positions": [
+        {
+          "port": "UR_UsrBswM",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "UM_UsrBswM",
+          "x": 300,
+          "y": 42
+        },
+        {
+          "port": "SwcMessageService_SwcLightManager",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "SwcMessageService_SwcNodeMonitor",
+          "x": 0,
+          "y": 98
+        },
+        {
+          "port": "currentMode",
+          "x": 300,
+          "y": 70
+        },
+        {
+          "port": "StateRequest_VecuMaster",
+          "x": 0,
+          "y": 126
+        },
+        {
+          "port": "ShutdownTarget_VecuMaster",
+          "x": 0,
+          "y": 154
+        },
+        {
+          "port": "BootTarget_VecuMaster",
+          "x": 0,
+          "y": 182
+        }
+      ]
+    }
+  ],
+  "interface-mapping-layouts": [],
+  "connector-layouts": [
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SwcLightManager"
+      },
+      "requester": {
+        "prototype": "SwcLightManager",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 114,
+          "y": 334
+        },
+        {
+          "x": 114,
+          "y": 240
+        },
+        {
+          "x": 770,
+          "y": 240
+        },
+        {
+          "x": 770,
+          "y": 166
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SwcNodeMonitor"
+      },
+      "requester": {
+        "prototype": "SwcNodeMonitor",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 114,
+          "y": 362
+        },
+        {
+          "x": 114,
+          "y": 500
+        },
+        {
+          "x": 770,
+          "y": 500
+        },
+        {
+          "x": 770,
+          "y": 622
+        }
+      ]
+    },
+    {
+      "category": "delegation",
+      "outer-port": "PpBacklightRequest",
+      "inner": {
+        "prototype": "SwcNodeMonitor",
+        "port": "PpBacklightRequest"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "PpLightCommand",
+      "inner": {
+        "prototype": "SwcLightManager",
+        "port": "PpLightCommand"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "PpSelfTestRequest",
+      "inner": {
+        "prototype": "SwcNodeMonitor",
+        "port": "PpSelfTestRequest"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "RpButtonEvent",
+      "inner": {
+        "prototype": "SwcNodeMonitor",
+        "port": "RpButtonEvent"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "RpLampBrightness",
+      "inner": {
+        "prototype": "SwcLightManager",
+        "port": "RpLampBrightness"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "RpLampFault",
+      "inner": {
+        "prototype": "SwcNodeMonitor",
+        "port": "RpLampFault"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "RpLampResponseError",
+      "inner": {
+        "prototype": "SwcNodeMonitor",
+        "port": "RpLampResponseError"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "RpSwitchPosition",
+      "inner": {
+        "prototype": "SwcLightManager",
+        "port": "RpSwitchPosition"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "RpSwitchResponseError",
+      "inner": {
+        "prototype": "SwcNodeMonitor",
+        "port": "RpSwitchResponseError"
+      },
+      "mode": "auto",
+      "waypoints": []
+    }
+  ]
+}

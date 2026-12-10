@@ -1,0 +1,1233 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "SoAd",
+    "definition": "SoAd",
+    "ecu": "WEST_ZONE",
+    "containers": [
+      {
+        "definition": "SoAdConfig",
+        "name": "SoAdConfig",
+        "containers": [
+          {
+            "definition": "SoAdConfig/SoAdSocketConnectionGroup",
+            "name": "PhysicalChannel_SD_MC_AEP",
+            "conf-param-values": [
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdPduHeaderEnable",
+                "value": true
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketAutomaticSoConSetup",
+                "value": false
+              },
+              {
+                "type": "integer",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketLocalPort",
+                "value": 30490
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketIpAddrAssignmentChgNotification",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketMsgAcceptanceFilterEnabled",
+                "value": true
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketSoConModeChgNotification",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketLocalAddressRef",
+                "value": "TcpIp/TcpIpConfig/PhysicalChannel_SD_MC_NE"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection",
+                "name": "WEST_ZONE_SD_Multicast_SSC",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection/SoAdSocketId",
+                    "value": 0
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection/SoAdSocketRemoteAddress",
+                    "name": "SoAdSocketRemoteAddress",
+                    "conf-param-values": [
+                      {
+                        "type": "string",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection/SoAdSocketRemoteAddress/SoAdSocketRemoteIpAddress",
+                        "value": "ANY"
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection/SoAdSocketRemoteAddress/SoAdSocketRemotePort",
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol",
+                "name": "SoAdSocketProtocol",
+                "containers": [
+                  {
+                    "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol/SoAdSocketUdp",
+                    "name": "SoAdSocketUdp",
+                    "conf-param-values": [
+                      {
+                        "type": "boolean",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol/SoAdSocketUdp/SoAdSocketUdpChecksumEnabled",
+                        "value": true
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol/SoAdSocketUdp/SoAdSocketUdpListenOnly",
+                        "value": false
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol/SoAdSocketUdp/SoAdSocketUdpStrictHeaderLenCheckEnabled",
+                        "value": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "SoAdConfig/SoAdSocketConnectionGroup",
+            "name": "WEST_ZONE_WEST_ZONE_Ethernet_Connector_AEP",
+            "conf-param-values": [
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdPduHeaderEnable",
+                "value": true
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketAutomaticSoConSetup",
+                "value": false
+              },
+              {
+                "type": "integer",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketLocalPort",
+                "value": 30001
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketIpAddrAssignmentChgNotification",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketMsgAcceptanceFilterEnabled",
+                "value": true
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketSoConModeChgNotification",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketLocalAddressRef",
+                "value": "TcpIp/TcpIpConfig/WEST_ZONE_WEST_ZONE_Ethernet_Connector_Endpoint"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection",
+                "name": "Provider_Door_FL_Consumer_Door_SSC",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection/SoAdSocketId",
+                    "value": 3
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection/SoAdSocketRemoteAddress",
+                    "name": "SoAdSocketRemoteAddress",
+                    "conf-param-values": [
+                      {
+                        "type": "string",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection/SoAdSocketRemoteAddress/SoAdSocketRemoteIpAddress",
+                        "value": "ANY"
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection/SoAdSocketRemoteAddress/SoAdSocketRemotePort",
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol",
+                "name": "SoAdSocketProtocol",
+                "containers": [
+                  {
+                    "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol/SoAdSocketUdp",
+                    "name": "SoAdSocketUdp",
+                    "conf-param-values": [
+                      {
+                        "type": "boolean",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol/SoAdSocketUdp/SoAdSocketUdpChecksumEnabled",
+                        "value": true
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol/SoAdSocketUdp/SoAdSocketUdpListenOnly",
+                        "value": false
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol/SoAdSocketUdp/SoAdSocketUdpStrictHeaderLenCheckEnabled",
+                        "value": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "SoAdConfig/SoAdSocketConnectionGroup",
+            "name": "Provider_Steering_UDP",
+            "conf-param-values": [
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdPduHeaderEnable",
+                "value": true
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketAutomaticSoConSetup",
+                "value": false
+              },
+              {
+                "type": "integer",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketLocalPort",
+                "value": 30002
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketIpAddrAssignmentChgNotification",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketMsgAcceptanceFilterEnabled",
+                "value": true
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketSoConModeChgNotification",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketLocalAddressRef",
+                "value": "TcpIp/TcpIpConfig/WEST_ZONE_WEST_ZONE_Ethernet_Connector_Endpoint"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection",
+                "name": "Provider_Steering_Consumer_Steering_SSC",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection/SoAdSocketId",
+                    "value": 1
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection/SoAdSocketRemoteAddress",
+                    "name": "SoAdSocketRemoteAddress",
+                    "conf-param-values": [
+                      {
+                        "type": "string",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection/SoAdSocketRemoteAddress/SoAdSocketRemoteIpAddress",
+                        "value": "ANY"
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection/SoAdSocketRemoteAddress/SoAdSocketRemotePort",
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol",
+                "name": "SoAdSocketProtocol",
+                "containers": [
+                  {
+                    "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol/SoAdSocketUdp",
+                    "name": "SoAdSocketUdp",
+                    "conf-param-values": [
+                      {
+                        "type": "boolean",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol/SoAdSocketUdp/SoAdSocketUdpChecksumEnabled",
+                        "value": true
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol/SoAdSocketUdp/SoAdSocketUdpListenOnly",
+                        "value": false
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol/SoAdSocketUdp/SoAdSocketUdpStrictHeaderLenCheckEnabled",
+                        "value": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "SoAdConfig/SoAdSocketConnectionGroup",
+            "name": "WEST_ZONE_SD_AEP",
+            "conf-param-values": [
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdPduHeaderEnable",
+                "value": true
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketAutomaticSoConSetup",
+                "value": false
+              },
+              {
+                "type": "integer",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketLocalPort",
+                "value": 30490
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketIpAddrAssignmentChgNotification",
+                "value": true
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketSoConModeChgNotification",
+                "value": true
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketMsgAcceptanceFilterEnabled",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketLocalAddressRef",
+                "value": "TcpIp/TcpIpConfig/WEST_ZONE_WEST_ZONE_Ethernet_Connector_Endpoint"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection",
+                "name": "WEST_ZONE_SD_Unicast_SSC",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection/SoAdSocketId",
+                    "value": 2
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection/SoAdSocketRemoteAddress",
+                    "name": "SoAdSocketRemoteAddress",
+                    "conf-param-values": [
+                      {
+                        "type": "string",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection/SoAdSocketRemoteAddress/SoAdSocketRemoteIpAddress",
+                        "value": "ANY"
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection/SoAdSocketRemoteAddress/SoAdSocketRemotePort",
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol",
+                "name": "SoAdSocketProtocol",
+                "containers": [
+                  {
+                    "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol/SoAdSocketUdp",
+                    "name": "SoAdSocketUdp",
+                    "conf-param-values": [
+                      {
+                        "type": "boolean",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol/SoAdSocketUdp/SoAdSocketUdpChecksumEnabled",
+                        "value": true
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol/SoAdSocketUdp/SoAdSocketUdpListenOnly",
+                        "value": false
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol/SoAdSocketUdp/SoAdSocketUdpStrictHeaderLenCheckEnabled",
+                        "value": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "SoAdConfig/SoAdSocketConnectionGroup",
+            "name": "WEST_ZONE_WEST_ZONE_Ethernet_Connector_AEP_TCP",
+            "conf-param-values": [
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdPduHeaderEnable",
+                "value": true
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketAutomaticSoConSetup",
+                "value": false
+              },
+              {
+                "type": "integer",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketLocalPort",
+                "value": 30001
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketIpAddrAssignmentChgNotification",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketMsgAcceptanceFilterEnabled",
+                "value": true
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketSoConModeChgNotification",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketLocalAddressRef",
+                "value": "TcpIp/TcpIpConfig/WEST_ZONE_WEST_ZONE_Ethernet_Connector_Endpoint"
+              },
+              {
+                "type": "reference",
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketSoConModeChgNotifUpperLayerRef",
+                "value": "SoAd/UpSd"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection",
+                "name": "Provider_Door_FL_Consumer_Door_SSC_1",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection/SoAdSocketId",
+                    "value": 4
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection/SoAdSocketRemoteAddress",
+                    "name": "SoAdSocketRemoteAddress",
+                    "conf-param-values": [
+                      {
+                        "type": "string",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection/SoAdSocketRemoteAddress/SoAdSocketRemoteIpAddress",
+                        "value": "ANY"
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection/SoAdSocketRemoteAddress/SoAdSocketRemotePort",
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol",
+                "name": "SoAdSocketProtocol",
+                "containers": [
+                  {
+                    "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol/SoAdSocketTcp",
+                    "name": "SoAdSocketTcp",
+                    "conf-param-values": [
+                      {
+                        "type": "boolean",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol/SoAdSocketTcp/SoAdSocketTcpImmediateTpTxConfirmation",
+                        "value": false
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol/SoAdSocketTcp/SoAdSocketTcpInitiate",
+                        "value": false
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketProtocol/SoAdSocketTcp/SoAdSocketTcpKeepAlive",
+                        "value": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "SoAdConfig/SoAdRoutingGroup",
+            "name": "Provider_Door_FL_EG_LockStatus_RG",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "SoAdConfig/SoAdRoutingGroup/SoAdRoutingGroupId",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdRoutingGroup/SoAdRoutingGroupIsEnabledAtInit",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdRoutingGroup/SoAdRoutingGroupTxTriggerable",
+                "value": false
+              }
+            ]
+          },
+          {
+            "definition": "SoAdConfig/SoAdRoutingGroup",
+            "name": "Provider_Door_FL_MethodRG",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "SoAdConfig/SoAdRoutingGroup/SoAdRoutingGroupId",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdRoutingGroup/SoAdRoutingGroupIsEnabledAtInit",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdRoutingGroup/SoAdRoutingGroupTxTriggerable",
+                "value": false
+              }
+            ]
+          },
+          {
+            "definition": "SoAdConfig/SoAdRoutingGroup",
+            "name": "Provider_Steering_EG_Steering_RG",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "SoAdConfig/SoAdRoutingGroup/SoAdRoutingGroupId",
+                "value": 2
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdRoutingGroup/SoAdRoutingGroupIsEnabledAtInit",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "SoAdConfig/SoAdRoutingGroup/SoAdRoutingGroupTxTriggerable",
+                "value": false
+              }
+            ]
+          },
+          {
+            "definition": "SoAdConfig/SoAdSocketRoute",
+            "name": "Door_Close_Call_PDU_PduId",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "SoAdConfig/SoAdSocketRoute/SoAdRxPduHeaderId",
+                "value": 6619138
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "choice-reference",
+                "definition": "SoAdConfig/SoAdSocketRoute/SoAdRxSocketConnOrSocketConnBundleRef",
+                "value": "SoAd/SoAdConfig/WEST_ZONE_WEST_ZONE_Ethernet_Connector_AEP/Provider_Door_FL_Consumer_Door_SSC"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "SoAdConfig/SoAdSocketRoute/SoAdSocketRouteDest",
+                "name": "SoAdSocketRouteDest",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "SoAdConfig/SoAdSocketRoute/SoAdSocketRouteDest/SoAdRxPduId",
+                    "value": 0
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "SoAdConfig/SoAdSocketRoute/SoAdSocketRouteDest/SoAdRxUpperLayerType",
+                    "value": "IF"
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SoAdConfig/SoAdSocketRoute/SoAdSocketRouteDest/SoAdRxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/Door_Close_Call_PDU"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "SoAdConfig/SoAdSocketRoute/SoAdSocketRouteDest/SoAdRxRoutingGroupRef",
+                    "value": "SoAd/SoAdConfig/Provider_Door_FL_MethodRG"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "SoAdConfig/SoAdPduRoute",
+            "name": "Door_Close_Return_PDU_PduId",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxPduId",
+                "value": 0
+              },
+              {
+                "type": "enum",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxUpperLayerType",
+                "value": "IF"
+              },
+              {
+                "type": "enum",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxPduCollectionSemantics",
+                "value": "SOAD_COLLECT_QUEUED"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/Door_Close_Return_PDU"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest",
+                "name": "SoAdPduRouteDest",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest/SoAdTxPduHeaderId",
+                    "value": 6619138
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest/SoAdTxRoutingGroupRef",
+                    "value": "SoAd/SoAdConfig/Provider_Door_FL_MethodRG"
+                  },
+                  {
+                    "type": "choice-reference",
+                    "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest/SoAdTxSocketConnOrSocketConnBundleRef",
+                    "value": "SoAd/SoAdConfig/WEST_ZONE_WEST_ZONE_Ethernet_Connector_AEP/Provider_Door_FL_Consumer_Door_SSC"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "SoAdConfig/SoAdPduRoute",
+            "name": "Door_LockStatus_PDU_PduId",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxPduId",
+                "value": 1
+              },
+              {
+                "type": "enum",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxUpperLayerType",
+                "value": "IF"
+              },
+              {
+                "type": "enum",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxPduCollectionSemantics",
+                "value": "SOAD_COLLECT_QUEUED"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/Door_LockStatus_PDU"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest",
+                "name": "SoAdPduRouteDest",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest/SoAdTxPduHeaderId",
+                    "value": 6651905
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest/SoAdTxRoutingGroupRef",
+                    "value": "SoAd/SoAdConfig/Provider_Door_FL_EG_LockStatus_RG"
+                  },
+                  {
+                    "type": "choice-reference",
+                    "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest/SoAdTxSocketConnOrSocketConnBundleRef",
+                    "value": "SoAd/SoAdConfig/WEST_ZONE_WEST_ZONE_Ethernet_Connector_AEP/Provider_Door_FL_Consumer_Door_SSC"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "SoAdConfig/SoAdSocketRoute",
+            "name": "Door_Open_Call_PDU_PduId",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "SoAdConfig/SoAdSocketRoute/SoAdRxPduHeaderId",
+                "value": 6619137
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "choice-reference",
+                "definition": "SoAdConfig/SoAdSocketRoute/SoAdRxSocketConnOrSocketConnBundleRef",
+                "value": "SoAd/SoAdConfig/WEST_ZONE_WEST_ZONE_Ethernet_Connector_AEP/Provider_Door_FL_Consumer_Door_SSC"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "SoAdConfig/SoAdSocketRoute/SoAdSocketRouteDest",
+                "name": "SoAdSocketRouteDest",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "SoAdConfig/SoAdSocketRoute/SoAdSocketRouteDest/SoAdRxPduId",
+                    "value": 1
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "SoAdConfig/SoAdSocketRoute/SoAdSocketRouteDest/SoAdRxUpperLayerType",
+                    "value": "IF"
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SoAdConfig/SoAdSocketRoute/SoAdSocketRouteDest/SoAdRxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/Door_Open_Call_PDU"
+                  },
+                  {
+                    "type": "reference",
+                    "definition": "SoAdConfig/SoAdSocketRoute/SoAdSocketRouteDest/SoAdRxRoutingGroupRef",
+                    "value": "SoAd/SoAdConfig/Provider_Door_FL_MethodRG"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "SoAdConfig/SoAdPduRoute",
+            "name": "Door_Open_Return_PDU_PduId",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxPduId",
+                "value": 2
+              },
+              {
+                "type": "enum",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxUpperLayerType",
+                "value": "IF"
+              },
+              {
+                "type": "enum",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxPduCollectionSemantics",
+                "value": "SOAD_COLLECT_QUEUED"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/Door_Open_Return_PDU"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest",
+                "name": "SoAdPduRouteDest",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest/SoAdTxPduHeaderId",
+                    "value": 6619137
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest/SoAdTxRoutingGroupRef",
+                    "value": "SoAd/SoAdConfig/Provider_Door_FL_MethodRG"
+                  },
+                  {
+                    "type": "choice-reference",
+                    "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest/SoAdTxSocketConnOrSocketConnBundleRef",
+                    "value": "SoAd/SoAdConfig/WEST_ZONE_WEST_ZONE_Ethernet_Connector_AEP/Provider_Door_FL_Consumer_Door_SSC"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "SoAdConfig/SoAdPduRoute",
+            "name": "Steering_EpsStatus_PDU_PduId",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxPduId",
+                "value": 4
+              },
+              {
+                "type": "enum",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxUpperLayerType",
+                "value": "IF"
+              },
+              {
+                "type": "enum",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxPduCollectionSemantics",
+                "value": "SOAD_COLLECT_QUEUED"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/Steering_EpsStatus_PDU"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest",
+                "name": "SoAdPduRouteDest",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest/SoAdTxPduHeaderId",
+                    "value": 6717442
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest/SoAdTxRoutingGroupRef",
+                    "value": "SoAd/SoAdConfig/Provider_Steering_EG_Steering_RG"
+                  },
+                  {
+                    "type": "choice-reference",
+                    "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest/SoAdTxSocketConnOrSocketConnBundleRef",
+                    "value": "SoAd/SoAdConfig/Provider_Steering_UDP/Provider_Steering_Consumer_Steering_SSC"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "SoAdConfig/SoAdPduRoute",
+            "name": "Steering_SteeringAngle_PDU_PduId",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxPduId",
+                "value": 5
+              },
+              {
+                "type": "enum",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxUpperLayerType",
+                "value": "IF"
+              },
+              {
+                "type": "enum",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxPduCollectionSemantics",
+                "value": "SOAD_COLLECT_QUEUED"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/Steering_SteeringAngle_PDU"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest",
+                "name": "SoAdPduRouteDest",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest/SoAdTxPduHeaderId",
+                    "value": 6717441
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest/SoAdTxRoutingGroupRef",
+                    "value": "SoAd/SoAdConfig/Provider_Steering_EG_Steering_RG"
+                  },
+                  {
+                    "type": "choice-reference",
+                    "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest/SoAdTxSocketConnOrSocketConnBundleRef",
+                    "value": "SoAd/SoAdConfig/Provider_Steering_UDP/Provider_Steering_Consumer_Steering_SSC"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "SoAdConfig/SoAdSocketRoute",
+            "name": "WEST_ZONE_SD_Rx_PDU_PduId_PhysicalChannel_SD_MC_AEP",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "SoAdConfig/SoAdSocketRoute/SoAdRxPduHeaderId",
+                "value": 4294934784
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "choice-reference",
+                "definition": "SoAdConfig/SoAdSocketRoute/SoAdRxSocketConnOrSocketConnBundleRef",
+                "value": "SoAd/SoAdConfig/PhysicalChannel_SD_MC_AEP/WEST_ZONE_SD_Multicast_SSC"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "SoAdConfig/SoAdSocketRoute/SoAdSocketRouteDest",
+                "name": "SoAdSocketRouteDest",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "SoAdConfig/SoAdSocketRoute/SoAdSocketRouteDest/SoAdRxPduId",
+                    "value": 0
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "SoAdConfig/SoAdSocketRoute/SoAdSocketRouteDest/SoAdRxUpperLayerType",
+                    "value": "IF"
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SoAdConfig/SoAdSocketRoute/SoAdSocketRouteDest/SoAdRxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/WEST_ZONE_SD_Rx_PDU_Multicast"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "SoAdConfig/SoAdSocketRoute",
+            "name": "WEST_ZONE_SD_Rx_PDU_PduId_WEST_ZONE_SD_AEP",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "SoAdConfig/SoAdSocketRoute/SoAdRxPduHeaderId",
+                "value": 4294934784
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "choice-reference",
+                "definition": "SoAdConfig/SoAdSocketRoute/SoAdRxSocketConnOrSocketConnBundleRef",
+                "value": "SoAd/SoAdConfig/WEST_ZONE_SD_AEP/WEST_ZONE_SD_Unicast_SSC"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "SoAdConfig/SoAdSocketRoute/SoAdSocketRouteDest",
+                "name": "SoAdSocketRouteDest",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "SoAdConfig/SoAdSocketRoute/SoAdSocketRouteDest/SoAdRxPduId",
+                    "value": 1
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "SoAdConfig/SoAdSocketRoute/SoAdSocketRouteDest/SoAdRxUpperLayerType",
+                    "value": "IF"
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "SoAdConfig/SoAdSocketRoute/SoAdSocketRouteDest/SoAdRxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/WEST_ZONE_SD_Rx_PDU"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "SoAdConfig/SoAdPduRoute",
+            "name": "WEST_ZONE_SD_Tx_PDU_PduId",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxPduId",
+                "value": 3
+              },
+              {
+                "type": "enum",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxUpperLayerType",
+                "value": "IF"
+              },
+              {
+                "type": "enum",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxPduCollectionSemantics",
+                "value": "SOAD_COLLECT_QUEUED"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdTxPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/WEST_ZONE_SD_Tx_PDU"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest",
+                "name": "SoAdPduRouteDest",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest/SoAdTxPduHeaderId",
+                    "value": 4294934784
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "choice-reference",
+                    "definition": "SoAdConfig/SoAdPduRoute/SoAdPduRouteDest/SoAdTxSocketConnOrSocketConnBundleRef",
+                    "value": "SoAd/SoAdConfig/WEST_ZONE_SD_AEP/WEST_ZONE_SD_Unicast_SSC"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "SoAdBswModules",
+        "name": "UpPduR",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "SoAdBswModules/SoAdIf",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "SoAdBswModules/SoAdIfTriggerTransmit",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "SoAdBswModules/SoAdIfTxConfirmation",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "SoAdBswModules/SoAdLocalIpAddrAssigmentChg",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "SoAdBswModules/SoAdSoConModeChg",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "SoAdBswModules/SoAdTp",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "SoAdBswModules/SoAdUseCallerInfix",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "SoAdBswModules/SoAdUseTypeInfix",
+            "value": true
+          }
+        ],
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "SoAdBswModules/SoAdBswModuleRef",
+            "value": "EcucConfigVal/WEST_ZONE/PduR",
+            "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+          }
+        ]
+      },
+      {
+        "definition": "SoAdBswModules",
+        "name": "UpSd",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "SoAdBswModules/SoAdIf",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "SoAdBswModules/SoAdIfTriggerTransmit",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "SoAdBswModules/SoAdIfTxConfirmation",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "SoAdBswModules/SoAdLocalIpAddrAssigmentChg",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "SoAdBswModules/SoAdSoConModeChg",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "SoAdBswModules/SoAdTp",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "SoAdBswModules/SoAdUseCallerInfix",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "SoAdBswModules/SoAdUseTypeInfix",
+            "value": false
+          }
+        ],
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "SoAdBswModules/SoAdBswModuleRef",
+            "value": "EcucConfigVal/WEST_ZONE/Sd",
+            "dest": "ECUC-MODULE-CONFIGURATION-VALUES"
+          }
+        ]
+      },
+      {
+        "definition": "SoAdGeneral",
+        "name": "SoAdGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "SoAdGeneral/SoAdDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "SoAdGeneral/SoAdSoConMax",
+            "value": 5
+          },
+          {
+            "type": "integer",
+            "definition": "SoAdGeneral/SoAdRoutingGroupMax",
+            "value": 3
+          },
+          {
+            "type": "boolean",
+            "definition": "SoAdGeneral/SoAdIPv6AddressEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "SoAdGeneral/SoAdVersionInfoApi",
+            "value": false
+          },
+          {
+            "type": "float",
+            "definition": "SoAdGeneral/SoAdMainFunctionPeriod",
+            "value": 0.02
+          },
+          {
+            "type": "boolean",
+            "definition": "SoAdGeneral/SoAdGetAndResetMeasurementDataApi",
+            "value": false
+          }
+        ]
+      }
+    ]
+  }
+}

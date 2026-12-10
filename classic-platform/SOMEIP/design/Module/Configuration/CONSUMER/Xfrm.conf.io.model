@@ -1,0 +1,272 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "Xfrm",
+    "definition": "Xfrm",
+    "ecu": "CONSUMER",
+    "containers": [
+      {
+        "definition": "XfrmGeneral",
+        "name": "XfrmGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "XfrmGeneral/XfrmDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "XfrmGeneral/XfrmInstanceId",
+            "value": 0
+          },
+          {
+            "type": "boolean",
+            "definition": "XfrmGeneral/XfrmVersionInfoApi",
+            "value": false
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": []
+      },
+      {
+        "definition": "XfrmImplementationMapping",
+        "name": "XfrmImplementationMapping",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "definition": "XfrmImplementationMapping/XfrmTransformationTechnologyRef",
+            "value": "System/DataTransformation/SomeipTransformationSet/SomeipTransformer_V1",
+            "type": "foreign-reference",
+            "dest": "TRANSFORMATION-TECHNOLOGY"
+          }
+        ],
+        "containers": []
+      },
+      {
+        "definition": "XfrmImplementationMapping",
+        "name": "SvcCalc_Calc_Call_ISignalTransformer",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "XfrmImplementationMapping/XfrmTransformationTechnologyRef",
+            "value": "System/DataTransformation/SomeipTransformationSet/SomeipTransformer_V1",
+            "dest": "TRANSFORMATION-TECHNOLOGY"
+          }
+        ],
+        "containers": [
+          {
+            "definition": "XfrmImplementationMapping/XfrmSignal",
+            "name": "XfrmSignal",
+            "conf-param-values": [],
+            "conf-refer-values": [],
+            "containers": [
+              {
+                "definition": "XfrmImplementationMapping/XfrmSignal/XfrmSignalChoice",
+                "name": "XfrmSignalChoice",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "XfrmImplementationMapping/XfrmSignal/XfrmSignalChoice/XfrmISignalRefChoice",
+                    "name": "XfrmISignalRefChoice",
+                    "conf-param-values": [],
+                    "conf-refer-values": [
+                      {
+                        "type": "foreign-reference",
+                        "definition": "XfrmImplementationMapping/XfrmSignal/XfrmSignalChoice/XfrmISignalRefChoice/XfrmISignalRef",
+                        "value": "System/Signal/ISignal/SvcCalc_Calc_Call_ISignal",
+                        "dest": "I-SIGNAL"
+                      }
+                    ],
+                    "containers": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "XfrmImplementationMapping",
+        "name": "SvcCalc_Calc_Return_ISignalTransformer",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "XfrmImplementationMapping/XfrmTransformationTechnologyRef",
+            "value": "System/DataTransformation/SomeipTransformationSet/SomeipTransformer_V1",
+            "dest": "TRANSFORMATION-TECHNOLOGY"
+          }
+        ],
+        "containers": [
+          {
+            "definition": "XfrmImplementationMapping/XfrmSignal",
+            "name": "XfrmSignal",
+            "conf-param-values": [],
+            "conf-refer-values": [],
+            "containers": [
+              {
+                "definition": "XfrmImplementationMapping/XfrmSignal/XfrmSignalChoice",
+                "name": "XfrmSignalChoice",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "XfrmImplementationMapping/XfrmSignal/XfrmSignalChoice/XfrmISignalRefChoice",
+                    "name": "XfrmISignalRefChoice",
+                    "conf-param-values": [],
+                    "conf-refer-values": [
+                      {
+                        "type": "foreign-reference",
+                        "definition": "XfrmImplementationMapping/XfrmSignal/XfrmSignalChoice/XfrmISignalRefChoice/XfrmISignalRef",
+                        "value": "System/Signal/ISignal/SvcCalc_Calc_Return_ISignal",
+                        "dest": "I-SIGNAL"
+                      }
+                    ],
+                    "containers": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "XfrmImplementationMapping",
+        "name": "SvcCalc_ping_ISignalTransformer",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "XfrmImplementationMapping/XfrmTransformationTechnologyRef",
+            "value": "System/DataTransformation/SomeipTransformationSet/SomeipTransformer_V1",
+            "dest": "TRANSFORMATION-TECHNOLOGY"
+          }
+        ],
+        "containers": [
+          {
+            "definition": "XfrmImplementationMapping/XfrmSignal",
+            "name": "XfrmSignal",
+            "conf-param-values": [],
+            "conf-refer-values": [],
+            "containers": [
+              {
+                "definition": "XfrmImplementationMapping/XfrmSignal/XfrmSignalChoice",
+                "name": "XfrmSignalChoice",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "XfrmImplementationMapping/XfrmSignal/XfrmSignalChoice/XfrmISignalRefChoice",
+                    "name": "XfrmISignalRefChoice",
+                    "conf-param-values": [],
+                    "conf-refer-values": [
+                      {
+                        "type": "foreign-reference",
+                        "definition": "XfrmImplementationMapping/XfrmSignal/XfrmSignalChoice/XfrmISignalRefChoice/XfrmISignalRef",
+                        "value": "System/Signal/ISignal/SvcCalc_ping_ISignal",
+                        "dest": "I-SIGNAL"
+                      }
+                    ],
+                    "containers": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "XfrmImplementationMapping",
+        "name": "SvcTelemetry_ev_Notifier_ISignalTransformer",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "XfrmImplementationMapping/XfrmTransformationTechnologyRef",
+            "value": "System/DataTransformation/SomeipTransformationSet/SomeipTransformer_V1",
+            "dest": "TRANSFORMATION-TECHNOLOGY"
+          }
+        ],
+        "containers": [
+          {
+            "definition": "XfrmImplementationMapping/XfrmSignal",
+            "name": "XfrmSignal",
+            "conf-param-values": [],
+            "conf-refer-values": [],
+            "containers": [
+              {
+                "definition": "XfrmImplementationMapping/XfrmSignal/XfrmSignalChoice",
+                "name": "XfrmSignalChoice",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "XfrmImplementationMapping/XfrmSignal/XfrmSignalChoice/XfrmISignalRefChoice",
+                    "name": "XfrmISignalRefChoice",
+                    "conf-param-values": [],
+                    "conf-refer-values": [
+                      {
+                        "type": "foreign-reference",
+                        "definition": "XfrmImplementationMapping/XfrmSignal/XfrmSignalChoice/XfrmISignalRefChoice/XfrmISignalRef",
+                        "value": "System/Signal/ISignal/SvcTelemetry_ev_Notifier_ISignal",
+                        "dest": "I-SIGNAL"
+                      }
+                    ],
+                    "containers": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "XfrmImplementationMapping",
+        "name": "SvcTelemetry_tpMsg_ISignalTransformer",
+        "conf-param-values": [],
+        "conf-refer-values": [
+          {
+            "type": "foreign-reference",
+            "definition": "XfrmImplementationMapping/XfrmTransformationTechnologyRef",
+            "value": "System/DataTransformation/SomeipTransformationSet/SomeipTransformer_V1",
+            "dest": "TRANSFORMATION-TECHNOLOGY"
+          }
+        ],
+        "containers": [
+          {
+            "definition": "XfrmImplementationMapping/XfrmSignal",
+            "name": "XfrmSignal",
+            "conf-param-values": [],
+            "conf-refer-values": [],
+            "containers": [
+              {
+                "definition": "XfrmImplementationMapping/XfrmSignal/XfrmSignalChoice",
+                "name": "XfrmSignalChoice",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "XfrmImplementationMapping/XfrmSignal/XfrmSignalChoice/XfrmISignalRefChoice",
+                    "name": "XfrmISignalRefChoice",
+                    "conf-param-values": [],
+                    "conf-refer-values": [
+                      {
+                        "type": "foreign-reference",
+                        "definition": "XfrmImplementationMapping/XfrmSignal/XfrmSignalChoice/XfrmISignalRefChoice/XfrmISignalRef",
+                        "value": "System/Signal/ISignal/SvcTelemetry_tpMsg_ISignal",
+                        "dest": "I-SIGNAL"
+                      }
+                    ],
+                    "containers": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "CanSM",
+    "definition": "CanSM",
+    "ecu": "WEST_ZONE",
+    "containers": [
+      {
+        "definition": "CanSMGeneral",
+        "name": "CanSMGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "CanSMGeneral/CanSMDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "CanSMGeneral/CanSMVersionInfoApi",
+            "value": true
+          },
+          {
+            "type": "float",
+            "definition": "CanSMGeneral/CanSMMainFunctionTimePeriod",
+            "value": 0.01
+          }
+        ]
+      },
+      {
+        "definition": "CanSMConfiguration",
+        "name": "CanSMConfiguration",
+        "containers": [
+          {
+            "definition": "CanSMConfiguration/CanSMManagerNetwork",
+            "name": "CanCluster_West",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "CanSMConfiguration/CanSMManagerNetwork/CanSMBorCounterL1ToL2",
+                "value": 2
+              },
+              {
+                "type": "float",
+                "definition": "CanSMConfiguration/CanSMManagerNetwork/CanSMBorTimeL1",
+                "value": 0.1
+              },
+              {
+                "type": "float",
+                "definition": "CanSMConfiguration/CanSMManagerNetwork/CanSMBorTimeL2",
+                "value": 0.2
+              },
+              {
+                "type": "float",
+                "definition": "CanSMConfiguration/CanSMManagerNetwork/CanSMBorTimeTxEnsured",
+                "value": 0.1
+              },
+              {
+                "type": "boolean",
+                "definition": "CanSMConfiguration/CanSMManagerNetwork/CanSMBorTxConfirmationPolling",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "CanSMConfiguration/CanSMManagerNetwork/CanSMComMNetworkHandleRef",
+                "value": "ComM/ComMConfigSet/CanCluster_West"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "CanSMConfiguration/CanSMManagerNetwork/CanSMController",
+                "name": "WEST_ZONE_Can_Controller",
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "CanSMConfiguration/CanSMManagerNetwork/CanSMController/CanSMControllerId",
+                    "value": "CanIf/CanIfCtrlDrvCfg/WEST_ZONE_Can_Controller"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "CanSMConfiguration/CanSMModeRequestRepetitionMax",
+            "value": 3
+          },
+          {
+            "type": "float",
+            "definition": "CanSMConfiguration/CanSMModeRequestRepetitionTime",
+            "value": 0.02
+          }
+        ]
+      }
+    ]
+  }
+}

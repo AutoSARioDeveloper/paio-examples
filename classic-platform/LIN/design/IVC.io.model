@@ -1,0 +1,754 @@
+{
+  "$schema": "https://autosar.io/schemas/ivc.schema.json",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "IVC",
+    "created": "2026-12-08T03:13:15.934Z",
+    "modified": "2026-12-08T03:14:55.338Z",
+    "description": "Imported from ARXML",
+    "_viewport": {
+      "x": 345.77777777777777,
+      "y": -7.777777777777779,
+      "zoom": 1.4444444444444444
+    }
+  },
+  "ivc": {
+    "hpcs": [],
+    "ecus": [
+      {
+        "name": "BCM",
+        "node-type": "ecu",
+        "sleep-mode-supported": false,
+        "wake-up-over-bus-supported": false,
+        "comm-controllers": [
+          {
+            "name": "LinController",
+            "type": "lin-master",
+            "protocol-version": "LIN22",
+            "time-base": 0.01,
+            "time-base-jitter": 0.0001,
+            "lin-slave-configs": [
+              {
+                "name": "SWITCHConfig",
+                "configured-nad": 10,
+                "initial-nad": 10,
+                "function-id": 2561,
+                "supplier-id": 80,
+                "variant-id": 1,
+                "protocol-version": "LIN22",
+                "ordered-configurable-frames": [
+                  {
+                    "frame": "FrmLightCommand",
+                    "index": 0
+                  },
+                  {
+                    "frame": "FrmBacklightRequest",
+                    "index": 1
+                  },
+                  {
+                    "frame": "FrmSwitchStatus",
+                    "index": 2
+                  },
+                  {
+                    "frame": "FrmSwitchEvent",
+                    "index": 3
+                  },
+                  {
+                    "frame": "FrmSwitchToLamp",
+                    "index": 4
+                  },
+                  {
+                    "frame": "FrmBodyEvent",
+                    "index": 5
+                  }
+                ],
+                "slave-ref": {
+                  "node": "SWITCH",
+                  "controller": "LinController"
+                }
+              },
+              {
+                "name": "LAMPConfig",
+                "configured-nad": 11,
+                "initial-nad": 11,
+                "function-id": 2817,
+                "supplier-id": 80,
+                "variant-id": 1,
+                "protocol-version": "LIN22",
+                "ordered-configurable-frames": [
+                  {
+                    "frame": "FrmLightCommand",
+                    "index": 0
+                  },
+                  {
+                    "frame": "FrmSelfTestRequest",
+                    "index": 1
+                  },
+                  {
+                    "frame": "FrmLampStatus",
+                    "index": 2
+                  },
+                  {
+                    "frame": "FrmLampEvent",
+                    "index": 3
+                  },
+                  {
+                    "frame": "FrmSwitchToLamp",
+                    "index": 4
+                  },
+                  {
+                    "frame": "FrmBodyEvent",
+                    "index": 5
+                  }
+                ],
+                "slave-ref": {
+                  "node": "LAMP",
+                  "controller": "LinController"
+                }
+              }
+            ],
+            "position": {
+              "x": 142.66666666666669,
+              "y": 92
+            }
+          },
+          {
+            "name": "CanController",
+            "type": "can",
+            "enable-can-fd": false,
+            "controller-attribute": {
+              "prop-seg": 7,
+              "sync-jump-width": 1,
+              "time-seg1": 4,
+              "time-seg2": 4
+            },
+            "position": {
+              "x": 73.33333333333334,
+              "y": 92
+            }
+          }
+        ],
+        "connectors": [
+          {
+            "name": "LinConnector",
+            "controller": "LinController",
+            "position": {
+              "boundary": "bottom",
+              "offset": 154.66666666666669
+            },
+            "type": "lin",
+            "tx-frames": [
+              "FrmLightCommand",
+              "FrmBacklightRequest",
+              "FrmSelfTestRequest",
+              "FrmMasterRequest"
+            ],
+            "rx-frames": [
+              "FrmSwitchStatus",
+              "FrmLampStatus",
+              "FrmSwitchEvent",
+              "FrmLampEvent",
+              "FrmSlaveResponse"
+            ]
+          },
+          {
+            "name": "CanConnector",
+            "controller": "CanController",
+            "position": {
+              "boundary": "bottom",
+              "offset": 85.33333333333334
+            },
+            "type": "can",
+            "tx-frames": [
+              "FrmDiagResponse"
+            ],
+            "rx-frames": [
+              "FrmDiagRequest"
+            ]
+          }
+        ],
+        "gateway-mappings": [
+          {
+            "source-connector": "CanConnector",
+            "source-pdu": "DiagRequestCan",
+            "target-connector": "LinConnector",
+            "target-pdu": "DiagRequestLin"
+          },
+          {
+            "source-connector": "LinConnector",
+            "source-pdu": "DiagResponseLin",
+            "target-connector": "CanConnector",
+            "target-pdu": "DiagResponseCan"
+          }
+        ],
+        "diagnostic": {
+          "functional-addresses": [],
+          "connections": [
+            {
+              "connector-ref": "CanConnector",
+              "remote-addresses": [
+                3584
+              ],
+              "rx-pdu-ref": "DiagRequestCan",
+              "tx-pdu-ref": "DiagResponseCan"
+            },
+            {
+              "connector-ref": "LinConnector",
+              "rx-pdu-ref": "DiagResponseLin",
+              "tx-pdu-ref": "DiagRequestLin"
+            }
+          ],
+          "physical-address": 2016
+        },
+        "position": {
+          "x": 40,
+          "y": 40
+        },
+        "size": {
+          "width": 240,
+          "height": 160
+        }
+      },
+      {
+        "name": "SWITCH",
+        "node-type": "ecu",
+        "sleep-mode-supported": false,
+        "wake-up-over-bus-supported": false,
+        "comm-controllers": [
+          {
+            "name": "LinController",
+            "type": "lin-slave",
+            "protocol-version": "LIN22",
+            "configured-nad": 10,
+            "assign-nad": false,
+            "function-id": 2561,
+            "initial-nad": 10,
+            "nas-timeout": 1,
+            "supplier-id": 80,
+            "variant-id": 1,
+            "response-error-signal-ref": "SwitchResponseError",
+            "position": {
+              "x": 166.5,
+              "y": 44
+            }
+          }
+        ],
+        "connectors": [
+          {
+            "name": "LinConnector",
+            "controller": "LinController",
+            "position": {
+              "boundary": "top",
+              "offset": 178.5
+            },
+            "type": "lin",
+            "tx-frames": [
+              "FrmSwitchStatus",
+              "FrmSwitchToLamp",
+              "FrmSwitchEvent",
+              "FrmSlaveResponse"
+            ],
+            "rx-frames": [
+              "FrmLightCommand",
+              "FrmBacklightRequest",
+              "FrmMasterRequest"
+            ],
+            "initial-nad": 10,
+            "ordered-configurable-frames": [
+              {
+                "frame": "FrmLightCommand",
+                "index": 0
+              },
+              {
+                "frame": "FrmBacklightRequest",
+                "index": 1
+              },
+              {
+                "frame": "FrmSwitchStatus",
+                "index": 2
+              },
+              {
+                "frame": "FrmSwitchEvent",
+                "index": 3
+              },
+              {
+                "frame": "FrmSwitchToLamp",
+                "index": 4
+              },
+              {
+                "frame": "FrmBodyEvent",
+                "index": 5
+              }
+            ]
+          }
+        ],
+        "diagnostic": {
+          "functional-addresses": [],
+          "connections": [
+            {
+              "connector-ref": "LinConnector",
+              "rx-pdu-ref": "DiagRequestLin",
+              "tx-pdu-ref": "DiagResponseLin"
+            }
+          ],
+          "physical-address": 10
+        },
+        "position": {
+          "x": 356,
+          "y": 492
+        },
+        "size": {
+          "width": 240,
+          "height": 160
+        }
+      },
+      {
+        "name": "LAMP",
+        "node-type": "ecu",
+        "sleep-mode-supported": false,
+        "wake-up-over-bus-supported": false,
+        "comm-controllers": [
+          {
+            "name": "LinController",
+            "type": "lin-slave",
+            "protocol-version": "LIN22",
+            "configured-nad": 11,
+            "assign-nad": false,
+            "function-id": 2817,
+            "initial-nad": 11,
+            "nas-timeout": 1,
+            "supplier-id": 80,
+            "variant-id": 1,
+            "response-error-signal-ref": "LampResponseError",
+            "position": {
+              "x": 108,
+              "y": 92
+            }
+          }
+        ],
+        "connectors": [
+          {
+            "name": "LinConnector",
+            "controller": "LinController",
+            "position": {
+              "boundary": "bottom",
+              "offset": 120
+            },
+            "type": "lin",
+            "tx-frames": [
+              "FrmLampStatus",
+              "FrmLampEvent"
+            ],
+            "rx-frames": [
+              "FrmLightCommand",
+              "FrmSelfTestRequest",
+              "FrmSwitchToLamp"
+            ],
+            "initial-nad": 11,
+            "ordered-configurable-frames": [
+              {
+                "frame": "FrmLightCommand",
+                "index": 0
+              },
+              {
+                "frame": "FrmSelfTestRequest",
+                "index": 1
+              },
+              {
+                "frame": "FrmLampStatus",
+                "index": 2
+              },
+              {
+                "frame": "FrmLampEvent",
+                "index": 3
+              },
+              {
+                "frame": "FrmSwitchToLamp",
+                "index": 4
+              },
+              {
+                "frame": "FrmBodyEvent",
+                "index": 5
+              }
+            ]
+          }
+        ],
+        "position": {
+          "x": 360,
+          "y": 40
+        },
+        "size": {
+          "width": 240,
+          "height": 160
+        }
+      }
+    ],
+    "communication-clusters": [
+      {
+        "name": "DiagCan",
+        "physical-channels": [
+          {
+            "name": "DiagCanChannel",
+            "connected-connectors": [
+              {
+                "node": "BCM",
+                "connector": "CanConnector"
+              }
+            ]
+          }
+        ],
+        "position": {
+          "x": 113.33333333333334,
+          "y": 334
+        },
+        "feature-enablement": {
+          "tp": true
+        },
+        "type": "can",
+        "baudrate": 500000,
+        "bus-off-recovery": {
+          "bor-counter-l1-to-l2": 2,
+          "bor-time-l1": 0.1,
+          "bor-time-l2": 0.2,
+          "bor-time-tx-ensured": 0.1,
+          "main-function-period": 0.01
+        }
+      },
+      {
+        "name": "LinBody",
+        "protocol-name": "LIN",
+        "protocol-version": "2.2",
+        "physical-channels": [
+          {
+            "name": "LinBodyChannel",
+            "connected-connectors": [
+              {
+                "node": "BCM",
+                "connector": "LinConnector"
+              },
+              {
+                "node": "SWITCH",
+                "connector": "LinConnector"
+              },
+              {
+                "node": "LAMP",
+                "connector": "LinConnector"
+              }
+            ]
+          }
+        ],
+        "position": {
+          "x": 391.0555555555556,
+          "y": 334
+        },
+        "feature-enablement": {
+          "tp": true
+        },
+        "type": "lin",
+        "baudrate": 19200,
+        "schedule-tables": [
+          {
+            "name": "NormalTable",
+            "entries": [
+              {
+                "type": "application",
+                "delay": 0.01,
+                "position-in-table": 0,
+                "frame-ref": "FrmLightCommand"
+              },
+              {
+                "type": "application",
+                "delay": 0.01,
+                "position-in-table": 1,
+                "frame-ref": "FrmSwitchStatus"
+              },
+              {
+                "type": "application",
+                "delay": 0.01,
+                "position-in-table": 2,
+                "frame-ref": "FrmLampStatus"
+              },
+              {
+                "type": "application",
+                "delay": 0.01,
+                "position-in-table": 3,
+                "frame-ref": "FrmBodyEvent"
+              },
+              {
+                "type": "application",
+                "delay": 0.01,
+                "position-in-table": 4,
+                "frame-ref": "FrmRequestSporadic"
+              },
+              {
+                "type": "application",
+                "delay": 0.01,
+                "position-in-table": 5,
+                "frame-ref": "FrmSwitchToLamp"
+              }
+            ],
+            "run-mode": "CONTINUOUS",
+            "resume-position": "CONTINUE-AT-IT-POSITION"
+          },
+          {
+            "name": "CollisionResolving",
+            "entries": [
+              {
+                "type": "application",
+                "delay": 0.01,
+                "position-in-table": 0,
+                "frame-ref": "FrmSwitchEvent"
+              },
+              {
+                "type": "application",
+                "delay": 0.01,
+                "position-in-table": 1,
+                "frame-ref": "FrmLampEvent"
+              }
+            ],
+            "run-mode": "RUN-ONCE",
+            "resume-position": "START-FROM-BEGINNING"
+          },
+          {
+            "name": "MasterRequestTable",
+            "entries": [
+              {
+                "type": "application",
+                "delay": 0.02,
+                "position-in-table": 0,
+                "frame-ref": "FrmMasterRequest"
+              }
+            ],
+            "run-mode": "CONTINUOUS",
+            "resume-position": "START-FROM-BEGINNING"
+          },
+          {
+            "name": "SlaveResponseTable",
+            "entries": [
+              {
+                "type": "application",
+                "delay": 0.02,
+                "position-in-table": 0,
+                "frame-ref": "FrmSlaveResponse"
+              }
+            ],
+            "run-mode": "CONTINUOUS",
+            "resume-position": "START-FROM-BEGINNING"
+          }
+        ]
+      }
+    ],
+    "tp-config": {
+      "name": "TpConfig",
+      "can-tp-configs": [
+        {
+          "name": "DiagCan_CanTpConfig",
+          "communication-cluster-ref": "DiagCan",
+          "addresses": [
+            {
+              "name": "BCM_TpAddr",
+              "tp-address": 2016
+            },
+            {
+              "name": "TesterCanTpAddress",
+              "tp-address": 3584
+            }
+          ],
+          "channels": [
+            {
+              "name": "TpChannel0",
+              "channel-id": 0
+            },
+            {
+              "name": "TpChannel1",
+              "channel-id": 1
+            }
+          ],
+          "connections": [
+            {
+              "id": "TesterCanTpNode__BCM_CanTpNode__0",
+              "receiver-refs": [
+                "BCM_CanTpNode"
+              ],
+              "name": "DiagRequestCanConnection",
+              "addressing-format": "STANDARD",
+              "can-tp-channel-ref": "TpChannel0",
+              "cancellation": false,
+              "data-pdu-ref": "DiagRequestCan_NPdu",
+              "flow-control-pdu-ref": "DiagResponseCan_NPdu",
+              "max-block-size": 8,
+              "padding-activation": true,
+              "ta-type": "PHYSICAL",
+              "timeout-br": 0.1,
+              "timeout-cr": 1,
+              "tp-sdu-ref": "DiagRequestCan",
+              "transmitter-ref": "TesterCanTpNode"
+            },
+            {
+              "id": "BCM_CanTpNode__TesterCanTpNode__1",
+              "receiver-refs": [
+                "TesterCanTpNode"
+              ],
+              "name": "DiagResponseCanConnection",
+              "addressing-format": "STANDARD",
+              "can-tp-channel-ref": "TpChannel1",
+              "cancellation": false,
+              "data-pdu-ref": "DiagResponseCan_NPdu",
+              "flow-control-pdu-ref": "DiagRequestCan_NPdu",
+              "padding-activation": true,
+              "ta-type": "PHYSICAL",
+              "timeout-bs": 1,
+              "timeout-cs": 0.1,
+              "tp-sdu-ref": "DiagResponseCan",
+              "transmitter-ref": "BCM_CanTpNode"
+            }
+          ],
+          "ecus": [
+            {
+              "cycle-time-main-function": 0.01,
+              "ecu-instance-ref": "BCM"
+            }
+          ],
+          "nodes": [
+            {
+              "name": "BCM_CanTpNode",
+              "connector-ref": {
+                "node": "BCM",
+                "connector": "CanConnector"
+              },
+              "max-fc-wait": 4,
+              "st-min": 0,
+              "timeout-ar": 0.1,
+              "timeout-as": 0.1,
+              "tp-address-ref": "BCM_TpAddr"
+            },
+            {
+              "name": "TesterCanTpNode",
+              "tp-address-ref": "TesterCanTpAddress"
+            }
+          ]
+        }
+      ],
+      "lin-tp-configs": [
+        {
+          "name": "LinBody_LinTpConfig",
+          "communication-cluster-ref": "LinBody",
+          "addresses": [
+            {
+              "name": "SWITCH_TpAddr",
+              "tp-address": 10
+            }
+          ],
+          "connections": [
+            {
+              "id": "BCM_LinTpNode__SWITCH_LinTpNode__0",
+              "receiver-refs": [
+                "SWITCH_LinTpNode"
+              ],
+              "name": "DiagRequestLinConnection",
+              "data-pdu-ref": "DiagRequestLin_NPdu",
+              "lin-tp-n-sdu-ref": "DiagRequestLin",
+              "timeout-as": 1,
+              "timeout-cr": 1,
+              "transmitter-ref": "BCM_LinTpNode"
+            },
+            {
+              "id": "SWITCH_LinTpNode__BCM_LinTpNode__1",
+              "receiver-refs": [
+                "BCM_LinTpNode"
+              ],
+              "name": "DiagResponseLinConnection",
+              "data-pdu-ref": "DiagResponseLin_NPdu",
+              "lin-tp-n-sdu-ref": "DiagResponseLin",
+              "timeout-as": 1,
+              "timeout-cr": 1,
+              "transmitter-ref": "SWITCH_LinTpNode"
+            }
+          ],
+          "nodes": [
+            {
+              "name": "BCM_LinTpNode",
+              "connector-ref": {
+                "node": "BCM",
+                "connector": "LinConnector"
+              },
+              "drop-not-requested-nad": true,
+              "max-number-of-resp-pending-frames": 3,
+              "p2-max": 2,
+              "p2-timing": 0.5
+            },
+            {
+              "name": "SWITCH_LinTpNode",
+              "connector-ref": {
+                "node": "SWITCH",
+                "connector": "LinConnector"
+              },
+              "tp-address-ref": "SWITCH_TpAddr"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "edge-routes": [
+    {
+      "category": "cluster-connection",
+      "node": "BCM",
+      "connector": "CanConnector",
+      "cluster": "DiagCan",
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "cluster-connection",
+      "node": "BCM",
+      "connector": "LinConnector",
+      "cluster": "LinBody",
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 194.66666666666669,
+          "y": 273
+        },
+        {
+          "x": 403.0555555555556,
+          "y": 273
+        }
+      ]
+    },
+    {
+      "category": "cluster-connection",
+      "node": "LAMP",
+      "connector": "LinConnector",
+      "cluster": "LinBody",
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 480,
+          "y": 273
+        },
+        {
+          "x": 403.0555555555556,
+          "y": 273
+        }
+      ]
+    },
+    {
+      "category": "cluster-connection",
+      "node": "SWITCH",
+      "connector": "LinConnector",
+      "cluster": "LinBody",
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 534.5,
+          "y": 419
+        },
+        {
+          "x": 403.0555555555556,
+          "y": 419
+        }
+      ]
+    }
+  ]
+}

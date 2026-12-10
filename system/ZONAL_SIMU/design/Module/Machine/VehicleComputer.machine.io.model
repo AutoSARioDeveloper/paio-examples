@@ -1,0 +1,125 @@
+{
+  "$schema": "https://autosar.io/schemas/machine.schema.json",
+  "version": "1.0.0",
+  "name": "VehicleComputer",
+  "hpc-ref": "VehicleComputer",
+  "processor": {
+    "name": "CPU",
+    "cores": [
+      {
+        "name": "Core0",
+        "core-id": 0
+      }
+    ]
+  },
+  "os": "POSIX",
+  "trusted-platform-executable-launch-behavior": "NO-TRUSTED-PLATFORM-SUPPORT",
+  "function-groups": [
+    {
+      "name": "MachineFG",
+      "mode-group": {
+        "state-machine": {
+          "name": "MachineState",
+          "initial-mode": "Off",
+          "mode-declarations": [
+            {
+              "name": "Off",
+              "x": 240,
+              "y": 15
+            },
+            {
+              "name": "Startup",
+              "x": 240,
+              "y": 335
+            },
+            {
+              "name": "Shutdown",
+              "x": 51,
+              "y": 121
+            },
+            {
+              "name": "Restart",
+              "x": 64,
+              "y": 278
+            },
+            {
+              "name": "Verify",
+              "x": 400,
+              "y": 175
+            }
+          ],
+          "mode-transitions": [
+            {
+              "entered-mode": "Off",
+              "exited-mode": "Verify"
+            },
+            {
+              "entered-mode": "Startup",
+              "exited-mode": "Off"
+            },
+            {
+              "entered-mode": "Shutdown",
+              "exited-mode": "Startup"
+            },
+            {
+              "entered-mode": "Restart",
+              "exited-mode": "Startup"
+            },
+            {
+              "entered-mode": "Off",
+              "exited-mode": "Shutdown"
+            },
+            {
+              "entered-mode": "Verify",
+              "exited-mode": "Startup"
+            },
+            {
+              "entered-mode": "Off",
+              "exited-mode": "Startup"
+            },
+            {
+              "entered-mode": "Off",
+              "exited-mode": "Restart"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "module-instantiations": [
+    {
+      "type": "log-and-trace",
+      "name": "LOG",
+      "dlt-ecu": {
+        "ecu-id": "HPC"
+      }
+    },
+    {
+      "type": "cm",
+      "name": "CM",
+      "local-com-access-control-enabled": false,
+      "remote-access-control-enabled": false
+    },
+    {
+      "type": "nm",
+      "name": "NM"
+    },
+    {
+      "type": "time-sync",
+      "name": "TIME_SYNC"
+    },
+    {
+      "type": "crypto",
+      "name": "CRYPTO"
+    },
+    {
+      "type": "state-management",
+      "name": "SM",
+      "max-action-list-duration": 5
+    },
+    {
+      "type": "phm",
+      "name": "PHM"
+    }
+  ]
+}

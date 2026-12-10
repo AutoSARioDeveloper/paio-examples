@@ -1,0 +1,162 @@
+{
+  "version": "1.0.0",
+  "composition-name": "ParkingBrake",
+  "canvas-viewport": {
+    "x": -20.28571428571432,
+    "y": -9.42857142857143,
+    "zoom": 1.8571428571428572
+  },
+  "composition-layout": {
+    "position": {
+      "x": 60,
+      "y": 32
+    },
+    "size": {
+      "width": 772,
+      "height": 476
+    }
+  },
+  "boundary-port-positions": [
+    {
+      "port": "EpbStatus",
+      "side": "right",
+      "offset": 106
+    },
+    {
+      "port": "EpbCommand",
+      "side": "left",
+      "offset": 106
+    }
+  ],
+  "prototype-layouts": [
+    {
+      "name": "ParkingBrakeControl",
+      "position": {
+        "x": 576,
+        "y": 96
+      },
+      "size": {
+        "width": 168,
+        "height": 120
+      },
+      "port-positions": [
+        {
+          "port": "EpbStatus",
+          "x": 168,
+          "y": 42
+        },
+        {
+          "port": "EpbCommand",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "RpDltLog",
+          "x": 168,
+          "y": 70
+        }
+      ]
+    },
+    {
+      "name": "PRTE",
+      "position": {
+        "x": 148,
+        "y": 264
+      },
+      "size": {
+        "width": 300,
+        "height": 200
+      },
+      "port-positions": [
+        {
+          "port": "UR_UsrBswM",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "UM_UsrBswM",
+          "x": 300,
+          "y": 42
+        },
+        {
+          "port": "SwcMessageService_ParkingBrakeControl",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "currentMode",
+          "x": 300,
+          "y": 70
+        },
+        {
+          "port": "StateRequest_VecuMaster",
+          "x": 0,
+          "y": 98
+        },
+        {
+          "port": "ShutdownTarget_VecuMaster",
+          "x": 0,
+          "y": 126
+        },
+        {
+          "port": "BootTarget_VecuMaster",
+          "x": 0,
+          "y": 154
+        }
+      ]
+    }
+  ],
+  "interface-mapping-layouts": [],
+  "connector-layouts": [
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_ParkingBrakeControl"
+      },
+      "requester": {
+        "prototype": "ParkingBrakeControl",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 114,
+          "y": 334
+        },
+        {
+          "x": 114,
+          "y": 240
+        },
+        {
+          "x": 778,
+          "y": 240
+        },
+        {
+          "x": 778,
+          "y": 166
+        }
+      ]
+    },
+    {
+      "category": "delegation",
+      "outer-port": "EpbCommand",
+      "inner": {
+        "prototype": "ParkingBrakeControl",
+        "port": "EpbCommand"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "EpbStatus",
+      "inner": {
+        "prototype": "ParkingBrakeControl",
+        "port": "EpbStatus"
+      },
+      "mode": "auto",
+      "waypoints": []
+    }
+  ]
+}

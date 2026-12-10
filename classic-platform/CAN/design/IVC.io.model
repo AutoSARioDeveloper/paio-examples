@@ -1,0 +1,330 @@
+{
+  "version": "1.0.0",
+  "type": "PAIO-ivc-diagram",
+  "created-at": "2026-11-12T09:03:51.506Z",
+  "modified-at": "2026-11-12T09:03:51.506Z",
+  "metadata": {
+    "name": "IVC",
+    "description": "Imported from ARXML",
+    "created": "2026-11-12T09:03:51.506Z",
+    "modified": "2026-11-12T09:03:51.506Z"
+  },
+  "ivc": {
+    "ecus": [
+      {
+        "node-type": "ecu",
+        "name": "SENDER",
+        "sleep-mode-supported": false,
+        "wake-up-over-bus-supported": false,
+        "comm-controllers": [
+          {
+            "type": "can",
+            "name": "CanController",
+            "position": {
+              "x": 20,
+              "y": 60
+            }
+          }
+        ],
+        "connectors": [
+          {
+            "type": "can",
+            "name": "CanConnector",
+            "controller": "CanController",
+            "position": {
+              "boundary": "right",
+              "offset": 0.5
+            },
+            "tx-frames": [
+              "FrmSenderCommand"
+            ],
+            "rx-frames": [
+              "FrmReceiverStatus"
+            ]
+          }
+        ],
+        "position": {
+          "x": 100,
+          "y": 100
+        },
+        "associated-com-ipdu-groups": [
+          "IpgSenderRx",
+          "IpgSenderTx"
+        ]
+      },
+      {
+        "node-type": "ecu",
+        "name": "RECEIVER",
+        "sleep-mode-supported": false,
+        "wake-up-over-bus-supported": false,
+        "comm-controllers": [
+          {
+            "type": "can",
+            "name": "CanController",
+            "position": {
+              "x": 20,
+              "y": 60
+            }
+          }
+        ],
+        "connectors": [
+          {
+            "type": "can",
+            "name": "CanConnector",
+            "controller": "CanController",
+            "position": {
+              "boundary": "right",
+              "offset": 0.5
+            },
+            "rx-frames": [
+              "FrmSenderCommand"
+            ],
+            "tx-frames": [
+              "FrmReceiverStatus"
+            ]
+          }
+        ],
+        "position": {
+          "x": 400,
+          "y": 100
+        },
+        "associated-com-ipdu-groups": [
+          "IpgReceiverRx",
+          "IpgReceiverTx"
+        ]
+      }
+    ],
+    "hpcs": [],
+    "communication-clusters": [
+      {
+        "type": "can",
+        "name": "CanCluster",
+        "baudrate": 500000,
+        "physical-channels": [
+          {
+            "name": "CanChannel",
+            "connected-connectors": [
+              {
+                "node": "SENDER",
+                "connector": "CanConnector"
+              },
+              {
+                "node": "RECEIVER",
+                "connector": "CanConnector"
+              }
+            ]
+          }
+        ],
+        "position": {
+          "x": 800,
+          "y": 100
+        },
+        "bus-off-recovery": {
+          "bor-counter-l1-to-l2": 2,
+          "bor-time-l1": 0.1,
+          "bor-time-l2": 0.2,
+          "bor-time-tx-ensured": 0.1,
+          "main-function-period": 0.01
+        }
+      }
+    ],
+    "coupling-elements": []
+  },
+  "diagram": {
+    "nodes": [
+      {
+        "id": "controller-f1cc966d-dffc-494d-bbc6-e2cdcaff00fd",
+        "type": "controller",
+        "position": {
+          "x": 120,
+          "y": 160
+        },
+        "data": {
+          "type": "controller",
+          "label": "CanController",
+          "short-name": "CanController",
+          "controller-type": "can",
+          "parent-ecu-id": "ecu-4dfa466d-b6fe-4740-879a-924e10805a2c"
+        }
+      },
+      {
+        "id": "connector-43f5c1a8-c8f2-47dd-a4fc-b35551417a8d",
+        "type": "connector",
+        "position": {
+          "x": 328,
+          "y": 100.5
+        },
+        "data": {
+          "type": "connector",
+          "label": "CanConnector",
+          "short-name": "CanConnector",
+          "protocol": "can",
+          "parent-ecu-id": "ecu-4dfa466d-b6fe-4740-879a-924e10805a2c",
+          "controller-ref": "controller-f1cc966d-dffc-494d-bbc6-e2cdcaff00fd",
+          "boundary-position": "right",
+          "boundary-offset": 0.5,
+          "tx-frames": [
+            "FrmSenderCommand"
+          ],
+          "rx-frames": [
+            "FrmReceiverStatus"
+          ],
+          "cluster-ref": "cluster-fc1e3ce3-30b8-4e1f-8b12-ed60a78d4b6d"
+        }
+      },
+      {
+        "id": "ecu-4dfa466d-b6fe-4740-879a-924e10805a2c",
+        "type": "ecu",
+        "position": {
+          "x": 100,
+          "y": 100
+        },
+        "data": {
+          "type": "ecu",
+          "label": "SENDER",
+          "short-name": "SENDER",
+          "connector-ids": [
+            "connector-43f5c1a8-c8f2-47dd-a4fc-b35551417a8d"
+          ],
+          "controller-ids": [
+            "controller-f1cc966d-dffc-494d-bbc6-e2cdcaff00fd"
+          ]
+        }
+      },
+      {
+        "id": "controller-3149a038-fe9a-4039-9bb4-ec1e04ff512a",
+        "type": "controller",
+        "position": {
+          "x": 420,
+          "y": 160
+        },
+        "data": {
+          "type": "controller",
+          "label": "CanController",
+          "short-name": "CanController",
+          "controller-type": "can",
+          "parent-ecu-id": "ecu-835d7809-7bf5-4f7c-b7d9-7bd3c5dd0e2b"
+        }
+      },
+      {
+        "id": "connector-e7c6fb18-5bde-40b7-ba6f-49f9fb78b0b2",
+        "type": "connector",
+        "position": {
+          "x": 628,
+          "y": 100.5
+        },
+        "data": {
+          "type": "connector",
+          "label": "CanConnector",
+          "short-name": "CanConnector",
+          "protocol": "can",
+          "parent-ecu-id": "ecu-835d7809-7bf5-4f7c-b7d9-7bd3c5dd0e2b",
+          "controller-ref": "controller-3149a038-fe9a-4039-9bb4-ec1e04ff512a",
+          "boundary-position": "right",
+          "boundary-offset": 0.5,
+          "tx-frames": [
+            "FrmReceiverStatus"
+          ],
+          "rx-frames": [
+            "FrmSenderCommand"
+          ],
+          "cluster-ref": "cluster-fc1e3ce3-30b8-4e1f-8b12-ed60a78d4b6d"
+        }
+      },
+      {
+        "id": "ecu-835d7809-7bf5-4f7c-b7d9-7bd3c5dd0e2b",
+        "type": "ecu",
+        "position": {
+          "x": 400,
+          "y": 100
+        },
+        "data": {
+          "type": "ecu",
+          "label": "RECEIVER",
+          "short-name": "RECEIVER",
+          "connector-ids": [
+            "connector-e7c6fb18-5bde-40b7-ba6f-49f9fb78b0b2"
+          ],
+          "controller-ids": [
+            "controller-3149a038-fe9a-4039-9bb4-ec1e04ff512a"
+          ]
+        }
+      },
+      {
+        "id": "cluster-fc1e3ce3-30b8-4e1f-8b12-ed60a78d4b6d",
+        "type": "cluster",
+        "position": {
+          "x": 800,
+          "y": 100
+        },
+        "data": {
+          "type": "cluster",
+          "label": "CanCluster",
+          "short-name": "CanCluster",
+          "protocol": "can",
+          "connector-refs": [
+            "connector-43f5c1a8-c8f2-47dd-a4fc-b35551417a8d",
+            "connector-e7c6fb18-5bde-40b7-ba6f-49f9fb78b0b2"
+          ],
+          "physical-channels": [
+            {
+              "id": "channel-0",
+              "name": "CanChannel",
+              "connected-connector-ids": [
+                "connector-43f5c1a8-c8f2-47dd-a4fc-b35551417a8d",
+                "connector-e7c6fb18-5bde-40b7-ba6f-49f9fb78b0b2"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-controller-f1cc966d-dffc-494d-bbc6-e2cdcaff00fd-connector-43f5c1a8-c8f2-47dd-a4fc-b35551417a8d",
+        "type": "internal-wiring",
+        "source": "controller-f1cc966d-dffc-494d-bbc6-e2cdcaff00fd",
+        "target": "connector-43f5c1a8-c8f2-47dd-a4fc-b35551417a8d",
+        "data": {
+          "type": "internal-wiring",
+          "protocol": "can"
+        }
+      },
+      {
+        "id": "edge-controller-3149a038-fe9a-4039-9bb4-ec1e04ff512a-connector-e7c6fb18-5bde-40b7-ba6f-49f9fb78b0b2",
+        "type": "internal-wiring",
+        "source": "controller-3149a038-fe9a-4039-9bb4-ec1e04ff512a",
+        "target": "connector-e7c6fb18-5bde-40b7-ba6f-49f9fb78b0b2",
+        "data": {
+          "type": "internal-wiring",
+          "protocol": "can"
+        }
+      },
+      {
+        "id": "edge-connector-43f5c1a8-c8f2-47dd-a4fc-b35551417a8d-cluster-fc1e3ce3-30b8-4e1f-8b12-ed60a78d4b6d",
+        "type": "cluster-connection",
+        "source": "connector-43f5c1a8-c8f2-47dd-a4fc-b35551417a8d",
+        "target": "cluster-fc1e3ce3-30b8-4e1f-8b12-ed60a78d4b6d",
+        "data": {
+          "type": "cluster-connection",
+          "protocol": "can"
+        }
+      },
+      {
+        "id": "edge-connector-e7c6fb18-5bde-40b7-ba6f-49f9fb78b0b2-cluster-fc1e3ce3-30b8-4e1f-8b12-ed60a78d4b6d",
+        "type": "cluster-connection",
+        "source": "connector-e7c6fb18-5bde-40b7-ba6f-49f9fb78b0b2",
+        "target": "cluster-fc1e3ce3-30b8-4e1f-8b12-ed60a78d4b6d",
+        "data": {
+          "type": "cluster-connection",
+          "protocol": "can"
+        }
+      }
+    ],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  }
+}

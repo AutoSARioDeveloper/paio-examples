@@ -1,0 +1,102 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "SM",
+  "type": "adaptive-application",
+  "owner-node": "VehicleComputer",
+  "description": "PARA, State Management Daemon (for ara::sm)",
+  "ports": [
+    {
+      "name": "UpdateRequest",
+      "direction": "provided",
+      "port-interface": "UpdateRequest",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "UpdateAllowedService",
+      "direction": "provided",
+      "port-interface": "UpdateAllowedService",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "MachineFG_StateClient",
+      "direction": "required",
+      "port-interface": "StateClient_VehicleComputer_MachineFG",
+      "port-interface-category": "sm-state-client"
+    }
+  ],
+  "executable": {
+    "name": "SM",
+    "root-swc-prototype": "PARA",
+    "version": "1.0.0",
+    "category": "PLATFORM_LEVEL",
+    "reporting-behavior": "REPORTS-EXECUTION-STATE"
+  },
+  "processes": [
+    {
+      "name": "SM",
+      "startup-configs": [
+        {
+          "function-group-states": [
+            {
+              "function-group": "MachineFG",
+              "state": "Startup"
+            }
+          ],
+          "resource-group": {
+            "cpu-usage": 0,
+            "mem-usage": 0
+          },
+          "scheduling-policy": "SCHED_OTHER",
+          "scheduling-priority": 0,
+          "enter-timeout": 1,
+          "exit-timeout": 1,
+          "execution-dependencies": [
+            {
+              "process-ref": "CM",
+              "state": "Running"
+            },
+            {
+              "process-ref": "NM",
+              "state": "Running"
+            },
+            {
+              "process-ref": "PHM",
+              "state": "Running"
+            },
+            {
+              "process-ref": "DM",
+              "state": "Running"
+            },
+            {
+              "process-ref": "IDSM",
+              "state": "Running"
+            }
+          ]
+        }
+      ],
+      "log-config": {
+        "application-id": "SM",
+        "default-log-level": "ERROR",
+        "log-mode": "CONSOLE"
+      },
+      "function-cluster-affiliation": "STATE_MANAGEMENT"
+    }
+  ],
+  "function-group-mappings": [
+    {
+      "name": "FGMap_MachineFG",
+      "function-group-ref": "VehicleComputer/MachineFG",
+      "process-ref": "SM/SM",
+      "port-ref": "MachineFG_StateClient",
+      "position": {
+        "x": 56,
+        "y": 64
+      },
+      "size": {
+        "width": 218,
+        "height": 30.55925948024687
+      }
+    }
+  ]
+}

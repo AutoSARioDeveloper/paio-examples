@@ -1,0 +1,151 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "ChargeControl",
+  "type": "composition",
+  "description": "ECU composition of ChargeControl on EastZoneCan: Charge control: the rear right charging port (flap, cable lock) and the DC charging session.",
+  "ports": [
+    {
+      "name": "ChgPort",
+      "direction": "provided",
+      "port-interface": "IfChgPort",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "ChgSession",
+      "direction": "provided",
+      "port-interface": "IfChgSession",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "EzVehicleState",
+      "direction": "required",
+      "port-interface": "IfVehicleState",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "BmsPack",
+      "direction": "required",
+      "port-interface": "IfBmsPack",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "ChgPortCommand",
+      "direction": "required",
+      "port-interface": "IfChgPortCommand",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "ChgSessionCommand",
+      "direction": "required",
+      "port-interface": "IfChgSessionCommand",
+      "port-interface-category": "sender-receiver"
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "ChargePortControl",
+      "swc-ref": "Application/ChargePortControl"
+    },
+    {
+      "name": "ChargeSessionControl",
+      "swc-ref": "Application/ChargeSessionControl"
+    },
+    {
+      "name": "PRTE",
+      "swc-ref": "Composition/PRTE_ChargeControl"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Delegation_ChgPort_ChargePortControl",
+      "category": "delegation",
+      "outer-port": "ChgPort",
+      "inner": {
+        "prototype": "ChargePortControl",
+        "port": "ChgPort"
+      }
+    },
+    {
+      "name": "Delegation_ChgSession_ChargeSessionControl",
+      "category": "delegation",
+      "outer-port": "ChgSession",
+      "inner": {
+        "prototype": "ChargeSessionControl",
+        "port": "ChgSession"
+      }
+    },
+    {
+      "name": "Delegation_EzVehicleState_ChargePortControl",
+      "category": "delegation",
+      "outer-port": "EzVehicleState",
+      "inner": {
+        "prototype": "ChargePortControl",
+        "port": "EzVehicleState"
+      }
+    },
+    {
+      "name": "Delegation_BmsPack_ChargeSessionControl",
+      "category": "delegation",
+      "outer-port": "BmsPack",
+      "inner": {
+        "prototype": "ChargeSessionControl",
+        "port": "BmsPack"
+      }
+    },
+    {
+      "name": "Delegation_ChgPortCommand_ChargePortControl",
+      "category": "delegation",
+      "outer-port": "ChgPortCommand",
+      "inner": {
+        "prototype": "ChargePortControl",
+        "port": "ChgPortCommand"
+      }
+    },
+    {
+      "name": "Delegation_ChgSessionCommand_ChargeSessionControl",
+      "category": "delegation",
+      "outer-port": "ChgSessionCommand",
+      "inner": {
+        "prototype": "ChargeSessionControl",
+        "port": "ChgSessionCommand"
+      }
+    },
+    {
+      "name": "Assembly_ChargePortControl_ChargePortState_ChargeSessionControl_ChargePortState",
+      "category": "assembly",
+      "provider": {
+        "prototype": "ChargePortControl",
+        "port": "ChargePortState"
+      },
+      "requester": {
+        "prototype": "ChargeSessionControl",
+        "port": "ChargePortState"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_ChargePortControl_ChargePortControl_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_ChargePortControl"
+      },
+      "requester": {
+        "prototype": "ChargePortControl",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_ChargeSessionControl_ChargeSessionControl_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_ChargeSessionControl"
+      },
+      "requester": {
+        "prototype": "ChargeSessionControl",
+        "port": "RpDltLog"
+      }
+    }
+  ]
+}

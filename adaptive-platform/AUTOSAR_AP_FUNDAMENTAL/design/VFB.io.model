@@ -1,0 +1,127 @@
+{
+  "$schema": "https://autosar.io/schemas/vfb.schema.json",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "VFB",
+    "created": "2026-10-25T12:32:53.359Z",
+    "modified": "2026-11-02T23:58:50.114Z"
+  },
+  "compositions": [
+    {
+      "name": "System",
+      "prototypes": [
+        {
+          "name": "HPC",
+          "swc-ref": "Composition/HPC"
+        }
+      ]
+    },
+    {
+      "name": "HPC",
+      "prototypes": [
+        {
+          "name": "PARA",
+          "swc-ref": "Composition/PARA_HPC"
+        },
+        {
+          "name": "Sensor",
+          "swc-ref": "AdaptiveApplication/Sensor"
+        },
+        {
+          "name": "Actuator",
+          "swc-ref": "AdaptiveApplication/Actuator"
+        },
+        {
+          "name": "Fusion",
+          "swc-ref": "AdaptiveApplication/Fusion"
+        },
+        {
+          "name": "ModeController",
+          "swc-ref": "AdaptiveApplication/ModeController"
+        }
+      ]
+    },
+    {
+      "name": "PARA_HPC",
+      "description": "Software Cluster for PARA(PopcornSAR AUTOSAR Adaptive Platform).",
+      "ports": [
+        {
+          "name": "VehiclePackageManagement",
+          "direction": "provided",
+          "port-interface": "VehiclePackageManagement",
+          "port-interface-category": "service"
+        },
+        {
+          "name": "VehicleDriverApplication",
+          "direction": "provided",
+          "port-interface": "VehicleDriverApplicationInterface",
+          "port-interface-category": "service"
+        },
+        {
+          "name": "VehicleStateManager",
+          "direction": "provided",
+          "port-interface": "VehicleStateManagerInterface",
+          "port-interface-category": "service"
+        },
+        {
+          "name": "Controller_Notification_StateNotify",
+          "direction": "provided",
+          "port-interface": "StateMachineNotification",
+          "port-interface-category": "service"
+        },
+        {
+          "name": "Controller_Notification_StateReq",
+          "direction": "provided",
+          "port-interface": "StateMachineService",
+          "port-interface-category": "service"
+        }
+      ],
+      "prototypes": [
+        {
+          "name": "EM",
+          "swc-ref": "AdaptiveApplication/HPC/EM"
+        },
+        {
+          "name": "CM",
+          "swc-ref": "AdaptiveApplication/HPC/CM"
+        },
+        {
+          "name": "PHM",
+          "swc-ref": "AdaptiveApplication/HPC/PHM"
+        },
+        {
+          "name": "SM",
+          "swc-ref": "AdaptiveApplication/HPC/SM"
+        },
+        {
+          "name": "TBM",
+          "swc-ref": "AdaptiveApplication/HPC/TBM"
+        },
+        {
+          "name": "DM",
+          "swc-ref": "AdaptiveApplication/HPC/DM"
+        },
+        {
+          "name": "IDSM",
+          "swc-ref": "AdaptiveApplication/HPC/IDSM"
+        },
+        {
+          "name": "NM",
+          "swc-ref": "AdaptiveApplication/HPC/NM"
+        },
+        {
+          "name": "UCM",
+          "swc-ref": "AdaptiveApplication/HPC/UCM"
+        },
+        {
+          "name": "VUCM",
+          "swc-ref": "AdaptiveApplication/HPC/VUCM"
+        },
+        {
+          "name": "CSM",
+          "swc-ref": "AdaptiveApplication/HPC/CSM"
+        }
+      ]
+    }
+  ]
+}

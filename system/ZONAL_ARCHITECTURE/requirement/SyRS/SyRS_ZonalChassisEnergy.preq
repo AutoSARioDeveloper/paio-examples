@@ -1,0 +1,2737 @@
+{
+  "$schema": "https://autosar.io/schemas/preq.schema.json",
+  "version": "0.2.12",
+  "metadata": {
+    "name": "SyRS_ZonalChassisEnergy",
+    "created": "2026-11-30T18:00:00+09:00",
+    "modified": "2026-11-30T18:00:00+09:00"
+  },
+  "kind": "specification",
+  "specification": {
+    "type": "system-requirements",
+    "title": "Zonal Chassis and Energy System Requirements"
+  },
+  "outline": [
+    {
+      "kind": "heading",
+      "key": "h-09a443628988",
+      "title": "Chassis and Energy Architecture",
+      "children": [
+        {
+          "kind": "requirement",
+          "key": "r-478d561094aa"
+        },
+        {
+          "kind": "requirement",
+          "key": "r-3e5ec6f9651d"
+        },
+        {
+          "kind": "requirement",
+          "key": "r-125ae2adf981"
+        },
+        {
+          "kind": "requirement",
+          "key": "r-1467995a17ff"
+        },
+        {
+          "kind": "requirement",
+          "key": "r-2d3e4abb3019"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "key": "h-38c0d91b80aa",
+      "title": "Chassis and Energy Functions",
+      "children": [
+        {
+          "kind": "requirement",
+          "key": "r-a4ecfe45b968"
+        },
+        {
+          "kind": "requirement",
+          "key": "r-791a5f62abee"
+        },
+        {
+          "kind": "requirement",
+          "key": "r-32ee47eb2b74"
+        },
+        {
+          "kind": "requirement",
+          "key": "r-6fcb0f60791e"
+        },
+        {
+          "kind": "requirement",
+          "key": "r-53836ff984c7"
+        },
+        {
+          "kind": "requirement",
+          "key": "r-5f73ac2fd355"
+        },
+        {
+          "kind": "requirement",
+          "key": "r-8fdd97045d21"
+        },
+        {
+          "kind": "requirement",
+          "key": "r-0dbac35d63ca"
+        }
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "key": "r-478d561094aa",
+      "id": "SYS-031",
+      "type": "system-requirement",
+      "title": "Edge ECUs of the zones",
+      "attributes": {
+        "status": "agreed",
+        "requirement-kind": "design-constraint",
+        "verification-method": [
+          "inspection"
+        ],
+        "subject": "product",
+        "asil": "qm"
+      },
+      "text": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "The traction battery, the charging, the drive units and the chassis (steering, brakes, parking brake) shall be controlled by AUTOSAR Classic Platform edge ECUs, each connected to the zone controller of its area. The battery management and the drive units keep ECUs of their own (Rivian Gen 2); the front chassis belongs to the West zone and the rear chassis to the South zone."
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "rows": [
+            {
+              "cells": [
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Zone"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Edge ECU"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Location"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Function"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Basis"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "WestZone"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "FrontDriveUnit"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "front axle"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Front drive unit: the traction inverter and the motor of the front axle."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Rivian Gen 2: the drive units keep ECUs of their own, the front chassis is the West zone's; Tesla Model 3: DIF (front drive inverter)."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "WestZone"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "PowerSteering"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "front axle, steering column"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Electric power steering: the steering angle and torque sensors and the assist motor."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Rivian Gen 2: the front chassis is the West zone's; Tesla Model 3: EPAS."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "WestZone"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "BrakeControl"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "front of the vehicle, brake booster"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Integrated brake system: the brake pedal, the brake booster, ABS, ESC, TCS and the four wheel speed sensors."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Rivian Gen 2: the front chassis is the West zone's; Tesla Model 3: ESP and IBST."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "EastZone"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "BatteryManagement"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "traction battery under the floor"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Battery management: the cell monitoring, the state estimation and the contactors of the traction battery."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Rivian Gen 2: the battery management keeps an ECU of its own; Tesla Model 3: BMS and HVP."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "EastZone"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "ChargeControl"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "rear right charging port"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Charge control: the rear right charging port (flap, cable lock) and the DC charging session."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "The charging port and the battery on one bus exchange the charge limits and the charging current (TI zone architecture: fast control data share a bus); Tesla Model 3: CP and PCS."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "SouthZone"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "RearDriveUnit"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "rear axle"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Rear drive unit: the traction inverter and the motor of the rear axle."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Rivian Gen 2: the drive units keep ECUs of their own, the rear chassis is the South zone's; Tesla Model 3: DIR (rear drive inverter)."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "SouthZone"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "ParkingBrake"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "rear axle, brake calipers"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Electric parking brake: the actuators of the rear brake calipers."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Rivian Gen 2: the rear chassis is the South zone's; Tesla Model 3: EPBL and EPBR."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "model-view",
+          "model": "ZonalChassisEnergy",
+          "view": "e-ca35395e110a",
+          "caption": [
+            {
+              "kind": "text",
+              "text": "Chassis and energy network"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "r-3e5ec6f9651d",
+      "id": "SYS-032",
+      "type": "system-requirement",
+      "title": "CAN FD bus per zone",
+      "attributes": {
+        "status": "agreed",
+        "requirement-kind": "design-constraint",
+        "verification-method": [
+          "inspection",
+          "test"
+        ],
+        "subject": "product",
+        "asil": "qm"
+      },
+      "text": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "Each zone controller and the edge ECUs of its area shall share one CAN FD bus. A frame of more than 8 bytes shall use the CAN FD format with bit rate switching."
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "rows": [
+            {
+              "cells": [
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Bus"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Arbitration bit rate"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Data bit rate"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Nodes"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "WestZoneCan"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "500 kbit/s"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "2 Mbit/s"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "WestZone, FrontDriveUnit, PowerSteering, BrakeControl"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "EastZoneCan"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "500 kbit/s"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "2 Mbit/s"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "EastZone, BatteryManagement, ChargeControl"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "SouthZoneCan"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "500 kbit/s"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "2 Mbit/s"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "SouthZone, RearDriveUnit, ParkingBrake"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "r-125ae2adf981",
+      "id": "SYS-033",
+      "type": "system-requirement",
+      "title": "Zone gateways",
+      "attributes": {
+        "status": "agreed",
+        "requirement-kind": "design-constraint",
+        "verification-method": [
+          "inspection",
+          "test"
+        ],
+        "subject": "product",
+        "asil": "qm"
+      },
+      "text": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "A zone controller shall translate between the CAN FD signals of its edge ECUs and the SOME/IP services the VehicleComputer uses: it shall publish the status of a service from the frames it receives and send the frames a service command asks for. An edge ECU shall not be connected to the Ethernet backbone, and the VehicleComputer shall reach an edge ECU through these services only."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "r-1467995a17ff",
+      "id": "SYS-034",
+      "type": "system-requirement",
+      "title": "Vehicle services",
+      "attributes": {
+        "status": "agreed",
+        "requirement-kind": "functional",
+        "verification-method": [
+          "inspection"
+        ],
+        "subject": "product",
+        "asil": "qm"
+      },
+      "text": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "The zones shall provide the following vehicle services. Their data shall follow COVESA VSS 6.1 where VSS has a signal for it and the CAAM SDV API v3.0 otherwise (motor modes, high voltage state, charging indication, parking brake actuator state, overlay torque)."
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "rows": [
+            {
+              "cells": [
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Service"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Zone instances"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "VSS branches"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Description"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "DriveMotor"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "WestZone, SouthZone"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Vehicle.Powertrain.ElectricMotor"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "One drive unit (traction inverter and motor) on the zone's CAN bus: VSS Powertrain.ElectricMotor.<instance>, the motor modes and torque control of the CAAM VCS_MotCtrl service."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "TractionBattery"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "EastZone"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Vehicle.Powertrain.TractionBattery"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "The traction battery and its contactors (BatteryManagement on the zone's CAN bus): VSS Powertrain.TractionBattery, the high voltage control of the CAAM EMS_PowerSupplier service and the power limits of EMS_HVBatt."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "BatteryCharging"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "EastZone"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Vehicle.Powertrain.TractionBattery.Charging"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "DC charging of the traction battery at the rear right charging port (ChargeControl on the zone's CAN bus): VSS Powertrain.TractionBattery.Charging, with the CAAM charging indication."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "SteeringSystem"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "WestZone"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Vehicle.Chassis.SteeringWheel"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "The electric power steering (PowerSteering on the zone's CAN bus): VSS Chassis.SteeringWheel, the steering torques and the overlay torque of the CAAM VCS_SteerWhl service."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "BrakeSystem"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "WestZone"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Vehicle.Speed, Vehicle.Chassis.Brake, Vehicle.Chassis.Axle, Vehicle.ADAS.ABS, Vehicle.ADAS.ESC, Vehicle.ADAS.TCS"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "The integrated brake system with ABS, ESC and TCS and the four wheel speed sensors (BrakeControl on the zone's CAN bus): VSS Speed, Chassis.Brake, Chassis.Axle and ADAS ABS, ESC, TCS, with the CAAM VCS_Brake master cylinder pressure."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "ParkingBrake"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "SouthZone"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Vehicle.Chassis.ParkingBrake"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "The electric parking brake at the rear calipers (ParkingBrake on the zone's CAN bus): VSS Chassis.ParkingBrake, with the CAAM VCS_EPB actuator state."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "r-2d3e4abb3019",
+      "id": "SYS-035",
+      "type": "system-requirement",
+      "title": "Vehicle motion and energy decisions",
+      "attributes": {
+        "status": "agreed",
+        "requirement-kind": "design-constraint",
+        "verification-method": [
+          "inspection"
+        ],
+        "subject": "product",
+        "asil": "qm"
+      },
+      "text": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "The drive and the energy of the vehicle shall be decided on the VehicleComputer by the following applications."
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "rows": [
+            {
+              "cells": [
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Application"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Services used"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Function"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "VehicleMotionController"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "DriveMotor, BrakeSystem, SteeringSystem, ParkingBrake, TractionBattery, BatteryCharging"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Vehicle motion control: the drive unit modes and the torque split of the two drive units (driver demand, traction control, regenerative braking with the brake pedal and the battery limits), the parking brake and the lane keeping overlay torque; it readies the drive units only while no charging cable is plugged in."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "EnergyManager"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "TractionBattery, BatteryCharging, DriveMotor, CabinDoor"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Energy management: the high voltage of the traction battery for driving and for charging, the charging session (flap, cable lock, charge limit, start and end) and the energy situation of the vehicle; the driver door and the locks tell it when the driver enters, leaves and returns."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "r-a4ecfe45b968",
+      "id": "SYS-036",
+      "type": "system-requirement",
+      "title": "High voltage",
+      "attributes": {
+        "status": "agreed",
+        "requirement-kind": "functional",
+        "verification-method": [
+          "test"
+        ],
+        "subject": "product",
+        "asil": "qm"
+      },
+      "text": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "On a high voltage request the battery management shall close the negative contactor and the precharge contactor, close the positive contactor once the DC link is charged (0.5 s), and open the contactors with an active discharge (0.3 s) when the request ends."
+            }
+          ]
+        },
+        {
+          "kind": "model-view",
+          "model": "ZonalChassisEnergy",
+          "view": "e-00f9fa97caf6",
+          "caption": [
+            {
+              "kind": "text",
+              "text": "High voltage states"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "r-791a5f62abee",
+      "id": "SYS-037",
+      "type": "system-requirement",
+      "title": "Drive and its limits",
+      "attributes": {
+        "status": "agreed",
+        "requirement-kind": "functional",
+        "verification-method": [
+          "test"
+        ],
+        "subject": "product",
+        "asil": "qm"
+      },
+      "text": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "The drive units shall be ready (TORQUE_CONTROL) 1.5 s after the high voltage came on while no charging cable is plugged in, shall split the driving torque 40 % front and 60 % rear and shall hold every torque inside the limits the drive unit reports and the power limits of the battery."
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "rows": [
+            {
+              "cells": [
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Drive unit"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Maximum power"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Maximum torque"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Maximum regenerative torque"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "FrontDriveUnit"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "150 kW"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "330 Nm"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "200 Nm"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "RearDriveUnit"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "250 kW"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "450 Nm"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "300 Nm"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "model-view",
+          "model": "ZonalChassisEnergy",
+          "view": "e-90a773811181",
+          "caption": [
+            {
+              "kind": "text",
+              "text": "Drive unit modes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "r-32ee47eb2b74",
+      "id": "SYS-038",
+      "type": "system-requirement",
+      "title": "Regenerative braking",
+      "attributes": {
+        "status": "agreed",
+        "requirement-kind": "functional",
+        "verification-method": [
+          "test"
+        ],
+        "subject": "product",
+        "asil": "qm"
+      },
+      "text": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "While the driver brakes, the drive units shall brake regeneratively with 4 Nm per percent of brake pedal (both together), within the charge power limit of the battery."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "r-6fcb0f60791e",
+      "id": "SYS-039",
+      "type": "system-requirement",
+      "title": "Traction control",
+      "attributes": {
+        "status": "agreed",
+        "requirement-kind": "functional",
+        "verification-method": [
+          "test"
+        ],
+        "subject": "product",
+        "asil": "qm"
+      },
+      "text": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "The brake control shall engage the traction control when the rear wheels slip 8 % or more above the front wheels and release it below 3 %. While it is engaged the rear driving torque shall be multiplied by 0.5."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "r-53836ff984c7",
+      "id": "SYS-040",
+      "type": "system-requirement",
+      "title": "Lane keeping overlay",
+      "attributes": {
+        "status": "agreed",
+        "requirement-kind": "functional",
+        "verification-method": [
+          "test"
+        ],
+        "subject": "product",
+        "asil": "qm"
+      },
+      "text": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "5 s after the vehicle began to cruise (59 km/h or more), a lane keeping overlay torque of 1.5 Nm shall be applied by the power steering for 3 s, once per drive; the steering wheel turns and comes back."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "r-5f73ac2fd355",
+      "id": "SYS-041",
+      "type": "system-requirement",
+      "title": "Parking",
+      "attributes": {
+        "status": "agreed",
+        "requirement-kind": "functional",
+        "verification-method": [
+          "test"
+        ],
+        "subject": "product",
+        "asil": "qm"
+      },
+      "text": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "When the vehicle stood still for 1 s after driving, the drive units shall go to HV_STANDBY and the parking brake shall be applied; the parking brake shall be released when the drive units become ready. An actuation of the calipers takes 1 s. 1 s after the drive units left TORQUE_CONTROL the high voltage shall go off."
+            }
+          ]
+        },
+        {
+          "kind": "model-view",
+          "model": "ZonalChassisEnergy",
+          "view": "e-7e8cc5d17318",
+          "caption": [
+            {
+              "kind": "text",
+              "text": "Parking brake states"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "r-8fdd97045d21",
+      "id": "SYS-042",
+      "type": "system-requirement",
+      "title": "DC charging",
+      "attributes": {
+        "status": "agreed",
+        "requirement-kind": "functional",
+        "verification-method": [
+          "test"
+        ],
+        "subject": "product",
+        "asil": "qm"
+      },
+      "text": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "5 s after the high voltage went off after a drive, the charging flap shall open. When a charging cable is plugged in, the cable shall be locked, the charge limit set to 80 %, the high voltage switched on and DC charging started (the station allows 500 A). At the charge limit charging shall stop and the high voltage go off. 1 s after the vehicle was unlocked the cable shall be unlocked, and 1 s after it was unplugged the flap shall close."
+            }
+          ]
+        },
+        {
+          "kind": "model-view",
+          "model": "ZonalChassisEnergy",
+          "view": "e-f31bcc5c2f23",
+          "caption": [
+            {
+              "kind": "text",
+              "text": "Charging session states"
+            }
+          ]
+        },
+        {
+          "kind": "model-view",
+          "model": "ZonalChassisEnergy",
+          "view": "e-a10f08e0ca88",
+          "caption": [
+            {
+              "kind": "text",
+              "text": "Charging start"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "r-0dbac35d63ca",
+      "id": "SYS-043",
+      "type": "system-requirement",
+      "title": "Chassis and energy scenario",
+      "attributes": {
+        "status": "agreed",
+        "requirement-kind": "functional",
+        "verification-method": [
+          "test"
+        ],
+        "subject": "product",
+        "asil": "qm"
+      },
+      "text": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "text",
+              "text": "Within the 120 s scenario of the example the chassis and energy part shall show the following; the edge ECUs follow the scenario time their zone sends them."
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "rows": [
+            {
+              "cells": [
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "s"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Node"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "What"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Expected"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "14"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "VehicleComputer EnergyManager"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "The driver starts the vehicle: 1 s after the driver door is reported closed (its movement ends at 13 s), EnergyManager switches the high voltage on."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "BatteryManagement precharges (PRE_ON), then closes both contactors (ON) within 1 s."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "16"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "VehicleComputer VehicleMotionController"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "With the high voltage on for 1.5 s, the drive units are set to TORQUE_CONTROL and the parking brake is released."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Both drive units in TORQUE_CONTROL; the parking brake RELEASING, then RELEASED."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "17"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "BrakeControl WheelSpeedSensing"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "The vehicle drives away: the vehicle speed rises from 0 to 60 km/h until 30 s, then stays at 60 km/h."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "VehicleMotionController requests the driving torque, 40 % front and 60 % rear; the battery current turns negative (discharging)."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "28"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "BrakeControl WheelSpeedSensing"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "The rear wheels slip on a wet patch until 31 s: the rear wheel speeds are 12 % above the front ones."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "TCS engaged; VehicleMotionController halves the rear torque until TCS disengages."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "35"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "VehicleComputer VehicleMotionController"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "The lane keeping assist detects a lane departure: an overlay torque of 1.5 Nm to the left until 38 s."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "PowerSteering applies the overlay torque; the steering wheel angle moves to the left and back."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "45"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "BrakeControl BrakeActuation"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "The driver brakes: the brake pedal is at 30 % until 55 s; the vehicle stops at 55 s."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "Regenerative torque on both drive units within the charge power limit of the battery; the battery current turns positive (charging)."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "56"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "VehicleComputer VehicleMotionController"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "The vehicle stands still: the drive units are set to HV_STANDBY and the parking brake is applied."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "The parking brake CLOSING, then CLOSED; both drive units in HV_STANDBY."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "57"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "VehicleComputer EnergyManager"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "The driver leaves: EnergyManager switches the high voltage off."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "BatteryManagement discharges (PRE_OFF), then opens both contactors (OFF)."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "62"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "VehicleComputer EnergyManager"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "The driver asks to charge: EnergyManager opens the charging flap."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "The charging flap open; charging indication NO_CONNECT."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "64"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "ChargeControl ChargePortControl"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "The charging cable of a DC charging station is plugged in."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "EnergyManager locks the cable, sets the charge limit to 80 %, switches the high voltage on and starts charging: PREPARE, then FAST_CHARGING; the state of charge rises and charging stops at the limit (CHARGE_END) before 95 s, after which the high voltage is switched off."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "96"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "VehicleComputer EnergyManager"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "The driver returns: EnergyManager unlocks the charging cable."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "The charging cable unlocked."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "100"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "ChargeControl ChargePortControl"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "The charging cable is unplugged."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "text",
+                          "text": "EnergyManager closes the charging flap."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

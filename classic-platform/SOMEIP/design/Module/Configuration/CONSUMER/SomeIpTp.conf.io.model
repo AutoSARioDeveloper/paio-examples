@@ -1,0 +1,78 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "SomeIpTp",
+    "definition": "SomeIpTp",
+    "ecu": "CONSUMER",
+    "containers": [
+      {
+        "definition": "SomeIpTpGeneral",
+        "name": "SomeIpTpGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "SomeIpTpGeneral/SomeIpTpDevErrorDetect",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "SomeIpTpGeneral/SomeIpTpVersionInfoApi",
+            "value": false
+          },
+          {
+            "type": "float",
+            "definition": "SomeIpTpGeneral/SomeIpTpTxMainFunctionPeriod",
+            "value": 0.005
+          },
+          {
+            "type": "float",
+            "definition": "SomeIpTpGeneral/SomeIpTpRxMainFunctionPeriod",
+            "value": 0.005
+          }
+        ]
+      },
+      {
+        "definition": "SomeIpTpRxChannel",
+        "name": "Rx_SvcTelemetry_tpMsg_PDU",
+        "conf-param-values": [
+          {
+            "type": "float",
+            "definition": "SomeIpTpRxChannel/SomeIpTpRxTimeoutTime",
+            "value": 0.2
+          }
+        ],
+        "containers": [
+          {
+            "definition": "SomeIpTpRxChannel/SomeIpTpRxNPdu",
+            "name": "SvcTelemetry_tpMsg_PDU_NPdu",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "SomeIpTpRxChannel/SomeIpTpRxNPdu/SomeIpTpRxNPduHandleId",
+                "value": 0
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "SomeIpTpRxChannel/SomeIpTpRxNPdu/SomeIpTpRxNPduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/SvcTelemetry_tpMsg_PDU_NPdu"
+              }
+            ]
+          },
+          {
+            "definition": "SomeIpTpRxChannel/SomeIpTpRxNSdu",
+            "name": "SvcTelemetry_tpMsg_PDU",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "SomeIpTpRxChannel/SomeIpTpRxNSdu/SomeIpTpRxSduRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/SvcTelemetry_tpMsg_PDU"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

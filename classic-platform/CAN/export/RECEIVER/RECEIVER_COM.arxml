@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00054.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>System</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>EcuInstance</SHORT-NAME>
+          <ELEMENTS>
+            <ECU-INSTANCE>
+              <SHORT-NAME>RECEIVER</SHORT-NAME>
+              <ASSOCIATED-COM-I-PDU-GROUP-REFS>
+                <ASSOCIATED-COM-I-PDU-GROUP-REF DEST="I-SIGNAL-I-PDU-GROUP">/System/Pdu/ISignalIPduGroup/IpgReceiverRx</ASSOCIATED-COM-I-PDU-GROUP-REF>
+                <ASSOCIATED-COM-I-PDU-GROUP-REF DEST="I-SIGNAL-I-PDU-GROUP">/System/Pdu/ISignalIPduGroup/IpgReceiverTx</ASSOCIATED-COM-I-PDU-GROUP-REF>
+              </ASSOCIATED-COM-I-PDU-GROUP-REFS>
+              <COMM-CONTROLLERS>
+                <CAN-COMMUNICATION-CONTROLLER>
+                  <SHORT-NAME>CanController</SHORT-NAME>
+                </CAN-COMMUNICATION-CONTROLLER>
+              </COMM-CONTROLLERS>
+              <CONNECTORS>
+                <CAN-COMMUNICATION-CONNECTOR>
+                  <SHORT-NAME>CanConnector</SHORT-NAME>
+                  <COMM-CONTROLLER-REF DEST="CAN-COMMUNICATION-CONTROLLER">/System/EcuInstance/RECEIVER/CanController</COMM-CONTROLLER-REF>
+                  <ECU-COMM-PORT-INSTANCES>
+                    <FRAME-PORT>
+                      <SHORT-NAME>FramePort_Out</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                    </FRAME-PORT>
+                    <FRAME-PORT>
+                      <SHORT-NAME>FramePort_In</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                    </FRAME-PORT>
+                    <I-PDU-PORT>
+                      <SHORT-NAME>IPduPort_Out</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                    </I-PDU-PORT>
+                    <I-PDU-PORT>
+                      <SHORT-NAME>IPduPort_In</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                    </I-PDU-PORT>
+                    <I-SIGNAL-PORT>
+                      <SHORT-NAME>SignalPort_Out</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                    </I-SIGNAL-PORT>
+                    <I-SIGNAL-PORT>
+                      <SHORT-NAME>SignalPort_In</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                    </I-SIGNAL-PORT>
+                  </ECU-COMM-PORT-INSTANCES>
+                </CAN-COMMUNICATION-CONNECTOR>
+              </CONNECTORS>
+              <SLEEP-MODE-SUPPORTED>false</SLEEP-MODE-SUPPORTED>
+              <WAKE-UP-OVER-BUS-SUPPORTED>false</WAKE-UP-OVER-BUS-SUPPORTED>
+            </ECU-INSTANCE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>CommunicationCluster</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Can</SHORT-NAME>
+              <ELEMENTS>
+                <CAN-CLUSTER>
+                  <SHORT-NAME>CanCluster</SHORT-NAME>
+                  <CAN-CLUSTER-VARIANTS>
+                    <CAN-CLUSTER-CONDITIONAL>
+                      <BAUDRATE>500000</BAUDRATE>
+                      <PHYSICAL-CHANNELS>
+                        <CAN-PHYSICAL-CHANNEL>
+                          <SHORT-NAME>CanChannel</SHORT-NAME>
+                          <COMM-CONNECTORS>
+                            <COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                              <COMMUNICATION-CONNECTOR-REF DEST="CAN-COMMUNICATION-CONNECTOR">/System/EcuInstance/RECEIVER/CanConnector</COMMUNICATION-CONNECTOR-REF>
+                            </COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                          </COMM-CONNECTORS>
+                          <FRAME-TRIGGERINGS>
+                            <CAN-FRAME-TRIGGERING>
+                              <SHORT-NAME>FT_FrmReceiverStatus</SHORT-NAME>
+                              <FRAME-PORT-REFS>
+                                <FRAME-PORT-REF DEST="FRAME-PORT">/System/EcuInstance/RECEIVER/CanConnector/FramePort_Out</FRAME-PORT-REF>
+                              </FRAME-PORT-REFS>
+                              <FRAME-REF DEST="CAN-FRAME">/System/Frame/Can/FrmReceiverStatus</FRAME-REF>
+                              <PDU-TRIGGERINGS>
+                                <PDU-TRIGGERING-REF-CONDITIONAL>
+                                  <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Can/CanCluster/CanChannel/PT_PduReceiverStatus</PDU-TRIGGERING-REF>
+                                </PDU-TRIGGERING-REF-CONDITIONAL>
+                              </PDU-TRIGGERINGS>
+                              <CAN-ADDRESSING-MODE>STANDARD</CAN-ADDRESSING-MODE>
+                              <IDENTIFIER>512</IDENTIFIER>
+                            </CAN-FRAME-TRIGGERING>
+                            <CAN-FRAME-TRIGGERING>
+                              <SHORT-NAME>FT_FrmSenderCommand</SHORT-NAME>
+                              <FRAME-PORT-REFS>
+                                <FRAME-PORT-REF DEST="FRAME-PORT">/System/EcuInstance/RECEIVER/CanConnector/FramePort_In</FRAME-PORT-REF>
+                              </FRAME-PORT-REFS>
+                              <FRAME-REF DEST="CAN-FRAME">/System/Frame/Can/FrmSenderCommand</FRAME-REF>
+                              <PDU-TRIGGERINGS>
+                                <PDU-TRIGGERING-REF-CONDITIONAL>
+                                  <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Can/CanCluster/CanChannel/PT_PduSenderCommand</PDU-TRIGGERING-REF>
+                                </PDU-TRIGGERING-REF-CONDITIONAL>
+                              </PDU-TRIGGERINGS>
+                              <CAN-ADDRESSING-MODE>STANDARD</CAN-ADDRESSING-MODE>
+                              <IDENTIFIER>256</IDENTIFIER>
+                            </CAN-FRAME-TRIGGERING>
+                          </FRAME-TRIGGERINGS>
+                          <I-SIGNAL-TRIGGERINGS>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_StsActual</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/RECEIVER/CanConnector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/StsActual</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_StsAlive</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/RECEIVER/CanConnector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/StsAlive</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_CmdSetpoint</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/RECEIVER/CanConnector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/CmdSetpoint</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_CmdAlive</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/RECEIVER/CanConnector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/CmdAlive</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                          </I-SIGNAL-TRIGGERINGS>
+                          <PDU-TRIGGERINGS>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_PduReceiverStatus</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/RECEIVER/CanConnector/IPduPort_Out</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduReceiverStatus</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/CanCluster/CanChannel/ST_StsActual</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/CanCluster/CanChannel/ST_StsAlive</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_PduSenderCommand</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/RECEIVER/CanConnector/IPduPort_In</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduSenderCommand</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/CanCluster/CanChannel/ST_CmdSetpoint</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/CanCluster/CanChannel/ST_CmdAlive</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                          </PDU-TRIGGERINGS>
+                        </CAN-PHYSICAL-CHANNEL>
+                      </PHYSICAL-CHANNELS>
+                      <BUS-OFF-RECOVERY>
+                        <BOR-COUNTER-L-1-TO-L-2>2</BOR-COUNTER-L-1-TO-L-2>
+                        <BOR-TIME-L-1>0.1</BOR-TIME-L-1>
+                        <BOR-TIME-L-2>0.2</BOR-TIME-L-2>
+                        <BOR-TIME-TX-ENSURED>0.1</BOR-TIME-TX-ENSURED>
+                        <MAIN-FUNCTION-PERIOD>0.01</MAIN-FUNCTION-PERIOD>
+                      </BUS-OFF-RECOVERY>
+                    </CAN-CLUSTER-CONDITIONAL>
+                  </CAN-CLUSTER-VARIANTS>
+                </CAN-CLUSTER>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>Frame</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Can</SHORT-NAME>
+              <ELEMENTS>
+                <CAN-FRAME>
+                  <SHORT-NAME>FrmSenderCommand</SHORT-NAME>
+                  <FRAME-LENGTH>8</FRAME-LENGTH>
+                  <PDU-TO-FRAME-MAPPINGS>
+                    <PDU-TO-FRAME-MAPPING>
+                      <SHORT-NAME>PduToFrm_PduSenderCommand</SHORT-NAME>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduSenderCommand</PDU-REF>
+                      <START-POSITION>0</START-POSITION>
+                    </PDU-TO-FRAME-MAPPING>
+                  </PDU-TO-FRAME-MAPPINGS>
+                </CAN-FRAME>
+                <CAN-FRAME>
+                  <SHORT-NAME>FrmReceiverStatus</SHORT-NAME>
+                  <FRAME-LENGTH>8</FRAME-LENGTH>
+                  <PDU-TO-FRAME-MAPPINGS>
+                    <PDU-TO-FRAME-MAPPING>
+                      <SHORT-NAME>PduToFrm_PduReceiverStatus</SHORT-NAME>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduReceiverStatus</PDU-REF>
+                      <START-POSITION>0</START-POSITION>
+                    </PDU-TO-FRAME-MAPPING>
+                  </PDU-TO-FRAME-MAPPINGS>
+                </CAN-FRAME>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>Pdu</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ISignalIPdu</SHORT-NAME>
+              <ELEMENTS>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>PduSenderCommand</SHORT-NAME>
+                  <LENGTH>8</LENGTH>
+                  <I-PDU-TIMING-SPECIFICATIONS>
+                    <I-PDU-TIMING>
+                      <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                          <CYCLIC-TIMING>
+                            <TIME-PERIOD>
+                              <VALUE>0.1</VALUE>
+                            </TIME-PERIOD>
+                          </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                      </TRANSMISSION-MODE-DECLARATION>
+                    </I-PDU-TIMING>
+                  </I-PDU-TIMING-SPECIFICATIONS>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_CmdSetpoint</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/CmdSetpoint</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_CmdAlive</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/CmdAlive</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>16</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                  <UNUSED-BIT-PATTERN>0</UNUSED-BIT-PATTERN>
+                </I-SIGNAL-I-PDU>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>PduReceiverStatus</SHORT-NAME>
+                  <LENGTH>8</LENGTH>
+                  <I-PDU-TIMING-SPECIFICATIONS>
+                    <I-PDU-TIMING>
+                      <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                          <CYCLIC-TIMING>
+                            <TIME-PERIOD>
+                              <VALUE>0.1</VALUE>
+                            </TIME-PERIOD>
+                          </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                      </TRANSMISSION-MODE-DECLARATION>
+                    </I-PDU-TIMING>
+                  </I-PDU-TIMING-SPECIFICATIONS>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_StsActual</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/StsActual</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_StsAlive</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/StsAlive</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>16</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                  <UNUSED-BIT-PATTERN>0</UNUSED-BIT-PATTERN>
+                </I-SIGNAL-I-PDU>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ISignalIPduGroup</SHORT-NAME>
+              <ELEMENTS>
+                <I-SIGNAL-I-PDU-GROUP>
+                  <SHORT-NAME>IpgSenderRx</SHORT-NAME>
+                  <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                  <I-SIGNAL-I-PDUS>
+                    <I-SIGNAL-I-PDU-REF-CONDITIONAL>
+                      <I-SIGNAL-I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduReceiverStatus</I-SIGNAL-I-PDU-REF>
+                    </I-SIGNAL-I-PDU-REF-CONDITIONAL>
+                  </I-SIGNAL-I-PDUS>
+                </I-SIGNAL-I-PDU-GROUP>
+                <I-SIGNAL-I-PDU-GROUP>
+                  <SHORT-NAME>IpgSenderTx</SHORT-NAME>
+                  <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                  <I-SIGNAL-I-PDUS>
+                    <I-SIGNAL-I-PDU-REF-CONDITIONAL>
+                      <I-SIGNAL-I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduSenderCommand</I-SIGNAL-I-PDU-REF>
+                    </I-SIGNAL-I-PDU-REF-CONDITIONAL>
+                  </I-SIGNAL-I-PDUS>
+                </I-SIGNAL-I-PDU-GROUP>
+                <I-SIGNAL-I-PDU-GROUP>
+                  <SHORT-NAME>IpgReceiverRx</SHORT-NAME>
+                  <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                  <I-SIGNAL-I-PDUS>
+                    <I-SIGNAL-I-PDU-REF-CONDITIONAL>
+                      <I-SIGNAL-I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduSenderCommand</I-SIGNAL-I-PDU-REF>
+                    </I-SIGNAL-I-PDU-REF-CONDITIONAL>
+                  </I-SIGNAL-I-PDUS>
+                </I-SIGNAL-I-PDU-GROUP>
+                <I-SIGNAL-I-PDU-GROUP>
+                  <SHORT-NAME>IpgReceiverTx</SHORT-NAME>
+                  <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                  <I-SIGNAL-I-PDUS>
+                    <I-SIGNAL-I-PDU-REF-CONDITIONAL>
+                      <I-SIGNAL-I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduReceiverStatus</I-SIGNAL-I-PDU-REF>
+                    </I-SIGNAL-I-PDU-REF-CONDITIONAL>
+                  </I-SIGNAL-I-PDUS>
+                </I-SIGNAL-I-PDU-GROUP>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>Signal</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ISignal</SHORT-NAME>
+              <ELEMENTS>
+                <I-SIGNAL>
+                  <SHORT-NAME>CmdSetpoint</SHORT-NAME>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/CmdSetpoint</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>CmdAlive</SHORT-NAME>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>8</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint8</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/CmdAlive</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>StsActual</SHORT-NAME>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/StsActual</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>StsAlive</SHORT-NAME>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>8</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint8</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/StsAlive</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>SystemSignal</SHORT-NAME>
+              <ELEMENTS>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>CmdSetpoint</SHORT-NAME>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>CmdAlive</SHORT-NAME>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>StsActual</SHORT-NAME>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>StsAlive</SHORT-NAME>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

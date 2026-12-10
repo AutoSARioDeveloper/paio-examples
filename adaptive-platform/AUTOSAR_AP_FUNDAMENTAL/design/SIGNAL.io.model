@@ -1,0 +1,85 @@
+{
+  "$schema": "https://autosar.io/schemas/signal.schema.json",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "Signal Dictionary",
+    "created": "2020-01-01T00:00:00.000Z",
+    "modified": "2020-01-01T00:00:00.000Z"
+  },
+  "signals": {
+    "signals": [
+      {
+        "name": "Sensor_SensorData_ISignal",
+        "system-signal-name": "Sensor_SensorData_SystemSignal",
+        "bit-length": 96,
+        "type": "array",
+        "dynamic-length": false,
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:Sensor:SensorData:event"
+      },
+      {
+        "name": "Sensor_Calibrate_Call_ISignal",
+        "system-signal-name": "Sensor_Calibrate_Call_SystemSignal",
+        "bit-length": 128,
+        "type": "array",
+        "dynamic-length": false,
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:Sensor:Calibrate:methodCall"
+      },
+      {
+        "name": "Sensor_Calibrate_Return_ISignal",
+        "system-signal-name": "Sensor_Calibrate_Return_SystemSignal",
+        "bit-length": 96,
+        "type": "array",
+        "dynamic-length": false,
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:Sensor:Calibrate:methodReturn"
+      }
+    ],
+    "pdus": [
+      {
+        "name": "Sensor_SensorData_PDU",
+        "length": 12,
+        "signals": [
+          {
+            "signal": "Sensor_SensorData_ISignal",
+            "start-bit-position": 0,
+            "byte-order": "little-endian",
+            "transfer-property": "triggered"
+          }
+        ],
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:Sensor:SensorData:event"
+      },
+      {
+        "name": "Sensor_Calibrate_Call_PDU",
+        "length": 16,
+        "signals": [
+          {
+            "signal": "Sensor_Calibrate_Call_ISignal",
+            "start-bit-position": 0,
+            "byte-order": "little-endian",
+            "transfer-property": "triggered"
+          }
+        ],
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:Sensor:Calibrate:methodCall"
+      },
+      {
+        "name": "Sensor_Calibrate_Return_PDU",
+        "length": 12,
+        "signals": [
+          {
+            "signal": "Sensor_Calibrate_Return_ISignal",
+            "start-bit-position": 0,
+            "byte-order": "little-endian",
+            "transfer-property": "triggered"
+          }
+        ],
+        "derived-by": "cp-soa",
+        "derivation-key": "cp-soa:Sensor:Calibrate:methodReturn"
+      }
+    ],
+    "text-tables": []
+  }
+}

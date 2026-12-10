@@ -1,0 +1,131 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "PRTE_EAST_ZONE",
+  "type": "composition",
+  "description": "PRTE service component composition of EAST_ZONE (PRTE Base Set)",
+  "ports": [
+    {
+      "name": "UR_EastZone",
+      "direction": "provided",
+      "port-interface": "ComM_UserRequest",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "UM_EastZone",
+      "direction": "provided",
+      "port-interface": "ComM_CurrentMode",
+      "port-interface-category": "mode-switch"
+    },
+    {
+      "name": "currentMode",
+      "direction": "provided",
+      "port-interface": "EcuM_CurrentMode",
+      "port-interface-category": "mode-switch"
+    },
+    {
+      "name": "StateRequest_VecuMaster",
+      "direction": "provided",
+      "port-interface": "EcuM_StateRequest",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "ShutdownTarget_VecuMaster",
+      "direction": "provided",
+      "port-interface": "EcuM_ShutdownTarget",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "BootTarget_VecuMaster",
+      "direction": "provided",
+      "port-interface": "EcuM_BootTarget",
+      "port-interface-category": "client-server"
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "BswM",
+      "swc-ref": "Service/EAST_ZONE/BswM"
+    },
+    {
+      "name": "ComM",
+      "swc-ref": "Service/EAST_ZONE/ComM"
+    },
+    {
+      "name": "Det",
+      "swc-ref": "Service/EAST_ZONE/Det"
+    },
+    {
+      "name": "Dlt",
+      "swc-ref": "Service/EAST_ZONE/Dlt"
+    },
+    {
+      "name": "EcuM",
+      "swc-ref": "Service/EAST_ZONE/EcuM"
+    },
+    {
+      "name": "NvM",
+      "swc-ref": "Service/EAST_ZONE/NvM"
+    },
+    {
+      "name": "WdgM",
+      "swc-ref": "Service/EAST_ZONE/WdgM"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Deleg_ComM_UR_EastZone",
+      "category": "delegation",
+      "outer-port": "UR_EastZone",
+      "inner": {
+        "prototype": "ComM",
+        "port": "UR_EastZone"
+      }
+    },
+    {
+      "name": "Deleg_ComM_UM_EastZone",
+      "category": "delegation",
+      "outer-port": "UM_EastZone",
+      "inner": {
+        "prototype": "ComM",
+        "port": "UM_EastZone"
+      }
+    },
+    {
+      "name": "Deleg_EcuM_currentMode",
+      "category": "delegation",
+      "outer-port": "currentMode",
+      "inner": {
+        "prototype": "EcuM",
+        "port": "currentMode"
+      }
+    },
+    {
+      "name": "Deleg_EcuM_StateRequest_VecuMaster",
+      "category": "delegation",
+      "outer-port": "StateRequest_VecuMaster",
+      "inner": {
+        "prototype": "EcuM",
+        "port": "StateRequest_VecuMaster"
+      }
+    },
+    {
+      "name": "Deleg_EcuM_ShutdownTarget_VecuMaster",
+      "category": "delegation",
+      "outer-port": "ShutdownTarget_VecuMaster",
+      "inner": {
+        "prototype": "EcuM",
+        "port": "ShutdownTarget_VecuMaster"
+      }
+    },
+    {
+      "name": "Deleg_EcuM_BootTarget_VecuMaster",
+      "category": "delegation",
+      "outer-port": "BootTarget_VecuMaster",
+      "inner": {
+        "prototype": "EcuM",
+        "port": "BootTarget_VecuMaster"
+      }
+    }
+  ]
+}

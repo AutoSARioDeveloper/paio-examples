@@ -1,0 +1,1310 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "TcpIp",
+    "definition": "TcpIp",
+    "ecu": "SouthZone",
+    "containers": [
+      {
+        "definition": "TcpIpConfig",
+        "name": "TcpIpConfig",
+        "containers": [
+          {
+            "definition": "TcpIpConfig/TcpIpIpConfig",
+            "name": "TcpIpIpConfig",
+            "containers": [
+              {
+                "definition": "TcpIpConfig/TcpIpIpConfig/TcpIpIpV4Config",
+                "name": "TcpIpIpV4Config",
+                "containers": [
+                  {
+                    "definition": "TcpIpConfig/TcpIpIpConfig/TcpIpIpV4Config/TcpIpArpConfig",
+                    "name": "ArpConfig",
+                    "conf-param-values": [
+                      {
+                        "type": "integer",
+                        "definition": "TcpIpConfig/TcpIpIpConfig/TcpIpIpV4Config/TcpIpArpConfig/TcpIpArpNumGratuitousARPonStartup",
+                        "value": 1
+                      },
+                      {
+                        "type": "boolean",
+                        "definition": "TcpIpConfig/TcpIpIpConfig/TcpIpIpV4Config/TcpIpArpConfig/TcpIpArpPacketQueueEnabled",
+                        "value": false
+                      },
+                      {
+                        "type": "float",
+                        "definition": "TcpIpConfig/TcpIpIpConfig/TcpIpIpV4Config/TcpIpArpConfig/TcpIpArpRequestTimeout",
+                        "value": 1
+                      },
+                      {
+                        "type": "float",
+                        "definition": "TcpIpConfig/TcpIpIpConfig/TcpIpIpV4Config/TcpIpArpConfig/TcpIpArpTableEntryTimeout",
+                        "value": "INF"
+                      },
+                      {
+                        "type": "integer",
+                        "definition": "TcpIpConfig/TcpIpIpConfig/TcpIpIpV4Config/TcpIpArpConfig/TcpIpArpTableSizeMax",
+                        "value": 8
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "TcpIpConfig/TcpIpCtrl",
+            "name": "SouthZone_Ethernet_Connector",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpEthIfCtrlRef",
+                "value": "EthIf/EthIfConfigSet/SouthZone_Ethernet_Connector"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpIpVXCtrl",
+                "name": "TcpIpIpVXCtrl",
+                "conf-param-values": [],
+                "conf-refer-values": [],
+                "containers": [
+                  {
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpIpVXCtrl/TcpIpIpV4Ctrl",
+                    "name": "TcpIpIpV4Ctrl",
+                    "conf-refer-values": [
+                      {
+                        "type": "reference",
+                        "definition": "TcpIpConfig/TcpIpCtrl/TcpIpIpVXCtrl/TcpIpIpV4Ctrl/TcpIpArpConfigRef",
+                        "value": "TcpIp/TcpIpConfig/TcpIpIpConfig/TcpIpIpV4Config/ArpConfig"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 1
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_1",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 2
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_1"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_2",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 13
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_2"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_3",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 24
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_3"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_4",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 35
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_4"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_5",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 42
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_5"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_6",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 43
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_6"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_7",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 44
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_7"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_8",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 45
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_8"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_9",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 46
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_9"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_10",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 3
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_10"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_11",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 4
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_11"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_12",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 5
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_12"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_13",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 6
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_13"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_14",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 7
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_14"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_15",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 8
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_15"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_16",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 9
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_16"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_17",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 10
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_17"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_18",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 11
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_18"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_19",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 12
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_19"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_20",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 14
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_20"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_21",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 15
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_21"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_22",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 16
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_22"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_23",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 17
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_23"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_24",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 18
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_24"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_25",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 19
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_25"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_26",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 20
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_26"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_27",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 21
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_27"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_28",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 22
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_28"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_29",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 23
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_29"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_30",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 25
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_30"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_31",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 26
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_31"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_32",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 27
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_32"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_33",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 28
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_33"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_34",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 29
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_34"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_35",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 30
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_35"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_36",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 31
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_36"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_37",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 32
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_37"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_38",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 33
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_38"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_39",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 34
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_39"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_40",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 36
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_40"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_41",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 37
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_41"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_42",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 38
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_42"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_43",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 39
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_43"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_44",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 40
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_44"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "Ipv4Tx_SouthZone_Ethernet_Connector_45",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 41
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Tx_SouthZone_Ethernet_Connector_45"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu",
+                "name": "ArpTx_SouthZone_Ethernet_Connector",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduId",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlTxPdu/TcpIpCtrlTxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_ArpTx_SouthZone_Ethernet_Connector"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlRxPdu",
+                "name": "Ipv4Rx_SouthZone_Ethernet_Connector",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlRxPdu/TcpIpCtrlRxPduId",
+                    "value": 1
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlRxPdu/TcpIpCtrlRxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_Ipv4Rx_SouthZone_Ethernet_Connector"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlRxPdu",
+                "name": "ArpRx_SouthZone_Ethernet_Connector",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlRxPdu/TcpIpCtrlRxPduId",
+                    "value": 0
+                  }
+                ],
+                "conf-refer-values": [
+                  {
+                    "type": "reference",
+                    "definition": "TcpIpConfig/TcpIpCtrl/TcpIpCtrlRxPdu/TcpIpCtrlRxPduRef",
+                    "value": "EcuC/EcucConfigSet/EcucPduCollection/PduEth_ArpRx_SouthZone_Ethernet_Connector"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "TcpIpConfig/TcpIpSocketOwnerConfig",
+            "name": "TcpIpSocketOwnerConfig",
+            "containers": [
+              {
+                "definition": "TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner",
+                "name": "SoAd",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner/TcpIpSocketOwnerUpperLayerType",
+                    "value": "SOAD"
+                  },
+                  {
+                    "type": "string",
+                    "definition": "TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner/TcpIpSocketOwnerCopyTxDataName",
+                    "value": "SoAd_CopyTxData"
+                  },
+                  {
+                    "type": "string",
+                    "definition": "TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner/TcpIpSocketOwnerLocalIpAddrAssignmentChgName",
+                    "value": "SoAd_LocalIpAddrAssignmentChg"
+                  },
+                  {
+                    "type": "string",
+                    "definition": "TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner/TcpIpSocketOwnerRxIndicationName",
+                    "value": "SoAd_RxIndication"
+                  },
+                  {
+                    "type": "string",
+                    "definition": "TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner/TcpIpSocketOwnerTcpAcceptedName",
+                    "value": "SoAd_TcpAccepted"
+                  },
+                  {
+                    "type": "string",
+                    "definition": "TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner/TcpIpSocketOwnerTcpConnectedName",
+                    "value": "SoAd_TcpConnected"
+                  },
+                  {
+                    "type": "string",
+                    "definition": "TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner/TcpIpSocketOwnerTcpIpEventName",
+                    "value": "SoAd_TcpIpEvent"
+                  },
+                  {
+                    "type": "string",
+                    "definition": "TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner/TcpIpSocketOwnerTxConfirmationName",
+                    "value": "SoAd_TxConfirmation"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner/TcpIpSocketOwnerId",
+                    "value": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "TcpIpConfig/TcpIpLocalAddr",
+            "name": "SouthZone_SouthZone_Ethernet_Connector_Endpoint",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddrId",
+                "value": 0
+              },
+              {
+                "type": "enum",
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddressType",
+                "value": "TCPIP_UNICAST"
+              },
+              {
+                "type": "enum",
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpDomainType",
+                "value": "TCPIP_AF_INET"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpCtrlRef",
+                "value": "TcpIp/TcpIpConfig/SouthZone_Ethernet_Connector"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddrAssignment",
+                "name": "TcpIpAddrAssignment",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddrAssignment/TcpIpAssignmentMethod",
+                    "value": "TCPIP_STATIC"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddrAssignment/TcpIpAssignmentPriority",
+                    "value": 1
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddrAssignment/TcpIpAssignmentTrigger",
+                    "value": "TCPIP_AUTOMATIC"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpStaticIpAddressConfig",
+                "name": "TcpIpStaticIpAddressConfig",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpStaticIpAddressConfig/TcpIpNetmask",
+                    "value": 24
+                  },
+                  {
+                    "type": "string",
+                    "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpStaticIpAddressConfig/TcpIpStaticIpAddress",
+                    "value": "192.168.30.13"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "TcpIpConfig/TcpIpLocalAddr",
+            "name": "ZonalBackboneChannel_SD_MC_NE",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddrId",
+                "value": 1
+              },
+              {
+                "type": "enum",
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddressType",
+                "value": "TCPIP_MULTICAST"
+              },
+              {
+                "type": "enum",
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpDomainType",
+                "value": "TCPIP_AF_INET"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpCtrlRef",
+                "value": "TcpIp/TcpIpConfig/SouthZone_Ethernet_Connector"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddrAssignment",
+                "name": "TcpIpAddrAssignment",
+                "conf-param-values": [
+                  {
+                    "type": "enum",
+                    "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddrAssignment/TcpIpAssignmentMethod",
+                    "value": "TCPIP_STATIC"
+                  },
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddrAssignment/TcpIpAssignmentPriority",
+                    "value": 1
+                  },
+                  {
+                    "type": "enum",
+                    "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpAddrAssignment/TcpIpAssignmentTrigger",
+                    "value": "TCPIP_AUTOMATIC"
+                  }
+                ]
+              },
+              {
+                "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpStaticIpAddressConfig",
+                "name": "TcpIpStaticIpAddressConfig",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpStaticIpAddressConfig/TcpIpNetmask",
+                    "value": 32
+                  },
+                  {
+                    "type": "string",
+                    "definition": "TcpIpConfig/TcpIpLocalAddr/TcpIpStaticIpAddressConfig/TcpIpStaticIpAddress",
+                    "value": "224.244.224.245"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "TcpIpConfig/TcpIpUdpConfig",
+            "name": "TcpIpUdpConfig",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "TcpIpConfig/TcpIpUdpConfig/TcpIpUdpTtl",
+                "value": 64
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "TcpIpGeneral",
+        "name": "TcpIpGeneral",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "TcpIpGeneral/TcpIpDevErrorDetect",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "TcpIpGeneral/TcpIpVersionInfoApi",
+            "value": true
+          },
+          {
+            "type": "enum",
+            "definition": "TcpIpGeneral/TcpIpScalabilityClass",
+            "value": "SC1"
+          },
+          {
+            "type": "boolean",
+            "definition": "TcpIpGeneral/TcpIpDhcpServerEnabled",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "TcpIpGeneral/TcpIpUdpEnabled",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "TcpIpGeneral/TcpIpTcpEnabled",
+            "value": false
+          },
+          {
+            "type": "integer",
+            "definition": "TcpIpGeneral/TcpIpUdpSocketMax",
+            "value": 11
+          },
+          {
+            "type": "integer",
+            "definition": "TcpIpGeneral/TcpIpTcpSocketMax",
+            "value": 0
+          },
+          {
+            "type": "integer",
+            "definition": "TcpIpGeneral/TcpIpBufferMemory",
+            "value": 3028
+          },
+          {
+            "type": "boolean",
+            "definition": "TcpIpGeneral/TcpIpGetAndResetMeasurementDataApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "TcpIpGeneral/TcpIpResetIpAssignmentApi",
+            "value": false
+          },
+          {
+            "type": "float",
+            "definition": "TcpIpGeneral/TcpIpMainFunctionPeriod",
+            "value": 0.1
+          }
+        ],
+        "containers": [
+          {
+            "definition": "TcpIpGeneral/TcpIpIpV4General",
+            "name": "TcpIpIpV4General",
+            "conf-param-values": [
+              {
+                "type": "boolean",
+                "definition": "TcpIpGeneral/TcpIpIpV4General/TcpIpIpV4Enabled",
+                "value": true
+              },
+              {
+                "type": "integer",
+                "definition": "TcpIpGeneral/TcpIpIpV4General/TcpIpLocalAddrIpv4EntriesMax",
+                "value": 2
+              },
+              {
+                "type": "boolean",
+                "definition": "TcpIpGeneral/TcpIpIpV4General/TcpIpDhcpClientEnabled",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "TcpIpGeneral/TcpIpIpV4General/TcpIpAutoIpEnabled",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "TcpIpGeneral/TcpIpIpV4General/TcpIpArpEnabled",
+                "value": true
+              },
+              {
+                "type": "boolean",
+                "definition": "TcpIpGeneral/TcpIpIpV4General/TcpIpIcmpEnabled",
+                "value": false
+              }
+            ]
+          },
+          {
+            "definition": "TcpIpGeneral/TcpIpIpV6General",
+            "name": "TcpIpIpV6General",
+            "conf-param-values": [
+              {
+                "type": "boolean",
+                "definition": "TcpIpGeneral/TcpIpIpV6General/TcpIpIpV6Enabled",
+                "value": false
+              },
+              {
+                "type": "integer",
+                "definition": "TcpIpGeneral/TcpIpIpV6General/TcpIpLocalAddrIpv6EntriesMax",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "TcpIpGeneral/TcpIpIpV6General/TcpIpDhcpV6ClientEnabled",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "TcpIpGeneral/TcpIpIpV6General/TcpIpNdpPrefixAndRouterDiscoveryEnabled",
+                "value": false
+              },
+              {
+                "type": "boolean",
+                "definition": "TcpIpGeneral/TcpIpIpV6General/TcpIpNdpAddressResolutionUnrechabilityDetectionEnabled",
+                "value": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

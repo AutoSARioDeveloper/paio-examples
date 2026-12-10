@@ -1,0 +1,384 @@
+{
+  "version": "1.0.0",
+  "composition-name": "BrakeControl",
+  "canvas-viewport": {
+    "x": 86.39226519337011,
+    "y": 10.92817679558005,
+    "zoom": 1.2209944751381216
+  },
+  "composition-layout": {
+    "position": {
+      "x": 60,
+      "y": 32
+    },
+    "size": {
+      "width": 1062,
+      "height": 724
+    }
+  },
+  "boundary-port-positions": [
+    {
+      "port": "BrkWheelSpeed",
+      "side": "right",
+      "offset": 274
+    },
+    {
+      "port": "BrkPedal",
+      "side": "right",
+      "offset": 106
+    },
+    {
+      "port": "BrkStability",
+      "side": "right",
+      "offset": 577
+    },
+    {
+      "port": "WzVehicleState",
+      "side": "left",
+      "offset": 106
+    },
+    {
+      "port": "BrkCommand",
+      "side": "left",
+      "offset": 577
+    }
+  ],
+  "prototype-layouts": [
+    {
+      "name": "WheelSpeedSensing",
+      "position": {
+        "x": 586,
+        "y": 264
+      },
+      "size": {
+        "width": 160,
+        "height": 128
+      },
+      "port-positions": [
+        {
+          "port": "BrkWheelSpeed",
+          "x": 160,
+          "y": 42
+        },
+        {
+          "port": "WzVehicleState",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "WheelSpeeds",
+          "x": 160,
+          "y": 70
+        },
+        {
+          "port": "RpDltLog",
+          "x": 160,
+          "y": 98
+        }
+      ]
+    },
+    {
+      "name": "BrakeActuation",
+      "position": {
+        "x": 586,
+        "y": 96
+      },
+      "size": {
+        "width": 160,
+        "height": 120
+      },
+      "port-positions": [
+        {
+          "port": "BrkPedal",
+          "x": 160,
+          "y": 42
+        },
+        {
+          "port": "WzVehicleState",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "RpDltLog",
+          "x": 160,
+          "y": 70
+        }
+      ]
+    },
+    {
+      "name": "StabilityControl",
+      "position": {
+        "x": 874,
+        "y": 567
+      },
+      "size": {
+        "width": 160,
+        "height": 120
+      },
+      "port-positions": [
+        {
+          "port": "BrkStability",
+          "x": 160,
+          "y": 42
+        },
+        {
+          "port": "BrkCommand",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "WheelSpeeds",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "RpDltLog",
+          "x": 160,
+          "y": 70
+        }
+      ]
+    },
+    {
+      "name": "PRTE",
+      "position": {
+        "x": 158,
+        "y": 331
+      },
+      "size": {
+        "width": 300,
+        "height": 240
+      },
+      "port-positions": [
+        {
+          "port": "UR_UsrBswM",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "UM_UsrBswM",
+          "x": 300,
+          "y": 42
+        },
+        {
+          "port": "SwcMessageService_BrakeActuation",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "SwcMessageService_StabilityControl",
+          "x": 0,
+          "y": 98
+        },
+        {
+          "port": "SwcMessageService_WheelSpeedSensing",
+          "x": 0,
+          "y": 126
+        },
+        {
+          "port": "currentMode",
+          "x": 300,
+          "y": 70
+        },
+        {
+          "port": "StateRequest_VecuMaster",
+          "x": 0,
+          "y": 154
+        },
+        {
+          "port": "ShutdownTarget_VecuMaster",
+          "x": 0,
+          "y": 182
+        },
+        {
+          "port": "BootTarget_VecuMaster",
+          "x": 0,
+          "y": 210
+        }
+      ]
+    }
+  ],
+  "interface-mapping-layouts": [],
+  "connector-layouts": [
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_BrakeActuation"
+      },
+      "requester": {
+        "prototype": "BrakeActuation",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 114,
+          "y": 401
+        },
+        {
+          "x": 114,
+          "y": 240
+        },
+        {
+          "x": 780,
+          "y": 240
+        },
+        {
+          "x": 780,
+          "y": 166
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_StabilityControl"
+      },
+      "requester": {
+        "prototype": "StabilityControl",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 114,
+          "y": 429
+        },
+        {
+          "x": 114,
+          "y": 711
+        },
+        {
+          "x": 1068,
+          "y": 711
+        },
+        {
+          "x": 1068,
+          "y": 637
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_WheelSpeedSensing"
+      },
+      "requester": {
+        "prototype": "WheelSpeedSensing",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 124,
+          "y": 457
+        },
+        {
+          "x": 124,
+          "y": 595
+        },
+        {
+          "x": 780,
+          "y": 595
+        },
+        {
+          "x": 780,
+          "y": 362
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "WheelSpeedSensing",
+        "port": "WheelSpeeds"
+      },
+      "requester": {
+        "prototype": "StabilityControl",
+        "port": "WheelSpeeds"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 790,
+          "y": 334
+        },
+        {
+          "x": 790,
+          "y": 637
+        }
+      ]
+    },
+    {
+      "category": "delegation",
+      "outer-port": "BrkCommand",
+      "inner": {
+        "prototype": "StabilityControl",
+        "port": "BrkCommand"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "BrkPedal",
+      "inner": {
+        "prototype": "BrakeActuation",
+        "port": "BrkPedal"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "BrkStability",
+      "inner": {
+        "prototype": "StabilityControl",
+        "port": "BrkStability"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "BrkWheelSpeed",
+      "inner": {
+        "prototype": "WheelSpeedSensing",
+        "port": "BrkWheelSpeed"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "WzVehicleState",
+      "inner": {
+        "prototype": "BrakeActuation",
+        "port": "WzVehicleState"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "WzVehicleState",
+      "inner": {
+        "prototype": "WheelSpeedSensing",
+        "port": "WzVehicleState"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 124,
+          "y": 306
+        },
+        {
+          "x": 124,
+          "y": 138
+        }
+      ]
+    }
+  ]
+}

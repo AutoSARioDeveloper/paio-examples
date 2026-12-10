@@ -1,0 +1,1949 @@
+{
+  "module": {
+    "name": "EthIf",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "EthIfConfigSet",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "Collecting container for all parameters with post-build configuration classes.",
+        "origin": "AUTOSAR_ECUC",
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "EthIfController",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "This container contains the configuration of EthIfController.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "EthIfCtrlIdx",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter provides a zero-based consecutive index of the Ethernet Communication Controllers. Upper layer BSW modules and the EthIf itself use this index to identify a Ethernet CC.",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              },
+              {
+                "type": "integer",
+                "name": "EthIfCtrlMtu",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies the maximum transmission unit (MTU) of the EthIfCtrl in [bytes].\n\nNote: In case a VLAN tag is used for the EthIfCtrl, the frame length of the Ethernet frame will increase by 4 bytes.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 64,
+                "max": 9000
+              },
+              {
+                "type": "enum",
+                "name": "EthIfMacSecSupport",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "MACsec support of the ethernet interface controller.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "HW_MACSEC",
+                  "NO_MACSEC",
+                  "SW_MACSEC"
+                ],
+                "literals": [
+                  {
+                    "name": "HW_MACSEC",
+                    "origin": "AUTOSAR_ECUC",
+                    "description": "Tags: atp.Status=draft"
+                  },
+                  {
+                    "name": "NO_MACSEC",
+                    "origin": "AUTOSAR_ECUC",
+                    "description": "Tags: atp.Status=draft"
+                  },
+                  {
+                    "name": "SW_MACSEC",
+                    "origin": "AUTOSAR_ECUC",
+                    "description": "Tags: atp.Status=draft"
+                  }
+                ],
+                "default": "NO_MACSEC"
+              },
+              {
+                "type": "integer",
+                "name": "EthIfMaxTxBufsTotal",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Limits the total number of transmit buffers. The buffers an EthIfController holds are the driver buffers of its EthIfFrameTxPdus in PDU_IN_USE; with that many in use EthIf_Transmit returns E_NOT_OK for the controller without requesting a driver buffer, and the next transmit confirmation makes a buffer available again.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 4294967295
+              },
+              {
+                "type": "integer",
+                "name": "EthIfVlanId",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "A virtual-LAN is identified by this attribute according to IEEE 802.1Q.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 4095
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "EthIfEthTrcvRef",
+                "destination": "EthIf/EthIfConfigSet/EthIfTransceiver",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Reference to an Ethernet transceiver, which is handled by the Ethernet Interface.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "EthIfPaeInstanceRef",
+                "destination": "Mka/MkaPaeInstance",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "Reference to MkaPaeInstance",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "EthIfPhysControllerRef",
+                "destination": "EthIf/EthIfConfigSet/EthIfPhysController",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to a physical Ethernet controller, which is handled by the Ethernet Interface.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "choice-reference",
+                "name": "EthIfSwitchRefOrPortGroupRef",
+                "destination": "EthIf/EthIfConfigSet/EthIfSwitch, EthIf/EthIfConfigSet/EthIfSwitchPortGroup",
+                "dests": [
+                  "ECUC-PARAM-CONF-CONTAINER-DEF",
+                  "ECUC-PARAM-CONF-CONTAINER-DEF"
+                ],
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "The choice reference allows to configure that the EthIfController either references an EthIfSwitch or an EthIfSwitchPortGroup.\n\nIn case EhIfSwitchPortGroups are controlled by the BswM (e,g, according particular PNC requests), then EthIfSwitchPortGroupRefSemantics shall have the value ETHIF_SWITCH_PORT_GROUP_LINK_INFO. In case EhIfSwitchPortGroups are controlled by the EhtIfController, then EthIfSwitchPortGroupRefSemantics shall have the value ETHIF_SWITCH_PORT_GROUP_CONTROL.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destinations": [
+                  "EthIf/EthIfConfigSet/EthIfSwitch",
+                  "EthIf/EthIfConfigSet/EthIfSwitchPortGroup"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "EthIfFrameConfig",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "Configuration of an Ethernet frame.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "integer",
+                "name": "EthIfFrameType",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Selects the Ethernet frame type.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "EthIfFrameRxPool",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "Pool of Rx PDUs for the upper layer modules.\n\nSeveral container instances can be defined for different EthIfControllers.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "EthIfFrameRxControllerRef",
+                    "destination": "EthIf/EthIfConfigSet/EthIfController",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Optional reference to an EthIfController. If this reference is defined then only messages to/from that EthIfController are assigned to the Pdu.\n\nWith this setup it is possible to define VLAN specific PDUs for dedicated EtherTypes.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "EthIfFrameRxPhysControllerRef",
+                    "destination": "EthIf/EthIfConfigSet/EthIfPhysController",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Optional reference to an EthIfPhysController. If this reference is defined then only messages to/from that EthIfPhysController are assigned to the Pdu.\n\nWith this setup it is possible to define PDUs for dedicated EtherTypes but for variable VLANs.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "EthIfFrameRxPdu",
+                    "mult-min": 0,
+                    "mult-max": 65535,
+                    "description": "PDU in the EthIfFrameRxPool to be used for the transport of a the corresponding Ethernet frame.\n\nSupported MetaDataItemTypes: * TIMETUPLE_TYPE_PTR * ETHERNET_MAC_64 * BROADCAST_8",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "EthIfFrameRxPduId",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "PDU ID used by the upper layer module to indicated completed asynchronous reception of the corresponding Ethernet frame.",
+                        "origin": "AUTOSAR_ECUC",
+                        "with-auto": true,
+                        "symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65535
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "EthIfFrameRxPduRef",
+                        "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Reference to the global PDU representing the Ethernet frame to the upper layer module.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "EthIfFrameTxPool",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "Pool of Tx PDUs for the upper layer modules.\n\nSeveral container instances can be defined for different EthIfControllers or with different EthIfFrameTxPriority.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "EthIfFrameTxPriority",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Definition of a fixed VLAN priority of the pool.\n\nThis priority shall only be configured if the EthIfController referenced by this EthIfFrameTxPool has a EthIfVlanId. If this parameter is configured, the TxPdus of this pool shall not use MetaDataItems of type PRIORITY_8.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 7
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "EthIfFrameTxControllerRef",
+                    "destination": "EthIf/EthIfConfigSet/EthIfController",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Optional reference to an EthIfController. If this reference is defined then only messages to/from that EthIfController are assigned to the Pdu.\n\nWith this setup it is possible to define VLAN specific PDUs for dedicated EtherTypes.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "EthIfFrameTxPhysControllerRef",
+                    "destination": "EthIf/EthIfConfigSet/EthIfPhysController",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Optional reference to an EthIfPhysController. If this reference is defined then only messages to/from that EthIfPhysController are assigned to the Pdu. The EthIfController each transmission goes out on is identified from the VLAN ID of the VLAN_16 MetaDataItem of the PDU (SWS_EthIf_00667), so every EthIfFrameTxPdu of such a pool references a global Pdu with that item; mutually exclusive with EthIfFrameTxControllerRef.\n\nWith this setup it is possible to define PDUs for dedicated EtherTypes but for variable VLANs.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "EthIfFrameTxPdu",
+                    "mult-min": 0,
+                    "mult-max": 65535,
+                    "description": "PDU in the EthIfFrameTxPool to be used for the transport of the corresponding Ethernet frame.\n\nSupported MetaDataItemTypes: * ETHERNET_MAC_64 * TIMETUPLE_TYPE_PTR * LISTELEM_PTR * PRIORITY_8",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "EthIfFrameTxPduId",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "PDU ID used by the upper layer module to transmit the corresponding Ethernet frame.",
+                        "origin": "AUTOSAR_ECUC",
+                        "with-auto": true,
+                        "symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65535
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "EthIfFrameTxPduRef",
+                        "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Reference to the global PDU representing the Ethernet frame to the upper layer module.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "EthIfPhysController",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "This container contains the configuration of EthIfPhysController.\n\nThe usage of EthIfEthCtrlRef, EthIfCanXLCtrlRef, and EthIfWEthCtrlRef and EthIfCV2xCtrlRef is exclusive OR.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "params": [
+              {
+                "type": "integer",
+                "name": "EthIfPhysControllerIdx",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter provides a zero-based consecutive index of the physical Ethernet controllers. Upper layer BSW modules and the Ethernet Interface itself use this index to identify a physical Ethernet controller.",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "EthIfCanXLCtrlRef",
+                "destination": "Can/CanConfigSet/CanController",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "Reference to a physical CAN XL controller which is handled by a specific CAN XL driver.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "EthIfCV2xCtrlRef",
+                "destination": "CV2x/CV2xConfigSet/CV2xCtrlConfig",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "Reference to physical Cellular V2X controller, which is handled by a specific Cellular V2X controller driver",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "EthIfEthCtrlRef",
+                "destination": "Eth/EthConfigSet/EthCtrlConfig",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Reference to a physical Ethernet controller, which is handled by a specific Ethernet controller driver.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "EthIfWEthCtrlRef",
+                "destination": "WEth/WEthConfigSet/WEthCtrlConfig",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "Reference to a physical Wireless Ethernet controller, which is handled by a specific Wireless Ethernet controller driver.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "EthIfClkUnit",
+                "mult-min": 0,
+                "mult-max": 255,
+                "description": "This container contains the configuration of a HW clock unit in an Ethernet Controller. The time and PHC services (EthIf_GetCurrentTimeTuple, EthIf_SetPhcTime, EthIf_SetPhcCorrection, EthIf_GetPhcTime, EthIf_SetPpsSignalMode) map their ClkUnitIdx to the EthClkUnit this container references and forward the call with that unit's EthClkUnitIdx; the upper bound is the range of EthIfClkUnitIdx.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "EthIfClkUnitIdx",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Zero-based consecutive index of the HW clock units in the Ethernet Controller. Upper layer BSW modules and the Eth itself use this index to identify a clock in the Ethernet Controller.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "EthIfClkUnitRef",
+                    "destination": "Eth/EthConfigSet/EthCtrlConfig/EthClkUnit",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Reference to a HW clock unit which is provided by the Ethernet controller for ingress/egrees timestamping of frames and optionally to follow PTP time.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "EthIfPhysCtrlRxMainFunctionIngressQueueProcessing",
+                "mult-min": 0,
+                "mult-max": 255,
+                "description": "The function checks for new received Ethernet frames at the related Ethernet controller and the related ingress queue referenced via EthIfPhysCtrlRxIngressQueueRef, or at the related CanXL controller and the related ingress FIFO referenced via EthIfCanXLCtrlRxIngressFifoRef.\n\nIn case of Ethernet controller calling Eth_Receive() with the respective QueueIdx. In case of CanXL controller calling CanXL_Receive() with the respective FifoIdx.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "EthIfPhysCtrlRxIndicationIterations",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Max number of Ethernet frames polled per main function invocation.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": "18446744073709551615"
+                  },
+                  {
+                    "type": "float",
+                    "name": "EthIfPhysCtrlRxMainFunctionPeriod",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Specifies the period of main function in seconds.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "min-interval-type": "OPEN",
+                    "max": 65.535,
+                    "max-interval-type": "CLOSED"
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "EthIfCanXLCtrlRxIngressFifoRef",
+                    "destination": "Can/CanConfigSet/CanController/CanXLController/CanXLEthIngressFifo",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 0,
+                    "description": "Reference to the reception FIFO.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "EthIfPhysCtrlRxIngressQueueRef",
+                    "destination": "Eth/EthConfigSet/EthCtrlConfig/EthCtrlConfigIngress/EthCtrlConfigIngressQueue",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the ingress Queue.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "EthIfRxIndicationConfig",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "Configuration of receive callback functions.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "function-name",
+                "name": "EthIfRxIndicationFunction",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies receive indication callback function.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "EthIfSwitch",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "This container contains the configuration of EthIfSwitches.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "EthIfSwitchIdx",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter provides a zero-based consecutive index of the Ethernet Interface Switches. Upper layer BSW modules and the EthIf itself use this index to identify a Ethernet Switch.",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "EthIfSwitchRef",
+                "destination": "EthSwt/EthSwtConfig",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to a Ethernet Switch, which is handled by a specific Ethernet Switch driver.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "EthIfSwitchPortGroup",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "This container contains the configuration of EthIfSwitchPortGroups.\n\nIf EthIfSwitchPortGroups are controlled by PNC one EthIfSwitchPortGroup per PNC shall exist. The host port shall be part of all EthIfSwitchPortGroups. The up link port of a master switch and the up link port of the slave switch shall be part of all EthIfSwitchPortGroups that contain EthSwtPorts belonging to the slave switch.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "EthIfSwitchPortGroupIdx",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter provides a zero-based consecutive index of the Ethernet Switch Port Groups. Upper layer BSW modules and the EthIf itself use this index to identify an Ethernet Switch Port Group.",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              },
+              {
+                "type": "enum",
+                "name": "EthIfSwitchPortGroupRefSemantics",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Defines how the EthIfSwitchRefOrPortGroupRef refering to a EthIfSwitchPortGroup shall be interpreted.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "ETHIF_SWITCH_PORT_GROUP_CONTROL",
+                  "ETHIF_SWITCH_PORT_GROUP_LINK_INFO"
+                ],
+                "literals": [
+                  {
+                    "name": "ETHIF_SWITCH_PORT_GROUP_CONTROL",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "ETHIF_SWITCH_PORT_GROUP_LINK_INFO",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "EthIfPortRef",
+                "destination": "EthSwt/EthSwtConfig/EthSwtPort",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 255,
+                "description": "Reference to an Ethernet Switch Port.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "EthIfTransceiver",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "This container contains the configuration of EthIfTransceiver.\n\nThe usage of EthIfEthTrcvRef, EthIfCanXLTrcvRef, and EthIfWEthTrcvRef is exclusive OR.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "params": [
+              {
+                "type": "float",
+                "name": "EthIfQualifiedUnexpectedLinkDownTime",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies the time in seconds an unexpected link down is qualified. This parameter is only used for those Ethernet channels where the ECU act as a passive communication slave (referenced EthTrcv set EthTrcvActAsSlavePassiveEnabled = TRUE). The range includes 0 as the configuration chapter of the SWS gives it, [0 .. INF] (ECUC_EthIf_00078), where the standardized module definition gives ]0 .. INF[: a time of 0 qualifies an unexpected link down at the EthIf_MainFunctionState call that detects it (SWS_EthIf_00499), and the finite upper bound 65.535 stands for INF and is included.\n\nThe value shall be a multiple integral of EthIf_MainFunctionState.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "CLOSED",
+                "max": 65.535,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "integer",
+                "name": "EthIfTransceiverIdx",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter provides a zero-based consecutive index of the Ethernet transceivers. Upper layer BSW modules and the Ethernet Interface itself use this index to identify an Ethernet tranceiver.",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "EthIfCanXLTrcvRef",
+                "destination": "CanTrcv/CanTrcvConfigSet/CanTrcvChannel",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "Reference to a CAN XL transceiver, which is handled by a specific CAN XL transceiver driver.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "EthIfEthTrcvRef",
+                "destination": "EthTrcv/EthTrcvConfigSet/EthTrcvConfig",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to an Ethernet transceiver, which is handled by a specific Ethernet transceiver driver. Every EthIfTransceiver of this module carries this reference: the CanXL and wireless transceiver references are not available (upper multiplicity 0), so an EthIfTransceiver always pairs with an EthIfPhysController that references an Ethernet controller, and SWS_EthIf_CONSTR_00001 requires the EthIfEthTrcvRef for that pairing. Lower multiplicity 1 (the standard definition allows 0).",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "EthIfWEthTrcvRef",
+                "destination": "WEthTrcv/WEthTrcvConfigSet/WEthTrcvConfig",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "Reference to an Wireless Ethernet transceiver, which is handled by a specific Wireless Ethernet transceiver driver.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "EthIfTrcvLinkStateChgConfig",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "Specifies link state change callback function",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "function-name",
+                "name": "EthIfTrcvLinkStateChgFunction",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies link state change callback function",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "EthIfTxConfirmationConfig",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "Configuration of transmit indication callback functions.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "function-name",
+                "name": "EthIfTxConfirmationFunction",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies transmit indication callback function",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "EthIfGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the general configuration parameters of the Ethernet Interface.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "EthIfDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.\n\n* true: detection and notification is enabled. * false: detection and notification is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "EthIfEnableCV2xApi",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Enables / Disables API's for CV2x",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "EthIfEnableRxInterrupt",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables / Disables receive interrupt.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "EthIfEnableSecurityEventReporting",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Switches the reporting of security events to the IdsM:\n\n- true: reporting is enabled. - false: reporting is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "EthIfEnableSignalQualityApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enable/disable the APIs read and clear the signal quality.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "EthIfEnableTxInterrupt",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables / Disables the transmit interrupt.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "EthIfEnableWEthApi",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Enables / Disables API's for WEth / WEthTrcv",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "enum",
+            "name": "EthIfFwSupport",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Enables / Disables the Firewall usage.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "FIREWALL_WITHOUT_PERSTREAMFILTERING",
+              "FIREWALL_WITH_PERSTREAMFILTERING",
+              "NO_FIREWALL"
+            ],
+            "literals": [
+              {
+                "name": "FIREWALL_WITHOUT_PERSTREAMFILTERING",
+                "origin": "AUTOSAR_ECUC",
+                "description": "Tags: atp.Status=draft"
+              },
+              {
+                "name": "FIREWALL_WITH_PERSTREAMFILTERING",
+                "origin": "AUTOSAR_ECUC",
+                "description": "Tags: atp.Status=draft"
+              },
+              {
+                "name": "NO_FIREWALL",
+                "origin": "AUTOSAR_ECUC",
+                "description": "Tags: atp.Status=draft"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "EthIfGetAndResetMeasurementDataApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables / Disables the Get and Reset Measurement Data API (EthIf_GetAndResetMeasurementData, the ETHIF_MEAS_DROP_CRTLIDX datum of the datagrams dropped for an invalid CtrlIdx or VLAN).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "EthIfGetBaudRate",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables / Disables GetBaudRate API.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "EthIfGetCounterState",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Enables / Disables GetCounterState API.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "EthIfGetCtrlIdxList",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables / Disables GetCtrlIdxList API.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "EthIfGetPortMacAddrVlanApi",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Enables / Disables the GetPortMacAddrVlan API.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "EthIfGetVlanIdSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables / Disables GetVlanId API.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "EthIfGlobalTimeSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables/Disables the Global Time APIs used amongst others by Global Time Synchronization over Ethernet (EthIf_GetCurrentTimeTuple, EthIf_EnableEgressTimeStamp, EthIf_GetEgressTimeStamp, forwarded to the Eth driver; a service the driver does not provide returns E_NOT_OK).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "float",
+            "name": "EthIfMainFunctionPeriod",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies the period of main function EthIf_MainFunctionRx and EthIf_MainFunctionTx in seconds. Ethernet Interface does not require this information but the BSW scheduler.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "min-interval-type": "OPEN",
+            "max": 65.535,
+            "max-interval-type": "CLOSED"
+          },
+          {
+            "type": "float",
+            "name": "EthIfMainFunctionStatePeriod",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Specifies the period of main function EthIf_MainFunctionState in seconds. Ethernet Interface does not require this information but the BSW scheduler. The generator requires this value when EthIfQualifiedUnexpectedLinkDownTime or EthIfSignalQualityCheckPeriod is authored, because those values are integer multiples of this period (ECUC_EthIf_00078, ECUC_EthIf_00077).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "min-interval-type": "OPEN",
+            "max": 65.535,
+            "max-interval-type": "CLOSED"
+          },
+          {
+            "type": "integer",
+            "name": "EthIfMaxTrcvsTotal",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Limits the total number of transceivers.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 1,
+            "max": 255
+          },
+          {
+            "type": "boolean",
+            "name": "EthIfPhcSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables/Disables the PTP HW Clock (PHC) services EthIf_SetPhcTime, EthIf_SetPhcCorrection, EthIf_GetPhcTime and EthIf_SetPpsSignalMode, forwarded to the Eth driver through the EthIfClkUnit mapping; a service the driver does not provide returns E_NOT_OK.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "float",
+            "name": "EthIfPortStartupActiveTime",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Denote the time delay after the mode \"ETH_MODE_ACTIVE\" of all EthIfSwitchPorts are requested via EthIf_StartAllPorts.\n\nThis is only used for ports in EthIfSwtPortGroups which are not referenced by any EthIfController.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0.001,
+            "min-interval-type": "CLOSED",
+            "max": 65.535,
+            "max-interval-type": "CLOSED"
+          },
+          {
+            "type": "string",
+            "name": "EthIfPublicCddHeaderFile",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "Defines header files for callback functions which shall be included in case of CDDs. Range of characters is 1.. 32.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min-length": 1,
+            "max-length": 32
+          },
+          {
+            "type": "integer",
+            "name": "EthIfRxIndicationIterations",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Maximum number of Ethernet frames per Ethernet controller polled from the Ethernet driver within EthIf_MainFunctionRx.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535
+          },
+          {
+            "type": "boolean",
+            "name": "EthIfSetForwardingModeApi",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Enables /disables EthIf_SetForwardingMode API.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "float",
+            "name": "EthIfSignalQualityCheckPeriod",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Specifies the period in units of seconds in which the signal quality it polled in the context of EthIf_MainfunctionState. The value shall be an integral multiple of EthIfMainFunctionStatePeriod.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "EthIfStartAutoNegotiation",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables / Disables StartAutoNegotiation API.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "EthIfSwitchManagementSupport",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Enables/Disables the Switch management APIs to support a Switch-port specific communication attribute access.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "float",
+            "name": "EthIfSwitchOffPortTimeDelay",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Denote the time delay after the mode \"ETH_MODE_DOWN\" of a EthIfSwitchPortGroup will be executed.\n\nThis is only used for EthIfSwtPortGroups which are not referenced by any EthIfController. The time delay shall be greater than the UdpNm timings, because UdpNm shall finish its shutdown handling. (Repeat Message State, Prepare Bus-Sleep state, Bus-Sleep state).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0.001,
+            "min-interval-type": "CLOSED",
+            "max": 65.535,
+            "max-interval-type": "CLOSED"
+          },
+          {
+            "type": "integer",
+            "name": "EthIfTrcvLinkStateChgMainReload",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies the frequency of transceiver link state change checks in each\n\nperiod of main function EthIf_MainFunctionTx.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 1,
+            "max": 255
+          },
+          {
+            "type": "boolean",
+            "name": "EthIfVerifyConfigApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables /disables EthIf_VerifyConfig API.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "EthIfVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables / Disables version info API",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "EthIfVersionInfoApiMacro",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables / Disables version info API macro implementation.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "EthIfWakeUpSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Configures if wake-up handling is supported or not:\n\nTRUE: wake-up handling is supported FALSE: wake-up handling is not supported This configuration parameter also enables particular other the API at Pre-Compile-Time, e.g. EthIf_CheckWakeup.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "EthIfSecurityEventRefs",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Container for the references to IdsMEvent elements representing the security events that the EthIf module shall report to the IdsM in case the coresponding security related event occurs (and if EthIfEnableSecurityEventReporting is set to \"true\"). The standardized security events in this container can be extended by vendor-specific security events.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "integer",
+                "name": "EthIfSEvEthernetFrameMaxLength",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies the maximum length in bytes of the Ethernet Frame contained in the context data of a reported security event.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 65535
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "SEV_ETH_DROP_INV_VLAN",
+                "destination": "IdsM/IdsMConfiguration/IdsMEvent",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "An Ethernet datagram was dropped due to an invalid CrtlIdx/VLAN.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "SEV_ETH_DROP_MAC_COLLISION",
+                "destination": "IdsM/IdsMConfiguration/IdsMEvent",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "An Ethernet datagram was dropped because local MAC was same as source MAC in an incoming frame.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "SEV_ETH_DROP_UNKNOWN_ETHERTYPE",
+                "destination": "IdsM/IdsMConfiguration/IdsMEvent",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "An Ethernet datagram was dropped due to an unknown Ethertype.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "SEV_ETH_DROP_VLAN_DOUBLE_TAG",
+                "destination": "IdsM/IdsMConfiguration/IdsMEvent",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "An Ethernet datagram was dropped due to double VLAN tag.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the EthIf (Ethernet Interface) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

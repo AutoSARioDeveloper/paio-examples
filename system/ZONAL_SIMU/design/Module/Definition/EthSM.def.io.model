@@ -1,0 +1,238 @@
+{
+  "module": {
+    "name": "EthSM",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "EthSMGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the general configuration parameters of the EthSM module.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "EthSMDataLinkInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables and disables the API: ISO15118Chrg_DataLinkIndication.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "EthSMDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "EthSMDummyMode",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Disables the API to the EthIf. The API to the ComM is available but the functionality is deactivated. The function calls from the ComM will be answered with the return value E_OK.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "float",
+            "name": "EthSMMainFunctionPeriod",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This parameter defines the cycle time of the function EthSM_MainFunction in seconds.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "min-interval-type": "OPEN",
+            "max": 3600,
+            "max-interval-type": "OPEN"
+          },
+          {
+            "type": "boolean",
+            "name": "EthSMVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the possibility to read the version information with the service EthSM_GetVersionInfo().",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "EthSMNetwork",
+        "mult-min": 1,
+        "mult-max": 255,
+        "description": "This container contains the configuration parameters of one Ethernet network managed by the EthSM.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "EthSMForwardSilentCommunicationEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Defines if the ETHSM_SILENT_COMMUNICATION mode request is forwarded or treated like ETHSM_FULL_COMMUNICATION.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "EthSMTcpIpUsed",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Defines if the TcpIp module is used on this network (TcpIp_RequestComMode / EthSM_TcpIpModeIndication contact).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": true
+          },
+          {
+            "type": "boolean",
+            "name": "EthSMWakeupSleepOnDatalineEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Used for networks where the hardware supports wake-up and/or sleep request capability on the network, e.g. OA TC10 compatible PHYs.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "EthSMComMNetworkHandleRef",
+            "destination": "ComM/ComMConfigSet/ComMChannel",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Unique handle to identify one certain Ethernet network. Reference to one of the network handles configured for the ComM.",
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "EthSMEthIfControllerRef",
+            "destination": "EthIf/EthIfConfigSet/EthIfController",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Reference to the EthIf controller of this network.",
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "EthSMDemEventParameterRefs",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. ETHSM_E_LINK_DOWN is reported DEM_EVENT_STATUS_FAILED on the ONLINE to ONHOLD transition and DEM_EVENT_STATUS_PASSED on the ONHOLD to ONLINE and WAIT_TRCVLINK to WAIT_ONLINE transitions through the Dem adapter of the generated configuration.",
+            "origin": "AUTOSAR_ECUC",
+            "refers": [
+              {
+                "type": "reference",
+                "name": "ETHSM_E_LINK_DOWN",
+                "destination": "Dem/DemConfigSet/DemEventParameter",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the EthSM (Ethernet State Manager) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

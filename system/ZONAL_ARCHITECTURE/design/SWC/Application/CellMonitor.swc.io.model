@@ -1,0 +1,245 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "CellMonitor",
+  "type": "application",
+  "description": "Cell voltages and temperatures of the 96 cells in series. (BatteryManagement, traction battery under the floor).",
+  "ports": [
+    {
+      "name": "BmsCell",
+      "direction": "provided",
+      "port-interface": "IfBmsCell",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBmsCell/CellVoltageMin",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBmsCell/CellVoltageMax",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBmsCell/CellIdMin",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBmsCell/CellIdMax",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBmsCell/TemperatureMin",
+          "init-value": {
+            "kind": "numerical",
+            "value": 80
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBmsCell/TemperatureMax",
+          "init-value": {
+            "kind": "numerical",
+            "value": 80
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfBmsCell/TemperatureAverage",
+          "init-value": {
+            "kind": "numerical",
+            "value": 80
+          }
+        }
+      ]
+    },
+    {
+      "name": "PackState",
+      "direction": "required",
+      "port-interface": "PackState",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "PackState/StateOfCharge",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "PackState/Current",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "PackState/Voltage",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "CellMonitor_Init",
+        "symbol": "CellMonitor_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "CellMonitor_Main",
+        "symbol": "CellMonitor_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_PackState_StateOfCharge",
+            "data-element": "StateOfCharge",
+            "r-port-prototype": "PackState"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_PackState_Current",
+            "data-element": "Current",
+            "r-port-prototype": "PackState"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_PackState_Voltage",
+            "data-element": "Voltage",
+            "r-port-prototype": "PackState"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BmsCell_CellVoltageMin",
+            "data-element": "CellVoltageMin",
+            "p-port-prototype": "BmsCell"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BmsCell_CellVoltageMax",
+            "data-element": "CellVoltageMax",
+            "p-port-prototype": "BmsCell"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BmsCell_CellIdMin",
+            "data-element": "CellIdMin",
+            "p-port-prototype": "BmsCell"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BmsCell_CellIdMax",
+            "data-element": "CellIdMax",
+            "p-port-prototype": "BmsCell"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BmsCell_TemperatureMin",
+            "data-element": "TemperatureMin",
+            "p-port-prototype": "BmsCell"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BmsCell_TemperatureMax",
+            "data-element": "TemperatureMax",
+            "p-port-prototype": "BmsCell"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_BmsCell_TemperatureAverage",
+            "data-element": "TemperatureAverage",
+            "p-port-prototype": "BmsCell"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "CellMonitorInitEvent",
+        "start-on-event": "CellMonitor_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "CellMonitorMainTiming",
+        "start-on-event": "CellMonitor_Main",
+        "period": 0.01,
+        "offset": 0
+      }
+    ]
+  }
+}

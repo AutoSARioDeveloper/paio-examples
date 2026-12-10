@@ -1,0 +1,1406 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00054.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>System</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>EcuInstance</SHORT-NAME>
+          <ELEMENTS>
+            <ECU-INSTANCE>
+              <SHORT-NAME>RearDriveUnit</SHORT-NAME>
+              <DESC>
+                <L-2 L="EN">Rear drive unit: the traction inverter and the motor of the rear axle. rear axle.</L-2>
+              </DESC>
+              <COMM-CONTROLLERS>
+                <CAN-COMMUNICATION-CONTROLLER>
+                  <SHORT-NAME>RearDriveUnit_Can_Controller</SHORT-NAME>
+                  <CAN-COMMUNICATION-CONTROLLER-VARIANTS>
+                    <CAN-COMMUNICATION-CONTROLLER-CONDITIONAL>
+                      <CAN-CONTROLLER-ATTRIBUTES>
+                        <CAN-CONTROLLER-CONFIGURATION-REQUIREMENTS>
+                          <CAN-CONTROLLER-FD-ATTRIBUTES>
+                            <TX-BIT-RATE-SWITCH>true</TX-BIT-RATE-SWITCH>
+                          </CAN-CONTROLLER-FD-ATTRIBUTES>
+                        </CAN-CONTROLLER-CONFIGURATION-REQUIREMENTS>
+                      </CAN-CONTROLLER-ATTRIBUTES>
+                    </CAN-COMMUNICATION-CONTROLLER-CONDITIONAL>
+                  </CAN-COMMUNICATION-CONTROLLER-VARIANTS>
+                </CAN-COMMUNICATION-CONTROLLER>
+              </COMM-CONTROLLERS>
+              <CONNECTORS>
+                <CAN-COMMUNICATION-CONNECTOR>
+                  <SHORT-NAME>RearDriveUnit_Can_Connector</SHORT-NAME>
+                  <COMM-CONTROLLER-REF DEST="CAN-COMMUNICATION-CONTROLLER">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Controller</COMM-CONTROLLER-REF>
+                  <ECU-COMM-PORT-INSTANCES>
+                    <FRAME-PORT>
+                      <SHORT-NAME>FramePort_Out</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                    </FRAME-PORT>
+                    <FRAME-PORT>
+                      <SHORT-NAME>FramePort_In</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                    </FRAME-PORT>
+                    <I-PDU-PORT>
+                      <SHORT-NAME>IPduPort_Out</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                    </I-PDU-PORT>
+                    <I-PDU-PORT>
+                      <SHORT-NAME>IPduPort_In</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                    </I-PDU-PORT>
+                    <I-SIGNAL-PORT>
+                      <SHORT-NAME>SignalPort_Out</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                    </I-SIGNAL-PORT>
+                    <I-SIGNAL-PORT>
+                      <SHORT-NAME>SignalPort_In</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                    </I-SIGNAL-PORT>
+                  </ECU-COMM-PORT-INSTANCES>
+                </CAN-COMMUNICATION-CONNECTOR>
+              </CONNECTORS>
+              <SLEEP-MODE-SUPPORTED>false</SLEEP-MODE-SUPPORTED>
+              <WAKE-UP-OVER-BUS-SUPPORTED>false</WAKE-UP-OVER-BUS-SUPPORTED>
+            </ECU-INSTANCE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>CommunicationCluster</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Can</SHORT-NAME>
+              <ELEMENTS>
+                <CAN-CLUSTER>
+                  <SHORT-NAME>SouthZoneCan</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">CAN FD bus of the SouthZone: the zone and its edge ECUs (RearDriveUnit, ParkingBrake).</L-2>
+                  </DESC>
+                  <CAN-CLUSTER-VARIANTS>
+                    <CAN-CLUSTER-CONDITIONAL>
+                      <BAUDRATE>500000</BAUDRATE>
+                      <PHYSICAL-CHANNELS>
+                        <CAN-PHYSICAL-CHANNEL>
+                          <SHORT-NAME>SouthZoneCanChannel</SHORT-NAME>
+                          <COMM-CONNECTORS>
+                            <COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                              <COMMUNICATION-CONNECTOR-REF DEST="CAN-COMMUNICATION-CONNECTOR">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector</COMMUNICATION-CONNECTOR-REF>
+                            </COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                          </COMM-CONNECTORS>
+                          <FRAME-TRIGGERINGS>
+                            <CAN-FRAME-TRIGGERING>
+                              <SHORT-NAME>FT_FrmRduStatus</SHORT-NAME>
+                              <FRAME-PORT-REFS>
+                                <FRAME-PORT-REF DEST="FRAME-PORT">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector/FramePort_Out</FRAME-PORT-REF>
+                              </FRAME-PORT-REFS>
+                              <FRAME-REF DEST="CAN-FRAME">/System/Frame/Can/FrmRduStatus</FRAME-REF>
+                              <PDU-TRIGGERINGS>
+                                <PDU-TRIGGERING-REF-CONDITIONAL>
+                                  <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/PT_PduRduStatus</PDU-TRIGGERING-REF>
+                                </PDU-TRIGGERING-REF-CONDITIONAL>
+                              </PDU-TRIGGERINGS>
+                              <CAN-ADDRESSING-MODE>STANDARD</CAN-ADDRESSING-MODE>
+                              <IDENTIFIER>417</IDENTIFIER>
+                            </CAN-FRAME-TRIGGERING>
+                            <CAN-FRAME-TRIGGERING>
+                              <SHORT-NAME>FT_FrmRduThermal</SHORT-NAME>
+                              <FRAME-PORT-REFS>
+                                <FRAME-PORT-REF DEST="FRAME-PORT">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector/FramePort_Out</FRAME-PORT-REF>
+                              </FRAME-PORT-REFS>
+                              <FRAME-REF DEST="CAN-FRAME">/System/Frame/Can/FrmRduThermal</FRAME-REF>
+                              <PDU-TRIGGERINGS>
+                                <PDU-TRIGGERING-REF-CONDITIONAL>
+                                  <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/PT_PduRduThermal</PDU-TRIGGERING-REF>
+                                </PDU-TRIGGERING-REF-CONDITIONAL>
+                              </PDU-TRIGGERINGS>
+                              <CAN-ADDRESSING-MODE>STANDARD</CAN-ADDRESSING-MODE>
+                              <IDENTIFIER>673</IDENTIFIER>
+                            </CAN-FRAME-TRIGGERING>
+                            <CAN-FRAME-TRIGGERING>
+                              <SHORT-NAME>FT_FrmSzVehicleState</SHORT-NAME>
+                              <FRAME-PORT-REFS>
+                                <FRAME-PORT-REF DEST="FRAME-PORT">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector/FramePort_In</FRAME-PORT-REF>
+                              </FRAME-PORT-REFS>
+                              <FRAME-REF DEST="CAN-FRAME">/System/Frame/Can/FrmSzVehicleState</FRAME-REF>
+                              <PDU-TRIGGERINGS>
+                                <PDU-TRIGGERING-REF-CONDITIONAL>
+                                  <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/PT_PduSzVehicleState</PDU-TRIGGERING-REF>
+                                </PDU-TRIGGERING-REF-CONDITIONAL>
+                              </PDU-TRIGGERINGS>
+                              <CAN-ADDRESSING-MODE>STANDARD</CAN-ADDRESSING-MODE>
+                              <IDENTIFIER>801</IDENTIFIER>
+                            </CAN-FRAME-TRIGGERING>
+                            <CAN-FRAME-TRIGGERING>
+                              <SHORT-NAME>FT_FrmRduCommand</SHORT-NAME>
+                              <FRAME-PORT-REFS>
+                                <FRAME-PORT-REF DEST="FRAME-PORT">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector/FramePort_In</FRAME-PORT-REF>
+                              </FRAME-PORT-REFS>
+                              <FRAME-REF DEST="CAN-FRAME">/System/Frame/Can/FrmRduCommand</FRAME-REF>
+                              <PDU-TRIGGERINGS>
+                                <PDU-TRIGGERING-REF-CONDITIONAL>
+                                  <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/PT_PduRduCommand</PDU-TRIGGERING-REF>
+                                </PDU-TRIGGERING-REF-CONDITIONAL>
+                              </PDU-TRIGGERINGS>
+                              <CAN-ADDRESSING-MODE>STANDARD</CAN-ADDRESSING-MODE>
+                              <IDENTIFIER>289</IDENTIFIER>
+                            </CAN-FRAME-TRIGGERING>
+                          </FRAME-TRIGGERINGS>
+                          <I-SIGNAL-TRIGGERINGS>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_RduStatus_Mode</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduStatus_Mode</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_RduStatus_MotorTorque</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduStatus_MotorTorque</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_RduStatus_MotorSpeed</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduStatus_MotorSpeed</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_RduStatus_MotorPower</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduStatus_MotorPower</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_RduThermal_MotorTemperature</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduThermal_MotorTemperature</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_RduThermal_CoolantTemperature</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduThermal_CoolantTemperature</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_RduThermal_MaxTorqueAvailable</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduThermal_MaxTorqueAvailable</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_RduThermal_MinTorqueAvailable</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduThermal_MinTorqueAvailable</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_RduThermal_Derating</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduThermal_Derating</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_SzVehicleState_ScenarioTimeMs</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/SzVehicleState_ScenarioTimeMs</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_SzVehicleState_PowerOptimizeLevel</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/SzVehicleState_PowerOptimizeLevel</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_RduCommand_ModeRequest</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduCommand_ModeRequest</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_RduCommand_TorqueRequest</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduCommand_TorqueRequest</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                          </I-SIGNAL-TRIGGERINGS>
+                          <PDU-TRIGGERINGS>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_PduRduStatus</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector/IPduPort_Out</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduRduStatus</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/ST_RduStatus_Mode</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/ST_RduStatus_MotorTorque</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/ST_RduStatus_MotorSpeed</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/ST_RduStatus_MotorPower</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_PduRduThermal</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector/IPduPort_Out</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduRduThermal</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/ST_RduThermal_MotorTemperature</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/ST_RduThermal_CoolantTemperature</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/ST_RduThermal_MaxTorqueAvailable</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/ST_RduThermal_MinTorqueAvailable</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/ST_RduThermal_Derating</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_PduSzVehicleState</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector/IPduPort_In</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduSzVehicleState</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/ST_SzVehicleState_ScenarioTimeMs</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/ST_SzVehicleState_PowerOptimizeLevel</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_PduRduCommand</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/RearDriveUnit/RearDriveUnit_Can_Connector/IPduPort_In</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduRduCommand</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/ST_RduCommand_ModeRequest</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/SouthZoneCan/SouthZoneCanChannel/ST_RduCommand_TorqueRequest</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                          </PDU-TRIGGERINGS>
+                        </CAN-PHYSICAL-CHANNEL>
+                      </PHYSICAL-CHANNELS>
+                      <BUS-OFF-RECOVERY>
+                        <BOR-COUNTER-L-1-TO-L-2>2</BOR-COUNTER-L-1-TO-L-2>
+                        <BOR-TIME-L-1>0.1</BOR-TIME-L-1>
+                        <BOR-TIME-L-2>0.2</BOR-TIME-L-2>
+                        <BOR-TIME-TX-ENSURED>0.1</BOR-TIME-TX-ENSURED>
+                        <MAIN-FUNCTION-PERIOD>0.01</MAIN-FUNCTION-PERIOD>
+                      </BUS-OFF-RECOVERY>
+                      <CAN-FD-BAUDRATE>2000000</CAN-FD-BAUDRATE>
+                    </CAN-CLUSTER-CONDITIONAL>
+                  </CAN-CLUSTER-VARIANTS>
+                </CAN-CLUSTER>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>Frame</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Can</SHORT-NAME>
+              <ELEMENTS>
+                <CAN-FRAME>
+                  <SHORT-NAME>FrmSzVehicleState</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Scenario time and power optimization level the South zone gives the ECUs of its bus.</L-2>
+                  </DESC>
+                  <FRAME-LENGTH>8</FRAME-LENGTH>
+                  <PDU-TO-FRAME-MAPPINGS>
+                    <PDU-TO-FRAME-MAPPING>
+                      <SHORT-NAME>PduToFrm_PduSzVehicleState</SHORT-NAME>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduSzVehicleState</PDU-REF>
+                      <START-POSITION>0</START-POSITION>
+                    </PDU-TO-FRAME-MAPPING>
+                  </PDU-TO-FRAME-MAPPINGS>
+                </CAN-FRAME>
+                <CAN-FRAME>
+                  <SHORT-NAME>FrmRduCommand</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Mode and torque requests of the rear drive unit (DriveMotor SetMode, SetTorque).</L-2>
+                  </DESC>
+                  <FRAME-LENGTH>8</FRAME-LENGTH>
+                  <PDU-TO-FRAME-MAPPINGS>
+                    <PDU-TO-FRAME-MAPPING>
+                      <SHORT-NAME>PduToFrm_PduRduCommand</SHORT-NAME>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduRduCommand</PDU-REF>
+                      <START-POSITION>0</START-POSITION>
+                    </PDU-TO-FRAME-MAPPING>
+                  </PDU-TO-FRAME-MAPPINGS>
+                </CAN-FRAME>
+                <CAN-FRAME>
+                  <SHORT-NAME>FrmRduStatus</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Mode, torque, speed and power of the rear drive unit.</L-2>
+                  </DESC>
+                  <FRAME-LENGTH>8</FRAME-LENGTH>
+                  <PDU-TO-FRAME-MAPPINGS>
+                    <PDU-TO-FRAME-MAPPING>
+                      <SHORT-NAME>PduToFrm_PduRduStatus</SHORT-NAME>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduRduStatus</PDU-REF>
+                      <START-POSITION>0</START-POSITION>
+                    </PDU-TO-FRAME-MAPPING>
+                  </PDU-TO-FRAME-MAPPINGS>
+                </CAN-FRAME>
+                <CAN-FRAME>
+                  <SHORT-NAME>FrmRduThermal</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Temperatures and torque limits of the rear drive unit.</L-2>
+                  </DESC>
+                  <FRAME-LENGTH>8</FRAME-LENGTH>
+                  <PDU-TO-FRAME-MAPPINGS>
+                    <PDU-TO-FRAME-MAPPING>
+                      <SHORT-NAME>PduToFrm_PduRduThermal</SHORT-NAME>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/PduRduThermal</PDU-REF>
+                      <START-POSITION>0</START-POSITION>
+                    </PDU-TO-FRAME-MAPPING>
+                  </PDU-TO-FRAME-MAPPINGS>
+                </CAN-FRAME>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>Pdu</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ISignalIPdu</SHORT-NAME>
+              <ELEMENTS>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>PduSzVehicleState</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Scenario time and power optimization level the South zone gives the ECUs of its bus.</L-2>
+                  </DESC>
+                  <LENGTH>8</LENGTH>
+                  <I-PDU-TIMING-SPECIFICATIONS>
+                    <I-PDU-TIMING>
+                      <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                          <CYCLIC-TIMING>
+                            <TIME-PERIOD>
+                              <VALUE>0.1</VALUE>
+                            </TIME-PERIOD>
+                          </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                      </TRANSMISSION-MODE-DECLARATION>
+                    </I-PDU-TIMING>
+                  </I-PDU-TIMING-SPECIFICATIONS>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_SzVehicleState_ScenarioTimeMs</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/SzVehicleState_ScenarioTimeMs</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_SzVehicleState_PowerOptimizeLevel</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/SzVehicleState_PowerOptimizeLevel</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>32</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                  <UNUSED-BIT-PATTERN>0</UNUSED-BIT-PATTERN>
+                </I-SIGNAL-I-PDU>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>PduRduCommand</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Mode and torque requests of the rear drive unit (DriveMotor SetMode, SetTorque).</L-2>
+                  </DESC>
+                  <LENGTH>8</LENGTH>
+                  <I-PDU-TIMING-SPECIFICATIONS>
+                    <I-PDU-TIMING>
+                      <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                          <CYCLIC-TIMING>
+                            <TIME-PERIOD>
+                              <VALUE>0.01</VALUE>
+                            </TIME-PERIOD>
+                          </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                      </TRANSMISSION-MODE-DECLARATION>
+                    </I-PDU-TIMING>
+                  </I-PDU-TIMING-SPECIFICATIONS>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_RduCommand_ModeRequest</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduCommand_ModeRequest</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_RduCommand_TorqueRequest</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduCommand_TorqueRequest</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>8</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                  <UNUSED-BIT-PATTERN>0</UNUSED-BIT-PATTERN>
+                </I-SIGNAL-I-PDU>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>PduRduStatus</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Mode, torque, speed and power of the rear drive unit.</L-2>
+                  </DESC>
+                  <LENGTH>8</LENGTH>
+                  <I-PDU-TIMING-SPECIFICATIONS>
+                    <I-PDU-TIMING>
+                      <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                          <CYCLIC-TIMING>
+                            <TIME-PERIOD>
+                              <VALUE>0.01</VALUE>
+                            </TIME-PERIOD>
+                          </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                      </TRANSMISSION-MODE-DECLARATION>
+                    </I-PDU-TIMING>
+                  </I-PDU-TIMING-SPECIFICATIONS>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_RduStatus_Mode</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduStatus_Mode</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_RduStatus_MotorTorque</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduStatus_MotorTorque</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>8</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_RduStatus_MotorSpeed</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduStatus_MotorSpeed</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>24</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_RduStatus_MotorPower</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduStatus_MotorPower</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>40</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                  <UNUSED-BIT-PATTERN>0</UNUSED-BIT-PATTERN>
+                </I-SIGNAL-I-PDU>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>PduRduThermal</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Temperatures and torque limits of the rear drive unit.</L-2>
+                  </DESC>
+                  <LENGTH>8</LENGTH>
+                  <I-PDU-TIMING-SPECIFICATIONS>
+                    <I-PDU-TIMING>
+                      <TRANSMISSION-MODE-DECLARATION>
+                        <TRANSMISSION-MODE-TRUE-TIMING>
+                          <CYCLIC-TIMING>
+                            <TIME-PERIOD>
+                              <VALUE>0.1</VALUE>
+                            </TIME-PERIOD>
+                          </CYCLIC-TIMING>
+                        </TRANSMISSION-MODE-TRUE-TIMING>
+                      </TRANSMISSION-MODE-DECLARATION>
+                    </I-PDU-TIMING>
+                  </I-PDU-TIMING-SPECIFICATIONS>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_RduThermal_MotorTemperature</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduThermal_MotorTemperature</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_RduThermal_CoolantTemperature</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduThermal_CoolantTemperature</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>8</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_RduThermal_MaxTorqueAvailable</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduThermal_MaxTorqueAvailable</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>16</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_RduThermal_MinTorqueAvailable</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduThermal_MinTorqueAvailable</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>32</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_RduThermal_Derating</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/RduThermal_Derating</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>48</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                  <UNUSED-BIT-PATTERN>0</UNUSED-BIT-PATTERN>
+                </I-SIGNAL-I-PDU>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>Signal</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ISignal</SHORT-NAME>
+              <ELEMENTS>
+                <I-SIGNAL>
+                  <SHORT-NAME>SzVehicleState_ScenarioTimeMs</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Milliseconds since the scenario started on the SouthZone (0 before it starts): the clock every edge ECU of the bus simulates its sensors and actuators with.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>32</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint32</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/SzVehicleState_ScenarioTimeMs</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>SzVehicleState_PowerOptimizeLevel</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Power optimization level of the SouthZone (VSS 0..10).</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>8</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint8</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/SzVehicleState_PowerOptimizeLevel</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>RduCommand_ModeRequest</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Requested mode of the drive unit (CAAM VCS_MotMode values).</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>2</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>8</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint8</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/RduCommand_ModeRequest</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>RduCommand_TorqueRequest</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Requested motor torque (negative: regenerative), 0.0625 Nm per bit (the CAAM motTq resolution).</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/sint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/RduCommand_TorqueRequest</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>RduStatus_Mode</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Operating mode of the drive unit (CAAM VCS_MotMode values).</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>8</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint8</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/RduStatus_Mode</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>RduStatus_MotorTorque</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Actual motor torque, 0.0625 Nm per bit.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/sint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/RduStatus_MotorTorque</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>RduStatus_MotorSpeed</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Motor speed, 1 rpm per bit (negative: reverse).</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/sint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/RduStatus_MotorSpeed</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>RduStatus_MotorPower</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Mechanical power of the motor, 0.1 kW per bit (negative: regenerative).</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/sint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/RduStatus_MotorPower</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>RduThermal_MotorTemperature</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Motor winding temperature, 1 degree Celsius per bit, offset -40.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>70</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>8</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint8</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/RduThermal_MotorTemperature</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>RduThermal_CoolantTemperature</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Coolant temperature of the drive unit, 1 degree Celsius per bit, offset -40.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>70</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>8</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint8</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/RduThermal_CoolantTemperature</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>RduThermal_MaxTorqueAvailable</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Largest torque the motor allows now (thermal derating included), 0.0625 Nm per bit.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/sint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/RduThermal_MaxTorqueAvailable</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>RduThermal_MinTorqueAvailable</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Smallest torque the motor allows now (negative: the largest regenerative torque), 0.0625 Nm per bit.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/sint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/RduThermal_MinTorqueAvailable</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>RduThermal_Derating</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">True while the motor limits its torque to protect itself from overheating.</L-2>
+                  </DESC>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>1</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/boolean</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/RduThermal_Derating</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>SystemSignal</SHORT-NAME>
+              <ELEMENTS>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>SzVehicleState_ScenarioTimeMs</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Milliseconds since the scenario started on the SouthZone (0 before it starts): the clock every edge ECU of the bus simulates its sensors and actuators with.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_SzVehicleState_ScenarioTimeMs</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>SzVehicleState_PowerOptimizeLevel</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Power optimization level of the SouthZone (VSS 0..10).</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>RduCommand_ModeRequest</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Requested mode of the drive unit (CAAM VCS_MotMode values).</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_TextTable/TT_MotorMode</COMPU-METHOD-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>RduCommand_TorqueRequest</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Requested motor torque (negative: regenerative), 0.0625 Nm per bit (the CAAM motTq resolution).</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_RduCommand_TorqueRequest</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_RduCommand_TorqueRequest</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>RduStatus_Mode</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Operating mode of the drive unit (CAAM VCS_MotMode values).</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_TextTable/TT_MotorMode</COMPU-METHOD-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>RduStatus_MotorTorque</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Actual motor torque, 0.0625 Nm per bit.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_RduStatus_MotorTorque</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_RduStatus_MotorTorque</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>RduStatus_MotorSpeed</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Motor speed, 1 rpm per bit (negative: reverse).</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_RduStatus_MotorSpeed</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>RduStatus_MotorPower</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Mechanical power of the motor, 0.1 kW per bit (negative: regenerative).</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_RduStatus_MotorPower</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_RduStatus_MotorPower</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>RduThermal_MotorTemperature</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Motor winding temperature, 1 degree Celsius per bit, offset -40.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_RduThermal_MotorTemperature</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_RduThermal_MotorTemperature</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>RduThermal_CoolantTemperature</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Coolant temperature of the drive unit, 1 degree Celsius per bit, offset -40.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_RduThermal_CoolantTemperature</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_RduThermal_CoolantTemperature</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>RduThermal_MaxTorqueAvailable</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Largest torque the motor allows now (thermal derating included), 0.0625 Nm per bit.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_RduThermal_MaxTorqueAvailable</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_RduThermal_MaxTorqueAvailable</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>RduThermal_MinTorqueAvailable</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Smallest torque the motor allows now (negative: the largest regenerative torque), 0.0625 Nm per bit.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_RduThermal_MinTorqueAvailable</COMPU-METHOD-REF>
+                        <UNIT-REF DEST="UNIT">/System/Signal/SG_Unit/SG_RduThermal_MinTorqueAvailable</UNIT-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>RduThermal_Derating</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">True while the motor limits its torque to protect itself from overheating.</L-2>
+                  </DESC>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>SG_CompuMethod</SHORT-NAME>
+              <ELEMENTS>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_RduCommand_TorqueRequest</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>0.0625</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_RduStatus_MotorTorque</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>0.0625</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_RduStatus_MotorPower</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>0.1</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_RduThermal_MotorTemperature</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>-40</V>
+                            <V>1</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_RduThermal_CoolantTemperature</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>-40</V>
+                            <V>1</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_RduThermal_MaxTorqueAvailable</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>0.0625</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_RduThermal_MinTorqueAvailable</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>0.0625</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>SG_TextTable</SHORT-NAME>
+              <ELEMENTS>
+                <COMPU-METHOD>
+                  <SHORT-NAME>TT_MotorMode</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="EN">Drive unit modes: CAAM VCS_MotBaseStatus.motMode.</L-2>
+                  </DESC>
+                  <CATEGORY>TEXTTABLE</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>NOT_INITIALIZED</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">1</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">1</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>PRECHARGE</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">2</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">2</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>STANDBY</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">3</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">3</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>HV_STANDBY</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">4</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">4</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>TORQUE_CONTROL</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">5</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">5</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>SPEED_CONTROL</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">6</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">6</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>SHUT_DOWN</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">7</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">7</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>POWER_DOWN</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">8</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">8</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>CALIBRATION</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">9</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">9</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>FAULT</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">10</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">10</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>ACTIVE_SHORT_CIRCUIT</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">11</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">11</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>DISCHARGE</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">12</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">12</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>VOLTAGE_CONTROL</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">13</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">13</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>OFFSET_CALIBRATION</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">14</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">14</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>CHARGE_BUCK</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">15</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">15</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>PRECHARGE_BOOST</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">16</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">16</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>SUPERCHARGE_BOOST</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">17</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">17</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>CHARGE_READY</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">18</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">18</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>CHARGE_DISCHARGE</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">19</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">19</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>CHARGE_FAILURE</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">20</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">20</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>AUX_HEAT</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>SG_Unit</SHORT-NAME>
+              <ELEMENTS>
+                <UNIT>
+                  <SHORT-NAME>SG_SzVehicleState_ScenarioTimeMs</SHORT-NAME>
+                  <DISPLAY-NAME>ms</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_RduCommand_TorqueRequest</SHORT-NAME>
+                  <DISPLAY-NAME>Nm</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_RduStatus_MotorTorque</SHORT-NAME>
+                  <DISPLAY-NAME>Nm</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_RduStatus_MotorSpeed</SHORT-NAME>
+                  <DISPLAY-NAME>rpm</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_RduStatus_MotorPower</SHORT-NAME>
+                  <DISPLAY-NAME>kW</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_RduThermal_MotorTemperature</SHORT-NAME>
+                  <DISPLAY-NAME>Celsius</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_RduThermal_CoolantTemperature</SHORT-NAME>
+                  <DISPLAY-NAME>Celsius</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_RduThermal_MaxTorqueAvailable</SHORT-NAME>
+                  <DISPLAY-NAME>Nm</DISPLAY-NAME>
+                </UNIT>
+                <UNIT>
+                  <SHORT-NAME>SG_RduThermal_MinTorqueAvailable</SHORT-NAME>
+                  <DISPLAY-NAME>Nm</DISPLAY-NAME>
+                </UNIT>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

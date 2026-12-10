@@ -1,0 +1,175 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "ParkingBrakeControl",
+  "type": "application",
+  "description": "The two rear caliper actuators: apply, release and the actuator state. (ParkingBrake, rear axle, brake calipers).",
+  "ports": [
+    {
+      "name": "EpbStatus",
+      "direction": "provided",
+      "port-interface": "IfEpbStatus",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfEpbStatus/ActuatorState",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfEpbStatus/Engaged",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfEpbStatus/AutoApplyEnabled",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "EpbCommand",
+      "direction": "required",
+      "port-interface": "IfEpbCommand",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfEpbCommand/SwitchRequest",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfEpbCommand/AutoApplyEnable",
+          "init-value": {
+            "kind": "numerical",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "ParkingBrakeControl_Init",
+        "symbol": "ParkingBrakeControl_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "ParkingBrakeControl_Main",
+        "symbol": "ParkingBrakeControl_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_EpbCommand_SwitchRequest",
+            "data-element": "SwitchRequest",
+            "r-port-prototype": "EpbCommand"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_EpbCommand_AutoApplyEnable",
+            "data-element": "AutoApplyEnable",
+            "r-port-prototype": "EpbCommand"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_EpbStatus_ActuatorState",
+            "data-element": "ActuatorState",
+            "p-port-prototype": "EpbStatus"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_EpbStatus_Engaged",
+            "data-element": "Engaged",
+            "p-port-prototype": "EpbStatus"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_EpbStatus_AutoApplyEnabled",
+            "data-element": "AutoApplyEnabled",
+            "p-port-prototype": "EpbStatus"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "ParkingBrakeControlInitEvent",
+        "start-on-event": "ParkingBrakeControl_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "ParkingBrakeControlMainTiming",
+        "start-on-event": "ParkingBrakeControl_Main",
+        "period": 0.01,
+        "offset": 0
+      }
+    ]
+  }
+}

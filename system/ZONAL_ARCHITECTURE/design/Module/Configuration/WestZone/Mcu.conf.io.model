@@ -1,0 +1,202 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "Mcu",
+    "definition": "Mcu",
+    "ecu": "WestZone",
+    "containers": [
+      {
+        "definition": "McuGeneralConfiguration",
+        "name": "McuGeneralConfiguration",
+        "conf-param-values": [
+          {
+            "type": "boolean",
+            "definition": "McuGeneralConfiguration/McuDevErrorDetect",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "McuGeneralConfiguration/McuGetRamStateApi",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "McuGeneralConfiguration/McuInitClock",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "McuGeneralConfiguration/McuNoPll",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "McuGeneralConfiguration/McuPerformResetApi",
+            "value": true
+          },
+          {
+            "type": "boolean",
+            "definition": "McuGeneralConfiguration/McuVersionInfoApi",
+            "value": true
+          }
+        ],
+        "conf-refer-values": [],
+        "containers": []
+      },
+      {
+        "definition": "McuModuleConfiguration",
+        "name": "McuModuleConfiguration",
+        "conf-param-values": [
+          {
+            "type": "enum",
+            "definition": "McuModuleConfiguration/McuClockSrcFailureNotification",
+            "value": "DISABLED"
+          },
+          {
+            "type": "integer",
+            "definition": "McuModuleConfiguration/McuResetSetting",
+            "value": 1
+          },
+          {
+            "type": "integer",
+            "definition": "McuModuleConfiguration/McuRamSectors",
+            "value": 1
+          },
+          {
+            "type": "integer",
+            "definition": "McuModuleConfiguration/McuNumberOfMcuModes",
+            "value": 2
+          }
+        ],
+        "containers": [
+          {
+            "definition": "McuModuleConfiguration/McuClockSettingConfig",
+            "name": "Default",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "McuModuleConfiguration/McuClockSettingConfig/McuClockSettingId",
+                "value": 0
+              }
+            ],
+            "containers": [
+              {
+                "definition": "McuModuleConfiguration/McuClockSettingConfig/McuClockReferencePoint",
+                "name": "CoreClock",
+                "conf-param-values": [
+                  {
+                    "type": "float",
+                    "definition": "McuModuleConfiguration/McuClockSettingConfig/McuClockReferencePoint/McuClockReferencePointFrequency",
+                    "value": 100000000
+                  }
+                ],
+                "conf-refer-values": [],
+                "containers": []
+              }
+            ],
+            "conf-refer-values": []
+          },
+          {
+            "definition": "McuModuleConfiguration/McuRamSectorSettingConf",
+            "name": "Sector0",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "McuModuleConfiguration/McuRamSectorSettingConf/McuRamDefaultValue",
+                "value": 0
+              },
+              {
+                "type": "integer",
+                "definition": "McuModuleConfiguration/McuRamSectorSettingConf/McuRamSectionBaseAddress",
+                "value": 0
+              },
+              {
+                "type": "integer",
+                "definition": "McuModuleConfiguration/McuRamSectorSettingConf/McuRamSectionSize",
+                "value": 256
+              },
+              {
+                "type": "integer",
+                "definition": "McuModuleConfiguration/McuRamSectorSettingConf/McuRamSectionWriteSize",
+                "value": 8
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          },
+          {
+            "definition": "McuModuleConfiguration/McuModeSettingConf",
+            "name": "Normal",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "McuModuleConfiguration/McuModeSettingConf/McuMode",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "McuModuleConfiguration/McuModeSettingConf/McuLowPowerMode",
+                "value": false
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          },
+          {
+            "definition": "McuModuleConfiguration/McuModeSettingConf",
+            "name": "Sleep",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "McuModuleConfiguration/McuModeSettingConf/McuMode",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "McuModuleConfiguration/McuModeSettingConf/McuLowPowerMode",
+                "value": true
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          }
+        ],
+        "conf-refer-values": []
+      },
+      {
+        "definition": "McuPublishedInformation",
+        "name": "McuPublishedInformation",
+        "containers": [
+          {
+            "definition": "McuPublishedInformation/McuResetReasonConf",
+            "name": "PowerOn",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "McuPublishedInformation/McuResetReasonConf/McuResetReason",
+                "value": 0
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          },
+          {
+            "definition": "McuPublishedInformation/McuResetReasonConf",
+            "name": "Software",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "McuPublishedInformation/McuResetReasonConf/McuResetReason",
+                "value": 2
+              }
+            ],
+            "conf-refer-values": [],
+            "containers": []
+          }
+        ],
+        "conf-param-values": [],
+        "conf-refer-values": []
+      }
+    ]
+  }
+}

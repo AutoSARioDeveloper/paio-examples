@@ -1,0 +1,4064 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "name": "SystemModel",
+    "created": "2026-11-30T09:00:00.000Z",
+    "modified": "2026-11-30T09:00:00.000Z"
+  },
+  "system": {
+    "name": "ZONAL_ARCH",
+    "version": "1.0.0",
+    "description": "Zonal architecture example: one Vehicle Computer (AUTOSAR AP) and three zone controllers (AUTOSAR CP) on SOME/IP, each zone with the powertrain, energy and chassis edge ECUs (AUTOSAR CP) of its area on its CAN FD bus.",
+    "root-sw-composition": "ZONAL_ARCH",
+    "ecus": [
+      {
+        "name": "VehicleComputer",
+        "type": "hpc"
+      },
+      {
+        "name": "WestZone",
+        "type": "ecu"
+      },
+      {
+        "name": "EastZone",
+        "type": "ecu"
+      },
+      {
+        "name": "SouthZone",
+        "type": "ecu"
+      },
+      {
+        "name": "FrontDriveUnit",
+        "type": "ecu"
+      },
+      {
+        "name": "PowerSteering",
+        "type": "ecu"
+      },
+      {
+        "name": "BrakeControl",
+        "type": "ecu"
+      },
+      {
+        "name": "BatteryManagement",
+        "type": "ecu"
+      },
+      {
+        "name": "ChargeControl",
+        "type": "ecu"
+      },
+      {
+        "name": "RearDriveUnit",
+        "type": "ecu"
+      },
+      {
+        "name": "ParkingBrake",
+        "type": "ecu"
+      }
+    ],
+    "system-mapping": {
+      "swc-ecu-mappings": [
+        {
+          "swc": "VehicleComputer",
+          "ecu": "VehicleComputer"
+        },
+        {
+          "swc": "WestZone",
+          "ecu": "WestZone"
+        },
+        {
+          "swc": "EastZone",
+          "ecu": "EastZone"
+        },
+        {
+          "swc": "SouthZone",
+          "ecu": "SouthZone"
+        },
+        {
+          "swc": "FrontDriveUnit",
+          "ecu": "FrontDriveUnit"
+        },
+        {
+          "swc": "PowerSteering",
+          "ecu": "PowerSteering"
+        },
+        {
+          "swc": "BrakeControl",
+          "ecu": "BrakeControl"
+        },
+        {
+          "swc": "BatteryManagement",
+          "ecu": "BatteryManagement"
+        },
+        {
+          "swc": "ChargeControl",
+          "ecu": "ChargeControl"
+        },
+        {
+          "swc": "RearDriveUnit",
+          "ecu": "RearDriveUnit"
+        },
+        {
+          "swc": "ParkingBrake",
+          "ecu": "ParkingBrake"
+        }
+      ],
+      "data-mappings": [
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZonePowerManager",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "WzVehicleState",
+          "data-element-name": "ScenarioTimeMs",
+          "signal-name": "WzVehicleState_ScenarioTimeMs",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZonePowerManager",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "WzVehicleState",
+          "data-element-name": "PowerOptimizeLevel",
+          "signal-name": "WzVehicleState_PowerOptimizeLevel",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "FrontInverterControl",
+          "composition-ref": "Composition/FrontDriveUnit",
+          "port-name": "WzVehicleState",
+          "data-element-name": "ScenarioTimeMs",
+          "signal-name": "WzVehicleState_ScenarioTimeMs",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "FrontInverterControl",
+          "composition-ref": "Composition/FrontDriveUnit",
+          "port-name": "WzVehicleState",
+          "data-element-name": "PowerOptimizeLevel",
+          "signal-name": "WzVehicleState_PowerOptimizeLevel",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SteeringAngleSensing",
+          "composition-ref": "Composition/PowerSteering",
+          "port-name": "WzVehicleState",
+          "data-element-name": "ScenarioTimeMs",
+          "signal-name": "WzVehicleState_ScenarioTimeMs",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SteeringAngleSensing",
+          "composition-ref": "Composition/PowerSteering",
+          "port-name": "WzVehicleState",
+          "data-element-name": "PowerOptimizeLevel",
+          "signal-name": "WzVehicleState_PowerOptimizeLevel",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WheelSpeedSensing",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "WzVehicleState",
+          "data-element-name": "ScenarioTimeMs",
+          "signal-name": "WzVehicleState_ScenarioTimeMs",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WheelSpeedSensing",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "WzVehicleState",
+          "data-element-name": "PowerOptimizeLevel",
+          "signal-name": "WzVehicleState_PowerOptimizeLevel",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "BrakeActuation",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "WzVehicleState",
+          "data-element-name": "ScenarioTimeMs",
+          "signal-name": "WzVehicleState_ScenarioTimeMs",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "BrakeActuation",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "WzVehicleState",
+          "data-element-name": "PowerOptimizeLevel",
+          "signal-name": "WzVehicleState_PowerOptimizeLevel",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneDriveMotor",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "FduCommand",
+          "data-element-name": "ModeRequest",
+          "signal-name": "FduCommand_ModeRequest",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneDriveMotor",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "FduCommand",
+          "data-element-name": "TorqueRequest",
+          "signal-name": "FduCommand_TorqueRequest",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "FrontInverterControl",
+          "composition-ref": "Composition/FrontDriveUnit",
+          "port-name": "FduCommand",
+          "data-element-name": "ModeRequest",
+          "signal-name": "FduCommand_ModeRequest",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "FrontInverterControl",
+          "composition-ref": "Composition/FrontDriveUnit",
+          "port-name": "FduCommand",
+          "data-element-name": "TorqueRequest",
+          "signal-name": "FduCommand_TorqueRequest",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "FrontInverterControl",
+          "composition-ref": "Composition/FrontDriveUnit",
+          "port-name": "FduStatus",
+          "data-element-name": "Mode",
+          "signal-name": "FduStatus_Mode",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "FrontInverterControl",
+          "composition-ref": "Composition/FrontDriveUnit",
+          "port-name": "FduStatus",
+          "data-element-name": "MotorTorque",
+          "signal-name": "FduStatus_MotorTorque",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "FrontInverterControl",
+          "composition-ref": "Composition/FrontDriveUnit",
+          "port-name": "FduStatus",
+          "data-element-name": "MotorSpeed",
+          "signal-name": "FduStatus_MotorSpeed",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "FrontInverterControl",
+          "composition-ref": "Composition/FrontDriveUnit",
+          "port-name": "FduStatus",
+          "data-element-name": "MotorPower",
+          "signal-name": "FduStatus_MotorPower",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneDriveMotor",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "FduStatus",
+          "data-element-name": "Mode",
+          "signal-name": "FduStatus_Mode",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneDriveMotor",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "FduStatus",
+          "data-element-name": "MotorTorque",
+          "signal-name": "FduStatus_MotorTorque",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneDriveMotor",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "FduStatus",
+          "data-element-name": "MotorSpeed",
+          "signal-name": "FduStatus_MotorSpeed",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneDriveMotor",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "FduStatus",
+          "data-element-name": "MotorPower",
+          "signal-name": "FduStatus_MotorPower",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "FrontMotorMonitor",
+          "composition-ref": "Composition/FrontDriveUnit",
+          "port-name": "FduThermal",
+          "data-element-name": "MotorTemperature",
+          "signal-name": "FduThermal_MotorTemperature",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "FrontMotorMonitor",
+          "composition-ref": "Composition/FrontDriveUnit",
+          "port-name": "FduThermal",
+          "data-element-name": "CoolantTemperature",
+          "signal-name": "FduThermal_CoolantTemperature",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "FrontMotorMonitor",
+          "composition-ref": "Composition/FrontDriveUnit",
+          "port-name": "FduThermal",
+          "data-element-name": "MaxTorqueAvailable",
+          "signal-name": "FduThermal_MaxTorqueAvailable",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "FrontMotorMonitor",
+          "composition-ref": "Composition/FrontDriveUnit",
+          "port-name": "FduThermal",
+          "data-element-name": "MinTorqueAvailable",
+          "signal-name": "FduThermal_MinTorqueAvailable",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "FrontMotorMonitor",
+          "composition-ref": "Composition/FrontDriveUnit",
+          "port-name": "FduThermal",
+          "data-element-name": "Derating",
+          "signal-name": "FduThermal_Derating",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneDriveMotor",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "FduThermal",
+          "data-element-name": "MotorTemperature",
+          "signal-name": "FduThermal_MotorTemperature",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneDriveMotor",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "FduThermal",
+          "data-element-name": "CoolantTemperature",
+          "signal-name": "FduThermal_CoolantTemperature",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneDriveMotor",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "FduThermal",
+          "data-element-name": "MaxTorqueAvailable",
+          "signal-name": "FduThermal_MaxTorqueAvailable",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneDriveMotor",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "FduThermal",
+          "data-element-name": "MinTorqueAvailable",
+          "signal-name": "FduThermal_MinTorqueAvailable",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneDriveMotor",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "FduThermal",
+          "data-element-name": "Derating",
+          "signal-name": "FduThermal_Derating",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneSteering",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "EpsCommand",
+          "data-element-name": "OverlayTorqueRequest",
+          "signal-name": "EpsCommand_OverlayTorqueRequest",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneSteering",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "EpsCommand",
+          "data-element-name": "OverlayEnable",
+          "signal-name": "EpsCommand_OverlayEnable",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SteeringAssistControl",
+          "composition-ref": "Composition/PowerSteering",
+          "port-name": "EpsCommand",
+          "data-element-name": "OverlayTorqueRequest",
+          "signal-name": "EpsCommand_OverlayTorqueRequest",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SteeringAssistControl",
+          "composition-ref": "Composition/PowerSteering",
+          "port-name": "EpsCommand",
+          "data-element-name": "OverlayEnable",
+          "signal-name": "EpsCommand_OverlayEnable",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SteeringAngleSensing",
+          "composition-ref": "Composition/PowerSteering",
+          "port-name": "EpsAngle",
+          "data-element-name": "SteeringWheelAngle",
+          "signal-name": "EpsAngle_SteeringWheelAngle",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SteeringAngleSensing",
+          "composition-ref": "Composition/PowerSteering",
+          "port-name": "EpsAngle",
+          "data-element-name": "SteeringAngleSpeed",
+          "signal-name": "EpsAngle_SteeringAngleSpeed",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneSteering",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "EpsAngle",
+          "data-element-name": "SteeringWheelAngle",
+          "signal-name": "EpsAngle_SteeringWheelAngle",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneSteering",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "EpsAngle",
+          "data-element-name": "SteeringAngleSpeed",
+          "signal-name": "EpsAngle_SteeringAngleSpeed",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SteeringAssistControl",
+          "composition-ref": "Composition/PowerSteering",
+          "port-name": "EpsStatus",
+          "data-element-name": "DriverTorque",
+          "signal-name": "EpsStatus_DriverTorque",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SteeringAssistControl",
+          "composition-ref": "Composition/PowerSteering",
+          "port-name": "EpsStatus",
+          "data-element-name": "AssistTorque",
+          "signal-name": "EpsStatus_AssistTorque",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SteeringAssistControl",
+          "composition-ref": "Composition/PowerSteering",
+          "port-name": "EpsStatus",
+          "data-element-name": "OverlayTorque",
+          "signal-name": "EpsStatus_OverlayTorque",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SteeringAssistControl",
+          "composition-ref": "Composition/PowerSteering",
+          "port-name": "EpsStatus",
+          "data-element-name": "OverlayActive",
+          "signal-name": "EpsStatus_OverlayActive",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneSteering",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "EpsStatus",
+          "data-element-name": "DriverTorque",
+          "signal-name": "EpsStatus_DriverTorque",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneSteering",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "EpsStatus",
+          "data-element-name": "AssistTorque",
+          "signal-name": "EpsStatus_AssistTorque",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneSteering",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "EpsStatus",
+          "data-element-name": "OverlayTorque",
+          "signal-name": "EpsStatus_OverlayTorque",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneSteering",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "EpsStatus",
+          "data-element-name": "OverlayActive",
+          "signal-name": "EpsStatus_OverlayActive",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneBrake",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "BrkCommand",
+          "data-element-name": "AbsEnable",
+          "signal-name": "BrkCommand_AbsEnable",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneBrake",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "BrkCommand",
+          "data-element-name": "EscEnable",
+          "signal-name": "BrkCommand_EscEnable",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneBrake",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "BrkCommand",
+          "data-element-name": "TcsEnable",
+          "signal-name": "BrkCommand_TcsEnable",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StabilityControl",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "BrkCommand",
+          "data-element-name": "AbsEnable",
+          "signal-name": "BrkCommand_AbsEnable",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StabilityControl",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "BrkCommand",
+          "data-element-name": "EscEnable",
+          "signal-name": "BrkCommand_EscEnable",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StabilityControl",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "BrkCommand",
+          "data-element-name": "TcsEnable",
+          "signal-name": "BrkCommand_TcsEnable",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WheelSpeedSensing",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "BrkWheelSpeed",
+          "data-element-name": "VehicleSpeed",
+          "signal-name": "BrkWheelSpeed_VehicleSpeed",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WheelSpeedSensing",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "BrkWheelSpeed",
+          "data-element-name": "WheelSpeedFrontLeft",
+          "signal-name": "BrkWheelSpeed_WheelSpeedFrontLeft",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WheelSpeedSensing",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "BrkWheelSpeed",
+          "data-element-name": "WheelSpeedFrontRight",
+          "signal-name": "BrkWheelSpeed_WheelSpeedFrontRight",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WheelSpeedSensing",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "BrkWheelSpeed",
+          "data-element-name": "WheelSpeedRearLeft",
+          "signal-name": "BrkWheelSpeed_WheelSpeedRearLeft",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WheelSpeedSensing",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "BrkWheelSpeed",
+          "data-element-name": "WheelSpeedRearRight",
+          "signal-name": "BrkWheelSpeed_WheelSpeedRearRight",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneBrake",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "BrkWheelSpeed",
+          "data-element-name": "VehicleSpeed",
+          "signal-name": "BrkWheelSpeed_VehicleSpeed",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneBrake",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "BrkWheelSpeed",
+          "data-element-name": "WheelSpeedFrontLeft",
+          "signal-name": "BrkWheelSpeed_WheelSpeedFrontLeft",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneBrake",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "BrkWheelSpeed",
+          "data-element-name": "WheelSpeedFrontRight",
+          "signal-name": "BrkWheelSpeed_WheelSpeedFrontRight",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneBrake",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "BrkWheelSpeed",
+          "data-element-name": "WheelSpeedRearLeft",
+          "signal-name": "BrkWheelSpeed_WheelSpeedRearLeft",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneBrake",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "BrkWheelSpeed",
+          "data-element-name": "WheelSpeedRearRight",
+          "signal-name": "BrkWheelSpeed_WheelSpeedRearRight",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SteeringAssistControl",
+          "composition-ref": "Composition/PowerSteering",
+          "port-name": "BrkWheelSpeed",
+          "data-element-name": "VehicleSpeed",
+          "signal-name": "BrkWheelSpeed_VehicleSpeed",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SteeringAssistControl",
+          "composition-ref": "Composition/PowerSteering",
+          "port-name": "BrkWheelSpeed",
+          "data-element-name": "WheelSpeedFrontLeft",
+          "signal-name": "BrkWheelSpeed_WheelSpeedFrontLeft",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SteeringAssistControl",
+          "composition-ref": "Composition/PowerSteering",
+          "port-name": "BrkWheelSpeed",
+          "data-element-name": "WheelSpeedFrontRight",
+          "signal-name": "BrkWheelSpeed_WheelSpeedFrontRight",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SteeringAssistControl",
+          "composition-ref": "Composition/PowerSteering",
+          "port-name": "BrkWheelSpeed",
+          "data-element-name": "WheelSpeedRearLeft",
+          "signal-name": "BrkWheelSpeed_WheelSpeedRearLeft",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SteeringAssistControl",
+          "composition-ref": "Composition/PowerSteering",
+          "port-name": "BrkWheelSpeed",
+          "data-element-name": "WheelSpeedRearRight",
+          "signal-name": "BrkWheelSpeed_WheelSpeedRearRight",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "BrakeActuation",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "BrkPedal",
+          "data-element-name": "PedalPosition",
+          "signal-name": "BrkPedal_PedalPosition",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "BrakeActuation",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "BrkPedal",
+          "data-element-name": "MasterCylinderPressure",
+          "signal-name": "BrkPedal_MasterCylinderPressure",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "BrakeActuation",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "BrkPedal",
+          "data-element-name": "EmergencyBraking",
+          "signal-name": "BrkPedal_EmergencyBraking",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneBrake",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "BrkPedal",
+          "data-element-name": "PedalPosition",
+          "signal-name": "BrkPedal_PedalPosition",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneBrake",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "BrkPedal",
+          "data-element-name": "MasterCylinderPressure",
+          "signal-name": "BrkPedal_MasterCylinderPressure",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneBrake",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "BrkPedal",
+          "data-element-name": "EmergencyBraking",
+          "signal-name": "BrkPedal_EmergencyBraking",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StabilityControl",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "BrkStability",
+          "data-element-name": "AbsEnabled",
+          "signal-name": "BrkStability_AbsEnabled",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StabilityControl",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "BrkStability",
+          "data-element-name": "AbsEngaged",
+          "signal-name": "BrkStability_AbsEngaged",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StabilityControl",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "BrkStability",
+          "data-element-name": "AbsError",
+          "signal-name": "BrkStability_AbsError",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StabilityControl",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "BrkStability",
+          "data-element-name": "EscEnabled",
+          "signal-name": "BrkStability_EscEnabled",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StabilityControl",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "BrkStability",
+          "data-element-name": "EscEngaged",
+          "signal-name": "BrkStability_EscEngaged",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StabilityControl",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "BrkStability",
+          "data-element-name": "EscError",
+          "signal-name": "BrkStability_EscError",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StabilityControl",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "BrkStability",
+          "data-element-name": "TcsEnabled",
+          "signal-name": "BrkStability_TcsEnabled",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StabilityControl",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "BrkStability",
+          "data-element-name": "TcsEngaged",
+          "signal-name": "BrkStability_TcsEngaged",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StabilityControl",
+          "composition-ref": "Composition/BrakeControl",
+          "port-name": "BrkStability",
+          "data-element-name": "TcsError",
+          "signal-name": "BrkStability_TcsError",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneBrake",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "BrkStability",
+          "data-element-name": "AbsEnabled",
+          "signal-name": "BrkStability_AbsEnabled",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneBrake",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "BrkStability",
+          "data-element-name": "AbsEngaged",
+          "signal-name": "BrkStability_AbsEngaged",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneBrake",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "BrkStability",
+          "data-element-name": "AbsError",
+          "signal-name": "BrkStability_AbsError",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneBrake",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "BrkStability",
+          "data-element-name": "EscEnabled",
+          "signal-name": "BrkStability_EscEnabled",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneBrake",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "BrkStability",
+          "data-element-name": "EscEngaged",
+          "signal-name": "BrkStability_EscEngaged",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneBrake",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "BrkStability",
+          "data-element-name": "EscError",
+          "signal-name": "BrkStability_EscError",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneBrake",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "BrkStability",
+          "data-element-name": "TcsEnabled",
+          "signal-name": "BrkStability_TcsEnabled",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneBrake",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "BrkStability",
+          "data-element-name": "TcsEngaged",
+          "signal-name": "BrkStability_TcsEngaged",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZoneBrake",
+          "composition-ref": "Composition/WestZone",
+          "port-name": "BrkStability",
+          "data-element-name": "TcsError",
+          "signal-name": "BrkStability_TcsError",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZonePowerManager",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "EzVehicleState",
+          "data-element-name": "ScenarioTimeMs",
+          "signal-name": "EzVehicleState_ScenarioTimeMs",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZonePowerManager",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "EzVehicleState",
+          "data-element-name": "PowerOptimizeLevel",
+          "signal-name": "EzVehicleState_PowerOptimizeLevel",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StateEstimator",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "EzVehicleState",
+          "data-element-name": "ScenarioTimeMs",
+          "signal-name": "EzVehicleState_ScenarioTimeMs",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StateEstimator",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "EzVehicleState",
+          "data-element-name": "PowerOptimizeLevel",
+          "signal-name": "EzVehicleState_PowerOptimizeLevel",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargePortControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "EzVehicleState",
+          "data-element-name": "ScenarioTimeMs",
+          "signal-name": "EzVehicleState_ScenarioTimeMs",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargePortControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "EzVehicleState",
+          "data-element-name": "PowerOptimizeLevel",
+          "signal-name": "EzVehicleState_PowerOptimizeLevel",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsCommand",
+          "data-element-name": "HighVoltageRequest",
+          "signal-name": "BmsCommand_HighVoltageRequest",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ContactorControl",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsCommand",
+          "data-element-name": "HighVoltageRequest",
+          "signal-name": "BmsCommand_HighVoltageRequest",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ContactorControl",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsHv",
+          "data-element-name": "HighVoltageStatus",
+          "signal-name": "BmsHv_HighVoltageStatus",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ContactorControl",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsHv",
+          "data-element-name": "PositiveContactorClosed",
+          "signal-name": "BmsHv_PositiveContactorClosed",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ContactorControl",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsHv",
+          "data-element-name": "NegativeContactorClosed",
+          "signal-name": "BmsHv_NegativeContactorClosed",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ContactorControl",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsHv",
+          "data-element-name": "PrechargeContactorClosed",
+          "signal-name": "BmsHv_PrechargeContactorClosed",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ContactorControl",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsHv",
+          "data-element-name": "DcLinkVoltage",
+          "signal-name": "BmsHv_DcLinkVoltage",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsHv",
+          "data-element-name": "HighVoltageStatus",
+          "signal-name": "BmsHv_HighVoltageStatus",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsHv",
+          "data-element-name": "PositiveContactorClosed",
+          "signal-name": "BmsHv_PositiveContactorClosed",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsHv",
+          "data-element-name": "NegativeContactorClosed",
+          "signal-name": "BmsHv_NegativeContactorClosed",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsHv",
+          "data-element-name": "PrechargeContactorClosed",
+          "signal-name": "BmsHv_PrechargeContactorClosed",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsHv",
+          "data-element-name": "DcLinkVoltage",
+          "signal-name": "BmsHv_DcLinkVoltage",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StateEstimator",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsPack",
+          "data-element-name": "StateOfCharge",
+          "signal-name": "BmsPack_StateOfCharge",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StateEstimator",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsPack",
+          "data-element-name": "StateOfChargeDisplayed",
+          "signal-name": "BmsPack_StateOfChargeDisplayed",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StateEstimator",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsPack",
+          "data-element-name": "StateOfHealth",
+          "signal-name": "BmsPack_StateOfHealth",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StateEstimator",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsPack",
+          "data-element-name": "PackVoltage",
+          "signal-name": "BmsPack_PackVoltage",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StateEstimator",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsPack",
+          "data-element-name": "PackCurrent",
+          "signal-name": "BmsPack_PackCurrent",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StateEstimator",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsPack",
+          "data-element-name": "MaxChargePower",
+          "signal-name": "BmsPack_MaxChargePower",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StateEstimator",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsPack",
+          "data-element-name": "MaxDischargePower",
+          "signal-name": "BmsPack_MaxDischargePower",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StateEstimator",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsPack",
+          "data-element-name": "MaxChargeCurrent",
+          "signal-name": "BmsPack_MaxChargeCurrent",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StateEstimator",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsPack",
+          "data-element-name": "MaxChargeVoltage",
+          "signal-name": "BmsPack_MaxChargeVoltage",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StateEstimator",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsPack",
+          "data-element-name": "ChargeAllowed",
+          "signal-name": "BmsPack_ChargeAllowed",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsPack",
+          "data-element-name": "StateOfCharge",
+          "signal-name": "BmsPack_StateOfCharge",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsPack",
+          "data-element-name": "StateOfChargeDisplayed",
+          "signal-name": "BmsPack_StateOfChargeDisplayed",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsPack",
+          "data-element-name": "StateOfHealth",
+          "signal-name": "BmsPack_StateOfHealth",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsPack",
+          "data-element-name": "PackVoltage",
+          "signal-name": "BmsPack_PackVoltage",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsPack",
+          "data-element-name": "PackCurrent",
+          "signal-name": "BmsPack_PackCurrent",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsPack",
+          "data-element-name": "MaxChargePower",
+          "signal-name": "BmsPack_MaxChargePower",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsPack",
+          "data-element-name": "MaxDischargePower",
+          "signal-name": "BmsPack_MaxDischargePower",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsPack",
+          "data-element-name": "MaxChargeCurrent",
+          "signal-name": "BmsPack_MaxChargeCurrent",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsPack",
+          "data-element-name": "MaxChargeVoltage",
+          "signal-name": "BmsPack_MaxChargeVoltage",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsPack",
+          "data-element-name": "ChargeAllowed",
+          "signal-name": "BmsPack_ChargeAllowed",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargeSessionControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "BmsPack",
+          "data-element-name": "StateOfCharge",
+          "signal-name": "BmsPack_StateOfCharge",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargeSessionControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "BmsPack",
+          "data-element-name": "StateOfChargeDisplayed",
+          "signal-name": "BmsPack_StateOfChargeDisplayed",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargeSessionControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "BmsPack",
+          "data-element-name": "StateOfHealth",
+          "signal-name": "BmsPack_StateOfHealth",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargeSessionControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "BmsPack",
+          "data-element-name": "PackVoltage",
+          "signal-name": "BmsPack_PackVoltage",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargeSessionControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "BmsPack",
+          "data-element-name": "PackCurrent",
+          "signal-name": "BmsPack_PackCurrent",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargeSessionControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "BmsPack",
+          "data-element-name": "MaxChargePower",
+          "signal-name": "BmsPack_MaxChargePower",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargeSessionControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "BmsPack",
+          "data-element-name": "MaxDischargePower",
+          "signal-name": "BmsPack_MaxDischargePower",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargeSessionControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "BmsPack",
+          "data-element-name": "MaxChargeCurrent",
+          "signal-name": "BmsPack_MaxChargeCurrent",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargeSessionControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "BmsPack",
+          "data-element-name": "MaxChargeVoltage",
+          "signal-name": "BmsPack_MaxChargeVoltage",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargeSessionControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "BmsPack",
+          "data-element-name": "ChargeAllowed",
+          "signal-name": "BmsPack_ChargeAllowed",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "CellMonitor",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsCell",
+          "data-element-name": "CellVoltageMin",
+          "signal-name": "BmsCell_CellVoltageMin",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "CellMonitor",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsCell",
+          "data-element-name": "CellVoltageMax",
+          "signal-name": "BmsCell_CellVoltageMax",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "CellMonitor",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsCell",
+          "data-element-name": "CellIdMin",
+          "signal-name": "BmsCell_CellIdMin",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "CellMonitor",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsCell",
+          "data-element-name": "CellIdMax",
+          "signal-name": "BmsCell_CellIdMax",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "CellMonitor",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsCell",
+          "data-element-name": "TemperatureMin",
+          "signal-name": "BmsCell_TemperatureMin",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "CellMonitor",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsCell",
+          "data-element-name": "TemperatureMax",
+          "signal-name": "BmsCell_TemperatureMax",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "CellMonitor",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "BmsCell",
+          "data-element-name": "TemperatureAverage",
+          "signal-name": "BmsCell_TemperatureAverage",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsCell",
+          "data-element-name": "CellVoltageMin",
+          "signal-name": "BmsCell_CellVoltageMin",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsCell",
+          "data-element-name": "CellVoltageMax",
+          "signal-name": "BmsCell_CellVoltageMax",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsCell",
+          "data-element-name": "CellIdMin",
+          "signal-name": "BmsCell_CellIdMin",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsCell",
+          "data-element-name": "CellIdMax",
+          "signal-name": "BmsCell_CellIdMax",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsCell",
+          "data-element-name": "TemperatureMin",
+          "signal-name": "BmsCell_TemperatureMin",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsCell",
+          "data-element-name": "TemperatureMax",
+          "signal-name": "BmsCell_TemperatureMax",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneTractionBattery",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "BmsCell",
+          "data-element-name": "TemperatureAverage",
+          "signal-name": "BmsCell_TemperatureAverage",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneCharging",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "ChgPortCommand",
+          "data-element-name": "FlapOpenRequest",
+          "signal-name": "ChgPortCommand_FlapOpenRequest",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneCharging",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "ChgPortCommand",
+          "data-element-name": "CableLockRequest",
+          "signal-name": "ChgPortCommand_CableLockRequest",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargePortControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "ChgPortCommand",
+          "data-element-name": "FlapOpenRequest",
+          "signal-name": "ChgPortCommand_FlapOpenRequest",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargePortControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "ChgPortCommand",
+          "data-element-name": "CableLockRequest",
+          "signal-name": "ChgPortCommand_CableLockRequest",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneCharging",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "ChgSessionCommand",
+          "data-element-name": "ChargeRequest",
+          "signal-name": "ChgSessionCommand_ChargeRequest",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneCharging",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "ChgSessionCommand",
+          "data-element-name": "ChargeLimit",
+          "signal-name": "ChgSessionCommand_ChargeLimit",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargeSessionControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "ChgSessionCommand",
+          "data-element-name": "ChargeRequest",
+          "signal-name": "ChgSessionCommand_ChargeRequest",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargeSessionControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "ChgSessionCommand",
+          "data-element-name": "ChargeLimit",
+          "signal-name": "ChgSessionCommand_ChargeLimit",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargePortControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "ChgPort",
+          "data-element-name": "FlapOpen",
+          "signal-name": "ChgPort_FlapOpen",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargePortControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "ChgPort",
+          "data-element-name": "CableConnected",
+          "signal-name": "ChgPort_CableConnected",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargePortControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "ChgPort",
+          "data-element-name": "CableLocked",
+          "signal-name": "ChgPort_CableLocked",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneCharging",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "ChgPort",
+          "data-element-name": "FlapOpen",
+          "signal-name": "ChgPort_FlapOpen",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneCharging",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "ChgPort",
+          "data-element-name": "CableConnected",
+          "signal-name": "ChgPort_CableConnected",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneCharging",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "ChgPort",
+          "data-element-name": "CableLocked",
+          "signal-name": "ChgPort_CableLocked",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargeSessionControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "ChgSession",
+          "data-element-name": "Indicator",
+          "signal-name": "ChgSession_Indicator",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargeSessionControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "ChgSession",
+          "data-element-name": "Charging",
+          "signal-name": "ChgSession_Charging",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargeSessionControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "ChgSession",
+          "data-element-name": "ChargeCurrent",
+          "signal-name": "ChgSession_ChargeCurrent",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargeSessionControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "ChgSession",
+          "data-element-name": "ChargeVoltage",
+          "signal-name": "ChgSession_ChargeVoltage",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargeSessionControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "ChgSession",
+          "data-element-name": "StationMaxCurrent",
+          "signal-name": "ChgSession_StationMaxCurrent",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargeSessionControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "ChgSession",
+          "data-element-name": "TimeToComplete",
+          "signal-name": "ChgSession_TimeToComplete",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ChargeSessionControl",
+          "composition-ref": "Composition/ChargeControl",
+          "port-name": "ChgSession",
+          "data-element-name": "ChargeLimit",
+          "signal-name": "ChgSession_ChargeLimit",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneCharging",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "ChgSession",
+          "data-element-name": "Indicator",
+          "signal-name": "ChgSession_Indicator",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneCharging",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "ChgSession",
+          "data-element-name": "Charging",
+          "signal-name": "ChgSession_Charging",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneCharging",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "ChgSession",
+          "data-element-name": "ChargeCurrent",
+          "signal-name": "ChgSession_ChargeCurrent",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneCharging",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "ChgSession",
+          "data-element-name": "ChargeVoltage",
+          "signal-name": "ChgSession_ChargeVoltage",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneCharging",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "ChgSession",
+          "data-element-name": "StationMaxCurrent",
+          "signal-name": "ChgSession_StationMaxCurrent",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneCharging",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "ChgSession",
+          "data-element-name": "TimeToComplete",
+          "signal-name": "ChgSession_TimeToComplete",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZoneCharging",
+          "composition-ref": "Composition/EastZone",
+          "port-name": "ChgSession",
+          "data-element-name": "ChargeLimit",
+          "signal-name": "ChgSession_ChargeLimit",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StateEstimator",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "ChgSession",
+          "data-element-name": "Indicator",
+          "signal-name": "ChgSession_Indicator",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StateEstimator",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "ChgSession",
+          "data-element-name": "Charging",
+          "signal-name": "ChgSession_Charging",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StateEstimator",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "ChgSession",
+          "data-element-name": "ChargeCurrent",
+          "signal-name": "ChgSession_ChargeCurrent",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StateEstimator",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "ChgSession",
+          "data-element-name": "ChargeVoltage",
+          "signal-name": "ChgSession_ChargeVoltage",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StateEstimator",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "ChgSession",
+          "data-element-name": "StationMaxCurrent",
+          "signal-name": "ChgSession_StationMaxCurrent",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StateEstimator",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "ChgSession",
+          "data-element-name": "TimeToComplete",
+          "signal-name": "ChgSession_TimeToComplete",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "StateEstimator",
+          "composition-ref": "Composition/BatteryManagement",
+          "port-name": "ChgSession",
+          "data-element-name": "ChargeLimit",
+          "signal-name": "ChgSession_ChargeLimit",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZonePowerManager",
+          "composition-ref": "Composition/SouthZone",
+          "port-name": "SzVehicleState",
+          "data-element-name": "ScenarioTimeMs",
+          "signal-name": "SzVehicleState_ScenarioTimeMs",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZonePowerManager",
+          "composition-ref": "Composition/SouthZone",
+          "port-name": "SzVehicleState",
+          "data-element-name": "PowerOptimizeLevel",
+          "signal-name": "SzVehicleState_PowerOptimizeLevel",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "RearInverterControl",
+          "composition-ref": "Composition/RearDriveUnit",
+          "port-name": "SzVehicleState",
+          "data-element-name": "ScenarioTimeMs",
+          "signal-name": "SzVehicleState_ScenarioTimeMs",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "RearInverterControl",
+          "composition-ref": "Composition/RearDriveUnit",
+          "port-name": "SzVehicleState",
+          "data-element-name": "PowerOptimizeLevel",
+          "signal-name": "SzVehicleState_PowerOptimizeLevel",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZoneDriveMotor",
+          "composition-ref": "Composition/SouthZone",
+          "port-name": "RduCommand",
+          "data-element-name": "ModeRequest",
+          "signal-name": "RduCommand_ModeRequest",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZoneDriveMotor",
+          "composition-ref": "Composition/SouthZone",
+          "port-name": "RduCommand",
+          "data-element-name": "TorqueRequest",
+          "signal-name": "RduCommand_TorqueRequest",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "RearInverterControl",
+          "composition-ref": "Composition/RearDriveUnit",
+          "port-name": "RduCommand",
+          "data-element-name": "ModeRequest",
+          "signal-name": "RduCommand_ModeRequest",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "RearInverterControl",
+          "composition-ref": "Composition/RearDriveUnit",
+          "port-name": "RduCommand",
+          "data-element-name": "TorqueRequest",
+          "signal-name": "RduCommand_TorqueRequest",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "RearInverterControl",
+          "composition-ref": "Composition/RearDriveUnit",
+          "port-name": "RduStatus",
+          "data-element-name": "Mode",
+          "signal-name": "RduStatus_Mode",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "RearInverterControl",
+          "composition-ref": "Composition/RearDriveUnit",
+          "port-name": "RduStatus",
+          "data-element-name": "MotorTorque",
+          "signal-name": "RduStatus_MotorTorque",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "RearInverterControl",
+          "composition-ref": "Composition/RearDriveUnit",
+          "port-name": "RduStatus",
+          "data-element-name": "MotorSpeed",
+          "signal-name": "RduStatus_MotorSpeed",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "RearInverterControl",
+          "composition-ref": "Composition/RearDriveUnit",
+          "port-name": "RduStatus",
+          "data-element-name": "MotorPower",
+          "signal-name": "RduStatus_MotorPower",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZoneDriveMotor",
+          "composition-ref": "Composition/SouthZone",
+          "port-name": "RduStatus",
+          "data-element-name": "Mode",
+          "signal-name": "RduStatus_Mode",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZoneDriveMotor",
+          "composition-ref": "Composition/SouthZone",
+          "port-name": "RduStatus",
+          "data-element-name": "MotorTorque",
+          "signal-name": "RduStatus_MotorTorque",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZoneDriveMotor",
+          "composition-ref": "Composition/SouthZone",
+          "port-name": "RduStatus",
+          "data-element-name": "MotorSpeed",
+          "signal-name": "RduStatus_MotorSpeed",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZoneDriveMotor",
+          "composition-ref": "Composition/SouthZone",
+          "port-name": "RduStatus",
+          "data-element-name": "MotorPower",
+          "signal-name": "RduStatus_MotorPower",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "RearMotorMonitor",
+          "composition-ref": "Composition/RearDriveUnit",
+          "port-name": "RduThermal",
+          "data-element-name": "MotorTemperature",
+          "signal-name": "RduThermal_MotorTemperature",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "RearMotorMonitor",
+          "composition-ref": "Composition/RearDriveUnit",
+          "port-name": "RduThermal",
+          "data-element-name": "CoolantTemperature",
+          "signal-name": "RduThermal_CoolantTemperature",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "RearMotorMonitor",
+          "composition-ref": "Composition/RearDriveUnit",
+          "port-name": "RduThermal",
+          "data-element-name": "MaxTorqueAvailable",
+          "signal-name": "RduThermal_MaxTorqueAvailable",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "RearMotorMonitor",
+          "composition-ref": "Composition/RearDriveUnit",
+          "port-name": "RduThermal",
+          "data-element-name": "MinTorqueAvailable",
+          "signal-name": "RduThermal_MinTorqueAvailable",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "RearMotorMonitor",
+          "composition-ref": "Composition/RearDriveUnit",
+          "port-name": "RduThermal",
+          "data-element-name": "Derating",
+          "signal-name": "RduThermal_Derating",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZoneDriveMotor",
+          "composition-ref": "Composition/SouthZone",
+          "port-name": "RduThermal",
+          "data-element-name": "MotorTemperature",
+          "signal-name": "RduThermal_MotorTemperature",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZoneDriveMotor",
+          "composition-ref": "Composition/SouthZone",
+          "port-name": "RduThermal",
+          "data-element-name": "CoolantTemperature",
+          "signal-name": "RduThermal_CoolantTemperature",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZoneDriveMotor",
+          "composition-ref": "Composition/SouthZone",
+          "port-name": "RduThermal",
+          "data-element-name": "MaxTorqueAvailable",
+          "signal-name": "RduThermal_MaxTorqueAvailable",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZoneDriveMotor",
+          "composition-ref": "Composition/SouthZone",
+          "port-name": "RduThermal",
+          "data-element-name": "MinTorqueAvailable",
+          "signal-name": "RduThermal_MinTorqueAvailable",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZoneDriveMotor",
+          "composition-ref": "Composition/SouthZone",
+          "port-name": "RduThermal",
+          "data-element-name": "Derating",
+          "signal-name": "RduThermal_Derating",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZoneParkingBrake",
+          "composition-ref": "Composition/SouthZone",
+          "port-name": "EpbCommand",
+          "data-element-name": "SwitchRequest",
+          "signal-name": "EpbCommand_SwitchRequest",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZoneParkingBrake",
+          "composition-ref": "Composition/SouthZone",
+          "port-name": "EpbCommand",
+          "data-element-name": "AutoApplyEnable",
+          "signal-name": "EpbCommand_AutoApplyEnable",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ParkingBrakeControl",
+          "composition-ref": "Composition/ParkingBrake",
+          "port-name": "EpbCommand",
+          "data-element-name": "SwitchRequest",
+          "signal-name": "EpbCommand_SwitchRequest",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ParkingBrakeControl",
+          "composition-ref": "Composition/ParkingBrake",
+          "port-name": "EpbCommand",
+          "data-element-name": "AutoApplyEnable",
+          "signal-name": "EpbCommand_AutoApplyEnable",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ParkingBrakeControl",
+          "composition-ref": "Composition/ParkingBrake",
+          "port-name": "EpbStatus",
+          "data-element-name": "ActuatorState",
+          "signal-name": "EpbStatus_ActuatorState",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ParkingBrakeControl",
+          "composition-ref": "Composition/ParkingBrake",
+          "port-name": "EpbStatus",
+          "data-element-name": "Engaged",
+          "signal-name": "EpbStatus_Engaged",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "ParkingBrakeControl",
+          "composition-ref": "Composition/ParkingBrake",
+          "port-name": "EpbStatus",
+          "data-element-name": "AutoApplyEnabled",
+          "signal-name": "EpbStatus_AutoApplyEnabled",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZoneParkingBrake",
+          "composition-ref": "Composition/SouthZone",
+          "port-name": "EpbStatus",
+          "data-element-name": "ActuatorState",
+          "signal-name": "EpbStatus_ActuatorState",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZoneParkingBrake",
+          "composition-ref": "Composition/SouthZone",
+          "port-name": "EpbStatus",
+          "data-element-name": "Engaged",
+          "signal-name": "EpbStatus_Engaged",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZoneParkingBrake",
+          "composition-ref": "Composition/SouthZone",
+          "port-name": "EpbStatus",
+          "data-element-name": "AutoApplyEnabled",
+          "signal-name": "EpbStatus_AutoApplyEnabled",
+          "signal-kind": "signal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinDoorStatus",
+          "data-element-name": "Status",
+          "signal-name": "CabinDoor_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "data-type": "CabinDoorStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinDoorCommand",
+          "data-element-name": "SetIsOpen",
+          "signal-name": "CabinDoor_SetIsOpen_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinDoor_SetIsOpen_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinDoorCommand",
+          "data-element-name": "SetIsLocked",
+          "signal-name": "CabinDoor_SetIsLocked_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinDoor_SetIsLocked_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinDoorCommand",
+          "data-element-name": "SetPosition",
+          "signal-name": "CabinDoor_SetPosition_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinDoor_SetPosition_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinDoorCommand",
+          "data-element-name": "SetSwitch",
+          "signal-name": "CabinDoor_SetSwitch_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinDoor_SetSwitch_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinDoorCommand",
+          "data-element-name": "SetWindowIsOpen",
+          "signal-name": "CabinDoor_SetWindowIsOpen_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinDoor_SetWindowIsOpen_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinDoorCommand",
+          "data-element-name": "SetWindowPosition",
+          "signal-name": "CabinDoor_SetWindowPosition_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinDoor_SetWindowPosition_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinDoorCommand",
+          "data-element-name": "SetWindowSwitch",
+          "signal-name": "CabinDoor_SetWindowSwitch_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinDoor_SetWindowSwitch_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinDoorCommand",
+          "data-element-name": "SetShadeIsOpen",
+          "signal-name": "CabinDoor_SetShadeIsOpen_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinDoor_SetShadeIsOpen_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinDoorCommand",
+          "data-element-name": "SetShadePosition",
+          "signal-name": "CabinDoor_SetShadePosition_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinDoor_SetShadePosition_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinDoorCommand",
+          "data-element-name": "SetShadeSwitch",
+          "signal-name": "CabinDoor_SetShadeSwitch_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinDoor_SetShadeSwitch_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyMirrorStatus",
+          "data-element-name": "Status",
+          "signal-name": "BodyMirror_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "data-type": "MirrorStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyMirrorCommand",
+          "data-element-name": "SetTilt",
+          "signal-name": "BodyMirror_SetTilt_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BodyMirror_SetTilt_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyMirrorCommand",
+          "data-element-name": "SetYaw",
+          "signal-name": "BodyMirror_SetYaw_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BodyMirror_SetYaw_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyMirrorCommand",
+          "data-element-name": "SetIsHeatingOn",
+          "signal-name": "BodyMirror_SetIsHeatingOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BodyMirror_SetIsHeatingOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyMirrorCommand",
+          "data-element-name": "SetIsLocked",
+          "signal-name": "BodyMirror_SetIsLocked_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BodyMirror_SetIsLocked_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyMirrorCommand",
+          "data-element-name": "SetIsFolded",
+          "signal-name": "BodyMirror_SetIsFolded_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BodyMirror_SetIsFolded_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyLightsStatus",
+          "data-element-name": "Status",
+          "signal-name": "BodyLights_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "data-type": "LightsStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetLightSwitch",
+          "signal-name": "BodyLights_SetLightSwitch_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BodyLights_SetLightSwitch_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetIsHighBeamSwitchOn",
+          "signal-name": "BodyLights_SetIsHighBeamSwitchOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BodyLights_SetIsHighBeamSwitchOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetBeamIsOn",
+          "signal-name": "BodyLights_SetBeamIsOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BodyLights_SetBeamIsOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetRunningIsOn",
+          "signal-name": "BodyLights_SetRunningIsOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BodyLights_SetRunningIsOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetBackupIsOn",
+          "signal-name": "BodyLights_SetBackupIsOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BodyLights_SetBackupIsOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetParkingIsOn",
+          "signal-name": "BodyLights_SetParkingIsOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BodyLights_SetParkingIsOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetFogIsOn",
+          "signal-name": "BodyLights_SetFogIsOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BodyLights_SetFogIsOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetLicensePlateIsOn",
+          "signal-name": "BodyLights_SetLicensePlateIsOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BodyLights_SetLicensePlateIsOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetBrakeIsActive",
+          "signal-name": "BodyLights_SetBrakeIsActive_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BodyLights_SetBrakeIsActive_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetHazardIsSignaling",
+          "signal-name": "BodyLights_SetHazardIsSignaling_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BodyLights_SetHazardIsSignaling_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetDirectionIndicatorIsSignaling",
+          "signal-name": "BodyLights_SetDirectionIndicatorIsSignaling_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BodyLights_SetDirectionIndicatorIsSignaling_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyHoodStatus",
+          "data-element-name": "Status",
+          "signal-name": "BodyHood_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "data-type": "MovableItemStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyHoodCommand",
+          "data-element-name": "SetIsOpen",
+          "signal-name": "BodyHood_SetIsOpen_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BodyHood_SetIsOpen_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyHoodCommand",
+          "data-element-name": "SetPosition",
+          "signal-name": "BodyHood_SetPosition_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BodyHood_SetPosition_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyHoodCommand",
+          "data-element-name": "SetSwitch",
+          "signal-name": "BodyHood_SetSwitch_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BodyHood_SetSwitch_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyHornStatus",
+          "data-element-name": "Status",
+          "signal-name": "BodyHorn_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "data-type": "HornStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BodyHornCommand",
+          "data-element-name": "SetIsActive",
+          "signal-name": "BodyHorn_SetIsActive_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BodyHorn_SetIsActive_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinLightStatus",
+          "data-element-name": "Status",
+          "signal-name": "CabinLight_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "data-type": "CabinLightStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetIsDomeOn",
+          "signal-name": "CabinLight_SetIsDomeOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinLight_SetIsDomeOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetIsGloveBoxOn",
+          "signal-name": "CabinLight_SetIsGloveBoxOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinLight_SetIsGloveBoxOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetInteractiveLightBarIsLightOn",
+          "signal-name": "CabinLight_SetInteractiveLightBarIsLightOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinLight_SetInteractiveLightBarIsLightOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetInteractiveLightBarIntensity",
+          "signal-name": "CabinLight_SetInteractiveLightBarIntensity_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinLight_SetInteractiveLightBarIntensity_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetInteractiveLightBarColor",
+          "signal-name": "CabinLight_SetInteractiveLightBarColor_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinLight_SetInteractiveLightBarColor_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetInteractiveLightBarEffect",
+          "signal-name": "CabinLight_SetInteractiveLightBarEffect_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinLight_SetInteractiveLightBarEffect_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetSpotlightIsLightOn",
+          "signal-name": "CabinLight_SetSpotlightIsLightOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinLight_SetSpotlightIsLightOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetSpotlightIntensity",
+          "signal-name": "CabinLight_SetSpotlightIntensity_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinLight_SetSpotlightIntensity_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetSpotlightColor",
+          "signal-name": "CabinLight_SetSpotlightColor_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinLight_SetSpotlightColor_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetAmbientLightIsLightOn",
+          "signal-name": "CabinLight_SetAmbientLightIsLightOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinLight_SetAmbientLightIsLightOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetAmbientLightIntensity",
+          "signal-name": "CabinLight_SetAmbientLightIntensity_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinLight_SetAmbientLightIntensity_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetAmbientLightColor",
+          "signal-name": "CabinLight_SetAmbientLightColor_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinLight_SetAmbientLightColor_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinWindowChildLockStatus",
+          "data-element-name": "Status",
+          "signal-name": "CabinWindowChildLock_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "data-type": "WindowChildLockStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "CabinWindowChildLockCommand",
+          "data-element-name": "SetIsWindowChildLockEngaged",
+          "signal-name": "CabinWindowChildLock_SetIsWindowChildLockEngaged_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "CabinWindowChildLock_SetIsWindowChildLockEngaged_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "VehicleBodyConfigurationCommand",
+          "data-element-name": "BodyType_Get",
+          "signal-name": "VehicleBodyConfiguration_BodyType_Get_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "VehicleBodyConfiguration_BodyType_Get_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "VehicleBodyConfigurationCommand",
+          "data-element-name": "DoorCount_Get",
+          "signal-name": "VehicleBodyConfiguration_DoorCount_Get_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "VehicleBodyConfiguration_DoorCount_Get_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "VehicleBodyConfigurationCommand",
+          "data-element-name": "DriverPosition_Get",
+          "signal-name": "VehicleBodyConfiguration_DriverPosition_Get_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "VehicleBodyConfiguration_DriverPosition_Get_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "VehicleBodyConfigurationCommand",
+          "data-element-name": "SeatRowCount_Get",
+          "signal-name": "VehicleBodyConfiguration_SeatRowCount_Get_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "VehicleBodyConfiguration_SeatRowCount_Get_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "VehicleBodyConfigurationCommand",
+          "data-element-name": "SeatPosCount_Get",
+          "signal-name": "VehicleBodyConfiguration_SeatPosCount_Get_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "VehicleBodyConfiguration_SeatPosCount_Get_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "ZonePowerOptimizeStatus",
+          "data-element-name": "Status",
+          "signal-name": "ZonePowerOptimize_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "data-type": "ZonePowerOptimizeStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "ZonePowerOptimizeCommand",
+          "data-element-name": "SetPowerOptimizeLevel",
+          "signal-name": "ZonePowerOptimize_SetPowerOptimizeLevel_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "ZonePowerOptimize_SetPowerOptimizeLevel_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "ZonePowerOptimizeCommand",
+          "data-element-name": "SetIsAutoPowerOptimize",
+          "signal-name": "ZonePowerOptimize_SetIsAutoPowerOptimize_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "ZonePowerOptimize_SetIsAutoPowerOptimize_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "DriveMotorStatus",
+          "data-element-name": "Status",
+          "signal-name": "DriveMotor_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "data-type": "DriveMotorStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "DriveMotorCommand",
+          "data-element-name": "SetTorque",
+          "signal-name": "DriveMotor_SetTorque_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "DriveMotor_SetTorque_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "DriveMotorCommand",
+          "data-element-name": "SetMode",
+          "signal-name": "DriveMotor_SetMode_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "DriveMotor_SetMode_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "DriveMotorCommand",
+          "data-element-name": "MaxPower_Get",
+          "signal-name": "DriveMotor_MaxPower_Get_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "DriveMotor_MaxPower_Get_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "DriveMotorCommand",
+          "data-element-name": "MaxTorque_Get",
+          "signal-name": "DriveMotor_MaxTorque_Get_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "DriveMotor_MaxTorque_Get_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "DriveMotorCommand",
+          "data-element-name": "MaxRegenTorque_Get",
+          "signal-name": "DriveMotor_MaxRegenTorque_Get_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "DriveMotor_MaxRegenTorque_Get_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "SteeringSystemStatus",
+          "data-element-name": "Status",
+          "signal-name": "SteeringSystem_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "data-type": "SteeringSystemStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "SteeringSystemCommand",
+          "data-element-name": "SetOverlayTorque",
+          "signal-name": "SteeringSystem_SetOverlayTorque_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "SteeringSystem_SetOverlayTorque_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BrakeSystemStatus",
+          "data-element-name": "Status",
+          "signal-name": "BrakeSystem_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "data-type": "BrakeSystemStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BrakeSystemCommand",
+          "data-element-name": "SetAbsIsEnabled",
+          "signal-name": "BrakeSystem_SetAbsIsEnabled_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BrakeSystem_SetAbsIsEnabled_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BrakeSystemCommand",
+          "data-element-name": "SetEscIsEnabled",
+          "signal-name": "BrakeSystem_SetEscIsEnabled_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BrakeSystem_SetEscIsEnabled_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "WestZone",
+          "port-name": "BrakeSystemCommand",
+          "data-element-name": "SetTcsIsEnabled",
+          "signal-name": "BrakeSystem_SetTcsIsEnabled_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/WestZone",
+          "call-signal-name": "BrakeSystem_SetTcsIsEnabled_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinDoorStatus",
+          "data-element-name": "Status",
+          "signal-name": "CabinDoor_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "data-type": "CabinDoorStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinDoorCommand",
+          "data-element-name": "SetIsOpen",
+          "signal-name": "CabinDoor_SetIsOpen_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinDoor_SetIsOpen_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinDoorCommand",
+          "data-element-name": "SetIsLocked",
+          "signal-name": "CabinDoor_SetIsLocked_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinDoor_SetIsLocked_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinDoorCommand",
+          "data-element-name": "SetPosition",
+          "signal-name": "CabinDoor_SetPosition_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinDoor_SetPosition_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinDoorCommand",
+          "data-element-name": "SetSwitch",
+          "signal-name": "CabinDoor_SetSwitch_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinDoor_SetSwitch_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinDoorCommand",
+          "data-element-name": "SetWindowIsOpen",
+          "signal-name": "CabinDoor_SetWindowIsOpen_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinDoor_SetWindowIsOpen_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinDoorCommand",
+          "data-element-name": "SetWindowPosition",
+          "signal-name": "CabinDoor_SetWindowPosition_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinDoor_SetWindowPosition_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinDoorCommand",
+          "data-element-name": "SetWindowSwitch",
+          "signal-name": "CabinDoor_SetWindowSwitch_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinDoor_SetWindowSwitch_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinDoorCommand",
+          "data-element-name": "SetShadeIsOpen",
+          "signal-name": "CabinDoor_SetShadeIsOpen_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinDoor_SetShadeIsOpen_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinDoorCommand",
+          "data-element-name": "SetShadePosition",
+          "signal-name": "CabinDoor_SetShadePosition_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinDoor_SetShadePosition_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinDoorCommand",
+          "data-element-name": "SetShadeSwitch",
+          "signal-name": "CabinDoor_SetShadeSwitch_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinDoor_SetShadeSwitch_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyMirrorStatus",
+          "data-element-name": "Status",
+          "signal-name": "BodyMirror_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "data-type": "MirrorStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyMirrorCommand",
+          "data-element-name": "SetTilt",
+          "signal-name": "BodyMirror_SetTilt_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyMirror_SetTilt_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyMirrorCommand",
+          "data-element-name": "SetYaw",
+          "signal-name": "BodyMirror_SetYaw_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyMirror_SetYaw_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyMirrorCommand",
+          "data-element-name": "SetIsHeatingOn",
+          "signal-name": "BodyMirror_SetIsHeatingOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyMirror_SetIsHeatingOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyMirrorCommand",
+          "data-element-name": "SetIsLocked",
+          "signal-name": "BodyMirror_SetIsLocked_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyMirror_SetIsLocked_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyMirrorCommand",
+          "data-element-name": "SetIsFolded",
+          "signal-name": "BodyMirror_SetIsFolded_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyMirror_SetIsFolded_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyLightsStatus",
+          "data-element-name": "Status",
+          "signal-name": "BodyLights_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "data-type": "LightsStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetLightSwitch",
+          "signal-name": "BodyLights_SetLightSwitch_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyLights_SetLightSwitch_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetIsHighBeamSwitchOn",
+          "signal-name": "BodyLights_SetIsHighBeamSwitchOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyLights_SetIsHighBeamSwitchOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetBeamIsOn",
+          "signal-name": "BodyLights_SetBeamIsOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyLights_SetBeamIsOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetRunningIsOn",
+          "signal-name": "BodyLights_SetRunningIsOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyLights_SetRunningIsOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetBackupIsOn",
+          "signal-name": "BodyLights_SetBackupIsOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyLights_SetBackupIsOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetParkingIsOn",
+          "signal-name": "BodyLights_SetParkingIsOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyLights_SetParkingIsOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetFogIsOn",
+          "signal-name": "BodyLights_SetFogIsOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyLights_SetFogIsOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetLicensePlateIsOn",
+          "signal-name": "BodyLights_SetLicensePlateIsOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyLights_SetLicensePlateIsOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetBrakeIsActive",
+          "signal-name": "BodyLights_SetBrakeIsActive_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyLights_SetBrakeIsActive_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetHazardIsSignaling",
+          "signal-name": "BodyLights_SetHazardIsSignaling_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyLights_SetHazardIsSignaling_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetDirectionIndicatorIsSignaling",
+          "signal-name": "BodyLights_SetDirectionIndicatorIsSignaling_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyLights_SetDirectionIndicatorIsSignaling_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyWindshieldStatus",
+          "data-element-name": "Status",
+          "signal-name": "BodyWindshield_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "data-type": "WindshieldStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyWindshieldCommand",
+          "data-element-name": "SetIsHeatingOn",
+          "signal-name": "BodyWindshield_SetIsHeatingOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyWindshield_SetIsHeatingOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyWindshieldCommand",
+          "data-element-name": "SetWipingMode",
+          "signal-name": "BodyWindshield_SetWipingMode_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyWindshield_SetWipingMode_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyWindshieldCommand",
+          "data-element-name": "SetWipingIntensity",
+          "signal-name": "BodyWindshield_SetWipingIntensity_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyWindshield_SetWipingIntensity_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyWindshieldCommand",
+          "data-element-name": "SetWiperSystemMode",
+          "signal-name": "BodyWindshield_SetWiperSystemMode_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyWindshield_SetWiperSystemMode_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyWindshieldCommand",
+          "data-element-name": "SetWiperSystemFrequency",
+          "signal-name": "BodyWindshield_SetWiperSystemFrequency_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyWindshield_SetWiperSystemFrequency_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyWindshieldCommand",
+          "data-element-name": "SetWiperSystemTargetPosition",
+          "signal-name": "BodyWindshield_SetWiperSystemTargetPosition_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyWindshield_SetWiperSystemTargetPosition_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyWindshieldCommand",
+          "data-element-name": "SetWiperSystemActualPosition",
+          "signal-name": "BodyWindshield_SetWiperSystemActualPosition_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyWindshield_SetWiperSystemActualPosition_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyTrunkStatus",
+          "data-element-name": "Status",
+          "signal-name": "BodyTrunk_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "data-type": "TrunkStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyTrunkCommand",
+          "data-element-name": "SetIsOpen",
+          "signal-name": "BodyTrunk_SetIsOpen_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyTrunk_SetIsOpen_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyTrunkCommand",
+          "data-element-name": "SetPosition",
+          "signal-name": "BodyTrunk_SetPosition_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyTrunk_SetPosition_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyTrunkCommand",
+          "data-element-name": "SetSwitch",
+          "signal-name": "BodyTrunk_SetSwitch_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyTrunk_SetSwitch_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyTrunkCommand",
+          "data-element-name": "SetIsLocked",
+          "signal-name": "BodyTrunk_SetIsLocked_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyTrunk_SetIsLocked_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BodyTrunkCommand",
+          "data-element-name": "SetIsLightOn",
+          "signal-name": "BodyTrunk_SetIsLightOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BodyTrunk_SetIsLightOn_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "RainLightSensorStatus",
+          "data-element-name": "Status",
+          "signal-name": "RainLightSensor_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "data-type": "RainLightSensorStatus"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinLightStatus",
+          "data-element-name": "Status",
+          "signal-name": "CabinLight_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "data-type": "CabinLightStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetIsDomeOn",
+          "signal-name": "CabinLight_SetIsDomeOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinLight_SetIsDomeOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetIsGloveBoxOn",
+          "signal-name": "CabinLight_SetIsGloveBoxOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinLight_SetIsGloveBoxOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetInteractiveLightBarIsLightOn",
+          "signal-name": "CabinLight_SetInteractiveLightBarIsLightOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinLight_SetInteractiveLightBarIsLightOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetInteractiveLightBarIntensity",
+          "signal-name": "CabinLight_SetInteractiveLightBarIntensity_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinLight_SetInteractiveLightBarIntensity_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetInteractiveLightBarColor",
+          "signal-name": "CabinLight_SetInteractiveLightBarColor_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinLight_SetInteractiveLightBarColor_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetInteractiveLightBarEffect",
+          "signal-name": "CabinLight_SetInteractiveLightBarEffect_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinLight_SetInteractiveLightBarEffect_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetSpotlightIsLightOn",
+          "signal-name": "CabinLight_SetSpotlightIsLightOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinLight_SetSpotlightIsLightOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetSpotlightIntensity",
+          "signal-name": "CabinLight_SetSpotlightIntensity_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinLight_SetSpotlightIntensity_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetSpotlightColor",
+          "signal-name": "CabinLight_SetSpotlightColor_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinLight_SetSpotlightColor_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetAmbientLightIsLightOn",
+          "signal-name": "CabinLight_SetAmbientLightIsLightOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinLight_SetAmbientLightIsLightOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetAmbientLightIntensity",
+          "signal-name": "CabinLight_SetAmbientLightIntensity_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinLight_SetAmbientLightIntensity_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinLightCommand",
+          "data-element-name": "SetAmbientLightColor",
+          "signal-name": "CabinLight_SetAmbientLightColor_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinLight_SetAmbientLightColor_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinSunroofStatus",
+          "data-element-name": "Status",
+          "signal-name": "CabinSunroof_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "data-type": "SunroofStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinSunroofCommand",
+          "data-element-name": "SetSwitch",
+          "signal-name": "CabinSunroof_SetSwitch_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinSunroof_SetSwitch_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinSunroofCommand",
+          "data-element-name": "SetShadeIsOpen",
+          "signal-name": "CabinSunroof_SetShadeIsOpen_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinSunroof_SetShadeIsOpen_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinSunroofCommand",
+          "data-element-name": "SetShadePosition",
+          "signal-name": "CabinSunroof_SetShadePosition_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinSunroof_SetShadePosition_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinSunroofCommand",
+          "data-element-name": "SetShadeSwitch",
+          "signal-name": "CabinSunroof_SetShadeSwitch_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinSunroof_SetShadeSwitch_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinRearviewMirrorStatus",
+          "data-element-name": "Status",
+          "signal-name": "CabinRearviewMirror_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "data-type": "RearviewMirrorStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "CabinRearviewMirrorCommand",
+          "data-element-name": "SetDimmingLevel",
+          "signal-name": "CabinRearviewMirror_SetDimmingLevel_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "CabinRearviewMirror_SetDimmingLevel_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "ZonePowerOptimizeStatus",
+          "data-element-name": "Status",
+          "signal-name": "ZonePowerOptimize_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "data-type": "ZonePowerOptimizeStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "ZonePowerOptimizeCommand",
+          "data-element-name": "SetPowerOptimizeLevel",
+          "signal-name": "ZonePowerOptimize_SetPowerOptimizeLevel_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "ZonePowerOptimize_SetPowerOptimizeLevel_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "ZonePowerOptimizeCommand",
+          "data-element-name": "SetIsAutoPowerOptimize",
+          "signal-name": "ZonePowerOptimize_SetIsAutoPowerOptimize_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "ZonePowerOptimize_SetIsAutoPowerOptimize_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "TractionBatteryStatus",
+          "data-element-name": "Status",
+          "signal-name": "TractionBattery_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "data-type": "TractionBatteryStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "TractionBatteryCommand",
+          "data-element-name": "SetHighVoltage",
+          "signal-name": "TractionBattery_SetHighVoltage_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "TractionBattery_SetHighVoltage_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "TractionBatteryCommand",
+          "data-element-name": "NominalVoltage_Get",
+          "signal-name": "TractionBattery_NominalVoltage_Get_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "TractionBattery_NominalVoltage_Get_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "TractionBatteryCommand",
+          "data-element-name": "GrossCapacity_Get",
+          "signal-name": "TractionBattery_GrossCapacity_Get_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "TractionBattery_GrossCapacity_Get_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "TractionBatteryCommand",
+          "data-element-name": "MaxVoltage_Get",
+          "signal-name": "TractionBattery_MaxVoltage_Get_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "TractionBattery_MaxVoltage_Get_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BatteryChargingStatus",
+          "data-element-name": "Status",
+          "signal-name": "BatteryCharging_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "data-type": "BatteryChargingStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BatteryChargingCommand",
+          "data-element-name": "SetStartStopCharging",
+          "signal-name": "BatteryCharging_SetStartStopCharging_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BatteryCharging_SetStartStopCharging_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BatteryChargingCommand",
+          "data-element-name": "SetChargeLimit",
+          "signal-name": "BatteryCharging_SetChargeLimit_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BatteryCharging_SetChargeLimit_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BatteryChargingCommand",
+          "data-element-name": "SetIsFlapOpen",
+          "signal-name": "BatteryCharging_SetIsFlapOpen_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BatteryCharging_SetIsFlapOpen_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "EastZone",
+          "port-name": "BatteryChargingCommand",
+          "data-element-name": "SetIsChargingCableLocked",
+          "signal-name": "BatteryCharging_SetIsChargingCableLocked_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/EastZone",
+          "call-signal-name": "BatteryCharging_SetIsChargingCableLocked_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyLightsStatus",
+          "data-element-name": "Status",
+          "signal-name": "BodyLights_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "data-type": "LightsStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetLightSwitch",
+          "signal-name": "BodyLights_SetLightSwitch_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyLights_SetLightSwitch_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetIsHighBeamSwitchOn",
+          "signal-name": "BodyLights_SetIsHighBeamSwitchOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyLights_SetIsHighBeamSwitchOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetBeamIsOn",
+          "signal-name": "BodyLights_SetBeamIsOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyLights_SetBeamIsOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetRunningIsOn",
+          "signal-name": "BodyLights_SetRunningIsOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyLights_SetRunningIsOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetBackupIsOn",
+          "signal-name": "BodyLights_SetBackupIsOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyLights_SetBackupIsOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetParkingIsOn",
+          "signal-name": "BodyLights_SetParkingIsOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyLights_SetParkingIsOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetFogIsOn",
+          "signal-name": "BodyLights_SetFogIsOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyLights_SetFogIsOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetLicensePlateIsOn",
+          "signal-name": "BodyLights_SetLicensePlateIsOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyLights_SetLicensePlateIsOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetBrakeIsActive",
+          "signal-name": "BodyLights_SetBrakeIsActive_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyLights_SetBrakeIsActive_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetHazardIsSignaling",
+          "signal-name": "BodyLights_SetHazardIsSignaling_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyLights_SetHazardIsSignaling_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyLightsCommand",
+          "data-element-name": "SetDirectionIndicatorIsSignaling",
+          "signal-name": "BodyLights_SetDirectionIndicatorIsSignaling_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyLights_SetDirectionIndicatorIsSignaling_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyWindshieldStatus",
+          "data-element-name": "Status",
+          "signal-name": "BodyWindshield_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "data-type": "WindshieldStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyWindshieldCommand",
+          "data-element-name": "SetIsHeatingOn",
+          "signal-name": "BodyWindshield_SetIsHeatingOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyWindshield_SetIsHeatingOn_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyWindshieldCommand",
+          "data-element-name": "SetWipingMode",
+          "signal-name": "BodyWindshield_SetWipingMode_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyWindshield_SetWipingMode_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyWindshieldCommand",
+          "data-element-name": "SetWipingIntensity",
+          "signal-name": "BodyWindshield_SetWipingIntensity_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyWindshield_SetWipingIntensity_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyWindshieldCommand",
+          "data-element-name": "SetWiperSystemMode",
+          "signal-name": "BodyWindshield_SetWiperSystemMode_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyWindshield_SetWiperSystemMode_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyWindshieldCommand",
+          "data-element-name": "SetWiperSystemFrequency",
+          "signal-name": "BodyWindshield_SetWiperSystemFrequency_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyWindshield_SetWiperSystemFrequency_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyWindshieldCommand",
+          "data-element-name": "SetWiperSystemTargetPosition",
+          "signal-name": "BodyWindshield_SetWiperSystemTargetPosition_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyWindshield_SetWiperSystemTargetPosition_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyWindshieldCommand",
+          "data-element-name": "SetWiperSystemActualPosition",
+          "signal-name": "BodyWindshield_SetWiperSystemActualPosition_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyWindshield_SetWiperSystemActualPosition_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyTrunkStatus",
+          "data-element-name": "Status",
+          "signal-name": "BodyTrunk_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "data-type": "TrunkStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyTrunkCommand",
+          "data-element-name": "SetIsOpen",
+          "signal-name": "BodyTrunk_SetIsOpen_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyTrunk_SetIsOpen_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyTrunkCommand",
+          "data-element-name": "SetPosition",
+          "signal-name": "BodyTrunk_SetPosition_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyTrunk_SetPosition_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyTrunkCommand",
+          "data-element-name": "SetSwitch",
+          "signal-name": "BodyTrunk_SetSwitch_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyTrunk_SetSwitch_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyTrunkCommand",
+          "data-element-name": "SetIsLocked",
+          "signal-name": "BodyTrunk_SetIsLocked_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyTrunk_SetIsLocked_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyTrunkCommand",
+          "data-element-name": "SetIsLightOn",
+          "signal-name": "BodyTrunk_SetIsLightOn_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyTrunk_SetIsLightOn_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyRearMainSpoilerStatus",
+          "data-element-name": "Status",
+          "signal-name": "BodyRearMainSpoiler_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "data-type": "RearMainSpoilerStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "BodyRearMainSpoilerCommand",
+          "data-element-name": "SetRearMainSpoilerPosition",
+          "signal-name": "BodyRearMainSpoiler_SetRearMainSpoilerPosition_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "BodyRearMainSpoiler_SetRearMainSpoilerPosition_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "CabinRearShadeStatus",
+          "data-element-name": "Status",
+          "signal-name": "CabinRearShade_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "data-type": "MovableItemStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "CabinRearShadeCommand",
+          "data-element-name": "SetIsOpen",
+          "signal-name": "CabinRearShade_SetIsOpen_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "CabinRearShade_SetIsOpen_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "CabinRearShadeCommand",
+          "data-element-name": "SetPosition",
+          "signal-name": "CabinRearShade_SetPosition_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "CabinRearShade_SetPosition_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "CabinRearShadeCommand",
+          "data-element-name": "SetSwitch",
+          "signal-name": "CabinRearShade_SetSwitch_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "CabinRearShade_SetSwitch_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "CabinConvertibleStatus",
+          "data-element-name": "Status",
+          "signal-name": "CabinConvertible_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "data-type": "ConvertibleStatus"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "ZonePowerOptimizeStatus",
+          "data-element-name": "Status",
+          "signal-name": "ZonePowerOptimize_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "data-type": "ZonePowerOptimizeStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "ZonePowerOptimizeCommand",
+          "data-element-name": "SetPowerOptimizeLevel",
+          "signal-name": "ZonePowerOptimize_SetPowerOptimizeLevel_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "ZonePowerOptimize_SetPowerOptimizeLevel_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "ZonePowerOptimizeCommand",
+          "data-element-name": "SetIsAutoPowerOptimize",
+          "signal-name": "ZonePowerOptimize_SetIsAutoPowerOptimize_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "ZonePowerOptimize_SetIsAutoPowerOptimize_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "DriveMotorStatus",
+          "data-element-name": "Status",
+          "signal-name": "DriveMotor_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "data-type": "DriveMotorStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "DriveMotorCommand",
+          "data-element-name": "SetTorque",
+          "signal-name": "DriveMotor_SetTorque_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "DriveMotor_SetTorque_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "DriveMotorCommand",
+          "data-element-name": "SetMode",
+          "signal-name": "DriveMotor_SetMode_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "DriveMotor_SetMode_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "DriveMotorCommand",
+          "data-element-name": "MaxPower_Get",
+          "signal-name": "DriveMotor_MaxPower_Get_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "DriveMotor_MaxPower_Get_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "DriveMotorCommand",
+          "data-element-name": "MaxTorque_Get",
+          "signal-name": "DriveMotor_MaxTorque_Get_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "DriveMotor_MaxTorque_Get_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "DriveMotorCommand",
+          "data-element-name": "MaxRegenTorque_Get",
+          "signal-name": "DriveMotor_MaxRegenTorque_Get_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "DriveMotor_MaxRegenTorque_Get_Call_ISignal"
+        },
+        {
+          "kind": "sender-receiver-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "ParkingBrakeStatus",
+          "data-element-name": "Status",
+          "signal-name": "ParkingBrake_Status_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "data-type": "ParkingBrakeStatus"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "ParkingBrakeCommand",
+          "data-element-name": "SetIsEngaged",
+          "signal-name": "ParkingBrake_SetIsEngaged_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "ParkingBrake_SetIsEngaged_Call_ISignal"
+        },
+        {
+          "kind": "client-server-to-signal",
+          "composition-name": "SouthZone",
+          "port-name": "ParkingBrakeCommand",
+          "data-element-name": "SetIsAutoApplyEnabled",
+          "signal-name": "ParkingBrake_SetIsAutoApplyEnabled_Return_ISignal",
+          "signal-kind": "signal",
+          "composition-ref": "Composition/SouthZone",
+          "call-signal-name": "ParkingBrake_SetIsAutoApplyEnabled_Call_ISignal"
+        }
+      ]
+    }
+  }
+}

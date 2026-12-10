@@ -1,0 +1,84 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "UCM",
+  "type": "adaptive-application",
+  "owner-node": "HPC",
+  "description": "PARA, Update & Configuration Management Daemon (for ara::ucm)",
+  "ports": [
+    {
+      "name": "UpdateRequest",
+      "direction": "required",
+      "port-interface": "UpdateRequest",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "PackageManagement",
+      "direction": "provided",
+      "port-interface": "PackageManagement",
+      "port-interface-category": "service"
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [],
+    "rte-events": [],
+    "canvas-size": {
+      "width": 160,
+      "height": 147
+    },
+    "port-positions": {
+      "update-request": {
+        "x": 160,
+        "y": 71.05
+      },
+      "package-management": {
+        "x": 0,
+        "y": 69.825
+      }
+    }
+  },
+  "executable": {
+    "name": "UCM",
+    "root-swc-prototype": "PARA",
+    "version": "1.0.0",
+    "category": "PLATFORM_LEVEL",
+    "reporting-behavior": "REPORTS-EXECUTION-STATE"
+  },
+  "process": {
+    "name": "UCM",
+    "startup-configs": [
+      {
+        "function-group-states": [
+          {
+            "function-group": "MachineFG",
+            "state": "Startup"
+          }
+        ],
+        "resource-group": {
+          "cpu-usage": 0,
+          "mem-usage": 0
+        },
+        "scheduling-policy": "SCHED_OTHER",
+        "scheduling-priority": 0,
+        "enter-timeout": 1,
+        "exit-timeout": 1,
+        "execution-dependencies": [
+          {
+            "process-ref": "CM",
+            "state": "Running"
+          },
+          {
+            "process-ref": "SM",
+            "state": "Running"
+          }
+        ]
+      }
+    ],
+    "log-config": {
+      "application-id": "UCM",
+      "default-log-level": "ERROR",
+      "log-mode": "CONSOLE",
+      "dlt-contexts": []
+    }
+  }
+}

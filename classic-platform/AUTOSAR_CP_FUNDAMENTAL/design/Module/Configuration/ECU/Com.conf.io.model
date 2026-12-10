@@ -1,0 +1,676 @@
+{
+  "$schema": "https://autosar.io/schemas/ecuc-module-config.schema.json",
+  "module": {
+    "name": "Com",
+    "definition": "Com",
+    "ecu": "ECU",
+    "containers": [
+      {
+        "definition": "ComConfig",
+        "name": "ComConfig",
+        "containers": [
+          {
+            "definition": "ComConfig/ComMainFunctionRx",
+            "name": "ComMainFunctionRx",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "ComConfig/ComMainFunctionRx/ComMainRxTimeBase",
+                "value": 0.01
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComMainFunctionTx",
+            "name": "ComMainFunctionTx",
+            "conf-param-values": [
+              {
+                "type": "float",
+                "definition": "ComConfig/ComMainFunctionTx/ComMainTxTimeBase",
+                "value": 0.01
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComSignal",
+            "name": "ActuatorAlive",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitPosition",
+                "value": 24
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitSize",
+                "value": 8
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComHandleId",
+                "value": 0
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalEndianness",
+                "value": "LITTLE_ENDIAN"
+              },
+              {
+                "type": "string",
+                "definition": "ComConfig/ComSignal/ComSignalInitValue",
+                "value": "0"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalType",
+                "value": "UINT8"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComTransferProperty",
+                "value": "PENDING"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "ComConfig/ComSignal/ComSystemTemplateSystemSignalRef",
+                "value": "System/Pdu/ISignalIPdu/PduActuatorCommand/SigToPdu_ActuatorAlive",
+                "dest": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComSignal",
+            "name": "ActuatorLevel",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitPosition",
+                "value": 8
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitSize",
+                "value": 16
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComHandleId",
+                "value": 1
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalEndianness",
+                "value": "LITTLE_ENDIAN"
+              },
+              {
+                "type": "string",
+                "definition": "ComConfig/ComSignal/ComSignalInitValue",
+                "value": "0"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalType",
+                "value": "SINT16"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComTransferProperty",
+                "value": "PENDING"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "ComConfig/ComSignal/ComSystemTemplateSystemSignalRef",
+                "value": "System/Pdu/ISignalIPdu/PduActuatorCommand/SigToPdu_ActuatorLevel",
+                "dest": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComSignal",
+            "name": "ActuatorState",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitPosition",
+                "value": 0
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitSize",
+                "value": 8
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComHandleId",
+                "value": 2
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalEndianness",
+                "value": "LITTLE_ENDIAN"
+              },
+              {
+                "type": "string",
+                "definition": "ComConfig/ComSignal/ComSignalInitValue",
+                "value": "0"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalType",
+                "value": "UINT8"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComTransferProperty",
+                "value": "PENDING"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "ComConfig/ComSignal/ComSystemTemplateSystemSignalRef",
+                "value": "System/Pdu/ISignalIPdu/PduActuatorCommand/SigToPdu_ActuatorState",
+                "dest": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComSignal",
+            "name": "CalibGain",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitPosition",
+                "value": 0
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitSize",
+                "value": 16
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComHandleId",
+                "value": 3
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalEndianness",
+                "value": "LITTLE_ENDIAN"
+              },
+              {
+                "type": "string",
+                "definition": "ComConfig/ComSignal/ComSignalInitValue",
+                "value": "1000"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalType",
+                "value": "UINT16"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComTransferProperty",
+                "value": "PENDING"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "ComConfig/ComSignal/ComSystemTemplateSystemSignalRef",
+                "value": "System/Pdu/ISignalIPdu/PduSensorCalibration/SigToPdu_CalibGain",
+                "dest": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComSignal",
+            "name": "CalibOffset",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitPosition",
+                "value": 16
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitSize",
+                "value": 16
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComHandleId",
+                "value": 4
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalEndianness",
+                "value": "LITTLE_ENDIAN"
+              },
+              {
+                "type": "string",
+                "definition": "ComConfig/ComSignal/ComSignalInitValue",
+                "value": "0"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalType",
+                "value": "SINT16"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComTransferProperty",
+                "value": "PENDING"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "ComConfig/ComSignal/ComSystemTemplateSystemSignalRef",
+                "value": "System/Pdu/ISignalIPdu/PduSensorCalibration/SigToPdu_CalibOffset",
+                "dest": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComSignal",
+            "name": "SensorAlive",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitPosition",
+                "value": 16
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitSize",
+                "value": 8
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComHandleId",
+                "value": 5
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalEndianness",
+                "value": "LITTLE_ENDIAN"
+              },
+              {
+                "type": "string",
+                "definition": "ComConfig/ComSignal/ComSignalInitValue",
+                "value": "0"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalType",
+                "value": "UINT8"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComTransferProperty",
+                "value": "PENDING"
+              },
+              {
+                "type": "float",
+                "definition": "ComConfig/ComSignal/ComFirstTimeout",
+                "value": 0.5
+              },
+              {
+                "type": "float",
+                "definition": "ComConfig/ComSignal/ComTimeout",
+                "value": 0.5
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "ComConfig/ComSignal/ComSystemTemplateSystemSignalRef",
+                "value": "System/Pdu/ISignalIPdu/PduSensorValue/SigToPdu_SensorAlive",
+                "dest": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComSignal",
+            "name": "SensorRaw",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitPosition",
+                "value": 0
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComBitSize",
+                "value": 16
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComSignal/ComHandleId",
+                "value": 6
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalEndianness",
+                "value": "LITTLE_ENDIAN"
+              },
+              {
+                "type": "string",
+                "definition": "ComConfig/ComSignal/ComSignalInitValue",
+                "value": "0"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComSignalType",
+                "value": "SINT16"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComSignal/ComTransferProperty",
+                "value": "PENDING"
+              },
+              {
+                "type": "float",
+                "definition": "ComConfig/ComSignal/ComFirstTimeout",
+                "value": 0.5
+              },
+              {
+                "type": "float",
+                "definition": "ComConfig/ComSignal/ComTimeout",
+                "value": 0.5
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "foreign-reference",
+                "definition": "ComConfig/ComSignal/ComSystemTemplateSystemSignalRef",
+                "value": "System/Pdu/ISignalIPdu/PduSensorValue/SigToPdu_SensorRaw",
+                "dest": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComIPduGroup",
+            "name": "IpgEcuRx",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComIPduGroup/ComIPduGroupHandleId",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComIPduGroup",
+            "name": "IpgEcuTx",
+            "conf-param-values": [
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComIPduGroup/ComIPduGroupHandleId",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComIPdu",
+            "name": "PduActuatorCommand",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduDirection",
+                "value": "SEND"
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComIPdu/ComIPduHandleId",
+                "value": 0
+              },
+              {
+                "type": "boolean",
+                "definition": "ComConfig/ComIPdu/ComIPduLargeData",
+                "value": false
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalProcessing",
+                "value": "IMMEDIATE"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduType",
+                "value": "NORMAL"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduGroupRef",
+                "value": "Com/ComConfig/IpgEcuTx"
+              },
+              {
+                "type": "choice-reference",
+                "definition": "ComConfig/ComIPdu/ComIPduMainFunctionRef",
+                "value": "Com/ComConfig/ComMainFunctionTx"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalRef",
+                "value": "Com/ComConfig/ActuatorAlive"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalRef",
+                "value": "Com/ComConfig/ActuatorLevel"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalRef",
+                "value": "Com/ComConfig/ActuatorState"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComPduIdRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduActuatorCommand"
+              }
+            ],
+            "containers": [
+              {
+                "definition": "ComConfig/ComIPdu/ComTxIPdu",
+                "name": "ComTxIPdu",
+                "conf-param-values": [
+                  {
+                    "type": "integer",
+                    "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxIPduUnusedAreasDefault",
+                    "value": 0
+                  }
+                ],
+                "containers": [
+                  {
+                    "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxModeTrue",
+                    "name": "ComTxModeTrue",
+                    "containers": [
+                      {
+                        "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxModeTrue/ComTxMode",
+                        "name": "ComTxMode",
+                        "conf-param-values": [
+                          {
+                            "type": "enum",
+                            "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxModeTrue/ComTxMode/ComTxModeMode",
+                            "value": "PERIODIC"
+                          },
+                          {
+                            "type": "float",
+                            "definition": "ComConfig/ComIPdu/ComTxIPdu/ComTxModeTrue/ComTxMode/ComTxModeTimePeriod",
+                            "value": 0.1
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComIPdu",
+            "name": "PduSensorCalibration",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduDirection",
+                "value": "RECEIVE"
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComIPdu/ComIPduHandleId",
+                "value": 1
+              },
+              {
+                "type": "boolean",
+                "definition": "ComConfig/ComIPdu/ComIPduLargeData",
+                "value": false
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalProcessing",
+                "value": "DEFERRED"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduType",
+                "value": "NORMAL"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduGroupRef",
+                "value": "Com/ComConfig/IpgEcuRx"
+              },
+              {
+                "type": "choice-reference",
+                "definition": "ComConfig/ComIPdu/ComIPduMainFunctionRef",
+                "value": "Com/ComConfig/ComMainFunctionRx"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalRef",
+                "value": "Com/ComConfig/CalibGain"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalRef",
+                "value": "Com/ComConfig/CalibOffset"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComPduIdRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduSensorCalibration"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComIPdu",
+            "name": "PduSensorValue",
+            "conf-param-values": [
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduDirection",
+                "value": "RECEIVE"
+              },
+              {
+                "type": "integer",
+                "definition": "ComConfig/ComIPdu/ComIPduHandleId",
+                "value": 2
+              },
+              {
+                "type": "boolean",
+                "definition": "ComConfig/ComIPdu/ComIPduLargeData",
+                "value": false
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalProcessing",
+                "value": "DEFERRED"
+              },
+              {
+                "type": "enum",
+                "definition": "ComConfig/ComIPdu/ComIPduType",
+                "value": "NORMAL"
+              }
+            ],
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduGroupRef",
+                "value": "Com/ComConfig/IpgEcuRx"
+              },
+              {
+                "type": "choice-reference",
+                "definition": "ComConfig/ComIPdu/ComIPduMainFunctionRef",
+                "value": "Com/ComConfig/ComMainFunctionRx"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalRef",
+                "value": "Com/ComConfig/SensorAlive"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComIPduSignalRef",
+                "value": "Com/ComConfig/SensorRaw"
+              },
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComIPdu/ComPduIdRef",
+                "value": "EcuC/EcucConfigSet/EcucPduCollection/PduSensorValue"
+              }
+            ]
+          },
+          {
+            "definition": "ComConfig/ComUserModule",
+            "name": "RteComUser",
+            "conf-refer-values": [
+              {
+                "type": "reference",
+                "definition": "ComConfig/ComUserModule/ComUserModuleCnfRef",
+                "value": "Rte/RteComUser/ComUserModuleCnf"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "definition": "ComGeneral",
+        "name": "ComGeneral",
+        "conf-param-values": [
+          {
+            "type": "integer",
+            "definition": "ComGeneral/ComSupportedIPduGroups",
+            "value": 2
+          },
+          {
+            "type": "boolean",
+            "definition": "ComGeneral/ComEnableSecurityEventReporting",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "ComGeneral/ComEnableSignalGroupArrayApi",
+            "value": false
+          },
+          {
+            "type": "boolean",
+            "definition": "ComGeneral/ComVersionInfoApi",
+            "value": false
+          }
+        ]
+      }
+    ]
+  }
+}

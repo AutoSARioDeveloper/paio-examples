@@ -1,0 +1,481 @@
+{
+  "version": "1.0.0",
+  "composition-name": "BatteryManagement",
+  "canvas-viewport": {
+    "x": -280.88235294117646,
+    "y": 43.50882352941177,
+    "zoom": 1.1147058823529412
+  },
+  "composition-layout": {
+    "position": {
+      "x": 60,
+      "y": 32
+    },
+    "size": {
+      "width": 1360,
+      "height": 642
+    }
+  },
+  "boundary-port-positions": [
+    {
+      "port": "BmsHv",
+      "side": "right",
+      "offset": 76
+    },
+    {
+      "port": "BmsPack",
+      "side": "right",
+      "offset": 143
+    },
+    {
+      "port": "BmsCell",
+      "side": "right",
+      "offset": 171
+    },
+    {
+      "port": "EzVehicleState",
+      "side": "left",
+      "offset": 143
+    },
+    {
+      "port": "BmsCommand",
+      "side": "left",
+      "offset": 171
+    },
+    {
+      "port": "ChgSession",
+      "side": "left",
+      "offset": 104
+    }
+  ],
+  "prototype-layouts": [
+    {
+      "name": "CellMonitor",
+      "position": {
+        "x": 1172,
+        "y": 161
+      },
+      "size": {
+        "width": 160,
+        "height": 120
+      },
+      "port-positions": [
+        {
+          "port": "BmsCell",
+          "x": 160,
+          "y": 42
+        },
+        {
+          "port": "PackState",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "RpDltLog",
+          "x": 160,
+          "y": 70
+        }
+      ]
+    },
+    {
+      "name": "StateEstimator",
+      "position": {
+        "x": 884,
+        "y": 133
+      },
+      "size": {
+        "width": 160,
+        "height": 128
+      },
+      "port-positions": [
+        {
+          "port": "BmsPack",
+          "x": 160,
+          "y": 42
+        },
+        {
+          "port": "EzVehicleState",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "ChgSession",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "PackState",
+          "x": 160,
+          "y": 70
+        },
+        {
+          "port": "HvState",
+          "x": 0,
+          "y": 98
+        },
+        {
+          "port": "RpDltLog",
+          "x": 160,
+          "y": 98
+        }
+      ]
+    },
+    {
+      "name": "ContactorControl",
+      "position": {
+        "x": 596,
+        "y": 161
+      },
+      "size": {
+        "width": 160,
+        "height": 128
+      },
+      "port-positions": [
+        {
+          "port": "BmsHv",
+          "x": 160,
+          "y": 42
+        },
+        {
+          "port": "BmsCommand",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "HvState",
+          "x": 160,
+          "y": 70
+        },
+        {
+          "port": "PackState",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "RpDltLog",
+          "x": 160,
+          "y": 98
+        }
+      ]
+    },
+    {
+      "name": "PRTE",
+      "position": {
+        "x": 168,
+        "y": 365
+      },
+      "size": {
+        "width": 300,
+        "height": 240
+      },
+      "port-positions": [
+        {
+          "port": "UR_UsrBswM",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "UM_UsrBswM",
+          "x": 300,
+          "y": 42
+        },
+        {
+          "port": "SwcMessageService_CellMonitor",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "SwcMessageService_ContactorControl",
+          "x": 0,
+          "y": 98
+        },
+        {
+          "port": "SwcMessageService_StateEstimator",
+          "x": 0,
+          "y": 126
+        },
+        {
+          "port": "currentMode",
+          "x": 300,
+          "y": 70
+        },
+        {
+          "port": "StateRequest_VecuMaster",
+          "x": 0,
+          "y": 154
+        },
+        {
+          "port": "ShutdownTarget_VecuMaster",
+          "x": 0,
+          "y": 182
+        },
+        {
+          "port": "BootTarget_VecuMaster",
+          "x": 0,
+          "y": 210
+        }
+      ]
+    }
+  ],
+  "interface-mapping-layouts": [],
+  "connector-layouts": [
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "ContactorControl",
+        "port": "HvState"
+      },
+      "requester": {
+        "prototype": "StateEstimator",
+        "port": "HvState"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_CellMonitor"
+      },
+      "requester": {
+        "prototype": "CellMonitor",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 114,
+          "y": 435
+        },
+        {
+          "x": 114,
+          "y": 629
+        },
+        {
+          "x": 1366,
+          "y": 629
+        },
+        {
+          "x": 1366,
+          "y": 231
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_ContactorControl"
+      },
+      "requester": {
+        "prototype": "ContactorControl",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 124,
+          "y": 463
+        },
+        {
+          "x": 124,
+          "y": 327
+        },
+        {
+          "x": 790,
+          "y": 327
+        },
+        {
+          "x": 790,
+          "y": 259
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_StateEstimator"
+      },
+      "requester": {
+        "prototype": "StateEstimator",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 134,
+          "y": 491
+        },
+        {
+          "x": 134,
+          "y": 341
+        },
+        {
+          "x": 1078,
+          "y": 341
+        },
+        {
+          "x": 1078,
+          "y": 231
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "StateEstimator",
+        "port": "PackState"
+      },
+      "requester": {
+        "prototype": "CellMonitor",
+        "port": "PackState"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "StateEstimator",
+        "port": "PackState"
+      },
+      "requester": {
+        "prototype": "ContactorControl",
+        "port": "PackState"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 1088,
+          "y": 203
+        },
+        {
+          "x": 1088,
+          "y": 313
+        },
+        {
+          "x": 502,
+          "y": 313
+        },
+        {
+          "x": 502,
+          "y": 231
+        }
+      ]
+    },
+    {
+      "category": "delegation",
+      "outer-port": "BmsCell",
+      "inner": {
+        "prototype": "CellMonitor",
+        "port": "BmsCell"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "BmsCommand",
+      "inner": {
+        "prototype": "ContactorControl",
+        "port": "BmsCommand"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "BmsHv",
+      "inner": {
+        "prototype": "ContactorControl",
+        "port": "BmsHv"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 800,
+          "y": 203
+        },
+        {
+          "x": 800,
+          "y": 108
+        }
+      ]
+    },
+    {
+      "category": "delegation",
+      "outer-port": "BmsPack",
+      "inner": {
+        "prototype": "StateEstimator",
+        "port": "BmsPack"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 1130,
+          "y": 175
+        },
+        {
+          "x": 1172,
+          "y": 133
+        },
+        {
+          "x": 1332,
+          "y": 133
+        },
+        {
+          "x": 1374,
+          "y": 175
+        }
+      ]
+    },
+    {
+      "category": "delegation",
+      "outer-port": "ChgSession",
+      "inner": {
+        "prototype": "StateEstimator",
+        "port": "ChgSession"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 810,
+          "y": 203
+        },
+        {
+          "x": 810,
+          "y": 136
+        }
+      ]
+    },
+    {
+      "category": "delegation",
+      "outer-port": "EzVehicleState",
+      "inner": {
+        "prototype": "StateEstimator",
+        "port": "EzVehicleState"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 798,
+          "y": 175
+        },
+        {
+          "x": 756,
+          "y": 133
+        },
+        {
+          "x": 596,
+          "y": 133
+        },
+        {
+          "x": 554,
+          "y": 175
+        }
+      ]
+    }
+  ]
+}

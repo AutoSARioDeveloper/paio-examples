@@ -1,0 +1,486 @@
+{
+  "module": {
+    "name": "Gpt",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "GptChannelConfigSet",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container is the base of a Configuration Set containing the configured GPT channels.",
+        "origin": "AUTOSAR_ECUC",
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "GptChannelConfiguration",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "Configuration of an individual GPT channel.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "GptChannelId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Channel Id of the GPT channel. This value will be assigned to the symbolic name derived of the GptChannelConfiguration container short name. The id is a lookup key (Gpt_ChannelType is uint8, SWS_Gpt_00358): the generator accepts any set of ids without a repeat (GPT_CHANNEL_ID_DUPLICATE), emits the channel table in ascending id order and the driver finds the row by a binary search.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              },
+              {
+                "type": "enum",
+                "name": "GptChannelMode",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies the behavior of the timer channel after the target time is reached.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "GPT_CH_MODE_CONTINUOUS",
+                  "GPT_CH_MODE_ONESHOT"
+                ],
+                "literals": [
+                  {
+                    "name": "GPT_CH_MODE_CONTINUOUS",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "GPT_CH_MODE_ONESHOT",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "float",
+                "name": "GptChannelTickFrequency",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Specifies the tick frequency of the timer channel in Hz. INF bound replacement (VSMD checklist): the SWS range [0..INF] is bounded at 1000000000 Hz because the PRTE virtual GPT emulates channels on the nanosecond-resolution host monotonic clock - a tick period below 1 ns is not representable.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 1000000000
+              },
+              {
+                "type": "integer",
+                "name": "GptChannelTickValueMax",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Maximum value in ticks the timer channel is able to count. With the next tick, the timer rolls over to zero. Documented PRTE range narrowing: the SWS MAX 18446744073709551615 is narrowed to 4294967294 because the virtual GPT materializes 32-bit timer channels (Gpt_ValueType uint32, SWS_Gpt_00359) and target time + 1 must not wrap.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 4294967294
+              },
+              {
+                "type": "boolean",
+                "name": "GptEnableWakeup",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables the wakeup capability of the MCU for a channel.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "function-name",
+                "name": "GptNotification",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Function pointer to callback function (for non-wakeup notification). Scaffold-first surface: the configured names are one-shot scaffolded into src/Gpt_Callbacks.c (stubs.ts); the declaration home is Gpt_Externals.h (SWS_Gpt_00292).",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "GptChannelClkSrcRef",
+                "destination": "Gpt/GptDriverConfiguration/GptClockReferencePoint",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to the GptClockReferencePoint from which the channel clock is derived.",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "GptChannelEcucPartitionRef",
+                "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "DISABLED (upperMultiplicity 0): the PRTE vECU is single-partition, so a partition mapping authored here is not read and raises no diagnostic (SWS_Gpt_00407, matrix excluded(multicore)).",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "GptWakeupConfiguration",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Function pointer to callback function (for wakeup notification) - carries the wakeup source of the channel.",
+                "origin": "AUTOSAR_ECUC",
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "GptWakeupSourceRef",
+                    "destination": "EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "In case the wakeup-capability is true this value will be transmitted to the Ecu State Manager.\n\nImplementation Type: reference to EcuM_WakeupSourceType",
+                    "origin": "AUTOSAR_ECUC",
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "GptConfigurationOfOptApiServices",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains all configuration switches for configuring optional API services of the GPT driver.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "GptDeinitApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Adds / removes the service Gpt_DeInit() from the code.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "GptEnableDisableNotificationApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Adds / removes the services Gpt_EnableNotification() and Gpt_DisableNotification() from the code.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "GptTimeElapsedApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Adds / removes the service Gpt_GetTimeElapsed() from the code.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "GptTimeRemainingApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Adds / removes the service Gpt_GetTimeRemaining() from the code.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "GptVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Adds / removes the service Gpt_GetVersionInfo() from the code.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "GptWakeupFunctionalityApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Adds / removes the services Gpt_SetMode(), Gpt_EnableWakeup(), Gpt_DisableWakeup() and Gpt_CheckWakeup() from the code.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "GptDriverConfiguration",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the module-wide configuration (parameters) of the GPT driver.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "GptDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off. true: detection and notification is enabled. false: detection and notification is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "GptPredefTimer100us32bitEnable",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables/disables the GPT Predef Timer 100us32bit.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "enum",
+            "name": "GptPredefTimer1usEnablingGrade",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Specifies the grade of enabling the GPT Predef Timers with 1us tick duration.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "GPT_PREDEF_TIMER_1US_16BIT_ENABLED",
+              "GPT_PREDEF_TIMER_1US_16_24BIT_ENABLED",
+              "GPT_PREDEF_TIMER_1US_16_24_32BIT_ENABLED",
+              "GPT_PREDEF_TIMER_1US_DISABLED"
+            ],
+            "literals": [
+              {
+                "name": "GPT_PREDEF_TIMER_1US_16BIT_ENABLED",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "GPT_PREDEF_TIMER_1US_16_24BIT_ENABLED",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "GPT_PREDEF_TIMER_1US_16_24_32BIT_ENABLED",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "GPT_PREDEF_TIMER_1US_DISABLED",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "GptReportWakeupSource",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables/disables wakeup source reporting.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "GptEcucPartitionRef",
+            "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "DISABLED (upperMultiplicity 0): the PRTE vECU is single-partition, so a partition mapping authored here is not read and raises no diagnostic (SWS_Gpt_00407, matrix excluded(multicore)).",
+            "origin": "AUTOSAR_ECUC",
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "GptKernelEcucPartitionRef",
+            "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "DISABLED (upperMultiplicity 0): the PRTE vECU is single-partition, so a partition mapping authored here is not read and raises no diagnostic (SWS_Gpt_00407, matrix excluded(multicore)).",
+            "origin": "AUTOSAR_ECUC",
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "GptClockReferencePoint",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "This container contains a parameter representing a reference to a container of the type McuClockReferencePoint (defined in the MCU module). The container is needed to support multiple clock references (hardware dependent).",
+            "origin": "AUTOSAR_ECUC",
+            "refers": [
+              {
+                "type": "reference",
+                "name": "GptClockReference",
+                "destination": "Mcu/McuModuleConfiguration/McuClockSettingConfig/McuClockReferencePoint",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to a container of the type McuClockReferencePoint, to select an input clock. The desired frequency (by the GPT) has to be the same as the selected and provided frequency of the MCU configuration - this is checked automatically by the generator when the Mcu value tree is loaded (ECUC_Gpt_00330).",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the Gpt (General Purpose Timer) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

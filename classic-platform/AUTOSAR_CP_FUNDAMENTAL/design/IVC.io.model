@@ -1,0 +1,92 @@
+{
+  "$schema": "https://autosar.io/schemas/ivc.schema.json",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "IVC",
+    "created": "2026-11-10T11:40:05.303Z",
+    "modified": "2026-11-11T04:55:58.885Z",
+    "description": "Imported from ARXML",
+    "_viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "ivc": {
+    "hpcs": [],
+    "ecus": [
+      {
+        "name": "ECU",
+        "node-type": "ecu",
+        "sleep-mode-supported": false,
+        "wake-up-over-bus-supported": false,
+        "comm-controllers": [
+          {
+            "name": "CanController",
+            "type": "can",
+            "enable-can-fd": false,
+            "position": {
+              "x": 154,
+              "y": 76
+            }
+          }
+        ],
+        "connectors": [
+          {
+            "name": "CanConnector",
+            "controller": "CanController",
+            "position": {
+              "boundary": "right",
+              "offset": 80
+            },
+            "type": "can",
+            "tx-frames": [
+              "FrmActuatorCommand"
+            ],
+            "rx-frames": [
+              "FrmSensorValue",
+              "FrmSensorCalibration"
+            ]
+          }
+        ],
+        "associated-com-ipdu-groups": [
+          "IpgEcuRx",
+          "IpgEcuTx"
+        ],
+        "position": {
+          "x": 100,
+          "y": 100
+        }
+      }
+    ],
+    "communication-clusters": [
+      {
+        "name": "CanCluster",
+        "physical-channels": [
+          {
+            "name": "CanChannel",
+            "connected-connectors": [
+              {
+                "node": "ECU",
+                "connector": "CanConnector"
+              }
+            ]
+          }
+        ],
+        "position": {
+          "x": 800,
+          "y": 100
+        },
+        "type": "can",
+        "baudrate": 500000,
+        "bus-off-recovery": {
+          "bor-counter-l1-to-l2": 2,
+          "bor-time-l1": 0.1,
+          "bor-time-l2": 0.2,
+          "bor-time-tx-ensured": 0.1,
+          "main-function-period": 0.01
+        }
+      }
+    ]
+  }
+}

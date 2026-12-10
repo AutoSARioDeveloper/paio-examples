@@ -1,0 +1,1226 @@
+{
+  "module": {
+    "name": "Dlt",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "DltGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "Global Dlt features that can be enabled or disabled at compile time.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "DltGeneralDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "DltGeneralInjectionSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables the function call injection into SW-Cs.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "DltGeneralNvRAMSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables the persistent storage of the Dlt configuration through the NVRAM Manager.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "DltGeneralRegisterContextNotification",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Sends a Dlt_GetLogInfo control message on every context registration and unregistration.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "DltGeneralRxDataPathSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables the reception of Dlt control messages over the Rx data path.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "float",
+            "name": "DltGeneralStartUpDelayTimer",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Delay in seconds between the initialization and the first transmission.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0.001,
+            "max": 10
+          },
+          {
+            "type": "boolean",
+            "name": "DltGeneralTimeStampSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables the timestamp handling.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "DltGeneralTrafficShapingSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables the bandwidth limitation per LogChannel.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": true
+          },
+          {
+            "type": "boolean",
+            "name": "DltGeneralVersionInfoApi",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Enables the Dlt_GetVersionInfo API.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "integer",
+            "name": "DltMaxNumberOfChannels",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Maximum number of LogChannels handled by the Dlt module.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 1,
+            "max": 65535
+          },
+          {
+            "type": "integer",
+            "name": "DltProtocolVersion",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Log and Trace protocol version emitted by this ECU. Every protocol requirement of the SWS is conditioned on the version this parameter is set to and the module reads it unconditionally, so the value is always configured; the definition default is not applied.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 1,
+            "max": 255,
+            "default": 1
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "DltGeneralGptChannelRef",
+            "destination": "Gpt/GptChannelConfigSet/GptChannelConfiguration",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "When TimeStampSupport is used, the Dlt module fetches the time from the Gpt module by calling Gpt_GetTimeElapsed with the GptChannel referenced here (SWS_Dlt_00654). The tick duration is derived from the GptChannelTickFrequency parameter of the GptChannelConfiguration container and the wrap point from GptChannelTickValueMax; the referenced channel is a continuous timer started at ECU startup with value 0, as the PRS Dlt Protocol Specification requires. Absent: no timestamp source is configured and a fetched timestamp is 0x00000000 (SWS_Dlt_00653).",
+            "origin": "AUTOSAR_ECUC",
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "DltGeneralNvRamRef",
+            "destination": "NvM/NvMBlockDescriptor",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Reference to the NvMBlockDescriptor used for the persistent storage of the Dlt configuration (SWS_Dlt_00451/00709). Required together with DltGeneralNvRAMSupport = true. The generator requires this reference when DltGeneralNvRAMSupport is TRUE (ECUC_Dlt_00845, SWS_Dlt_00451, SWS_Dlt_00709).",
+            "origin": "AUTOSAR_ECUC",
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "DltGeneralStbMTimeBaseRef",
+            "destination": "StbM/StbMSynchronizedTimeBase",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "DISABLED (excluded(no-StbM)): StbM is not implemented in PRTE.",
+            "origin": "AUTOSAR_ECUC",
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "DltConfigSet",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "Configuration set of the Dlt module.",
+        "origin": "AUTOSAR_ECUC",
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "DltProtocol",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Configuration parameters for handling the specific protocol variant.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "boolean",
+                "name": "DltHeaderUseEcuId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Corresponds to the WEID field: when set, the ECU ID is placed in the header.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "DltHeaderUseSessionID",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Corresponds to the WSID field: when set, the Session ID is placed in the header. EN-provisional: listed in the DltProtocol Included Parameters table but without an individual definition table in the translated SWS; authored from the WSID semantics of SWS_Dlt_00682.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "DltHeaderUseTimestamp",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Corresponds to the WTMS field: when set, the timestamp is placed in the header.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "DltUseExtHeaderInNonVerbMode",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables the extended header in non-verbose mode.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "DltUseVerboseMode",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables the verbose mode.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "choice-container",
+                "name": "DltEcuId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Choice between an ECU ID value and a callout providing the ECU ID.",
+                "origin": "AUTOSAR_ECUC",
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "DltEcuIdCalloutChoice",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "The ECU ID is provided by a callout.",
+                    "origin": "AUTOSAR_ECUC",
+                    "params": [
+                      {
+                        "type": "function-name",
+                        "name": "DltEcuIdCallout",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Name of the callout function providing the ECU ID.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "DltEcuIdValueChoice",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "The ECU ID is a configured value.",
+                    "origin": "AUTOSAR_ECUC",
+                    "params": [
+                      {
+                        "type": "string",
+                        "name": "DltEcuIdValue",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "The ECU ID as ASCII characters.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "DltLogLevelSetting",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Log level filter settings.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "enum",
+                "name": "DltDefaultLogLevel",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Default log level threshold of the ECU.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "DLT_LOG_DEBUG",
+                  "DLT_LOG_ERROR",
+                  "DLT_LOG_FATAL",
+                  "DLT_LOG_INFO",
+                  "DLT_LOG_OFF",
+                  "DLT_LOG_VERBOSE",
+                  "DLT_LOG_WARN"
+                ],
+                "literals": [
+                  {
+                    "name": "DLT_LOG_DEBUG",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "DLT_LOG_ERROR",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "DLT_LOG_FATAL",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "DLT_LOG_INFO",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "DLT_LOG_OFF",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "DLT_LOG_VERBOSE",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "DLT_LOG_WARN",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "DltLogLevelThreshold",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "Log level threshold of one ApplicationId/ContextId tuple.",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "enum",
+                    "name": "DltThreshold",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Log level threshold applied to the referenced tuple.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "DLT_LOG_DEBUG",
+                      "DLT_LOG_ERROR",
+                      "DLT_LOG_FATAL",
+                      "DLT_LOG_INFO",
+                      "DLT_LOG_OFF",
+                      "DLT_LOG_VERBOSE",
+                      "DLT_LOG_WARN"
+                    ],
+                    "literals": [
+                      {
+                        "name": "DLT_LOG_DEBUG",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "DLT_LOG_ERROR",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "DLT_LOG_FATAL",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "DLT_LOG_INFO",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "DLT_LOG_OFF",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "DLT_LOG_VERBOSE",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "DLT_LOG_WARN",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "DltLogLevelThresholdSwcContextRef",
+                    "destination": "Dlt/DltSwc/DltSwcContext",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The DltSwcContext tuple this threshold applies to.",
+                    "origin": "AUTOSAR_ECUC",
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "DltTraceStatusSetting",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Trace status filter settings.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "boolean",
+                "name": "DltDefaultTraceStatus",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Default trace status of the ECU.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "DltTraceStatusAssignment",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "Trace status of one ApplicationId/ContextId tuple.",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "boolean",
+                    "name": "DltTraceStatus",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Trace status applied to the referenced tuple.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "DltTraceStatusAssignmentSwcContextRef",
+                    "destination": "Dlt/DltSwc/DltSwcContext",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The DltSwcContext tuple this trace status applies to.",
+                    "origin": "AUTOSAR_ECUC",
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "DltLogOutput",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Output configuration: the LogChannels and their assignment.",
+            "origin": "AUTOSAR_ECUC",
+            "refers": [
+              {
+                "type": "reference",
+                "name": "DltDefaultLogChannelRef",
+                "destination": "Dlt/DltConfigSet/DltLogOutput/DltLogChannel",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The LogChannel used when a tuple matches no assignment.",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "DltLogChannel",
+                "mult-min": 1,
+                "mult-max": 255,
+                "description": "One output channel of the Dlt module.",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "float",
+                    "name": "DltLogChannelBufferOverflowTimer",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Interval in seconds after which the buffer overflow flag is cleared.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0.001,
+                    "max": 1
+                  },
+                  {
+                    "type": "integer",
+                    "name": "DltLogChannelBufferSize",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Size of the channel buffer in bytes.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 4294967295
+                  },
+                  {
+                    "type": "string",
+                    "name": "DltLogChannelId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Name of the LogChannel, four ASCII characters.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "name": "DltLogChannelMaxMessageLength",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Maximum length in bytes of a Dlt message on this channel, headers included.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 8,
+                    "max": 65535
+                  },
+                  {
+                    "type": "integer",
+                    "name": "DltLogChannelMaxNumOfRetries",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Maximum number of transmit retries per message.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255,
+                    "default": 0
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "DltLogChannelSegmentationSupported",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Enables message segmentation on this channel.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "enum",
+                    "name": "DltLogChannelThreshold",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Log level threshold of this channel.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "DLT_LOG_DEBUG",
+                      "DLT_LOG_ERROR",
+                      "DLT_LOG_FATAL",
+                      "DLT_LOG_INFO",
+                      "DLT_LOG_OFF",
+                      "DLT_LOG_VERBOSE",
+                      "DLT_LOG_WARN"
+                    ],
+                    "literals": [
+                      {
+                        "name": "DLT_LOG_DEBUG",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "DLT_LOG_ERROR",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "DLT_LOG_FATAL",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "DLT_LOG_INFO",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "DLT_LOG_OFF",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "DLT_LOG_VERBOSE",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "DLT_LOG_WARN",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "name": "DltLogChannelTrafficShapingBandwidth",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Maximum bandwidth of this channel in bit per second.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": "18446744073709551615"
+                  },
+                  {
+                    "type": "float",
+                    "name": "DltLogChannelTransmitCycle",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Transmission cycle of this channel in seconds.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0.001,
+                    "max": 1
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "DltLogTraceStatusFlag",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Trace status of this channel.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "DltTxPdu",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "The transmit PDU of this LogChannel, the PDU Router output of SWS_Dlt_00675. VENDOR RELAXATION (POPCORNSAR): lowerMultiplicity lowered from the StMD 1 to 0; a LogChannel without a DltTxPdu has no PDU Router output and its assembled frames reach only the host console of the virtual ECU, which every LogChannel feeds through the Console sink of the generated configuration.",
+                    "origin": "AUTOSAR_ECUC",
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "DltTxPduId",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Handle passed to PduR_DltTransmit for this channel (SWS_Dlt_00675) and matched by Dlt_TxConfirmation and Dlt_TriggerTransmit; every DltTxPdu carries it, the authoring tool assigns it (withAuto).",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65535
+                      },
+                      {
+                        "type": "boolean",
+                        "name": "DltTxPduUsesTp",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "TRUE when the transmit PDU uses the transport protocol API.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "DltTxPduRef",
+                        "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "The global Pdu transmitted on this channel.",
+                        "origin": "AUTOSAR_ECUC",
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "DltLogChannelAssignment",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "Assignment of one tuple to one LogChannel.",
+                "origin": "AUTOSAR_ECUC",
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "DltLogChannelAssignmentSwcContextRef",
+                    "destination": "Dlt/DltSwc/DltSwcContext",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The assigned DltSwcContext tuple.",
+                    "origin": "AUTOSAR_ECUC",
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "DltLogChannelRef",
+                    "destination": "Dlt/DltConfigSet/DltLogOutput/DltLogChannel",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The LogChannel the tuple is assigned to.",
+                    "origin": "AUTOSAR_ECUC",
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "DltRxPdu",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "DISABLED (upperMultiplicity 0): the received control-message dispatch stays planned because the PRS specifies no byte order for the control payload (Dlt_requirements.md open question 12).",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "DltRxPduId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Handle of the received PDU.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              },
+              {
+                "type": "boolean",
+                "name": "DltRxPduUsesTp",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "TRUE when the receive PDU uses the transport protocol API.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "DltRxPduRef",
+                "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The global Pdu received on this path.",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "DltSwc",
+        "mult-min": 0,
+        "mult-max": 65535,
+        "description": "Configuration of the interaction with one SW-C.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "integer",
+            "name": "DltSwcSessionId",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Session id of this SW-C, unique within the ECU.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": "18446744073709551615"
+          },
+          {
+            "type": "boolean",
+            "name": "DltSwcSupportLogLevelAndTraceStatusChangeNotification",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables the log level and trace status change notification port for this SW-C.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "integer",
+            "name": "MaxSwcLogMessageLength",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Maximum log message length of this SW-C.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 8,
+            "max": 65535
+          },
+          {
+            "type": "integer",
+            "name": "MaxSwcTraceMessageLength",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Maximum trace message length of this SW-C.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 8,
+            "max": 65535
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "DltSwcContext",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "One ApplicationId/ContextId tuple of this SW-C.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "DltSwcApplicationId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Application ID, a four character abbreviation.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 4294967295
+              },
+              {
+                "type": "integer",
+                "name": "DltSwcContextId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Context ID, a four character abbreviation.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 4294967295
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the Dlt (Log and Trace) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

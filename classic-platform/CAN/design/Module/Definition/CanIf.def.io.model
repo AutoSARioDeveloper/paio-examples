@@ -1,0 +1,2559 @@
+{
+  "module": {
+    "name": "CanIf",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "CanIfCtrlDrvCfg",
+        "mult-min": 1,
+        "mult-max": 255,
+        "description": "Configuration parameters for all the underlying CAN Driver modules are aggregated under this container. For each CAN Driver module a seperate instance of this container has to be provided.",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "multiplicity-config-classes": [
+          {
+            "class": "PRE-COMPILE",
+            "variant": "VARIANT-PRE-COMPILE"
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "CanIfCtrlDrvInitHohConfigRef",
+            "destination": "CanIf/CanIfInitCfg/CanIfInitHohCfg",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Reference to the Init Hoh Configuration",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "CanIfCtrlDrvNameRef",
+            "destination": "Can/CanGeneral",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "CAN Interface Driver Reference.\n\nThis reference can be used to get any information (Ex. Driver Name, Vendor ID) from the CAN driver. The CAN Driver name can be derived from the ShortName of the CAN driver module.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "CanIfCtrlCfg",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "This container contains the configuration (parameters) of an adressed CAN controller by an underlying CAN Driver module. This container is configurable per CAN controller.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "integer",
+                "name": "CanIfCtrlId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter abstracts from the CAN Driver specific parameter Controller. Each controller of all connected CAN Driver modules shall be assigned to one specific ControllerId of the CanIf.\n\nRange: 0..number of configured controllers of all CAN Driver modules",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              },
+              {
+                "type": "boolean",
+                "name": "CanIfCtrlWakeupSupport",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter defines if a respective controller of the referenced CAN Driver modules is queriable for wake up events.\n\nTrue: Enabled False: Disabled",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "CanIfCtrlCanCtrlRef",
+                "destination": "Can/CanConfigSet/CanController",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter references to the logical handle of the underlying CAN controller from the CAN Driver module to be served by the CAN Interface module. The following parameters of CanController config container shall be referenced by this link: CanControllerId, CanWakeupSourceRef\n\nRange: 0..max. number of underlying supported CAN controllers",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "CanIfDispatchCfg",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "Callback functions provided by upper layer modules of the CanIf. The callback functions defined in this container are common to all configured CAN Driver / CAN Transceiver Driver modules.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "function-name",
+            "name": "CanIfDispatchUserCheckTrcvWakeFlagIndicationName",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter defines the name of <User_CheckTrcvWakeFlagIndication>. The generator requires this value when CanIfDispatchUserCheckTrcvWakeFlagIndicationUL is CDD (ECUC_CanIf_00819).\n\nIf CanIfDispatchUserCheckTrcvWakeFlagIndicationUL equals CAN_SM the name of <User_CheckTrcvWakeFlagIndication> is fixed. If it equals CDD, the name is selectable. If CanIfPublicPnSupport equals True and CanIfPublicTrcvPnEnable equals True, this parameter shall be configurable.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "enum",
+            "name": "CanIfDispatchUserCheckTrcvWakeFlagIndicationUL",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter defines the upper layer module to which the CheckTrcvWakeFlagIndication from the Driver modules have to be routed.\n\nIf CanIfPublicPnSupport equals True and CanIfPublicTrcvPnEnable equals True, this parameter shall be configurable.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "CAN_SM",
+              "CDD"
+            ],
+            "literals": [
+              {
+                "name": "CAN_SM",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "CDD",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          },
+          {
+            "type": "function-name",
+            "name": "CanIfDispatchUserClearTrcvWufFlagIndicationName",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter defines the name of <User_ClearTrcvWufFlagIndication>. The generator requires this value when CanIfDispatchUserClearTrcvWufFlagIndicationUL is CDD (ECUC_CanIf_00791).\n\nIf CanIfDispatchUserClearTrcvWufFlagIndicationUL equals CAN_SM the name of <User_ClearTrcvWufFlagIndication> is fixed. If it equals CDD, the name is selectable. If CanIfPublicPnSupport equals True and CanIfPublicTrcvPnEnable equals True, this parameter shall be configurable.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "enum",
+            "name": "CanIfDispatchUserClearTrcvWufFlagIndicationUL",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter defines the upper layer module to which the ClearTrcvWufFlagIndication from the Driver modules have to be routed.\n\nIf CanIfPublicPnSupport equals True and CanIfPublicTrcvPnEnable equals True, this parameter shall be configurable.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "CAN_SM",
+              "CDD"
+            ],
+            "literals": [
+              {
+                "name": "CAN_SM",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "CDD",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          },
+          {
+            "type": "function-name",
+            "name": "CanIfDispatchUserConfirmCtrlPnAvailabilityName",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter defines the name of <User_ConfirmCtrlPnAvailability>. If CanIfDispatchUserConfirmCtrlPnAvailabilityUL equals CAN_SM the name of <User_ConfirmCtrlPnAvailability> is fixed. If it equals CDD, the name is selectable. If CanIfPublicPnSupport equals True and CanIfPublicCtrlPnEnable equals True, this parameter shall be configurable.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "enum",
+            "name": "CanIfDispatchUserConfirmCtrlPnAvailabilityUL",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter defines the upper layer module to which the ConfirmCtrlPnAvailability notification from the Driver modules have to be routed. If CanIfPublicPnSupport equals True and CanIfPublicCtrlPnEnable equals True, this parameter shall be configurable.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "CAN_SM",
+              "CDD"
+            ],
+            "literals": [
+              {
+                "name": "CAN_SM",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "CDD",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          },
+          {
+            "type": "function-name",
+            "name": "CanIfDispatchUserConfirmPnAvailabilityName",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter defines the name of <User_ConfirmPnAvailability>. If CanIfDispatchUserConfirmPnAvailabilityUL equals CAN_SM the name of <User_ConfirmPnAvailability> is fixed. If it equals CDD, the name is selectable. The generator requires this value when CanIfDispatchUserConfirmPnAvailabilityUL is CDD (ECUC_CanIf_00789, SWS_CANIF_00804).\n\nIf CanIfPublicPnSupport equals True and CanIfPublicTrcvPnEnable equals True, this parameter shall be configurable.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "enum",
+            "name": "CanIfDispatchUserConfirmPnAvailabilityUL",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter defines the upper layer module to which the ConfirmPnAvailability notification from the Driver modules have to be routed.\n\nIf CanIfPublicPnSupport equals True and CanIfPublicTrcvPnEnable equals True, this parameter shall be configurable.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "CAN_SM",
+              "CDD"
+            ],
+            "literals": [
+              {
+                "name": "CAN_SM",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "CDD",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          },
+          {
+            "type": "function-name",
+            "name": "CanIfDispatchUserCtrlBusOffName",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter defines the name of <User_ControllerBusOff>. The generator requires this value when CanIfDispatchUserCtrlBusOffUL is CDD (ECUC_CanIf_00525, SWS_CANIF_00560).\n\nThis parameter depends on the parameter CanIfDispatchUserCtrlBusOffUL. If CanIfDispatchUserCtrlBusOffUL equals CAN_SM the name of <User_ControllerBusOff> is fixed. If CanIfDispatchUserCtrlBusOffUL equals CDD, the name of <User_ControllerBusOff> is selectable.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min-length": 1,
+            "max-length": 32
+          },
+          {
+            "type": "enum",
+            "name": "CanIfDispatchUserCtrlBusOffUL",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This parameter defines the upper layer (UL) module to which the notifications of all ControllerBusOff events from the CAN Driver modules have to be routed via <User_ControllerBusOff>.\n\nThere is no possibility to configure no upper layer (UL) module as the provider of <User_ControllerBusOff>.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "CAN_SM",
+              "CDD"
+            ],
+            "literals": [
+              {
+                "name": "CAN_SM",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "CDD",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          },
+          {
+            "type": "function-name",
+            "name": "CanIfDispatchUserCtrlModeIndicationName",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter defines the name of <User_ControllerModeIndication>. The generator requires this value when CanIfDispatchUserCtrlModeIndicationUL is CDD (ECUC_CanIf_00683, SWS_CANIF_00692).\n\nThis parameter depends on the parameter CanIfDispatchUserCtrlModeIndicationUL. If CanIfDispatchUserCtrlModeIndicationUL equals CAN_SM the name of <User_ControllerModeIndication> is fixed. If CanIfDispatchUserCtrlModeIndicationUL equals CDD, the name of <User_ControllerModeIndication> is selectable.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min-length": 1,
+            "max-length": 32
+          },
+          {
+            "type": "enum",
+            "name": "CanIfDispatchUserCtrlModeIndicationUL",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This parameter defines the upper layer (UL) module to which the notifications of all ControllerTransition events from the CAN Driver modules have to be routed\n\nvia <User_ControllerModeIndication>.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "CAN_SM",
+              "CDD"
+            ],
+            "literals": [
+              {
+                "name": "CAN_SM",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "CDD",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          },
+          {
+            "type": "function-name",
+            "name": "CanIfDispatchUserTrcvModeIndicationName",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter defines the name of <User_TrcvModeIndication>. The generator requires this value when CanIfDispatchUserTrcvModeIndicationUL is CDD (ECUC_CanIf_00685, SWS_CANIF_00798).\n\nThis parameter depends on the parameter CanIfDispatchUserTrcvModeIndicationUL. If CanIfDispatchUserTrcvModeIndicationUL equals CAN_SM the name of <User_TrcvModeIndication> is fixed. If CanIfDispatchUserTrcvModeIndicationUL equals CDD, the name of <User_TrcvModeIndication> is selectable.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min-length": 1,
+            "max-length": 32
+          },
+          {
+            "type": "enum",
+            "name": "CanIfDispatchUserTrcvModeIndicationUL",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter defines the upper layer (UL) module to which the notifications of all TransceiverTransition events from the CAN Transceiver Driver modules have to be routed via <User_TrcvModeIndication>. If no UL module is configured, no upper layer callback function will be called.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "CAN_SM",
+              "CDD"
+            ],
+            "literals": [
+              {
+                "name": "CAN_SM",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "CDD",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          },
+          {
+            "type": "function-name",
+            "name": "CanIfDispatchUserValidateWakeupEventName",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter defines the name of <User_ValidateWakeupEvent>. This The generator requires this value when CanIfDispatchUserValidateWakeupEventUL is CDD (ECUC_CanIf_00531, SWS_CANIF_00564).\n\nparameter depends on the parameter CanIfDispatchUserValidateWakeupEventUL. If CanIfDispatchUserValidateWakeupEventUL equals ECUM, the name of <User_ValidateWakeupEvent> is fixed. If CanIfDispatchUserValidateWakeupEventUL equals CDD, the name of <User_ValidateWakeupEvent> is selectable.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min-length": 1,
+            "max-length": 32
+          },
+          {
+            "type": "enum",
+            "name": "CanIfDispatchUserValidateWakeupEventUL",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "This parameter defines the upper layer (UL) module to which the notifications about positive former requested wake up sources have to be routed via <User_ValidateWakeupEvent>.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "CDD",
+              "ECUM"
+            ],
+            "literals": [
+              {
+                "name": "CDD",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "ECUM",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "CanIfInitCfg",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the init parameters of the CAN Interface.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "string",
+            "name": "CanIfInitCfgSet",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Selects the CAN Interface specific configuration setup. This type of the external data structure shall contain the post build initialization data for the CAN Interface for all underlying CAN Dirvers.\n\nconstant to CanIf_ConfigType",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min-length": 1,
+            "max-length": 32
+          },
+          {
+            "type": "integer",
+            "name": "CanIfMaxBufferSize",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Maximum total size of all Tx buffers. This parameter is needed only in case of post-build loadable implementation using static memory\n\nallocation.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": "18446744073709551615"
+          },
+          {
+            "type": "integer",
+            "name": "CanIfMaxRxPduCfg",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Maximum number of Pdus. This parameter is needed only in case of post-build loadable implementation using static memory allocation.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": "18446744073709551615"
+          },
+          {
+            "type": "integer",
+            "name": "CanIfMaxTxPduCfg",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Maximum number of Pdus. This parameter is needed only in case of post-build loadable implementation using static memory allocation.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": "18446744073709551615"
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "CanIfBufferCfg",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "This container contains the Txbuffer configuration. Multiple buffers with different sizes could be configured. If CanIfBufferSize (ECUC_CanIf_00834) equals 0, the CanIf Tx L-PDU only refers via this CanIfBufferCfg the corresponding CanIfHthCfg.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "integer",
+                "name": "CanIfBufferSize",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter defines the number of CanIf Tx L-PDUs which can be buffered in one Txbuffer. If this value equals 0, the CanIf does not perform Txbuffering for the CanIf Tx L-PDUs which are assigned to this Txbuffer. If CanIfPublicTxBuffering equals False, this parameter equals 0 for all TxBuffer. If the CanHandleType of the referred HTH equals FULL, this parameter equals 0 for this TxBuffer.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255,
+                "default": 0
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "CanIfBufferHthRef",
+                "destination": "CanIf/CanIfInitCfg/CanIfInitHohCfg/CanIfHthCfg",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to HTH, that defines the hardware object or the pool of hardware objects configured for transmission. All the CanIf Tx L-PDUs refer via the CanIfBufferCfg and this parameter to the HTHs if TxBuffering is enabled, or not.\n\nEach HTH shall not be assigned to more than one buffer.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "CanIfInitHohCfg",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "This container contains the references to the configuration setup of each underlying CAN Driver.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "CanIfHrhCfg",
+                "mult-min": 0,
+                "mult-max": 255,
+                "description": "This container contains configuration parameters for each hardware receive object (HRH).",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "boolean",
+                    "name": "CanIfHrhSoftwareFilter",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Selects the hardware receive objects by using the HRH range/list from CAN Driver configuration to define, for which HRH a software filtering has to be performed at during receive processing.\n\nTrue: Software filtering is enabled False: Software filtering is enabled",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "default": true
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "CanIfHrhCanCtrlIdRef",
+                    "destination": "CanIf/CanIfCtrlDrvCfg/CanIfCtrlCfg",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Reference to controller Id to which the HRH belongs to. A controller can contain one or more HRHs.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "choice-reference",
+                    "name": "CanIfHrhIdSymRef",
+                    "destination": "Can/CanConfigSet/CanHardwareObject, Can/CanConfigSet/CanXLHardwareObject",
+                    "dests": [
+                      "ECUC-PARAM-CONF-CONTAINER-DEF",
+                      "ECUC-PARAM-CONF-CONTAINER-DEF"
+                    ],
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The parameter refers to a particular HRH object in the CanDrv configuration (see CanHardwareObject or CanXLHardwareObject).\n\nCanIf receives the following information of the CanDrv module by this reference: * CanHandleType (only CAN 2.0 and CAN FD) * CanObjectId",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "destinations": [
+                      "Can/CanConfigSet/CanHardwareObject",
+                      "Can/CanConfigSet/CanXLHardwareObject"
+                    ]
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "CanIfHrhRangeCfg",
+                    "mult-min": 0,
+                    "mult-max": 255,
+                    "description": "Defines the parameters required for configurating multiple CANID ranges for a given same HRH.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "CanIfHrhRangeBaseId",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "CAN Identifier used as base value in combination with CanIfHrhRangeMask for a masked ID range in which all CAN Ids shall pass the software filtering. The size of this parameter is limited by CanIfHrhRangeRxPduRangeCanIdType.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 536870911
+                      },
+                      {
+                        "type": "integer",
+                        "name": "CanIfHrhRangeMask",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Used as mask value in combination with CanIfHrhRangeBaseId for a masked ID range in which all CAN Ids shall pass the software filtering. The size of this parameter is limited by CanIfHrhRangeRxPduRangeCanIdType.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 536870911
+                      },
+                      {
+                        "type": "integer",
+                        "name": "CanIfHrhRangeRxPduLowerCanId",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Lower CAN Identifier of a receive CAN L-PDU for identifier range definition, in which all CAN Ids shall pass the software filtering.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 536870911
+                      },
+                      {
+                        "type": "enum",
+                        "name": "CanIfHrhRangeRxPduRangeCanIdType",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Specifies whether a configured Range of CAN Ids shall only consider standard CAN Ids or extended CAN Ids.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "literal": [
+                          "EXTENDED",
+                          "STANDARD"
+                        ],
+                        "literals": [
+                          {
+                            "name": "EXTENDED",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "STANDARD",
+                            "origin": "AUTOSAR_ECUC"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "integer",
+                        "name": "CanIfHrhRangeRxPduUpperCanId",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Upper CAN Identifier of a receive CAN L-PDU for identifier range definition, in which all CAN Ids shall pass the software filtering.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "post-build-variant-multiplicity": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 536870911
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "CanIfHthCfg",
+                "mult-min": 0,
+                "mult-max": 255,
+                "description": "This container contains parameters related to each HTH.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "CanIfHthCanCtrlIdRef",
+                    "destination": "CanIf/CanIfCtrlDrvCfg/CanIfCtrlCfg",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Reference to controller Id to which the HTH belongs to. A controller can contain one or more HTHs.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "choice-reference",
+                    "name": "CanIfHthIdSymRef",
+                    "destination": "Can/CanConfigSet/CanHardwareObject, Can/CanConfigSet/CanXLHardwareObject",
+                    "dests": [
+                      "ECUC-PARAM-CONF-CONTAINER-DEF",
+                      "ECUC-PARAM-CONF-CONTAINER-DEF"
+                    ],
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The parameter refers to a particular HTH object in the CanDrv configuration (see CanHardwareObject or CanXLHardwareObject).\n\nCanIf receives the following information of the CanDrv module by this reference: * CanHandleType (only for CAN 2.0 and CAN FD) * CanObjectId",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-symbolic-name-value": true,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "destinations": [
+                      "Can/CanConfigSet/CanHardwareObject",
+                      "Can/CanConfigSet/CanXLHardwareObject"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "CanIfRxPduCfg",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "This container contains the configuration (parameters) of each receive CAN L-PDU.\n\nThe SHORT-NAME of \"CanIfRxPduConfig\" container itself represents the symolic name of Receive L-PDU. This L-SDU produces a meta data item of type CAN_ID_32 and TIMETUPLE_TYPE_PTR, and, depending on CanIfRxPduXLParams, meta data items of type PRIORITYID_16, VLAN_16, SDUTYPE_8, and ACCEPTANCEFIELD_32.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "integer",
+                "name": "CanIfRxPduCanId",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "CAN Identifier of Receive CAN L-PDUs used by the CAN Interface. Exa: Software Filtering. This parameter is used if exactly one Can Identifier is assigned to the Pdu. If a range is assigned then the CanIfRxPduCanIdRange parameter shall be used. The generator requires this value, or a CanIfRxPduCanIdRange, for every Rx L-PDU (ECUC_CanIf_00598, SWS_CANIF_00877).\n\nRange: ExtId (bit 31), CanFd (bit 30), and 11 Bit For Standard CAN Identifier ... 29 Bit For Extended CAN identifier",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 3758096383
+              },
+              {
+                "type": "integer",
+                "name": "CanIfRxPduCanIdMask",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Identifier mask which denotes relevant bits in the CAN Identifier. This parameter defines a CAN Identifier range in an alternative way to CanIfRxPduCanIdRange. It identifies the bits of the configured CAN Identifier that must match the received CAN Identifier. Range: ExtId (bit 31), CanFd (bit 30), and 11 bits for Standard CAN Identifier, 29 bits for Extended CAN Identifier.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 3758096383,
+                "default": 536870911
+              },
+              {
+                "type": "integer",
+                "name": "CanIfRxPduDataLength",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Data length of the received CAN L-PDUs used by the CAN Interface.\n\nThis information is used for Data Length Check. Additionally it might specify the valid bits in case of the discrete DLC for CAN FD L-PDUs > 8 bytes. The data area size of a CAN L-PDU can have a range from 0 to 2048 bytes.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 2048
+              },
+              {
+                "type": "boolean",
+                "name": "CanIfRxPduDataLengthCheck",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter switches the message specific data length check.\n\nTrue: Data length check will be executed during the reception of this PDU. False: No data length check will be executed during the reception of this PDU.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": true
+              },
+              {
+                "type": "integer",
+                "name": "CanIfRxPduId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "ECU wide unique, symbolic handle for receive CAN L-SDU. It shall fulfill ANSI/AUTOSAR definitions for constant defines.\n\nRange: 0..max. number of defined CanRxPduIds",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 4294967295
+              },
+              {
+                "type": "boolean",
+                "name": "CanIfRxPduReadData",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables and disables the Rx buffering for reading of received L-SDU data.\n\nTrue: Enabled False: Disabled",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "boolean",
+                "name": "CanIfRxPduReadNotifyStatus",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables and disables receive indication for each receive CAN L-SDU for reading its notification status.\n\nTrue: Enabled False: Disabled",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "CanIfRxPduHrhIdRef",
+                "destination": "CanIf/CanIfInitCfg/CanIfInitHohCfg/CanIfHrhCfg",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The HRH to which Rx L-PDU belongs to, is referred through this parameter.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "CanIfRxPduRef",
+                "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "CanIfRxPduCanIdRange",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Optional container that allows to map a range of CAN Ids to one PduId. The generator requires this container, or a CanIfRxPduCanId, for every Rx L-PDU (ECUC_CanIf_00743, SWS_CANIF_00877).",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "CanIfRxPduCanIdRangeLowerCanId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Lower CAN Identifier of a receive CAN L-PDU for identifier range definition, in which all CAN Ids are mapped to one PduId.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 536870911
+                  },
+                  {
+                    "type": "integer",
+                    "name": "CanIfRxPduCanIdRangeUpperCanId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Upper CAN Identifier of a receive CAN L-PDU for identifier range definition, in which all CAN Ids are mapped to one PduId.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 536870911
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "CanIfRxPduXLParams",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "CAN XL parameters. Identifies the CanIfRxPduCfg as CAN XL PDU.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "CanIfXLAcceptanceField",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Acceptance field of a CAN XL message.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 4294967295
+                  },
+                  {
+                    "type": "integer",
+                    "name": "CanIfXLPriorityId",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Priority ID of a CAN XL message.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 2047
+                  },
+                  {
+                    "type": "integer",
+                    "name": "CanIfXLSduType",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "SDU type of a CAN XL message.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  },
+                  {
+                    "type": "integer",
+                    "name": "CanIfXLVcid",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Virtual CAN network ID of a CAN XL message.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "CanIfTxPduCfg",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "This container contains the configuration (parameters) of a transmit CAN L-PDU. It has to be configured as often as a transmit CAN L-PDU is needed.\n\nThe SHORT-NAME of \"CanIfTxPduConfig\" container represents the symolic name of Transmit L-PDU. This L-SDU consumes a meta data item of type CAN_ID_32, and, depending on CanIfTxPduXLParams, meta data items of type PRIORITYID_16, VLAN_16, SDUTYPE_8, and ACCEPTANCEFIELD_32.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "integer",
+                "name": "CanIfTxPduCanId",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "CAN Identifier of transmit CAN L-PDUs used by the CAN Driver for CAN L-PDU transmission.\n\nRange: ExtId (bit 31), CanFd (bit 30), and 11 Bit For Standard CAN Identifier ... 29 Bit For Extended CAN identifier The CAN Identifier may be omitted for dynamic transmit L-PDUs and CAN XL PDUs.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 3758096383
+              },
+              {
+                "type": "integer",
+                "name": "CanIfTxPduCanIdMask",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Identifier mask which denotes relevant bits in the CAN Identifier. This parameter may be used to keep parts of the CAN Identifier of dynamic transmit L-PDUs static. Range: ExtId (bit 31), CanFd (bit 30), and 11 bits for Standard CAN Identifier, 29 bits for Extended CAN Identifier.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 3758096383,
+                "default": 3758096383
+              },
+              {
+                "type": "integer",
+                "name": "CanIfTxPduId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "ECU wide unique, symbolic handle for transmit CAN L-SDU.\n\nRange: 0..max. number of CantTxPduIds",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 4294967295
+              },
+              {
+                "type": "boolean",
+                "name": "CanIfTxPduPnFilterPdu",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "If CanIfPublicPnFilterSupport is enabled, by this parameter PDUs could be configured which will pass the CanIfPnFilter.\n\nIf there is no CanIfTxPduPnFilterPdu configured per controller, the corresponding controller applies no CanIfPnFilter.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "boolean",
+                "name": "CanIfTxPduReadNotifyStatus",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables and disables transmit confirmation for each transmit CAN L-SDU for reading its notification status.\n\nTrue: Enabled False: Disabled",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "boolean",
+                "name": "CanIfTxPduTriggerTransmit",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Determines if or if not CanIf shall use the trigger transmit API for this PDU.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "boolean",
+                "name": "CanIfTxPduTruncation",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables/disables truncation of PDUs that exceed the configured size.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": true
+              },
+              {
+                "type": "enum",
+                "name": "CanIfTxPduType",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Defines the type of each transmit CAN L-PDU.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "DYNAMIC",
+                  "STATIC"
+                ],
+                "literals": [
+                  {
+                    "name": "DYNAMIC",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "STATIC",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "CanIfTxPduBufferRef",
+                "destination": "CanIf/CanIfInitCfg/CanIfBufferCfg",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Configurable reference to a CanIf buffer configuration.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "CanIfTxPduRef",
+                "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "CanIfTxPduXLParams",
+                "mult-min": 0,
+                "mult-max": 0,
+                "description": "CAN XL parameters. Identifies the CanIfTxPduCfg as CAN XL PDU.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "CanIfXLAcceptanceField",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Acceptance field of a CAN XL message.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 4294967295
+                  },
+                  {
+                    "type": "integer",
+                    "name": "CanIfXLPriorityId",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Priority ID of a CAN XL message.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 2047
+                  },
+                  {
+                    "type": "integer",
+                    "name": "CanIfXLSduType",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "SDU type of a CAN XL message.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  },
+                  {
+                    "type": "integer",
+                    "name": "CanIfXLVcid",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Virtual CAN network ID of a CAN XL message.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "CanIfPrivateCfg",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the private configuration (parameters) of the CAN Interface.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "CanIfFixedBuffer",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This parameter defines if the buffer element length shall be fixed to 8 Bytes for buffers to which only PDUs < 8 Bytes are assigned.\n\nTRUE: Minimum buffer element length is fixed to 8 Bytes. FALSE: Buffer element length depends on the configured length of the referenced global PDUs (see ECUC_EcuC_00078).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfPrivateDataLengthCheck",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Selects whether Data Length Check is supported.\n\nTrue: Enabled False: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": true
+          },
+          {
+            "type": "enum",
+            "name": "CanIfPrivateSoftwareFilterType",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Selects the desired software filter mechanism for reception only.\n\nEach implemented software filtering method is identified by this enumeration number. Range: Types implemented software filtering methods",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "BINARY",
+              "INDEX",
+              "LINEAR",
+              "TABLE"
+            ],
+            "literals": [
+              {
+                "name": "BINARY",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "INDEX",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "LINEAR",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "TABLE",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "CanIfPublicCfg",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the public configuration (parameters) of the CAN Interface.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "CanIfBusMirroringSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enable support for Bus Mirroring.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.\n\n* true: detection and notification is enabled. * false: detection and notification is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfEnableSecurityEventReporting",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the reporting of security events to the IdsM:\n\n- true: reporting is enabled. - false: reporting is disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfGlobalTimeSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables/Disables the Global Time APIs used when hardware timestamping is supported.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfMetaDataSupport",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Enable support for dynamic ID handling using L-SDU MetaData.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "string",
+            "name": "CanIfPublicCddHeaderFile",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "Defines header files for callback functions which shall be included in case of CDDs. Range of characters is 1.. 32.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min-length": 1,
+            "max-length": 32
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfPublicCtrlPnEnable",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Indicates whether Partial Network function is enabled or disabled in CanDrv.\n\n* True: Enabled * False: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "enum",
+            "name": "CanIfPublicHandleTypeEnum",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This parameter is used to configure the Can_HwHandleType. The Can_HwHandleType represents the hardware object handles of a CAN hardware unit. For CAN hardware units with more than 255 HW objects the extended range shall be used (UINT16).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "UINT16",
+              "UINT8"
+            ],
+            "literals": [
+              {
+                "name": "UINT16",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "UINT8",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfPublicMultipleDrvSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Selects support for multiple CAN Drivers.\n\nTrue: Enabled False: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": true
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfPublicPnSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Selects support of Partial Network features in CanIf.\n\nTrue: Enabled False: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfPublicReadRxPduDataApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables / Disables the API CanIf_ReadRxPduData() for reading received L-SDU data.\n\nTrue: Enabled False: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfPublicReadRxPduNotifyStatusApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables and disables the API for reading the notification status of receive L-PDUs.\n\nTrue: Enabled False: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfPublicReadTxPduNotifyStatusApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables and disables the API for reading the notification status of transmit L-PDUs.\n\nTrue: Enabled False: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfPublicSetDynamicTxIdApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables and disables the API for reconfiguration of the CAN Identifier for each Transmit L-PDU.\n\nTrue: Enabled False: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfPublicTrcvPnEnable",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Indicates whether Partial Network function is enabled or disabled in CanTrcv.\n\nTrue: Enabled False: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfPublicTxBuffering",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables and disables the buffering of transmit L-PDUs (rejected by the CanDrv) within the CAN Interface module.\n\nTrue: Enabled False: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfPublicTxConfirmPollingSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Configuration parameter to enable/disable the API to poll for Tx Confirmation state.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfPublicWakeupCheckValidByNM",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "If enabled, only NM messages shall validate a detected wake-up event in CanIf.\n\nIf disabled, all received messages corresponding to a configured Rx PDU shall validate such a wake-up event. This parameter depends on CanIfPublicWakeupCheckValidSupport and shall only be configurable, if it is enabled. True: Enabled False: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfPublicWakeupCheckValidSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Selects support for wake up validation\n\nTrue: Enabled False: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfSetBaudrateApi",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Configuration parameter to enable/disable the CanIf_SetBaudrate API to change the baud rate of a CAN Controller. If this parameter is set to true the CanIf_SetBaudrate API shall be supported. Otherwise the API is not supported.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfTriggerTransmitSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables the CanIf_TriggerTransmit API at Pre-Compile-Time. Therefore, this parameter defines if there shall be support for trigger transmit transmissions.\n\nTRUE: Enabled FALSE: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": true
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfTxOfflineActiveSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Determines wether TxOffLineActive feature (see SWS_CANIF_00072) is supported by CanIf.\n\nTrue: Enabled False: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables and disables the API for reading the version information about the CAN Interface.\n\nTrue: Enabled False: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "CanIfWakeupSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables the CanIf_CheckWakeup API at Pre-Compile-Time. Therefore, this parameter defines if there shall be support for wake-up.\n\nTRUE: Enabled FALSE: Disabled",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": true
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "CanIfSecurityEventRefs",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Container for the references to IdsMEvent elements representing the security events that the CanIf module shall report to the IdsM in case the coresponding security related event occurs (and if CanIfEnableSecurityEventReporting is set to \"true\"). The standardized security events in this container can be extended by vendor-specific security events.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "SEV_CAN_ERRORSTATE_BUSOFF",
+                "destination": "IdsM/IdsMConfiguration/IdsMEvent",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "The CAN controller transitioned to state busoff.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "SEV_CAN_ERRORSTATE_PASSIVE",
+                "destination": "IdsM/IdsMConfiguration/IdsMEvent",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "A reception related error was detected. Depending on the context data this could indicate suspicious CAN activity.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "SEV_CAN_RX_ERROR_DETECTED",
+                "destination": "IdsM/IdsMConfiguration/IdsMEvent",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "A reception related error was detected. Depending on the context data this could indicate suspicious CAN activity.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "reference",
+                "name": "SEV_CAN_TX_ERROR_DETECTED",
+                "destination": "IdsM/IdsMConfiguration/IdsMEvent",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "A transmission related error was detected. Depending on the context data this could indicate suspicious CAN activity.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "CanIfTrcvDrvCfg",
+        "mult-min": 0,
+        "mult-max": 255,
+        "description": "This container contains the configuration (parameters) of all addressed CAN transceivers by each underlying CAN Transceiver Driver module. For each CAN transceiver Driver a seperate instance of this container shall be provided.",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "multiplicity-config-classes": [
+          {
+            "class": "PRE-COMPILE",
+            "variant": "VARIANT-PRE-COMPILE"
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "CanIfTrcvCfg",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "This container contains the configuration (parameters) of one addressed CAN transceiver by the underlying CAN Transceiver Driver module. For each CAN transceiver a seperate instance of this container has to be provided.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "integer",
+                "name": "CanIfTrcvId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter abstracts from the CAN Transceiver Driver specific parameter Transceiver. Each transceiver of all connected CAN Transceiver Driver modules shall be assigned to one specific TransceiverId of the CanIf.\n\nRange: 0..number of configured transceivers of all CAN Transceiver Driver modules",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              },
+              {
+                "type": "boolean",
+                "name": "CanIfTrcvWakeupSupport",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter defines if a respective transceiver of the referenced CAN Transceiver Driver modules is queriable for wake up events.\n\nTrue: Enabled False: Disabled",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "CanIfTrcvCanTrcvRef",
+                "destination": "CanTrcv/CanTrcvConfigSet/CanTrcvChannel",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter references to the logical handle of the underlying CAN\n\ntransceiver from the CAN transceiver driver module to be served by the CAN Interface module. Range: 0..max. number of underlying supported CAN transceivers",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "This container includes all necessary configuration sub-containers according the CAN Interface configuration structure.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

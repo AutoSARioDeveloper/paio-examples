@@ -1,0 +1,239 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "RearMotorMonitor",
+  "type": "application",
+  "description": "Thermal model of the rear motor and its coolant; derives the torque limits. (RearDriveUnit, rear axle).",
+  "ports": [
+    {
+      "name": "RduThermal",
+      "direction": "provided",
+      "port-interface": "IfDriveUnitThermal",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfDriveUnitThermal/MotorTemperature",
+          "init-value": {
+            "kind": "numerical",
+            "value": 70
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfDriveUnitThermal/CoolantTemperature",
+          "init-value": {
+            "kind": "numerical",
+            "value": 70
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfDriveUnitThermal/MaxTorqueAvailable",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfDriveUnitThermal/MinTorqueAvailable",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfDriveUnitThermal/Derating",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RearMotorLimits",
+      "direction": "provided",
+      "port-interface": "MotorLimits",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "MotorLimits/MaxTorque",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "MotorLimits/MinTorque",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RearMotorState",
+      "direction": "required",
+      "port-interface": "MotorState",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "MotorState/Torque",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "MotorState/Speed",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "RearMotorMonitor_Init",
+        "symbol": "RearMotorMonitor_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "RearMotorMonitor_Main",
+        "symbol": "RearMotorMonitor_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_RearMotorState_Torque",
+            "data-element": "Torque",
+            "r-port-prototype": "RearMotorState"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_RearMotorState_Speed",
+            "data-element": "Speed",
+            "r-port-prototype": "RearMotorState"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_RduThermal_MotorTemperature",
+            "data-element": "MotorTemperature",
+            "p-port-prototype": "RduThermal"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_RduThermal_CoolantTemperature",
+            "data-element": "CoolantTemperature",
+            "p-port-prototype": "RduThermal"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_RduThermal_MaxTorqueAvailable",
+            "data-element": "MaxTorqueAvailable",
+            "p-port-prototype": "RduThermal"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_RduThermal_MinTorqueAvailable",
+            "data-element": "MinTorqueAvailable",
+            "p-port-prototype": "RduThermal"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_RduThermal_Derating",
+            "data-element": "Derating",
+            "p-port-prototype": "RduThermal"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_RearMotorLimits_MaxTorque",
+            "data-element": "MaxTorque",
+            "p-port-prototype": "RearMotorLimits"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_RearMotorLimits_MinTorque",
+            "data-element": "MinTorque",
+            "p-port-prototype": "RearMotorLimits"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "RearMotorMonitorInitEvent",
+        "start-on-event": "RearMotorMonitor_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "RearMotorMonitorMainTiming",
+        "start-on-event": "RearMotorMonitor_Main",
+        "period": 0.01,
+        "offset": 0
+      }
+    ]
+  }
+}

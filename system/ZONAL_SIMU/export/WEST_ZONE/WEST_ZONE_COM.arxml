@@ -1,0 +1,1416 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00054.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>System</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>EcuInstance</SHORT-NAME>
+          <ELEMENTS>
+            <ECU-INSTANCE>
+              <SHORT-NAME>WEST_ZONE</SHORT-NAME>
+              <ASSOCIATED-CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUPS>
+                <CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF-CONDITIONAL>
+                  <CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF DEST="CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP">/System/Service/CpServiceGroup/WEST_ZONE_ServiceGroup</CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF>
+                </CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP-REF-CONDITIONAL>
+              </ASSOCIATED-CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUPS>
+              <COMM-CONTROLLERS>
+                <ETHERNET-COMMUNICATION-CONTROLLER>
+                  <SHORT-NAME>WEST_ZONE_Ethernet_Controller</SHORT-NAME>
+                  <ETHERNET-COMMUNICATION-CONTROLLER-VARIANTS>
+                    <ETHERNET-COMMUNICATION-CONTROLLER-CONDITIONAL>
+                      <MAC-LAYER-TYPE>XXG-MII</MAC-LAYER-TYPE>
+                      <MAC-UNICAST-ADDRESS>11:22:33:44:55:bb</MAC-UNICAST-ADDRESS>
+                    </ETHERNET-COMMUNICATION-CONTROLLER-CONDITIONAL>
+                  </ETHERNET-COMMUNICATION-CONTROLLER-VARIANTS>
+                </ETHERNET-COMMUNICATION-CONTROLLER>
+                <CAN-COMMUNICATION-CONTROLLER>
+                  <SHORT-NAME>WEST_ZONE_Can_Controller</SHORT-NAME>
+                </CAN-COMMUNICATION-CONTROLLER>
+              </COMM-CONTROLLERS>
+              <CONNECTORS>
+                <ETHERNET-COMMUNICATION-CONNECTOR>
+                  <SHORT-NAME>WEST_ZONE_Ethernet_Connector</SHORT-NAME>
+                  <COMM-CONTROLLER-REF DEST="ETHERNET-COMMUNICATION-CONTROLLER">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Controller</COMM-CONTROLLER-REF>
+                  <ECU-COMM-PORT-INSTANCES>
+                    <I-PDU-PORT>
+                      <SHORT-NAME>IPduPort_Out</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                    </I-PDU-PORT>
+                    <I-PDU-PORT>
+                      <SHORT-NAME>IPduPort_In</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                    </I-PDU-PORT>
+                    <I-SIGNAL-PORT>
+                      <SHORT-NAME>SignalPort_Out</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>OUT</COMMUNICATION-DIRECTION>
+                    </I-SIGNAL-PORT>
+                    <I-SIGNAL-PORT>
+                      <SHORT-NAME>SignalPort_In</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                    </I-SIGNAL-PORT>
+                  </ECU-COMM-PORT-INSTANCES>
+                  <NETWORK-ENDPOINT-REFS>
+                    <NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/WEST_ZONE_WEST_ZONE_Ethernet_Connector_Endpoint</NETWORK-ENDPOINT-REF>
+                  </NETWORK-ENDPOINT-REFS>
+                </ETHERNET-COMMUNICATION-CONNECTOR>
+                <CAN-COMMUNICATION-CONNECTOR>
+                  <SHORT-NAME>WEST_ZONE_Can_Connector</SHORT-NAME>
+                  <COMM-CONTROLLER-REF DEST="CAN-COMMUNICATION-CONTROLLER">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Can_Controller</COMM-CONTROLLER-REF>
+                  <ECU-COMM-PORT-INSTANCES>
+                    <FRAME-PORT>
+                      <SHORT-NAME>FramePort_In</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                    </FRAME-PORT>
+                    <I-PDU-PORT>
+                      <SHORT-NAME>IPduPort_In</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                    </I-PDU-PORT>
+                    <I-SIGNAL-PORT>
+                      <SHORT-NAME>SignalPort_In</SHORT-NAME>
+                      <COMMUNICATION-DIRECTION>IN</COMMUNICATION-DIRECTION>
+                    </I-SIGNAL-PORT>
+                  </ECU-COMM-PORT-INSTANCES>
+                </CAN-COMMUNICATION-CONNECTOR>
+              </CONNECTORS>
+              <SLEEP-MODE-SUPPORTED>false</SLEEP-MODE-SUPPORTED>
+              <WAKE-UP-OVER-BUS-SUPPORTED>false</WAKE-UP-OVER-BUS-SUPPORTED>
+            </ECU-INSTANCE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>CommunicationCluster</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Can</SHORT-NAME>
+              <ELEMENTS>
+                <CAN-CLUSTER>
+                  <SHORT-NAME>CanCluster_West</SHORT-NAME>
+                  <CAN-CLUSTER-VARIANTS>
+                    <CAN-CLUSTER-CONDITIONAL>
+                      <BAUDRATE>500000</BAUDRATE>
+                      <PHYSICAL-CHANNELS>
+                        <CAN-PHYSICAL-CHANNEL>
+                          <SHORT-NAME>PhysicalChannel</SHORT-NAME>
+                          <COMM-CONNECTORS>
+                            <COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                              <COMMUNICATION-CONNECTOR-REF DEST="CAN-COMMUNICATION-CONNECTOR">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Can_Connector</COMMUNICATION-CONNECTOR-REF>
+                            </COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                          </COMM-CONNECTORS>
+                          <FRAME-TRIGGERINGS>
+                            <CAN-FRAME-TRIGGERING>
+                              <SHORT-NAME>FT_CanFrame_0x101</SHORT-NAME>
+                              <FRAME-PORT-REFS>
+                                <FRAME-PORT-REF DEST="FRAME-PORT">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Can_Connector/FramePort_In</FRAME-PORT-REF>
+                              </FRAME-PORT-REFS>
+                              <FRAME-REF DEST="CAN-FRAME">/System/Frame/Can/CanFrame_0x101</FRAME-REF>
+                              <PDU-TRIGGERINGS>
+                                <PDU-TRIGGERING-REF-CONDITIONAL>
+                                  <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Can/CanCluster_West/PhysicalChannel/PT_CanFrame_0x101_Pdu</PDU-TRIGGERING-REF>
+                                </PDU-TRIGGERING-REF-CONDITIONAL>
+                              </PDU-TRIGGERINGS>
+                              <CAN-ADDRESSING-MODE>STANDARD</CAN-ADDRESSING-MODE>
+                              <IDENTIFIER>257</IDENTIFIER>
+                            </CAN-FRAME-TRIGGERING>
+                          </FRAME-TRIGGERINGS>
+                          <I-SIGNAL-TRIGGERINGS>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_EPS_SteeringAngle</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Can_Connector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/EPS_SteeringAngle</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_EPS_Status</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Can_Connector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/EPS_Status</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                          </I-SIGNAL-TRIGGERINGS>
+                          <PDU-TRIGGERINGS>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_CanFrame_0x101_Pdu</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Can_Connector/IPduPort_In</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/CanFrame_0x101_Pdu</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/CanCluster_West/PhysicalChannel/ST_EPS_SteeringAngle</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Can/CanCluster_West/PhysicalChannel/ST_EPS_Status</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                          </PDU-TRIGGERINGS>
+                        </CAN-PHYSICAL-CHANNEL>
+                      </PHYSICAL-CHANNELS>
+                      <BUS-OFF-RECOVERY>
+                        <BOR-COUNTER-L-1-TO-L-2>2</BOR-COUNTER-L-1-TO-L-2>
+                        <BOR-TIME-L-1>0.1</BOR-TIME-L-1>
+                        <BOR-TIME-L-2>0.2</BOR-TIME-L-2>
+                        <BOR-TIME-TX-ENSURED>0.1</BOR-TIME-TX-ENSURED>
+                        <MAIN-FUNCTION-PERIOD>0.01</MAIN-FUNCTION-PERIOD>
+                      </BUS-OFF-RECOVERY>
+                    </CAN-CLUSTER-CONDITIONAL>
+                  </CAN-CLUSTER-VARIANTS>
+                </CAN-CLUSTER>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>Ethernet</SHORT-NAME>
+              <ELEMENTS>
+                <ETHERNET-CLUSTER>
+                  <SHORT-NAME>EthernetCluster_Backbone</SHORT-NAME>
+                  <ETHERNET-CLUSTER-VARIANTS>
+                    <ETHERNET-CLUSTER-CONDITIONAL>
+                      <PHYSICAL-CHANNELS>
+                        <ETHERNET-PHYSICAL-CHANNEL>
+                          <SHORT-NAME>PhysicalChannel</SHORT-NAME>
+                          <COMM-CONNECTORS>
+                            <COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                              <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Connector</COMMUNICATION-CONNECTOR-REF>
+                            </COMMUNICATION-CONNECTOR-REF-CONDITIONAL>
+                          </COMM-CONNECTORS>
+                          <I-SIGNAL-TRIGGERINGS>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_Door_LockStatus_ISignal</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/Door_LockStatus_ISignal</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_Door_Open_Call_ISignal</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Connector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/Door_Open_Call_ISignal</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_Door_Open_Return_ISignal</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/Door_Open_Return_ISignal</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_Door_Close_Call_ISignal</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Connector/SignalPort_In</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/Door_Close_Call_ISignal</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_Door_Close_Return_ISignal</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/Door_Close_Return_ISignal</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_Steering_SteeringAngle_ISignal</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/Steering_SteeringAngle_ISignal</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                            <I-SIGNAL-TRIGGERING>
+                              <SHORT-NAME>ST_Steering_EpsStatus_ISignal</SHORT-NAME>
+                              <I-SIGNAL-PORT-REFS>
+                                <I-SIGNAL-PORT-REF DEST="I-SIGNAL-PORT">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Connector/SignalPort_Out</I-SIGNAL-PORT-REF>
+                              </I-SIGNAL-PORT-REFS>
+                              <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/Steering_EpsStatus_ISignal</I-SIGNAL-REF>
+                            </I-SIGNAL-TRIGGERING>
+                          </I-SIGNAL-TRIGGERINGS>
+                          <PDU-TRIGGERINGS>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_Door_LockStatus_PDU</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Connector/IPduPort_Out</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/Door_LockStatus_PDU</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/ST_Door_LockStatus_ISignal</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_Door_Open_Call_PDU</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Connector/IPduPort_In</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/Door_Open_Call_PDU</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/ST_Door_Open_Call_ISignal</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_Door_Open_Return_PDU</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Connector/IPduPort_Out</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/Door_Open_Return_PDU</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/ST_Door_Open_Return_ISignal</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_Door_Close_Call_PDU</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Connector/IPduPort_In</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/Door_Close_Call_PDU</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/ST_Door_Close_Call_ISignal</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_Door_Close_Return_PDU</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Connector/IPduPort_Out</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/Door_Close_Return_PDU</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/ST_Door_Close_Return_ISignal</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_Steering_SteeringAngle_PDU</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Connector/IPduPort_Out</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/Steering_SteeringAngle_PDU</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/ST_Steering_SteeringAngle_ISignal</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_Steering_EpsStatus_PDU</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Connector/IPduPort_Out</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/Steering_EpsStatus_PDU</I-PDU-REF>
+                              <I-SIGNAL-TRIGGERINGS>
+                                <I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                                  <I-SIGNAL-TRIGGERING-REF DEST="I-SIGNAL-TRIGGERING">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/ST_Steering_EpsStatus_ISignal</I-SIGNAL-TRIGGERING-REF>
+                                </I-SIGNAL-TRIGGERING-REF-CONDITIONAL>
+                              </I-SIGNAL-TRIGGERINGS>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_WEST_ZONE_SD_Tx_PDU</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Connector/IPduPort_Out</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="GENERAL-PURPOSE-PDU">/System/Pdu/GeneralPurposePdu/WEST_ZONE_SD_Tx_PDU</I-PDU-REF>
+                            </PDU-TRIGGERING>
+                            <PDU-TRIGGERING>
+                              <SHORT-NAME>PT_WEST_ZONE_SD_Rx_PDU</SHORT-NAME>
+                              <I-PDU-PORT-REFS>
+                                <I-PDU-PORT-REF DEST="I-PDU-PORT">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Connector/IPduPort_In</I-PDU-PORT-REF>
+                              </I-PDU-PORT-REFS>
+                              <I-PDU-REF DEST="GENERAL-PURPOSE-PDU">/System/Pdu/GeneralPurposePdu/WEST_ZONE_SD_Rx_PDU</I-PDU-REF>
+                            </PDU-TRIGGERING>
+                          </PDU-TRIGGERINGS>
+                          <NETWORK-ENDPOINTS>
+                            <NETWORK-ENDPOINT>
+                              <SHORT-NAME>WEST_ZONE_WEST_ZONE_Ethernet_Connector_Endpoint</SHORT-NAME>
+                              <NETWORK-ENDPOINT-ADDRESSES>
+                                <IPV-4-CONFIGURATION>
+                                  <DEFAULT-GATEWAY>192.168.0.1</DEFAULT-GATEWAY>
+                                  <IPV-4-ADDRESS>192.168.0.15</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
+                                  <NETWORK-MASK>255.255.255.0</NETWORK-MASK>
+                                </IPV-4-CONFIGURATION>
+                              </NETWORK-ENDPOINT-ADDRESSES>
+                            </NETWORK-ENDPOINT>
+                            <NETWORK-ENDPOINT>
+                              <SHORT-NAME>PhysicalChannel_SD_MC_NE</SHORT-NAME>
+                              <NETWORK-ENDPOINT-ADDRESSES>
+                                <IPV-4-CONFIGURATION>
+                                  <IPV-4-ADDRESS>224.0.0.1</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
+                                </IPV-4-CONFIGURATION>
+                              </NETWORK-ENDPOINT-ADDRESSES>
+                            </NETWORK-ENDPOINT>
+                            <NETWORK-ENDPOINT>
+                              <SHORT-NAME>PhysicalChannel_ANY_NE</SHORT-NAME>
+                              <NETWORK-ENDPOINT-ADDRESSES>
+                                <IPV-4-CONFIGURATION>
+                                  <IPV-4-ADDRESS>ANY</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
+                                </IPV-4-CONFIGURATION>
+                              </NETWORK-ENDPOINT-ADDRESSES>
+                            </NETWORK-ENDPOINT>
+                          </NETWORK-ENDPOINTS>
+                          <SO-AD-CONFIG>
+                            <SOCKET-ADDRESSS>
+                              <SOCKET-ADDRESS>
+                                <SHORT-NAME>PhysicalChannel_SD_MC_AEP</SHORT-NAME>
+                                <APPLICATION-ENDPOINT>
+                                  <SHORT-NAME>PhysicalChannel_SD_MC_AEP</SHORT-NAME>
+                                  <NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/PhysicalChannel_SD_MC_NE</NETWORK-ENDPOINT-REF>
+                                  <TP-CONFIGURATION>
+                                    <UDP-TP>
+                                      <UDP-TP-PORT>
+                                        <PORT-NUMBER>30490</PORT-NUMBER>
+                                      </UDP-TP-PORT>
+                                    </UDP-TP>
+                                  </TP-CONFIGURATION>
+                                </APPLICATION-ENDPOINT>
+                                <STATIC-SOCKET-CONNECTIONS>
+                                  <STATIC-SOCKET-CONNECTION>
+                                    <SHORT-NAME>WEST_ZONE_SD_Multicast_SSC</SHORT-NAME>
+                                    <I-PDU-IDENTIFIERS>
+                                      <SO-CON-I-PDU-IDENTIFIER-REF-CONDITIONAL>
+                                        <SO-CON-I-PDU-IDENTIFIER-REF DEST="SO-CON-I-PDU-IDENTIFIER">/System/Service/CpPduIdentifier/PhysicalChannel_PduIdentifierSet/WEST_ZONE_SD_Rx_PDU_PduId</SO-CON-I-PDU-IDENTIFIER-REF>
+                                      </SO-CON-I-PDU-IDENTIFIER-REF-CONDITIONAL>
+                                    </I-PDU-IDENTIFIERS>
+                                    <REMOTE-ADDRESSS>
+                                      <SOCKET-ADDRESS-REF-CONDITIONAL>
+                                        <SOCKET-ADDRESS-REF DEST="SOCKET-ADDRESS">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/PhysicalChannel_SD_ANY</SOCKET-ADDRESS-REF>
+                                      </SOCKET-ADDRESS-REF-CONDITIONAL>
+                                    </REMOTE-ADDRESSS>
+                                  </STATIC-SOCKET-CONNECTION>
+                                </STATIC-SOCKET-CONNECTIONS>
+                              </SOCKET-ADDRESS>
+                              <SOCKET-ADDRESS>
+                                <SHORT-NAME>PhysicalChannel_SD_ANY</SHORT-NAME>
+                                <APPLICATION-ENDPOINT>
+                                  <SHORT-NAME>PhysicalChannel_SD_ANY</SHORT-NAME>
+                                  <NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/PhysicalChannel_ANY_NE</NETWORK-ENDPOINT-REF>
+                                  <TP-CONFIGURATION>
+                                    <UDP-TP>
+                                      <UDP-TP-PORT>
+                                        <PORT-NUMBER>0</PORT-NUMBER>
+                                      </UDP-TP-PORT>
+                                    </UDP-TP>
+                                  </TP-CONFIGURATION>
+                                </APPLICATION-ENDPOINT>
+                              </SOCKET-ADDRESS>
+                              <SOCKET-ADDRESS>
+                                <SHORT-NAME>Provider_Door_FL_UDP</SHORT-NAME>
+                                <APPLICATION-ENDPOINT>
+                                  <SHORT-NAME>Provider_Door_FL_UDP</SHORT-NAME>
+                                  <NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/WEST_ZONE_WEST_ZONE_Ethernet_Connector_Endpoint</NETWORK-ENDPOINT-REF>
+                                  <TP-CONFIGURATION>
+                                    <UDP-TP>
+                                      <UDP-TP-PORT>
+                                        <PORT-NUMBER>30001</PORT-NUMBER>
+                                      </UDP-TP-PORT>
+                                    </UDP-TP>
+                                  </TP-CONFIGURATION>
+                                </APPLICATION-ENDPOINT>
+                                <CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Connector</CONNECTOR-REF>
+                              </SOCKET-ADDRESS>
+                              <SOCKET-ADDRESS>
+                                <SHORT-NAME>WEST_ZONE_WEST_ZONE_Ethernet_Connector_AEP_TCP</SHORT-NAME>
+                                <APPLICATION-ENDPOINT>
+                                  <SHORT-NAME>Provider_Door_FL_TCP</SHORT-NAME>
+                                  <NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/WEST_ZONE_WEST_ZONE_Ethernet_Connector_Endpoint</NETWORK-ENDPOINT-REF>
+                                  <TP-CONFIGURATION>
+                                    <TCP-TP>
+                                      <TCP-TP-PORT>
+                                        <PORT-NUMBER>30001</PORT-NUMBER>
+                                      </TCP-TP-PORT>
+                                    </TCP-TP>
+                                  </TP-CONFIGURATION>
+                                </APPLICATION-ENDPOINT>
+                                <CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Connector</CONNECTOR-REF>
+                              </SOCKET-ADDRESS>
+                              <SOCKET-ADDRESS>
+                                <SHORT-NAME>WEST_ZONE_SD_AEP</SHORT-NAME>
+                                <APPLICATION-ENDPOINT>
+                                  <SHORT-NAME>WEST_ZONE_SD_AEP</SHORT-NAME>
+                                  <NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/WEST_ZONE_WEST_ZONE_Ethernet_Connector_Endpoint</NETWORK-ENDPOINT-REF>
+                                  <TP-CONFIGURATION>
+                                    <UDP-TP>
+                                      <UDP-TP-PORT>
+                                        <PORT-NUMBER>30490</PORT-NUMBER>
+                                      </UDP-TP-PORT>
+                                    </UDP-TP>
+                                  </TP-CONFIGURATION>
+                                </APPLICATION-ENDPOINT>
+                                <CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Connector</CONNECTOR-REF>
+                                <STATIC-SOCKET-CONNECTIONS>
+                                  <STATIC-SOCKET-CONNECTION>
+                                    <SHORT-NAME>WEST_ZONE_SD_Unicast_SSC</SHORT-NAME>
+                                    <I-PDU-IDENTIFIERS>
+                                      <SO-CON-I-PDU-IDENTIFIER-REF-CONDITIONAL>
+                                        <SO-CON-I-PDU-IDENTIFIER-REF DEST="SO-CON-I-PDU-IDENTIFIER">/System/Service/CpPduIdentifier/PhysicalChannel_PduIdentifierSet/WEST_ZONE_SD_Tx_PDU_PduId</SO-CON-I-PDU-IDENTIFIER-REF>
+                                      </SO-CON-I-PDU-IDENTIFIER-REF-CONDITIONAL>
+                                      <SO-CON-I-PDU-IDENTIFIER-REF-CONDITIONAL>
+                                        <SO-CON-I-PDU-IDENTIFIER-REF DEST="SO-CON-I-PDU-IDENTIFIER">/System/Service/CpPduIdentifier/PhysicalChannel_PduIdentifierSet/WEST_ZONE_SD_Rx_PDU_PduId</SO-CON-I-PDU-IDENTIFIER-REF>
+                                      </SO-CON-I-PDU-IDENTIFIER-REF-CONDITIONAL>
+                                    </I-PDU-IDENTIFIERS>
+                                    <REMOTE-ADDRESSS>
+                                      <SOCKET-ADDRESS-REF-CONDITIONAL>
+                                        <SOCKET-ADDRESS-REF DEST="SOCKET-ADDRESS">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/PhysicalChannel_SD_ANY</SOCKET-ADDRESS-REF>
+                                      </SOCKET-ADDRESS-REF-CONDITIONAL>
+                                    </REMOTE-ADDRESSS>
+                                  </STATIC-SOCKET-CONNECTION>
+                                </STATIC-SOCKET-CONNECTIONS>
+                              </SOCKET-ADDRESS>
+                              <SOCKET-ADDRESS>
+                                <SHORT-NAME>Provider_Steering_UDP</SHORT-NAME>
+                                <APPLICATION-ENDPOINT>
+                                  <SHORT-NAME>Provider_Steering_UDP</SHORT-NAME>
+                                  <NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/WEST_ZONE_WEST_ZONE_Ethernet_Connector_Endpoint</NETWORK-ENDPOINT-REF>
+                                  <TP-CONFIGURATION>
+                                    <UDP-TP>
+                                      <UDP-TP-PORT>
+                                        <PORT-NUMBER>30002</PORT-NUMBER>
+                                      </UDP-TP-PORT>
+                                    </UDP-TP>
+                                  </TP-CONFIGURATION>
+                                </APPLICATION-ENDPOINT>
+                                <CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/System/EcuInstance/WEST_ZONE/WEST_ZONE_Ethernet_Connector</CONNECTOR-REF>
+                              </SOCKET-ADDRESS>
+                            </SOCKET-ADDRESSS>
+                          </SO-AD-CONFIG>
+                        </ETHERNET-PHYSICAL-CHANNEL>
+                      </PHYSICAL-CHANNELS>
+                    </ETHERNET-CLUSTER-CONDITIONAL>
+                  </ETHERNET-CLUSTER-VARIANTS>
+                </ETHERNET-CLUSTER>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>Frame</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Can</SHORT-NAME>
+              <ELEMENTS>
+                <CAN-FRAME>
+                  <SHORT-NAME>CanFrame_0x101</SHORT-NAME>
+                  <FRAME-LENGTH>8</FRAME-LENGTH>
+                  <PDU-TO-FRAME-MAPPINGS>
+                    <PDU-TO-FRAME-MAPPING>
+                      <SHORT-NAME>PduToFrm_CanFrame_0x101_Pdu</SHORT-NAME>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <PDU-REF DEST="I-SIGNAL-I-PDU">/System/Pdu/ISignalIPdu/CanFrame_0x101_Pdu</PDU-REF>
+                      <START-POSITION>0</START-POSITION>
+                    </PDU-TO-FRAME-MAPPING>
+                  </PDU-TO-FRAME-MAPPINGS>
+                </CAN-FRAME>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>Pdu</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ISignalIPdu</SHORT-NAME>
+              <ELEMENTS>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>CanFrame_0x101_Pdu</SHORT-NAME>
+                  <LENGTH>8</LENGTH>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_EPS_SteeringAngle</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/EPS_SteeringAngle</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_EPS_Status</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/EPS_Status</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>16</START-POSITION>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                  <UNUSED-BIT-PATTERN>0</UNUSED-BIT-PATTERN>
+                </I-SIGNAL-I-PDU>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>Door_LockStatus_PDU</SHORT-NAME>
+                  <LENGTH>9</LENGTH>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_Door_LockStatus_ISignal</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/Door_LockStatus_ISignal</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                      <TRANSFER-PROPERTY>TRIGGERED</TRANSFER-PROPERTY>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                </I-SIGNAL-I-PDU>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>Door_Open_Call_PDU</SHORT-NAME>
+                  <LENGTH>9</LENGTH>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_Door_Open_Call_ISignal</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/Door_Open_Call_ISignal</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                      <TRANSFER-PROPERTY>TRIGGERED</TRANSFER-PROPERTY>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                </I-SIGNAL-I-PDU>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>Door_Open_Return_PDU</SHORT-NAME>
+                  <LENGTH>9</LENGTH>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_Door_Open_Return_ISignal</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/Door_Open_Return_ISignal</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                      <TRANSFER-PROPERTY>TRIGGERED</TRANSFER-PROPERTY>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                </I-SIGNAL-I-PDU>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>Door_Close_Call_PDU</SHORT-NAME>
+                  <LENGTH>9</LENGTH>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_Door_Close_Call_ISignal</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/Door_Close_Call_ISignal</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                      <TRANSFER-PROPERTY>TRIGGERED</TRANSFER-PROPERTY>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                </I-SIGNAL-I-PDU>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>Door_Close_Return_PDU</SHORT-NAME>
+                  <LENGTH>9</LENGTH>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_Door_Close_Return_ISignal</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/Door_Close_Return_ISignal</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                      <TRANSFER-PROPERTY>TRIGGERED</TRANSFER-PROPERTY>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                </I-SIGNAL-I-PDU>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>Steering_SteeringAngle_PDU</SHORT-NAME>
+                  <LENGTH>10</LENGTH>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_Steering_SteeringAngle_ISignal</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/Steering_SteeringAngle_ISignal</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                      <TRANSFER-PROPERTY>TRIGGERED</TRANSFER-PROPERTY>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                </I-SIGNAL-I-PDU>
+                <I-SIGNAL-I-PDU>
+                  <SHORT-NAME>Steering_EpsStatus_PDU</SHORT-NAME>
+                  <LENGTH>9</LENGTH>
+                  <I-SIGNAL-TO-PDU-MAPPINGS>
+                    <I-SIGNAL-TO-I-PDU-MAPPING>
+                      <SHORT-NAME>SigToPdu_Steering_EpsStatus_ISignal</SHORT-NAME>
+                      <I-SIGNAL-REF DEST="I-SIGNAL">/System/Signal/ISignal/Steering_EpsStatus_ISignal</I-SIGNAL-REF>
+                      <PACKING-BYTE-ORDER>MOST-SIGNIFICANT-BYTE-LAST</PACKING-BYTE-ORDER>
+                      <START-POSITION>0</START-POSITION>
+                      <TRANSFER-PROPERTY>TRIGGERED</TRANSFER-PROPERTY>
+                    </I-SIGNAL-TO-I-PDU-MAPPING>
+                  </I-SIGNAL-TO-PDU-MAPPINGS>
+                </I-SIGNAL-I-PDU>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>GeneralPurposePdu</SHORT-NAME>
+              <ELEMENTS>
+                <GENERAL-PURPOSE-PDU>
+                  <SHORT-NAME>WEST_ZONE_SD_Tx_PDU</SHORT-NAME>
+                  <CATEGORY>SD</CATEGORY>
+                  <LENGTH>1472</LENGTH>
+                </GENERAL-PURPOSE-PDU>
+                <GENERAL-PURPOSE-PDU>
+                  <SHORT-NAME>WEST_ZONE_SD_Rx_PDU</SHORT-NAME>
+                  <CATEGORY>SD</CATEGORY>
+                  <LENGTH>1472</LENGTH>
+                </GENERAL-PURPOSE-PDU>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>Signal</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ISignal</SHORT-NAME>
+              <ELEMENTS>
+                <I-SIGNAL>
+                  <SHORT-NAME>EPS_SteeringAngle</SHORT-NAME>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>16</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/sint16</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/EPS_SteeringAngle</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>EPS_Status</SHORT-NAME>
+                  <DATA-TYPE-POLICY>NETWORK-REPRESENTATION-FROM-COM-SPEC</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>PRIMITIVE</I-SIGNAL-TYPE>
+                  <INIT-VALUE>
+                    <NUMERICAL-VALUE-SPECIFICATION>
+                      <VALUE>0</VALUE>
+                    </NUMERICAL-VALUE-SPECIFICATION>
+                  </INIT-VALUE>
+                  <LENGTH>8</LENGTH>
+                  <NETWORK-REPRESENTATION-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/DataTypes/BaseTypes/uint8</BASE-TYPE-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </NETWORK-REPRESENTATION-PROPS>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/EPS_Status</SYSTEM-SIGNAL-REF>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>Door_LockStatus_ISignal</SHORT-NAME>
+                  <DATA-TRANSFORMATIONS>
+                    <DATA-TRANSFORMATION-REF-CONDITIONAL>
+                      <DATA-TRANSFORMATION-REF DEST="DATA-TRANSFORMATION">/System/DataTransformation/SomeipTransformationSet/SomeipTransformation_V1</DATA-TRANSFORMATION-REF>
+                    </DATA-TRANSFORMATION-REF-CONDITIONAL>
+                  </DATA-TRANSFORMATIONS>
+                  <DATA-TYPE-POLICY>TRANSFORMING-I-SIGNAL</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>ARRAY</I-SIGNAL-TYPE>
+                  <LENGTH>72</LENGTH>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/Door_LockStatus_SystemSignal</SYSTEM-SIGNAL-REF>
+                  <TRANSFORMATION-I-SIGNAL-PROPSS>
+                    <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                      <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                        <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                          <TRANSFORMER-REF DEST="TRANSFORMATION-TECHNOLOGY">/System/DataTransformation/SomeipTransformationSet/SomeipTransformer_V1</TRANSFORMER-REF>
+                          <INTERFACE-VERSION>1</INTERFACE-VERSION>
+                          <MESSAGE-TYPE>NOTIFICATION</MESSAGE-TYPE>
+                        </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                      </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                    </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                  </TRANSFORMATION-I-SIGNAL-PROPSS>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>Door_Open_Call_ISignal</SHORT-NAME>
+                  <DATA-TRANSFORMATIONS>
+                    <DATA-TRANSFORMATION-REF-CONDITIONAL>
+                      <DATA-TRANSFORMATION-REF DEST="DATA-TRANSFORMATION">/System/DataTransformation/SomeipTransformationSet/SomeipTransformation_V1</DATA-TRANSFORMATION-REF>
+                    </DATA-TRANSFORMATION-REF-CONDITIONAL>
+                  </DATA-TRANSFORMATIONS>
+                  <DATA-TYPE-POLICY>TRANSFORMING-I-SIGNAL</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>ARRAY</I-SIGNAL-TYPE>
+                  <LENGTH>72</LENGTH>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/Door_Open_Call_SystemSignal</SYSTEM-SIGNAL-REF>
+                  <TRANSFORMATION-I-SIGNAL-PROPSS>
+                    <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                      <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                        <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                          <TRANSFORMER-REF DEST="TRANSFORMATION-TECHNOLOGY">/System/DataTransformation/SomeipTransformationSet/SomeipTransformer_V1</TRANSFORMER-REF>
+                          <INTERFACE-VERSION>1</INTERFACE-VERSION>
+                          <MESSAGE-TYPE>REQUEST</MESSAGE-TYPE>
+                        </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                      </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                    </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                  </TRANSFORMATION-I-SIGNAL-PROPSS>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>Door_Open_Return_ISignal</SHORT-NAME>
+                  <DATA-TRANSFORMATIONS>
+                    <DATA-TRANSFORMATION-REF-CONDITIONAL>
+                      <DATA-TRANSFORMATION-REF DEST="DATA-TRANSFORMATION">/System/DataTransformation/SomeipTransformationSet/SomeipTransformation_V1</DATA-TRANSFORMATION-REF>
+                    </DATA-TRANSFORMATION-REF-CONDITIONAL>
+                  </DATA-TRANSFORMATIONS>
+                  <DATA-TYPE-POLICY>TRANSFORMING-I-SIGNAL</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>ARRAY</I-SIGNAL-TYPE>
+                  <LENGTH>72</LENGTH>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/Door_Open_Return_SystemSignal</SYSTEM-SIGNAL-REF>
+                  <TRANSFORMATION-I-SIGNAL-PROPSS>
+                    <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                      <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                        <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                          <TRANSFORMER-REF DEST="TRANSFORMATION-TECHNOLOGY">/System/DataTransformation/SomeipTransformationSet/SomeipTransformer_V1</TRANSFORMER-REF>
+                          <INTERFACE-VERSION>1</INTERFACE-VERSION>
+                          <MESSAGE-TYPE>RESPONSE</MESSAGE-TYPE>
+                        </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                      </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                    </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                  </TRANSFORMATION-I-SIGNAL-PROPSS>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>Door_Close_Call_ISignal</SHORT-NAME>
+                  <DATA-TRANSFORMATIONS>
+                    <DATA-TRANSFORMATION-REF-CONDITIONAL>
+                      <DATA-TRANSFORMATION-REF DEST="DATA-TRANSFORMATION">/System/DataTransformation/SomeipTransformationSet/SomeipTransformation_V1</DATA-TRANSFORMATION-REF>
+                    </DATA-TRANSFORMATION-REF-CONDITIONAL>
+                  </DATA-TRANSFORMATIONS>
+                  <DATA-TYPE-POLICY>TRANSFORMING-I-SIGNAL</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>ARRAY</I-SIGNAL-TYPE>
+                  <LENGTH>72</LENGTH>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/Door_Close_Call_SystemSignal</SYSTEM-SIGNAL-REF>
+                  <TRANSFORMATION-I-SIGNAL-PROPSS>
+                    <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                      <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                        <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                          <TRANSFORMER-REF DEST="TRANSFORMATION-TECHNOLOGY">/System/DataTransformation/SomeipTransformationSet/SomeipTransformer_V1</TRANSFORMER-REF>
+                          <INTERFACE-VERSION>1</INTERFACE-VERSION>
+                          <MESSAGE-TYPE>REQUEST</MESSAGE-TYPE>
+                        </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                      </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                    </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                  </TRANSFORMATION-I-SIGNAL-PROPSS>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>Door_Close_Return_ISignal</SHORT-NAME>
+                  <DATA-TRANSFORMATIONS>
+                    <DATA-TRANSFORMATION-REF-CONDITIONAL>
+                      <DATA-TRANSFORMATION-REF DEST="DATA-TRANSFORMATION">/System/DataTransformation/SomeipTransformationSet/SomeipTransformation_V1</DATA-TRANSFORMATION-REF>
+                    </DATA-TRANSFORMATION-REF-CONDITIONAL>
+                  </DATA-TRANSFORMATIONS>
+                  <DATA-TYPE-POLICY>TRANSFORMING-I-SIGNAL</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>ARRAY</I-SIGNAL-TYPE>
+                  <LENGTH>72</LENGTH>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/Door_Close_Return_SystemSignal</SYSTEM-SIGNAL-REF>
+                  <TRANSFORMATION-I-SIGNAL-PROPSS>
+                    <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                      <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                        <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                          <TRANSFORMER-REF DEST="TRANSFORMATION-TECHNOLOGY">/System/DataTransformation/SomeipTransformationSet/SomeipTransformer_V1</TRANSFORMER-REF>
+                          <INTERFACE-VERSION>1</INTERFACE-VERSION>
+                          <MESSAGE-TYPE>RESPONSE</MESSAGE-TYPE>
+                        </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                      </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                    </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                  </TRANSFORMATION-I-SIGNAL-PROPSS>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>Steering_SteeringAngle_ISignal</SHORT-NAME>
+                  <DATA-TRANSFORMATIONS>
+                    <DATA-TRANSFORMATION-REF-CONDITIONAL>
+                      <DATA-TRANSFORMATION-REF DEST="DATA-TRANSFORMATION">/System/DataTransformation/SomeipTransformationSet/SomeipTransformation_V1</DATA-TRANSFORMATION-REF>
+                    </DATA-TRANSFORMATION-REF-CONDITIONAL>
+                  </DATA-TRANSFORMATIONS>
+                  <DATA-TYPE-POLICY>TRANSFORMING-I-SIGNAL</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>ARRAY</I-SIGNAL-TYPE>
+                  <LENGTH>80</LENGTH>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/Steering_SteeringAngle_SystemSignal</SYSTEM-SIGNAL-REF>
+                  <TRANSFORMATION-I-SIGNAL-PROPSS>
+                    <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                      <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                        <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                          <TRANSFORMER-REF DEST="TRANSFORMATION-TECHNOLOGY">/System/DataTransformation/SomeipTransformationSet/SomeipTransformer_V1</TRANSFORMER-REF>
+                          <INTERFACE-VERSION>1</INTERFACE-VERSION>
+                          <MESSAGE-TYPE>NOTIFICATION</MESSAGE-TYPE>
+                        </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                      </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                    </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                  </TRANSFORMATION-I-SIGNAL-PROPSS>
+                </I-SIGNAL>
+                <I-SIGNAL>
+                  <SHORT-NAME>Steering_EpsStatus_ISignal</SHORT-NAME>
+                  <DATA-TRANSFORMATIONS>
+                    <DATA-TRANSFORMATION-REF-CONDITIONAL>
+                      <DATA-TRANSFORMATION-REF DEST="DATA-TRANSFORMATION">/System/DataTransformation/SomeipTransformationSet/SomeipTransformation_V1</DATA-TRANSFORMATION-REF>
+                    </DATA-TRANSFORMATION-REF-CONDITIONAL>
+                  </DATA-TRANSFORMATIONS>
+                  <DATA-TYPE-POLICY>TRANSFORMING-I-SIGNAL</DATA-TYPE-POLICY>
+                  <I-SIGNAL-TYPE>ARRAY</I-SIGNAL-TYPE>
+                  <LENGTH>72</LENGTH>
+                  <SYSTEM-SIGNAL-REF DEST="SYSTEM-SIGNAL">/System/Signal/SystemSignal/Steering_EpsStatus_SystemSignal</SYSTEM-SIGNAL-REF>
+                  <TRANSFORMATION-I-SIGNAL-PROPSS>
+                    <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                      <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                        <SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                          <TRANSFORMER-REF DEST="TRANSFORMATION-TECHNOLOGY">/System/DataTransformation/SomeipTransformationSet/SomeipTransformer_V1</TRANSFORMER-REF>
+                          <INTERFACE-VERSION>1</INTERFACE-VERSION>
+                          <MESSAGE-TYPE>NOTIFICATION</MESSAGE-TYPE>
+                        </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-CONDITIONAL>
+                      </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS-VARIANTS>
+                    </SOMEIP-TRANSFORMATION-I-SIGNAL-PROPS>
+                  </TRANSFORMATION-I-SIGNAL-PROPSS>
+                </I-SIGNAL>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>SystemSignal</SHORT-NAME>
+              <ELEMENTS>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>EPS_SteeringAngle</SHORT-NAME>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_EPS_SteeringAngle</COMPU-METHOD-REF>
+                        <DATA-CONSTR-REF DEST="DATA-CONSTR">/System/Signal/SG_DataConstr/SG_EPS_SteeringAngle</DATA-CONSTR-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>EPS_Status</SHORT-NAME>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                  <PHYSICAL-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/System/Signal/SG_CompuMethod/SG_EPS_Status</COMPU-METHOD-REF>
+                        <DATA-CONSTR-REF DEST="DATA-CONSTR">/System/Signal/SG_DataConstr/SG_EPS_Status</DATA-CONSTR-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </PHYSICAL-PROPS>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>Door_LockStatus_SystemSignal</SHORT-NAME>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>Door_Open_Call_SystemSignal</SHORT-NAME>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>Door_Open_Return_SystemSignal</SHORT-NAME>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>Door_Close_Call_SystemSignal</SHORT-NAME>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>Door_Close_Return_SystemSignal</SHORT-NAME>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>Steering_SteeringAngle_SystemSignal</SHORT-NAME>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+                <SYSTEM-SIGNAL>
+                  <SHORT-NAME>Steering_EpsStatus_SystemSignal</SHORT-NAME>
+                  <DYNAMIC-LENGTH>false</DYNAMIC-LENGTH>
+                </SYSTEM-SIGNAL>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>SG_CompuMethod</SHORT-NAME>
+              <ELEMENTS>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_EPS_SteeringAngle</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>1</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <COMPU-METHOD>
+                  <SHORT-NAME>SG_EPS_Status</SHORT-NAME>
+                  <CATEGORY>LINEAR</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <COMPU-RATIONAL-COEFFS>
+                          <COMPU-NUMERATOR>
+                            <V>0</V>
+                            <V>1</V>
+                          </COMPU-NUMERATOR>
+                          <COMPU-DENOMINATOR>
+                            <V>1</V>
+                          </COMPU-DENOMINATOR>
+                        </COMPU-RATIONAL-COEFFS>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>SG_DataConstr</SHORT-NAME>
+              <ELEMENTS>
+                <DATA-CONSTR>
+                  <SHORT-NAME>SG_EPS_SteeringAngle</SHORT-NAME>
+                  <DATA-CONSTR-RULES>
+                    <DATA-CONSTR-RULE>
+                      <PHYS-CONSTRS>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">-7800</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">7800</UPPER-LIMIT>
+                      </PHYS-CONSTRS>
+                    </DATA-CONSTR-RULE>
+                  </DATA-CONSTR-RULES>
+                </DATA-CONSTR>
+                <DATA-CONSTR>
+                  <SHORT-NAME>SG_EPS_Status</SHORT-NAME>
+                  <DATA-CONSTR-RULES>
+                    <DATA-CONSTR-RULE>
+                      <PHYS-CONSTRS>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">1</UPPER-LIMIT>
+                      </PHYS-CONSTRS>
+                    </DATA-CONSTR-RULE>
+                  </DATA-CONSTR-RULES>
+                </DATA-CONSTR>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>DataTransformation</SHORT-NAME>
+          <ELEMENTS>
+            <DATA-TRANSFORMATION-SET>
+              <SHORT-NAME>SomeipTransformationSet</SHORT-NAME>
+              <DATA-TRANSFORMATIONS>
+                <DATA-TRANSFORMATION>
+                  <SHORT-NAME>SomeipTransformation_V1</SHORT-NAME>
+                  <TRANSFORMER-CHAIN-REFS>
+                    <TRANSFORMER-CHAIN-REF DEST="TRANSFORMATION-TECHNOLOGY">/System/DataTransformation/SomeipTransformationSet/SomeipTransformer_V1</TRANSFORMER-CHAIN-REF>
+                  </TRANSFORMER-CHAIN-REFS>
+                </DATA-TRANSFORMATION>
+              </DATA-TRANSFORMATIONS>
+              <TRANSFORMATION-TECHNOLOGYS>
+                <TRANSFORMATION-TECHNOLOGY>
+                  <SHORT-NAME>SomeipTransformer_V1</SHORT-NAME>
+                  <BUFFER-PROPERTIES>
+                    <HEADER-LENGTH>64</HEADER-LENGTH>
+                    <IN-PLACE>false</IN-PLACE>
+                  </BUFFER-PROPERTIES>
+                  <PROTOCOL>SOMEIP</PROTOCOL>
+                  <TRANSFORMATION-DESCRIPTIONS>
+                    <SOMEIP-TRANSFORMATION-DESCRIPTION>
+                      <BYTE-ORDER>MOST-SIGNIFICANT-BYTE-FIRST</BYTE-ORDER>
+                      <INTERFACE-VERSION>1</INTERFACE-VERSION>
+                    </SOMEIP-TRANSFORMATION-DESCRIPTION>
+                  </TRANSFORMATION-DESCRIPTIONS>
+                  <TRANSFORMER-CLASS>SERIALIZER</TRANSFORMER-CLASS>
+                  <VERSION>1.0.0</VERSION>
+                </TRANSFORMATION-TECHNOLOGY>
+              </TRANSFORMATION-TECHNOLOGYS>
+            </DATA-TRANSFORMATION-SET>
+          </ELEMENTS>
+        </AR-PACKAGE>
+        <AR-PACKAGE>
+          <SHORT-NAME>Service</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>Deployment</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>SOMEIP</SHORT-NAME>
+                  <ELEMENTS>
+                    <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                      <SHORT-NAME>Door</SHORT-NAME>
+                      <EVENT-DEPLOYMENTS>
+                        <SOMEIP-EVENT-DEPLOYMENT>
+                          <SHORT-NAME>LockStatus</SHORT-NAME>
+                          <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterface/Service/Door/LockStatus</EVENT-REF>
+                          <EVENT-ID>1</EVENT-ID>
+                          <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                        </SOMEIP-EVENT-DEPLOYMENT>
+                      </EVENT-DEPLOYMENTS>
+                      <METHOD-DEPLOYMENTS>
+                        <SOMEIP-METHOD-DEPLOYMENT>
+                          <SHORT-NAME>Open</SHORT-NAME>
+                          <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/PortInterface/Service/Door/Open</METHOD-REF>
+                          <METHOD-ID>1</METHOD-ID>
+                          <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                        </SOMEIP-METHOD-DEPLOYMENT>
+                        <SOMEIP-METHOD-DEPLOYMENT>
+                          <SHORT-NAME>Close</SHORT-NAME>
+                          <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/PortInterface/Service/Door/Close</METHOD-REF>
+                          <METHOD-ID>2</METHOD-ID>
+                          <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                        </SOMEIP-METHOD-DEPLOYMENT>
+                      </METHOD-DEPLOYMENTS>
+                      <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/PortInterface/Service/Door</SERVICE-INTERFACE-REF>
+                      <EVENT-GROUPS>
+                        <SOMEIP-EVENT-GROUP>
+                          <SHORT-NAME>EG_LockStatus</SHORT-NAME>
+                          <EVENT-GROUP-ID>1</EVENT-GROUP-ID>
+                          <EVENT-REFS>
+                            <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/System/Service/Deployment/SOMEIP/Door/LockStatus</EVENT-REF>
+                          </EVENT-REFS>
+                        </SOMEIP-EVENT-GROUP>
+                      </EVENT-GROUPS>
+                      <SERVICE-INTERFACE-ID>101</SERVICE-INTERFACE-ID>
+                      <SERVICE-INTERFACE-VERSION>
+                        <MAJOR-VERSION>1</MAJOR-VERSION>
+                        <MINOR-VERSION>0</MINOR-VERSION>
+                      </SERVICE-INTERFACE-VERSION>
+                    </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                    <SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                      <SHORT-NAME>Steering</SHORT-NAME>
+                      <EVENT-DEPLOYMENTS>
+                        <SOMEIP-EVENT-DEPLOYMENT>
+                          <SHORT-NAME>SteeringAngle</SHORT-NAME>
+                          <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterface/Service/Steering/SteeringAngle</EVENT-REF>
+                          <EVENT-ID>1</EVENT-ID>
+                          <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                        </SOMEIP-EVENT-DEPLOYMENT>
+                        <SOMEIP-EVENT-DEPLOYMENT>
+                          <SHORT-NAME>EpsStatus</SHORT-NAME>
+                          <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterface/Service/Steering/EpsStatus</EVENT-REF>
+                          <EVENT-ID>2</EVENT-ID>
+                          <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                        </SOMEIP-EVENT-DEPLOYMENT>
+                      </EVENT-DEPLOYMENTS>
+                      <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/PortInterface/Service/Steering</SERVICE-INTERFACE-REF>
+                      <EVENT-GROUPS>
+                        <SOMEIP-EVENT-GROUP>
+                          <SHORT-NAME>EG_Steering</SHORT-NAME>
+                          <EVENT-GROUP-ID>1</EVENT-GROUP-ID>
+                          <EVENT-REFS>
+                            <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/System/Service/Deployment/SOMEIP/Steering/SteeringAngle</EVENT-REF>
+                            <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/System/Service/Deployment/SOMEIP/Steering/EpsStatus</EVENT-REF>
+                          </EVENT-REFS>
+                        </SOMEIP-EVENT-GROUP>
+                      </EVENT-GROUPS>
+                      <SERVICE-INTERFACE-ID>102</SERVICE-INTERFACE-ID>
+                      <SERVICE-INTERFACE-VERSION>
+                        <MAJOR-VERSION>1</MAJOR-VERSION>
+                        <MINOR-VERSION>0</MINOR-VERSION>
+                      </SERVICE-INTERFACE-VERSION>
+                    </SOMEIP-SERVICE-INTERFACE-DEPLOYMENT>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>Instance</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>SOMEIP</SHORT-NAME>
+                  <AR-PACKAGES>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>Provider</SHORT-NAME>
+                      <ELEMENTS>
+                        <PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                          <SHORT-NAME>Provider_Door_FL</SHORT-NAME>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/System/Service/Deployment/SOMEIP/Door</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                          <PROVIDED-EVENT-GROUPS>
+                            <SOMEIP-PROVIDED-EVENT-GROUP>
+                              <SHORT-NAME>EG_LockStatus</SHORT-NAME>
+                              <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/System/Service/Deployment/SOMEIP/Door/EG_LockStatus</EVENT-GROUP-REF>
+                              <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                            </SOMEIP-PROVIDED-EVENT-GROUP>
+                          </PROVIDED-EVENT-GROUPS>
+                          <SD-SERVER-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/System/Service/Instance/SOMEIP/SdServerConfig/SdServerConfig_Provider_Door_FL</SD-SERVER-CONFIG-REF>
+                          <SERVICE-INSTANCE-ID>1</SERVICE-INSTANCE-ID>
+                        </PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                        <PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                          <SHORT-NAME>Provider_Steering</SHORT-NAME>
+                          <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/System/Service/Deployment/SOMEIP/Steering</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                          <PROVIDED-EVENT-GROUPS>
+                            <SOMEIP-PROVIDED-EVENT-GROUP>
+                              <SHORT-NAME>EG_Steering</SHORT-NAME>
+                              <EVENT-GROUP-REF DEST="SOMEIP-EVENT-GROUP">/System/Service/Deployment/SOMEIP/Steering/EG_Steering</EVENT-GROUP-REF>
+                              <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                            </SOMEIP-PROVIDED-EVENT-GROUP>
+                          </PROVIDED-EVENT-GROUPS>
+                          <SD-SERVER-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/System/Service/Instance/SOMEIP/SdServerConfig/SdServerConfig_Provider_Steering</SD-SERVER-CONFIG-REF>
+                          <SERVICE-INSTANCE-ID>1</SERVICE-INSTANCE-ID>
+                        </PROVIDED-SOMEIP-SERVICE-INSTANCE>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                    <AR-PACKAGE>
+                      <SHORT-NAME>SdServerConfig</SHORT-NAME>
+                      <ELEMENTS>
+                        <SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+                          <SHORT-NAME>SdServerConfig_Provider_Door_FL</SHORT-NAME>
+                          <INITIAL-OFFER-BEHAVIOR>
+                            <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                            <INITIAL-DELAY-MIN-VALUE>0.01</INITIAL-DELAY-MIN-VALUE>
+                            <INITIAL-REPETITIONS-BASE-DELAY>0.2</INITIAL-REPETITIONS-BASE-DELAY>
+                            <INITIAL-REPETITIONS-MAX>3</INITIAL-REPETITIONS-MAX>
+                          </INITIAL-OFFER-BEHAVIOR>
+                          <OFFER-CYCLIC-DELAY>0.5</OFFER-CYCLIC-DELAY>
+                          <REQUEST-RESPONSE-DELAY>
+                            <MAX-VALUE>0</MAX-VALUE>
+                            <MIN-VALUE>0</MIN-VALUE>
+                          </REQUEST-RESPONSE-DELAY>
+                          <SERVICE-OFFER-TIME-TO-LIVE>16777215</SERVICE-OFFER-TIME-TO-LIVE>
+                        </SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+                        <SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+                          <SHORT-NAME>SdServerConfig_Provider_Steering</SHORT-NAME>
+                          <INITIAL-OFFER-BEHAVIOR>
+                            <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                            <INITIAL-DELAY-MIN-VALUE>0.01</INITIAL-DELAY-MIN-VALUE>
+                            <INITIAL-REPETITIONS-BASE-DELAY>0.2</INITIAL-REPETITIONS-BASE-DELAY>
+                            <INITIAL-REPETITIONS-MAX>3</INITIAL-REPETITIONS-MAX>
+                          </INITIAL-OFFER-BEHAVIOR>
+                          <OFFER-CYCLIC-DELAY>0.5</OFFER-CYCLIC-DELAY>
+                          <REQUEST-RESPONSE-DELAY>
+                            <MAX-VALUE>0</MAX-VALUE>
+                            <MIN-VALUE>0</MIN-VALUE>
+                          </REQUEST-RESPONSE-DELAY>
+                          <SERVICE-OFFER-TIME-TO-LIVE>16777215</SERVICE-OFFER-TIME-TO-LIVE>
+                        </SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+                      </ELEMENTS>
+                    </AR-PACKAGE>
+                  </AR-PACKAGES>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>CpServiceInstance</SHORT-NAME>
+              <ELEMENTS>
+                <SERVICE-INSTANCE-COLLECTION-SET>
+                  <SHORT-NAME>WEST_ZONE_ServiceInstances</SHORT-NAME>
+                  <SERVICE-INSTANCES>
+                    <PROVIDED-SERVICE-INSTANCE>
+                      <SHORT-NAME>Provider_Door_FL</SHORT-NAME>
+                      <MAJOR-VERSION>1</MAJOR-VERSION>
+                      <METHOD-ACTIVATION-ROUTING-GROUPS>
+                        <PDU-ACTIVATION-ROUTING-GROUP>
+                          <SHORT-NAME>Provider_Door_FL_MethodRG</SHORT-NAME>
+                          <I-PDU-IDENTIFIER-UDP-REFS>
+                            <I-PDU-IDENTIFIER-UDP-REF DEST="SO-CON-I-PDU-IDENTIFIER">/System/Service/CpPduIdentifier/PhysicalChannel_PduIdentifierSet/Door_Open_Call_PDU_PduId</I-PDU-IDENTIFIER-UDP-REF>
+                            <I-PDU-IDENTIFIER-UDP-REF DEST="SO-CON-I-PDU-IDENTIFIER">/System/Service/CpPduIdentifier/PhysicalChannel_PduIdentifierSet/Door_Open_Return_PDU_PduId</I-PDU-IDENTIFIER-UDP-REF>
+                            <I-PDU-IDENTIFIER-UDP-REF DEST="SO-CON-I-PDU-IDENTIFIER">/System/Service/CpPduIdentifier/PhysicalChannel_PduIdentifierSet/Door_Close_Call_PDU_PduId</I-PDU-IDENTIFIER-UDP-REF>
+                            <I-PDU-IDENTIFIER-UDP-REF DEST="SO-CON-I-PDU-IDENTIFIER">/System/Service/CpPduIdentifier/PhysicalChannel_PduIdentifierSet/Door_Close_Return_PDU_PduId</I-PDU-IDENTIFIER-UDP-REF>
+                          </I-PDU-IDENTIFIER-UDP-REFS>
+                        </PDU-ACTIVATION-ROUTING-GROUP>
+                      </METHOD-ACTIVATION-ROUTING-GROUPS>
+                      <EVENT-HANDLERS>
+                        <EVENT-HANDLER>
+                          <SHORT-NAME>EG_LockStatus</SHORT-NAME>
+                          <EVENT-GROUP-IDENTIFIER>1</EVENT-GROUP-IDENTIFIER>
+                          <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                          <PDU-ACTIVATION-ROUTING-GROUPS>
+                            <PDU-ACTIVATION-ROUTING-GROUP>
+                              <SHORT-NAME>Provider_Door_FL_EG_LockStatus_RG</SHORT-NAME>
+                              <EVENT-GROUP-CONTROL-TYPE>ACTIVATION-UNICAST</EVENT-GROUP-CONTROL-TYPE>
+                              <I-PDU-IDENTIFIER-UDP-REFS>
+                                <I-PDU-IDENTIFIER-UDP-REF DEST="SO-CON-I-PDU-IDENTIFIER">/System/Service/CpPduIdentifier/PhysicalChannel_PduIdentifierSet/Door_LockStatus_PDU_PduId</I-PDU-IDENTIFIER-UDP-REF>
+                              </I-PDU-IDENTIFIER-UDP-REFS>
+                            </PDU-ACTIVATION-ROUTING-GROUP>
+                          </PDU-ACTIVATION-ROUTING-GROUPS>
+                          <SD-SERVER-EG-TIMING-CONFIGS>
+                            <SOMEIP-SD-SERVER-EVENT-GROUP-TIMING-CONFIG-REF-CONDITIONAL>
+                              <SOMEIP-SD-SERVER-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-SERVER-EVENT-GROUP-TIMING-CONFIG">/System/Service/CpSdConfig/Server/Provider_Door_FR_EG_LockStatus_SdServerEgTiming</SOMEIP-SD-SERVER-EVENT-GROUP-TIMING-CONFIG-REF>
+                            </SOMEIP-SD-SERVER-EVENT-GROUP-TIMING-CONFIG-REF-CONDITIONAL>
+                          </SD-SERVER-EG-TIMING-CONFIGS>
+                        </EVENT-HANDLER>
+                      </EVENT-HANDLERS>
+                      <INSTANCE-IDENTIFIER>1</INSTANCE-IDENTIFIER>
+                      <LOCAL-UNICAST-ADDRESSS>
+                        <APPLICATION-ENDPOINT-REF-CONDITIONAL>
+                          <APPLICATION-ENDPOINT-REF DEST="APPLICATION-ENDPOINT">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/Provider_Door_FL_UDP/Provider_Door_FL_UDP</APPLICATION-ENDPOINT-REF>
+                        </APPLICATION-ENDPOINT-REF-CONDITIONAL>
+                        <APPLICATION-ENDPOINT-REF-CONDITIONAL>
+                          <APPLICATION-ENDPOINT-REF DEST="APPLICATION-ENDPOINT">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/WEST_ZONE_WEST_ZONE_Ethernet_Connector_AEP_TCP/Provider_Door_FL_TCP</APPLICATION-ENDPOINT-REF>
+                        </APPLICATION-ENDPOINT-REF-CONDITIONAL>
+                      </LOCAL-UNICAST-ADDRESSS>
+                      <MINOR-VERSION>0</MINOR-VERSION>
+                      <SD-SERVER-TIMER-CONFIGS>
+                        <SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG-REF-CONDITIONAL>
+                          <SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/System/Service/CpSdConfig/Server/Provider_Door_FR_SdServerConfig</SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG-REF>
+                        </SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG-REF-CONDITIONAL>
+                      </SD-SERVER-TIMER-CONFIGS>
+                      <SERVICE-IDENTIFIER>101</SERVICE-IDENTIFIER>
+                    </PROVIDED-SERVICE-INSTANCE>
+                    <PROVIDED-SERVICE-INSTANCE>
+                      <SHORT-NAME>Provider_Steering</SHORT-NAME>
+                      <MAJOR-VERSION>1</MAJOR-VERSION>
+                      <EVENT-HANDLERS>
+                        <EVENT-HANDLER>
+                          <SHORT-NAME>EG_Steering</SHORT-NAME>
+                          <EVENT-GROUP-IDENTIFIER>1</EVENT-GROUP-IDENTIFIER>
+                          <MULTICAST-THRESHOLD>0</MULTICAST-THRESHOLD>
+                          <PDU-ACTIVATION-ROUTING-GROUPS>
+                            <PDU-ACTIVATION-ROUTING-GROUP>
+                              <SHORT-NAME>Provider_Steering_EG_Steering_RG</SHORT-NAME>
+                              <EVENT-GROUP-CONTROL-TYPE>ACTIVATION-UNICAST</EVENT-GROUP-CONTROL-TYPE>
+                              <I-PDU-IDENTIFIER-UDP-REFS>
+                                <I-PDU-IDENTIFIER-UDP-REF DEST="SO-CON-I-PDU-IDENTIFIER">/System/Service/CpPduIdentifier/PhysicalChannel_PduIdentifierSet/Steering_SteeringAngle_PDU_PduId</I-PDU-IDENTIFIER-UDP-REF>
+                                <I-PDU-IDENTIFIER-UDP-REF DEST="SO-CON-I-PDU-IDENTIFIER">/System/Service/CpPduIdentifier/PhysicalChannel_PduIdentifierSet/Steering_EpsStatus_PDU_PduId</I-PDU-IDENTIFIER-UDP-REF>
+                              </I-PDU-IDENTIFIER-UDP-REFS>
+                            </PDU-ACTIVATION-ROUTING-GROUP>
+                          </PDU-ACTIVATION-ROUTING-GROUPS>
+                          <SD-SERVER-EG-TIMING-CONFIGS>
+                            <SOMEIP-SD-SERVER-EVENT-GROUP-TIMING-CONFIG-REF-CONDITIONAL>
+                              <SOMEIP-SD-SERVER-EVENT-GROUP-TIMING-CONFIG-REF DEST="SOMEIP-SD-SERVER-EVENT-GROUP-TIMING-CONFIG">/System/Service/CpSdConfig/Server/Provider_Door_FR_EG_LockStatus_SdServerEgTiming</SOMEIP-SD-SERVER-EVENT-GROUP-TIMING-CONFIG-REF>
+                            </SOMEIP-SD-SERVER-EVENT-GROUP-TIMING-CONFIG-REF-CONDITIONAL>
+                          </SD-SERVER-EG-TIMING-CONFIGS>
+                        </EVENT-HANDLER>
+                      </EVENT-HANDLERS>
+                      <INSTANCE-IDENTIFIER>1</INSTANCE-IDENTIFIER>
+                      <LOCAL-UNICAST-ADDRESSS>
+                        <APPLICATION-ENDPOINT-REF-CONDITIONAL>
+                          <APPLICATION-ENDPOINT-REF DEST="APPLICATION-ENDPOINT">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/Provider_Steering_UDP/Provider_Steering_UDP</APPLICATION-ENDPOINT-REF>
+                        </APPLICATION-ENDPOINT-REF-CONDITIONAL>
+                      </LOCAL-UNICAST-ADDRESSS>
+                      <MINOR-VERSION>0</MINOR-VERSION>
+                      <SD-SERVER-TIMER-CONFIGS>
+                        <SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG-REF-CONDITIONAL>
+                          <SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG-REF DEST="SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG">/System/Service/CpSdConfig/Server/Provider_Door_FR_SdServerConfig</SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG-REF>
+                        </SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG-REF-CONDITIONAL>
+                      </SD-SERVER-TIMER-CONFIGS>
+                      <SERVICE-IDENTIFIER>102</SERVICE-IDENTIFIER>
+                    </PROVIDED-SERVICE-INSTANCE>
+                  </SERVICE-INSTANCES>
+                </SERVICE-INSTANCE-COLLECTION-SET>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>CpServiceGroup</SHORT-NAME>
+              <ELEMENTS>
+                <CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP>
+                  <SHORT-NAME>WEST_ZONE_ServiceGroup</SHORT-NAME>
+                  <PROVIDED-SERVICE-INSTANCES>
+                    <PROVIDED-SERVICE-INSTANCE-REF-CONDITIONAL>
+                      <PROVIDED-SERVICE-INSTANCE-REF DEST="PROVIDED-SERVICE-INSTANCE">/System/Service/CpServiceInstance/WEST_ZONE_ServiceInstances/Provider_Door_FL</PROVIDED-SERVICE-INSTANCE-REF>
+                    </PROVIDED-SERVICE-INSTANCE-REF-CONDITIONAL>
+                    <PROVIDED-SERVICE-INSTANCE-REF-CONDITIONAL>
+                      <PROVIDED-SERVICE-INSTANCE-REF DEST="PROVIDED-SERVICE-INSTANCE">/System/Service/CpServiceInstance/WEST_ZONE_ServiceInstances/Provider_Steering</PROVIDED-SERVICE-INSTANCE-REF>
+                    </PROVIDED-SERVICE-INSTANCE-REF-CONDITIONAL>
+                  </PROVIDED-SERVICE-INSTANCES>
+                </CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>CpSdConfig</SHORT-NAME>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Server</SHORT-NAME>
+                  <ELEMENTS>
+                    <SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+                      <SHORT-NAME>Provider_Door_FR_SdServerConfig</SHORT-NAME>
+                      <INITIAL-OFFER-BEHAVIOR>
+                        <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
+                        <INITIAL-DELAY-MIN-VALUE>0.01</INITIAL-DELAY-MIN-VALUE>
+                        <INITIAL-REPETITIONS-BASE-DELAY>0.2</INITIAL-REPETITIONS-BASE-DELAY>
+                        <INITIAL-REPETITIONS-MAX>3</INITIAL-REPETITIONS-MAX>
+                      </INITIAL-OFFER-BEHAVIOR>
+                      <OFFER-CYCLIC-DELAY>0.5</OFFER-CYCLIC-DELAY>
+                      <REQUEST-RESPONSE-DELAY>
+                        <MAX-VALUE>0</MAX-VALUE>
+                        <MIN-VALUE>0</MIN-VALUE>
+                      </REQUEST-RESPONSE-DELAY>
+                      <SERVICE-OFFER-TIME-TO-LIVE>16777215</SERVICE-OFFER-TIME-TO-LIVE>
+                    </SOMEIP-SD-SERVER-SERVICE-INSTANCE-CONFIG>
+                    <SOMEIP-SD-SERVER-EVENT-GROUP-TIMING-CONFIG>
+                      <SHORT-NAME>Provider_Door_FR_EG_LockStatus_SdServerEgTiming</SHORT-NAME>
+                      <REQUEST-RESPONSE-DELAY>
+                        <MAX-VALUE>0</MAX-VALUE>
+                        <MIN-VALUE>0</MIN-VALUE>
+                      </REQUEST-RESPONSE-DELAY>
+                    </SOMEIP-SD-SERVER-EVENT-GROUP-TIMING-CONFIG>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>CpPduIdentifier</SHORT-NAME>
+              <ELEMENTS>
+                <SOCKET-CONNECTION-IPDU-IDENTIFIER-SET>
+                  <SHORT-NAME>PhysicalChannel_PduIdentifierSet</SHORT-NAME>
+                  <I-PDU-IDENTIFIERS>
+                    <SO-CON-I-PDU-IDENTIFIER>
+                      <SHORT-NAME>Door_LockStatus_PDU_PduId</SHORT-NAME>
+                      <HEADER-ID>6651905</HEADER-ID>
+                      <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/PT_Door_LockStatus_PDU</PDU-TRIGGERING-REF>
+                    </SO-CON-I-PDU-IDENTIFIER>
+                    <SO-CON-I-PDU-IDENTIFIER>
+                      <SHORT-NAME>Door_Open_Call_PDU_PduId</SHORT-NAME>
+                      <HEADER-ID>6619137</HEADER-ID>
+                      <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/PT_Door_Open_Call_PDU</PDU-TRIGGERING-REF>
+                    </SO-CON-I-PDU-IDENTIFIER>
+                    <SO-CON-I-PDU-IDENTIFIER>
+                      <SHORT-NAME>Door_Open_Return_PDU_PduId</SHORT-NAME>
+                      <HEADER-ID>6619137</HEADER-ID>
+                      <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/PT_Door_Open_Return_PDU</PDU-TRIGGERING-REF>
+                    </SO-CON-I-PDU-IDENTIFIER>
+                    <SO-CON-I-PDU-IDENTIFIER>
+                      <SHORT-NAME>Door_Close_Call_PDU_PduId</SHORT-NAME>
+                      <HEADER-ID>6619138</HEADER-ID>
+                      <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/PT_Door_Close_Call_PDU</PDU-TRIGGERING-REF>
+                    </SO-CON-I-PDU-IDENTIFIER>
+                    <SO-CON-I-PDU-IDENTIFIER>
+                      <SHORT-NAME>Door_Close_Return_PDU_PduId</SHORT-NAME>
+                      <HEADER-ID>6619138</HEADER-ID>
+                      <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/PT_Door_Close_Return_PDU</PDU-TRIGGERING-REF>
+                    </SO-CON-I-PDU-IDENTIFIER>
+                    <SO-CON-I-PDU-IDENTIFIER>
+                      <SHORT-NAME>Steering_SteeringAngle_PDU_PduId</SHORT-NAME>
+                      <HEADER-ID>6717441</HEADER-ID>
+                      <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/PT_Steering_SteeringAngle_PDU</PDU-TRIGGERING-REF>
+                    </SO-CON-I-PDU-IDENTIFIER>
+                    <SO-CON-I-PDU-IDENTIFIER>
+                      <SHORT-NAME>Steering_EpsStatus_PDU_PduId</SHORT-NAME>
+                      <HEADER-ID>6717442</HEADER-ID>
+                      <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/PT_Steering_EpsStatus_PDU</PDU-TRIGGERING-REF>
+                    </SO-CON-I-PDU-IDENTIFIER>
+                    <SO-CON-I-PDU-IDENTIFIER>
+                      <SHORT-NAME>WEST_ZONE_SD_Tx_PDU_PduId</SHORT-NAME>
+                      <HEADER-ID>4294934784</HEADER-ID>
+                      <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/PT_WEST_ZONE_SD_Tx_PDU</PDU-TRIGGERING-REF>
+                    </SO-CON-I-PDU-IDENTIFIER>
+                    <SO-CON-I-PDU-IDENTIFIER>
+                      <SHORT-NAME>WEST_ZONE_SD_Rx_PDU_PduId</SHORT-NAME>
+                      <HEADER-ID>4294934784</HEADER-ID>
+                      <PDU-TRIGGERING-REF DEST="PDU-TRIGGERING">/System/CommunicationCluster/Ethernet/EthernetCluster_Backbone/PhysicalChannel/PT_WEST_ZONE_SD_Rx_PDU</PDU-TRIGGERING-REF>
+                    </SO-CON-I-PDU-IDENTIFIER>
+                  </I-PDU-IDENTIFIERS>
+                </SOCKET-CONNECTION-IPDU-IDENTIFIER-SET>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>CpServiceCollection</SHORT-NAME>
+              <ELEMENTS>
+                <COLLECTION>
+                  <SHORT-NAME>Door</SHORT-NAME>
+                  <CATEGORY>SET</CATEGORY>
+                  <COLLECTION-SEMANTICS>SO_SERVICE_INTERFACE</COLLECTION-SEMANTICS>
+                  <ELEMENT-REFS>
+                    <ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterface/SenderReceiver/Door_SR/LockStatus</ELEMENT-REF>
+                    <ELEMENT-REF DEST="CLIENT-SERVER-OPERATION">/PortInterface/ClientServer/Door_CS/Open</ELEMENT-REF>
+                    <ELEMENT-REF DEST="CLIENT-SERVER-OPERATION">/PortInterface/ClientServer/Door_CS/Close</ELEMENT-REF>
+                  </ELEMENT-REFS>
+                </COLLECTION>
+                <COLLECTION>
+                  <SHORT-NAME>Steering</SHORT-NAME>
+                  <CATEGORY>SET</CATEGORY>
+                  <COLLECTION-SEMANTICS>SO_SERVICE_INTERFACE</COLLECTION-SEMANTICS>
+                  <ELEMENT-REFS>
+                    <ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterface/SenderReceiver/Steering_SR/SteeringAngle</ELEMENT-REF>
+                    <ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/PortInterface/SenderReceiver/Steering_SR/EpsStatus</ELEMENT-REF>
+                  </ELEMENT-REFS>
+                </COLLECTION>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

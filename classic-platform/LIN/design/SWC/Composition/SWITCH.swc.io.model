@@ -1,0 +1,123 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "SWITCH",
+  "type": "composition",
+  "ports": [
+    {
+      "name": "PpSwitchPosition",
+      "direction": "provided",
+      "port-interface": "IfSwitchPosition",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "PpButtonEvent",
+      "direction": "provided",
+      "port-interface": "IfCode",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "PpDimRequest",
+      "direction": "provided",
+      "port-interface": "IfLevel",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "RpLightCommand",
+      "direction": "required",
+      "port-interface": "IfLightCommand",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "RpBacklightRequest",
+      "direction": "required",
+      "port-interface": "IfLevel",
+      "port-interface-category": "sender-receiver"
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "SwcSwitchInput",
+      "swc-ref": "Application/SwcSwitchInput"
+    },
+    {
+      "name": "SwcBacklight",
+      "swc-ref": "Application/SwcBacklight"
+    },
+    {
+      "name": "PRTE",
+      "swc-ref": "Composition/PRTE_SWITCH"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Delegation_PpSwitchPosition_SwcSwitchInput",
+      "category": "delegation",
+      "outer-port": "PpSwitchPosition",
+      "inner": {
+        "prototype": "SwcSwitchInput",
+        "port": "PpSwitchPosition"
+      }
+    },
+    {
+      "name": "Delegation_PpButtonEvent_SwcSwitchInput",
+      "category": "delegation",
+      "outer-port": "PpButtonEvent",
+      "inner": {
+        "prototype": "SwcSwitchInput",
+        "port": "PpButtonEvent"
+      }
+    },
+    {
+      "name": "Delegation_PpDimRequest_SwcSwitchInput",
+      "category": "delegation",
+      "outer-port": "PpDimRequest",
+      "inner": {
+        "prototype": "SwcSwitchInput",
+        "port": "PpDimRequest"
+      }
+    },
+    {
+      "name": "Delegation_RpLightCommand_SwcBacklight",
+      "category": "delegation",
+      "outer-port": "RpLightCommand",
+      "inner": {
+        "prototype": "SwcBacklight",
+        "port": "RpLightCommand"
+      }
+    },
+    {
+      "name": "Delegation_RpBacklightRequest_SwcBacklight",
+      "category": "delegation",
+      "outer-port": "RpBacklightRequest",
+      "inner": {
+        "prototype": "SwcBacklight",
+        "port": "RpBacklightRequest"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_SwcSwitchInput_SwcSwitchInput_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SwcSwitchInput"
+      },
+      "requester": {
+        "prototype": "SwcSwitchInput",
+        "port": "RpDltLog"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_SwcBacklight_SwcBacklight_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SwcBacklight"
+      },
+      "requester": {
+        "prototype": "SwcBacklight",
+        "port": "RpDltLog"
+      }
+    }
+  ]
+}

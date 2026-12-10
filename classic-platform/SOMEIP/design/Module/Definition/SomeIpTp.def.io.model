@@ -1,0 +1,376 @@
+{
+  "module": {
+    "name": "SomeIpTp",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "SomeIpTpGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains the general configuration parameters of the SomeIpTp module.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "SomeIpTpDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the Development Error Detection and Notification ON or OFF.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "float",
+            "name": "SomeIpTpRxMainFunctionPeriod",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This parameter defines the cycle time in seconds of the periodic call of the SomeIpTp_MainFunctionRx.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0.0001,
+            "max": 3600
+          },
+          {
+            "type": "float",
+            "name": "SomeIpTpTxMainFunctionPeriod",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This parameter defines the cycle time in seconds of the periodic call of the SomeIpTp_MainFunctionTx.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0.0001,
+            "max": 3600
+          },
+          {
+            "type": "boolean",
+            "name": "SomeIpTpVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Activates the SomeIpTp_GetVersionInfo() API.\n\nTRUE: Enables the SomeIpTp_GetVersionInfo() API. FALSE: SomeIpTp_GetVersionInfo() API is not included.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "SomeIpTpRxChannel",
+        "mult-min": 0,
+        "mult-max": 65535,
+        "description": "This container contains the configuration parameters of the SomeIpTp reception channel.",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "multiplicity-config-classes": [
+          {
+            "class": "PRE-COMPILE",
+            "variant": "VARIANT-PRE-COMPILE"
+          }
+        ],
+        "params": [
+          {
+            "type": "float",
+            "name": "SomeIpTpRxTimeoutTime",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Timer to monitor the successful reception (see FO_PRS_SOMEIP_00378). It is started when the first NPdu is received, restarted after reception of intermediate NPdus, and is stopped when the last NPdu has been received. The value shall be calculated as follows: (SomeIpTpRxTimeoutTime = SomeIpTpNPduSeparationTime + budget), where the time budget compensates intermediary hops and jitters within the ECU implementation.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0.0001,
+            "max": 60
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "SomeIpTpRxNPdu",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This container contains the configuration parameters of the NPdu that is received from a lower layer",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "SomeIpTpRxNPduHandleId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter defines the handle ID that is used by the PduR when calling SomeIpTp_RxIndication.",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "SomeIpTpRxNPduRef",
+                "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to a global Pdu that is used to harmonize HandleIDs in the COM-Stack.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "SomeIpTpRxNSdu",
+            "mult-min": 1,
+            "mult-max": 65535,
+            "description": "This container defines the upper layer Sdus assembled in the context of the SomeIpTpRxChannel.\n\nThis PDU can forward meta data items of type SOCKET_CONNECTION_ID_16.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "SomeIpTpRxSduRef",
+                "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to a Pdu in the COM-Stack that represents the assembled RxPdu which is passed via the PduR to the upper layer.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "SomeIpTpTxChannel",
+        "mult-min": 0,
+        "mult-max": 65535,
+        "description": "This container contains the configuration parameters of the SomeIpTp transmission channel.",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "multiplicity-config-classes": [
+          {
+            "class": "PRE-COMPILE",
+            "variant": "VARIANT-PRE-COMPILE"
+          }
+        ],
+        "params": [
+          {
+            "type": "float",
+            "name": "SomeIpTpNPduSeparationTime",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Sets the duration of the minimum time in seconds the SomeIpTp module shall wait between the transmissions of N-PDUs.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0.0001,
+            "max": 60
+          },
+          {
+            "type": "integer",
+            "name": "SomeIpTpTxBurstSize",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Specifies the number of segments SomeIpTp shall transmit without applying the SomeIpTpNPduSeparationTime.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 1,
+            "max": 65535,
+            "default": 1
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "SomeIpTpTxNPdu",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This container contains the configuration parameters of the segmented Tx NPdus that are transmitted to a lower layer.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "SomeIpTpTxNPduHandleId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter defines the handle ID that is used by PduR when calling SomeIpTp_TriggerTransmit.",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "SomeIpTpTxNPduRef",
+                "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to a global Pdu that is used to harmonize HandleIDs in the COM-Stack.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "SomeIpTpTxNSdu",
+            "mult-min": 1,
+            "mult-max": 65535,
+            "description": "This container defines the upper layer Sdus to be transmitted in the context of the SomeIpTpTxChannel.\n\nThis PDU can forward meta data items of type SOCKET_CONNECTION_ID_16.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "integer",
+                "name": "SomeIpTpTxNSduHandleId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This parameter defines the handle ID of the NSdu that represents the original TxSdu which is segmented and passed via the PduR to the lower layer. This handle ID is used by PduR when calling SomeIpTp_Transmit.",
+                "origin": "AUTOSAR_ECUC",
+                "with-auto": true,
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "SomeIpTpTxNSduRef",
+                "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to a global Pdu in the COM-Stack that represents the original TxSdu which is segmented and passed via the PduR to the lower layer.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the SomeIpTp module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

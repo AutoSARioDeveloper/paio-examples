@@ -1,0 +1,183 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "SteeringAngleSensing",
+  "type": "application",
+  "description": "Steering wheel angle and angle speed (the driver keeps the wheel straight; an overlay torque turns it). (PowerSteering, front axle, steering column).",
+  "ports": [
+    {
+      "name": "EpsAngle",
+      "direction": "provided",
+      "port-interface": "IfEpsAngle",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfEpsAngle/SteeringWheelAngle",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfEpsAngle/SteeringAngleSpeed",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "WzVehicleState",
+      "direction": "required",
+      "port-interface": "IfVehicleState",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfVehicleState/ScenarioTimeMs",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfVehicleState/PowerOptimizeLevel",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "SteeringOverlay",
+      "direction": "required",
+      "port-interface": "SteeringOverlay",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "SteeringOverlay/OverlayTorque",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "SteeringAngleSensing_Init",
+        "symbol": "SteeringAngleSensing_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "SteeringAngleSensing_Main",
+        "symbol": "SteeringAngleSensing_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_WzVehicleState_ScenarioTimeMs",
+            "data-element": "ScenarioTimeMs",
+            "r-port-prototype": "WzVehicleState"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_WzVehicleState_PowerOptimizeLevel",
+            "data-element": "PowerOptimizeLevel",
+            "r-port-prototype": "WzVehicleState"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_SteeringOverlay_OverlayTorque",
+            "data-element": "OverlayTorque",
+            "r-port-prototype": "SteeringOverlay"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_EpsAngle_SteeringWheelAngle",
+            "data-element": "SteeringWheelAngle",
+            "p-port-prototype": "EpsAngle"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_EpsAngle_SteeringAngleSpeed",
+            "data-element": "SteeringAngleSpeed",
+            "p-port-prototype": "EpsAngle"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "SteeringAngleSensingInitEvent",
+        "start-on-event": "SteeringAngleSensing_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "SteeringAngleSensingMainTiming",
+        "start-on-event": "SteeringAngleSensing_Main",
+        "period": 0.01,
+        "offset": 0
+      }
+    ]
+  }
+}

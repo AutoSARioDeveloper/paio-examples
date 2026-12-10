@@ -1,0 +1,289 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "SteeringAssistControl",
+  "type": "application",
+  "description": "Speed-dependent steering assist and the overlay torque the Vehicle Computer requests. (PowerSteering, front axle, steering column).",
+  "ports": [
+    {
+      "name": "EpsStatus",
+      "direction": "provided",
+      "port-interface": "IfEpsStatus",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfEpsStatus/DriverTorque",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfEpsStatus/AssistTorque",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfEpsStatus/OverlayTorque",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfEpsStatus/OverlayActive",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "EpsCommand",
+      "direction": "required",
+      "port-interface": "IfEpsCommand",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfEpsCommand/OverlayTorqueRequest",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfEpsCommand/OverlayEnable",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "BrkWheelSpeed",
+      "direction": "required",
+      "port-interface": "IfBrkWheelSpeed",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkWheelSpeed/VehicleSpeed",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkWheelSpeed/WheelSpeedFrontLeft",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkWheelSpeed/WheelSpeedFrontRight",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkWheelSpeed/WheelSpeedRearLeft",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfBrkWheelSpeed/WheelSpeedRearRight",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "SteeringOverlay",
+      "direction": "provided",
+      "port-interface": "SteeringOverlay",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "SteeringOverlay/OverlayTorque",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "SteeringAssistControl_Init",
+        "symbol": "SteeringAssistControl_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "SteeringAssistControl_Main",
+        "symbol": "SteeringAssistControl_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_EpsCommand_OverlayTorqueRequest",
+            "data-element": "OverlayTorqueRequest",
+            "r-port-prototype": "EpsCommand"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_EpsCommand_OverlayEnable",
+            "data-element": "OverlayEnable",
+            "r-port-prototype": "EpsCommand"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkWheelSpeed_VehicleSpeed",
+            "data-element": "VehicleSpeed",
+            "r-port-prototype": "BrkWheelSpeed"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkWheelSpeed_WheelSpeedFrontLeft",
+            "data-element": "WheelSpeedFrontLeft",
+            "r-port-prototype": "BrkWheelSpeed"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkWheelSpeed_WheelSpeedFrontRight",
+            "data-element": "WheelSpeedFrontRight",
+            "r-port-prototype": "BrkWheelSpeed"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkWheelSpeed_WheelSpeedRearLeft",
+            "data-element": "WheelSpeedRearLeft",
+            "r-port-prototype": "BrkWheelSpeed"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_BrkWheelSpeed_WheelSpeedRearRight",
+            "data-element": "WheelSpeedRearRight",
+            "r-port-prototype": "BrkWheelSpeed"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_EpsStatus_DriverTorque",
+            "data-element": "DriverTorque",
+            "p-port-prototype": "EpsStatus"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_EpsStatus_AssistTorque",
+            "data-element": "AssistTorque",
+            "p-port-prototype": "EpsStatus"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_EpsStatus_OverlayTorque",
+            "data-element": "OverlayTorque",
+            "p-port-prototype": "EpsStatus"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_EpsStatus_OverlayActive",
+            "data-element": "OverlayActive",
+            "p-port-prototype": "EpsStatus"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_SteeringOverlay_OverlayTorque",
+            "data-element": "OverlayTorque",
+            "p-port-prototype": "SteeringOverlay"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "SteeringAssistControlInitEvent",
+        "start-on-event": "SteeringAssistControl_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "SteeringAssistControlMainTiming",
+        "start-on-event": "SteeringAssistControl_Main",
+        "period": 0.01,
+        "offset": 0
+      }
+    ]
+  }
+}

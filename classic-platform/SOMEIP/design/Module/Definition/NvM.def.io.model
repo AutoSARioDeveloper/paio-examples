@@ -1,0 +1,1228 @@
+{
+  "module": {
+    "name": "NvM",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "NvMBlockDescriptor",
+        "mult-min": 1,
+        "mult-max": 65536,
+        "description": "Container of the management structure to configure the composition of a given NVRAM Block Management Type. Its multiplicity describes the number of configured NVRAM blocks; the descriptor table is indexed by NvMNvramBlockIdentifier (IDs 0/1 reserved).",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "multiplicity-config-classes": [
+          {
+            "class": "PRE-COMPILE",
+            "variant": "VARIANT-PRE-COMPILE"
+          }
+        ],
+        "params": [
+          {
+            "type": "enum",
+            "name": "NvMBlockCrcType",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "CRC type used when NvMBlockUseCrc is true.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "NVM_CRC16",
+              "NVM_CRC32",
+              "NVM_CRC8"
+            ],
+            "literals": [
+              {
+                "name": "NVM_CRC16",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "NVM_CRC32",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "NVM_CRC8",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          },
+          {
+            "type": "string",
+            "name": "NvMBlockHeaderInclude",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Header file to be included by NvM for the callback prototypes of this block.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "integer",
+            "name": "NvMBlockJobPriority",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Job priority of the block (0 = immediate priority).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 255
+          },
+          {
+            "type": "enum",
+            "name": "NvMBlockManagementType",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Block management type of the NVRAM block.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "NVM_BLOCK_DATASET",
+              "NVM_BLOCK_NATIVE",
+              "NVM_BLOCK_REDUNDANT"
+            ],
+            "literals": [
+              {
+                "name": "NVM_BLOCK_DATASET",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "NVM_BLOCK_NATIVE",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "NVM_BLOCK_REDUNDANT",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "NvMBlockUseAutoValidation",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "NvMBlockUseCompression",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Defines whether the data is compressed before written. Currently unsupported: the SWS defines no compression algorithm, so the element is not offered (upper multiplicity 0; ECUC_NvM_00563, SWS_NvM_00966).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "NvMBlockUseCrc",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "NvMBlockUseCRCCompMechanism",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "NvMBlockUsePort",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "NvMBlockUseSetRamBlockStatus",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "NvMBlockUseSyncMechanism",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "NvMBlockWriteProt",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "NvMBswMBlockStatusInformation",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "NvMCalcRamBlockCrc",
+            "mult-min": 0,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "integer",
+            "name": "NvMMaxNumOfReadRetries",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 7,
+            "default": 0
+          },
+          {
+            "type": "integer",
+            "name": "NvMMaxNumOfWriteRetries",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 7
+          },
+          {
+            "type": "integer",
+            "name": "NvMNvBlockBaseNumber",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Base number of the NV blocks in the Fee/Ea address space: the addressed NV block number is (base << NvMDatasetSelectionBits) | instance index.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 1,
+            "max": 65534
+          },
+          {
+            "type": "integer",
+            "name": "NvMNvBlockLength",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 1,
+            "max": 65535
+          },
+          {
+            "type": "integer",
+            "name": "NvMNvBlockNum",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 1,
+            "max": 255
+          },
+          {
+            "type": "integer",
+            "name": "NvMNvramBlockIdentifier",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": true,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 2,
+            "max": 65535
+          },
+          {
+            "type": "integer",
+            "name": "NvMNvramDeviceId",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 1
+          },
+          {
+            "type": "string",
+            "name": "NvMRamBlockDataAddress",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Symbol of the permanent RAM data block (omitted for temporary-RAM-only blocks).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "function-name",
+            "name": "NvMReadRamBlockFromNvCallback",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Explicit synchronization read callback - modelled; the explicit synchronization axis is excluded from the implementation (doc/spec/NvM_requirements.md).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "NvMResistantToChangedSw",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "string",
+            "name": "NvMRomBlockDataAddress",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Symbol of the ROM default data block (omitted when no ROM defaults exist).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "integer",
+            "name": "NvMRomBlockNum",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 254
+          },
+          {
+            "type": "boolean",
+            "name": "NvMSelectBlockForFirstInitAll",
+            "mult-min": 0,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "NvMSelectBlockForReadAll",
+            "mult-min": 0,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "NvMSelectBlockForWriteAll",
+            "mult-min": 0,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "NvMStaticBlockIDCheck",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "NvMWriteBlockOnce",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "function-name",
+            "name": "NvMWriteRamBlockToNvCallback",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Explicit synchronization write callback - modelled; the explicit synchronization axis is excluded from the implementation (doc/spec/NvM_requirements.md).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "NvMWriteVerification",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Defines whether write verification is enabled for the block. false: write verification is disabled. true: after each successful write of a NV block the NV block is read back at once, in steps of at most NvMWriteVerificationDataSize bytes, and compared with the original content of the RAM block (SWS_NvM_00527); a difference is followed by the configured write retries (SWS_NvM_00529), by the production error NVM_E_VERIFY_FAILED when the retries are exhausted (SWS_NvM_00528) and by the request result NVM_REQ_NOT_OK (SWS_NvM_00897); a failed read-back is not read again (SWS_NvM_00530).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "integer",
+            "name": "NvMWriteVerificationDataSize",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 1,
+            "max": 65535
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "NvMBlockEcucPartitionRef",
+            "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Multi-partition block access limiting is outside the single-partition vECU scope - reduced to multiplicity 0 (upperMultiplicity=0 disable convention).",
+            "origin": "AUTOSAR_ECUC"
+          },
+          {
+            "type": "reference",
+            "name": "NvMBlockCipheringRef",
+            "destination": "NvM/NvMBlockCiphering",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "Reference to the NvMBlockCiphering container of the block. Upper multiplicity 0: block ciphering is not implemented (no Csm is deployed).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "NvMInitBlockCallback",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Block initialization callback (default data provision when no ROM block is configured). When the container carries NvMInitBlockCallbackFnc the NvM calls that function; without it the NvM has the port PNIB_{Block} (NvMNotifyInitBlock) and calls its client API.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "function-name",
+                "name": "NvMInitBlockCallbackFnc",
+                "mult-min": 0,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "NvMSingleBlockCallback",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Single block job end notification callback. When the container carries NvMSingleBlockCallbackFnc the NvM calls that function; without it the NvM has the port PNJF_{Block} (NvMNotifyJobFinished) and calls its client API.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "function-name",
+                "name": "NvMSingleBlockCallbackFnc",
+                "mult-min": 0,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "choice-container",
+            "name": "NvMTargetBlockReference",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Reference to the underlying memory abstraction block (Fee or Ea). PRTE deploys the Fee path only (no Ea module exists).",
+            "origin": "AUTOSAR_ECUC",
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "NvMEaRef",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Ea coupling - no Ea module exists in PRTE; no PRTE project provides this choice.",
+                "origin": "AUTOSAR_ECUC",
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "NvMNameOfEaBlock",
+                    "destination": "Ea/EaBlockConfiguration",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "NvMFeeRef",
+                "mult-min": 0,
+                "mult-max": 1,
+                "origin": "AUTOSAR_ECUC",
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "NvMNameOfFeeBlock",
+                    "destination": "Fee/FeeBlockConfiguration",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "NvMCommon",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "Container for common configuration options.",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "multiplicity-config-classes": [
+          {
+            "class": "PRE-COMPILE",
+            "variant": "VARIANT-PRE-COMPILE"
+          }
+        ],
+        "params": [
+          {
+            "type": "enum",
+            "name": "NvMApiConfigClass",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "API configuration class. The implementation provides the full ch. 8.3 core surface (API configuration class 3); the parameter is modelled so a configured value validates against the definition.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "NVM_API_CONFIG_CLASS_1",
+              "NVM_API_CONFIG_CLASS_2",
+              "NVM_API_CONFIG_CLASS_3"
+            ],
+            "literals": [
+              {
+                "name": "NVM_API_CONFIG_CLASS_1",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "NVM_API_CONFIG_CLASS_2",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "NVM_API_CONFIG_CLASS_3",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "NvMBswMMultiBlockJobStatusInformation",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "BswM multi block job status reporting - when true, NvM reports the multi-block job mode through BswM_NvM_CurrentJobMode instead of calling the multi-block callback (SWS_NvM_00888/00889/00950).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": true
+          },
+          {
+            "type": "integer",
+            "name": "NvMCompiledConfigId",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535
+          },
+          {
+            "type": "integer",
+            "name": "NvMCrcNumOfBytes",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Multi-step CRC chunk size - the M6 core computes CRCs in one pass (doc/spec/NvM_requirements.md SWS_NvM_00180 disposition).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 1,
+            "max": 65535
+          },
+          {
+            "type": "integer",
+            "name": "NvMCsmRetryCounter",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "DRAFT in R25-11 (atp.Status=draft) - reduced to multiplicity 0 (PRTE offers no DRAFT-status element); the Csm ciphering axis is not implemented.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "min": 0,
+            "max": 255,
+            "default": 0
+          },
+          {
+            "type": "integer",
+            "name": "NvMDatasetSelectionBits",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 8
+          },
+          {
+            "type": "boolean",
+            "name": "NvMDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "NvMDynamicConfiguration",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Dynamic configuration (config-ID block 1 machinery) - excluded from the implementation; projects configure false (SWS_NvM_00248 mismatch-ignore path).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "NvMJobPrioritization",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Job prioritization - the immediate-priority queue axis is excluded from the implementation; projects configure false (FIFO processing).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "float",
+            "name": "NvMMainFunctionPeriod",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Call cycle of NvM_MainFunction in seconds. SWS bound ]0 .. INF[ replaced with the real bound ]0.0001 .. 3600] (checklist - no INF).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0.0001,
+            "max": 3600
+          },
+          {
+            "type": "function-name",
+            "name": "NvMMultiBlockCallback",
+            "mult-min": 0,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "NvMPollingMode",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "integer",
+            "name": "NvMRepeatMirrorOperations",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Explicit synchronization retry count - the explicit synchronization axis is excluded from the implementation.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 7,
+            "default": 0
+          },
+          {
+            "type": "boolean",
+            "name": "NvMSetRamBlockStatusApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "integer",
+            "name": "NvMSizeImmediateJobQueue",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Immediate job queue size - the immediate-priority queue axis is excluded from the implementation; no project provides a value.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 1,
+            "max": 65535
+          },
+          {
+            "type": "integer",
+            "name": "NvMSizeStandardJobQueue",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 1,
+            "max": 65535
+          },
+          {
+            "type": "boolean",
+            "name": "NvMVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ],
+        "refers": [
+          {
+            "type": "choice-reference",
+            "name": "NvMBufferAlignmentValue",
+            "destination": "Ea/EaGeneral, Fee/FeeGeneral",
+            "dests": [
+              "ECUC-PARAM-CONF-CONTAINER-DEF",
+              "ECUC-PARAM-CONF-CONTAINER-DEF"
+            ],
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Parameter determines the alignment of the start address that NvM buffers need to have. Value shall be inherited from EaBufferAlignmentValue or FeeBufferAlignmentValue: the generated payload buffer is aligned to the MemAccBufferAlignmentValue the referenced FeeGeneral inherits through FeeBufferAlignmentValue. The Ea destination is not implemented by the PRTE memory stack.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "destinations": [
+              "Ea/EaGeneral",
+              "Fee/FeeGeneral"
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "NvMEcucPartitionRef",
+            "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "Partition mapping - vendor disposition: lower bound relaxed 1 to 0 (multi-core partition axis outside the single-partition vECU scope; no EcucPartition modelled in PRTE projects).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "NvMMasterEcucPartitionRef",
+            "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Master partition mapping - multi-core partition axis outside the single-partition vECU scope; no project provides a value.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "NvmDemEventParameterRefs",
+        "mult-min": 0,
+        "mult-max": 1,
+        "description": "Dem event references of the NvM production errors. Each configured reference resolves into the project Dem value tree and its DemEventId lands in the generated NvM_DemEventsCfg; the generated configuration unit carries the Dem_SetEventStatus adapter, so NvM itself stays Dem-header-free (CanTp DemReportFct decoupling precedent).",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "multiplicity-config-classes": [
+          {
+            "class": "PRE-COMPILE",
+            "variant": "VARIANT-PRE-COMPILE"
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "NVM_E_INTEGRITY_FAILED",
+            "destination": "Dem/DemConfigSet/DemEventParameter",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "NVM_E_REQ_FAILED",
+            "destination": "Dem/DemConfigSet/DemEventParameter",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "NVM_E_HARDWARE",
+            "destination": "Dem/DemConfigSet/DemEventParameter",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "NVM_E_LOSS_OF_REDUNDANCY",
+            "destination": "Dem/DemConfigSet/DemEventParameter",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "NVM_E_VERIFY_FAILED",
+            "destination": "Dem/DemConfigSet/DemEventParameter",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "NVM_E_WRITE_PROTECTED",
+            "destination": "Dem/DemConfigSet/DemEventParameter",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "reference",
+            "name": "NVM_E_WRONG_BLOCK_ID",
+            "destination": "Dem/DemConfigSet/DemEventParameter",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "NvMBlockCiphering",
+        "mult-min": 0,
+        "mult-max": 0,
+        "description": "DRAFT in R25-11 (atp.Status=draft) - subtree reduced to multiplicity 0 (PRTE offers no DRAFT-status element; ECUC_NvM_00568/00569/00570/00571); block ciphering is not implemented.",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false
+      }
+    ],
+    "description": "Configuration of the NvM (NVRAM Manager) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

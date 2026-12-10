@@ -1,0 +1,1699 @@
+{
+  "module": {
+    "name": "DoIP",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "DoIPConfigSet",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "Configuration set of the DoIP entity (logical address, GID, interfaces).",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "multiplicity-config-classes": [
+          {
+            "class": "PRE-COMPILE",
+            "variant": "VARIANT-PRE-COMPILE"
+          }
+        ],
+        "params": [
+          {
+            "type": "integer",
+            "name": "DoIPGid",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Group identification of the DoIP entity, 6 bytes (absent = derive via DoIPGetGidCallback or DoIPUseEidAsGidRef). The generator requires this value when no other GID source is configured, that is when DoIPUseEidAsGidRef is absent and DoIPGetGidCallback carries no DoIPGetGidDirect function (ECUC_DoIP_00024, SWS_DoIP_00078 to SWS_DoIP_00081).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 281474976710655
+          },
+          {
+            "type": "integer",
+            "name": "DoIPLogicalAddress",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Logical address of the DoIP entity.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 65535
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "DoIPInterface",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "One DoIP interface; the generator emits one interface row per container and rejects only a repeated DoIPInterfaceId (DOIP_DUPLICATE_INTERFACE_ID).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "float",
+                "name": "DoIPAliveCheckResponseTimeout",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "T_TCP_AliveCheck response timeout in seconds. SWS [0..INF] replaced with [0..3600].",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 3600
+              },
+              {
+                "type": "integer",
+                "name": "DoIPEid",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Entity identification, 6 bytes (used when DoIPUseMacAddressForIdentification is false). The generator requires this value when DoIPUseMacAddressForIdentification is FALSE (ECUC_DoIP_00014, SWS_DoIP_00066/00075).",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 281474976710655
+              },
+              {
+                "type": "float",
+                "name": "DoIPGeneralInactivityTime",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "T_TCP_General_Inactivity in seconds. SWS ]0..INF[ replaced with [0.0001..3600].",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0.0001,
+                "max": 3600
+              },
+              {
+                "type": "float",
+                "name": "DoIPInitialInactivityTime",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "T_TCP_Initial_Inactivity in seconds. SWS ]0..INF[ replaced with [0.0001..3600].",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0.0001,
+                "max": 3600
+              },
+              {
+                "type": "float",
+                "name": "DoIPInitialVehicleAnnouncementTime",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "A_DoIP_Announce_Wait in seconds. SWS [0..INF] replaced with [0..3600].",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 3600
+              },
+              {
+                "type": "boolean",
+                "name": "DoIPInterfaceActLineCtrl",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Activation-line controlled interface (false = connections establish at the first MainFunction, SWS_DoIP_00296).",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "enum",
+                "name": "DoIPInterfaceAnnouncementStart",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Vehicle announcement start mode (SWS_DoIP_00297/00298).",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "DOIP_AUTOMATIC_ANNOUNCE",
+                  "DOIP_ONTRIGGER_ANNOUNCE"
+                ],
+                "literals": [
+                  {
+                    "name": "DOIP_AUTOMATIC_ANNOUNCE",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "DOIP_ONTRIGGER_ANNOUNCE",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ],
+                "default": "DOIP_AUTOMATIC_ANNOUNCE"
+              },
+              {
+                "type": "integer",
+                "name": "DoIPInterfaceId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Interface identifier (DoIP_TriggerVehicleAnnouncement/DoIP_ActivationLineSwitch argument).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              },
+              {
+                "type": "integer",
+                "name": "DoIPMaxTesterConnections",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Maximum number of parallel registered testers.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 255
+              },
+              {
+                "type": "boolean",
+                "name": "DoIPUseMacAddressForIdentification",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "EID from the MAC address (SWS_DoIP_00074) instead of DoIPEid.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "DoIPUseVehicleIdentificationSyncStatus",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "VIN/GID sync status byte present in identification responses/announcements (SWS_DoIP_00086).",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "integer",
+                "name": "DoIPVehicleAnnouncementCount",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "A_DoIP_Announce_Num - number of vehicle announcement transmissions. The generator requires this value when at least one DoIPUdpVehicleAnnouncementConnection is configured (SWS_DoIP_00071).",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 1,
+                "max": 255
+              },
+              {
+                "type": "float",
+                "name": "DoIPVehicleAnnouncementInterval",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "A_DoIP_Announce_Interval in seconds. SWS [0..INF] replaced with [0..3600]. The generator requires this value when at least one DoIPUdpVehicleAnnouncementConnection is configured (SWS_DoIP_00071).",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 3600
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "DoIPChannel",
+                "mult-min": 1,
+                "mult-max": 65536,
+                "description": "One configured SourceAddress/TargetAddress combination (tester x target) with its PduR Rx/Tx Pdus. A channel without a DoIPPduRTxPdu is a functional addressing receive-only channel.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "DoIPChannelSARef",
+                    "destination": "DoIP/DoIPConfigSet/DoIPInterface/DoIPTester",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The tester (source address) of this channel.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "DoIPChannelTARef",
+                    "destination": "DoIP/DoIPConfigSet/DoIPInterface/DoIPConnections/DoIPTargetAddress",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The target address of this channel.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "DoIPPduRRxPdu",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The PduR Rx Pdu of requests received on this channel.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "DoIPPduRRxPduId",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Handle id of PduR_DoIPTpStartOfReception/CopyRxData/RxIndication for this channel.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65535
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "DoIPPduRRxPduRef",
+                        "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Reference to the global Pdu in the COM-Stack.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "DoIPPduRTxPdu",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "This container contains the Tx Pdus to connect with the Tx Pdus of the PduR. If the container is not configured the channel is for functional addressing (ECUC_DoIP_00056 description). The lower multiplicity is 0 so that a functional-addressing channel can be authored without a Tx Pdu, which the StMD multiplicity 1 contradicts.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "DoIPPduRTxPduId",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Handle id accepted by DoIP_TpTransmit/DoIP_IfTransmit for this channel.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": true,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65535
+                      },
+                      {
+                        "type": "enum",
+                        "name": "DoIPPduType",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "TP streaming (DOIP_TPPDU) or fully buffered UUDT (DOIP_IFPDU) transmission.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "literal": [
+                          "DOIP_IFPDU",
+                          "DOIP_TPPDU"
+                        ],
+                        "literals": [
+                          {
+                            "name": "DOIP_IFPDU",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "DOIP_TPPDU",
+                            "origin": "AUTOSAR_ECUC"
+                          }
+                        ],
+                        "default": "DOIP_TPPDU"
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "reference",
+                        "name": "DoIPPduRTxPduRef",
+                        "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Reference to the global Pdu in the COM-Stack.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "DoIPConnections",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The socket-connection and target-address sets of this interface.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "DoIPTargetAddress",
+                    "mult-min": 1,
+                    "mult-max": 65535,
+                    "description": "One diagnostic target address of this DoIP entity.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "DoIPTargetAddressValue",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "The target address value.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 65535
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "DoIPTcpConnection",
+                    "mult-min": 2,
+                    "mult-max": 255,
+                    "description": "One SoAd TCP socket connection carrying DoIP.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "boolean",
+                        "name": "DoIPRequestAddressAssignment",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Request the IP address assignment when establishing the connection (SWS_DoIP_00306).",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "default": true
+                      },
+                      {
+                        "type": "boolean",
+                        "name": "DoIPTcpConnectionSecurityRequired",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "TLS-secured connection (SWS_DoIP_00294 - consumed by the secure routing-activation gate; the TLS transport itself is excluded(no-TLS)).",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "default": false
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "type": "param-def-container",
+                        "name": "DoIPSoAdTcpRxPdu",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "The SoAd Rx Pdu of this TCP connection.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-multiplicity": false,
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "params": [
+                          {
+                            "type": "integer",
+                            "name": "DoIPSoAdTcpRxPduId",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Handle id of the SoAd-facing Pdu (harmonized with the SoAd route id through the shared global Pdu).",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "max": 65535
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "DoIPSoAdTcpRxPduRef",
+                            "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Reference to the global Pdu in the COM-Stack.",
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "DoIPSoAdTcpTxPdu",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "The SoAd Tx Pdu of this TCP connection.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-multiplicity": false,
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "params": [
+                          {
+                            "type": "integer",
+                            "name": "DoIPSoAdTcpTxPduId",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Handle id of the SoAd-facing Pdu (harmonized with the SoAd route id through the shared global Pdu).",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "max": 65535
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "DoIPSoAdTcpTxPduRef",
+                            "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Reference to the global Pdu in the COM-Stack.",
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "DoIPUdpConnection",
+                    "mult-min": 1,
+                    "mult-max": 255,
+                    "description": "One SoAd UDP socket connection carrying DoIP discovery.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "boolean",
+                        "name": "DoIPRequestAddressAssignment",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Request the IP address assignment when establishing the connection (SWS_DoIP_00306).",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "default": true
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "type": "param-def-container",
+                        "name": "DoIPSoAdUdpRxPdu",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "The SoAd Rx Pdu of this UDP connection.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-multiplicity": false,
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "params": [
+                          {
+                            "type": "integer",
+                            "name": "DoIPSoAdUdpRxPduId",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Handle id of the SoAd-facing Pdu (harmonized with the SoAd route id through the shared global Pdu).",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "max": 65535
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "DoIPSoAdUdpRxPduRef",
+                            "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Reference to the global Pdu in the COM-Stack.",
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "param-def-container",
+                        "name": "DoIPSoAdUdpTxPdu",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "The SoAd Tx Pdu of this UDP connection.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-multiplicity": false,
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "params": [
+                          {
+                            "type": "integer",
+                            "name": "DoIPSoAdUdpTxPduId",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Handle id of the SoAd-facing Pdu (harmonized with the SoAd route id through the shared global Pdu).",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "max": 65535
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "DoIPSoAdUdpTxPduRef",
+                            "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Reference to the global Pdu in the COM-Stack.",
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "DoIPUdpVehicleAnnouncementConnection",
+                    "mult-min": 0,
+                    "mult-max": 255,
+                    "description": "One SoAd UDP connection transmitting vehicle announcements (SWS_DoIP_00205).",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "boolean",
+                        "name": "DoIPRequestAddressAssignment",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Request the IP address assignment when establishing the connection (SWS_DoIP_00306).",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "default": true
+                      }
+                    ],
+                    "containers": [
+                      {
+                        "type": "param-def-container",
+                        "name": "DoIPSoAdUdpVehicleAnnouncementTxPdu",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "The SoAd Tx Pdu of the vehicle announcement transmissions.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-multiplicity": false,
+                        "multiplicity-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "params": [
+                          {
+                            "type": "integer",
+                            "name": "DoIPSoAdUdpVehicleAnnouncementTxPduId",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Handle id of the SoAd-facing Pdu (harmonized with the SoAd route id through the shared global Pdu).",
+                            "origin": "AUTOSAR_ECUC",
+                            "symbolic-name-value": true,
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ],
+                            "min": 0,
+                            "max": 4294967295
+                          }
+                        ],
+                        "refers": [
+                          {
+                            "type": "reference",
+                            "name": "DoIPSoAdUdpVehicleAnnouncementTxPduRef",
+                            "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                            "mult-min": 1,
+                            "mult-max": 1,
+                            "description": "Reference to the global Pdu in the COM-Stack.",
+                            "origin": "AUTOSAR_ECUC",
+                            "post-build-variant-value": false,
+                            "value-config-classes": [
+                              {
+                                "class": "PRE-COMPILE",
+                                "variant": "VARIANT-PRE-COMPILE"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "DoIPFurtherActionByteCallback",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Further-action byte source of identification responses (SWS_DoIP_00288/00291).",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "function-name",
+                    "name": "DoIPFurtherActionByteDirect",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Direct callback function name. Without the name the DoIP module uses the R-Port the description of the enclosing container names, and the generated configuration names the Rte client API of that port of the DoIP service component.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "DoIPProtocolVersion",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Accepted and announced ISO 13400-2 protocol versions (SWS_DoIP_00321/00322/00324/00325).",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "boolean",
+                    "name": "DoIP_ISO13400_2_2012",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Accept ISO 13400-2:2012 (protocol version 0x02).",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "default": true
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "DoIP_ISO13400_2_2019",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Accept ISO 13400-2:2019 (protocol version 0x03).",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "default": true
+                  },
+                  {
+                    "type": "enum",
+                    "name": "DoIPAnnouncedProtocolVersion",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Protocol version used in transmitted identification/announcement messages.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "literal": [
+                      "DOIP_ISO13400_2_2012",
+                      "DOIP_ISO13400_2_2019"
+                    ],
+                    "literals": [
+                      {
+                        "name": "DOIP_ISO13400_2_2012",
+                        "origin": "AUTOSAR_ECUC"
+                      },
+                      {
+                        "name": "DOIP_ISO13400_2_2019",
+                        "origin": "AUTOSAR_ECUC"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "DoIPRoutingActivation",
+                "mult-min": 0,
+                "mult-max": 255,
+                "description": "One routing activation (activation number + enabled targets).",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "DoIPRoutingActivationNumber",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Activation number of the routing activation request.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "DoIPRoutingActivationSecurityRequired",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "The routing activation requires a secure connection (SWS_DoIP_00294).",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "default": false
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "DoIPTargetAddressRef",
+                    "destination": "DoIP/DoIPConfigSet/DoIPInterface/DoIPConnections/DoIPTargetAddress",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 65535,
+                    "description": "The target addresses this routing activation enables (SWS_DoIP_00113/00127).",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "DoIPRoutingActivationAuthenticationCallback",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Authentication gate of this routing activation (SWS_DoIP_00049/00110).",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "function-name",
+                        "name": "DoIPRoutingActivationAuthenticationFunc",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Direct callback function name. Without the name the DoIP module uses the R-Port the description of the enclosing container names, and the generated configuration names the Rte client API of that port of the DoIP service component.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "integer",
+                        "name": "DoIPRoutingActivationAuthenticationReqLength",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "OEM-specific request bytes consumed from the routing activation request.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 4
+                      },
+                      {
+                        "type": "integer",
+                        "name": "DoIPRoutingActivationAuthenticationResLength",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "OEM-specific response bytes produced into the routing activation response.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 4
+                      }
+                    ]
+                  },
+                  {
+                    "type": "param-def-container",
+                    "name": "DoIPRoutingActivationConfirmationCallback",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Confirmation gate of this routing activation (SWS_DoIP_00048/00114).",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "function-name",
+                        "name": "DoIPRoutingActivationConfirmationFunc",
+                        "mult-min": 0,
+                        "mult-max": 1,
+                        "description": "Direct callback function name. Without the name the DoIP module uses the R-Port the description of the enclosing container names, and the generated configuration names the Rte client API of that port of the DoIP service component.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "integer",
+                        "name": "DoIPRoutingActivationConfirmationReqLength",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "OEM-specific request bytes consumed from the routing activation request.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 4
+                      },
+                      {
+                        "type": "integer",
+                        "name": "DoIPRoutingActivationConfirmationResLength",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "OEM-specific response bytes produced into the routing activation response.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 0,
+                        "max": 4
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "DoIPTester",
+                "mult-min": 1,
+                "mult-max": 255,
+                "description": "One tester (source address) allowed to register on this interface.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "DoIPNumByteDiagAckNack",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Number of previous-message bytes echoed in diagnostic ACK/NACK messages (SWS_DoIP_00134/00138).",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 4294967295
+                  },
+                  {
+                    "type": "integer",
+                    "name": "DoIPTesterSA",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Source address of the tester.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "DoIPRoutingActivationRef",
+                    "destination": "DoIP/DoIPConfigSet/DoIPInterface/DoIPRoutingActivation",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 255,
+                    "description": "The routing activations this tester may perform.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "DoIPGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "General configuration parameters of the DoIP module.",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "multiplicity-config-classes": [
+          {
+            "class": "PRE-COMPILE",
+            "variant": "VARIANT-PRE-COMPILE"
+          }
+        ],
+        "params": [
+          {
+            "type": "boolean",
+            "name": "DoIPDevelopmentErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches development error detection and notification on or off.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "DoIPDhcpOptionVinUse",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Use the VIN in the DHCP hostname option (SWS_DoIP_00155/00156).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "DoIPEnableSecurityEventReporting",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "DISABLED (upperMultiplicity 0): excluded(no-IdsM) - the DRAFT security event reporting axis is not offered.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "DoIPEntityStatusMaxByteFieldUse",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Include the max-data-size field in entity status responses (SWS_DoIP_00100).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "integer",
+            "name": "DoIPGIDInvalidityPattern",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Fill byte of an invalid GID (only 0x00 and 0xFF are valid patterns).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 255
+          },
+          {
+            "type": "integer",
+            "name": "DoIPHostNameSizeMax",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Maximum DHCP hostname size; the PRTE core reads at most 32 bytes (DOIP_HOSTNAME_MAX, module-owned constant).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 5,
+            "max": 255
+          },
+          {
+            "type": "float",
+            "name": "DoIPMainFunctionPeriod",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Cyclic call period of DoIP_MainFunction in seconds (drives every DoIP timeout tick derivation). SWS ]0..INF[ replaced with [0.0001..3600].",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0.0001,
+            "max": 3600
+          },
+          {
+            "type": "integer",
+            "name": "DoIPMaxRequestBytes",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Maximum accepted DoIP payload length (generic header check, SWS_DoIP_00017).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 1,
+            "max": 4294967295
+          },
+          {
+            "type": "integer",
+            "name": "DoIPMaxUDPRequestPerConnection",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Maximum parallel UDP requests per connection (SWS_DoIP_00276).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 1,
+            "max": 255
+          },
+          {
+            "type": "enum",
+            "name": "DoIPNodeType",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "DoIP entity kind (gateway or node).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "literal": [
+              "DOIP_GATEWAY",
+              "DOIP_NODE"
+            ],
+            "literals": [
+              {
+                "name": "DOIP_GATEWAY",
+                "origin": "AUTOSAR_ECUC"
+              },
+              {
+                "name": "DOIP_NODE",
+                "origin": "AUTOSAR_ECUC"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "DoIPVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables the DoIP_GetVersionInfo API.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "DoIPVinGidMaster",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "This entity is the VIN/GID master (SWS_DoIP_00076/00079).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "integer",
+            "name": "DoIPVinInvalidityPattern",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Fill byte of an invalid VIN (only 0x00 and 0xFF are valid patterns).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 255
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "DoIPUseEidAsGidRef",
+            "destination": "DoIP/DoIPConfigSet/DoIPInterface",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Use the EID of the referenced interface as this entity's GID (SWS_DoIP_00077).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "DoIPGetGidCallback",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "GID retrieval source (SWS_DoIP_00079/00081).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "function-name",
+                "name": "DoIPGetGidDirect",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Direct callback function name. Without the name the DoIP module uses the R-Port the description of the enclosing container names, and the generated configuration names the Rte client API of that port of the DoIP service component.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "DoIPPowerModeCallback",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Diagnostic power mode source (SWS_DoIP_00047/00093).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "function-name",
+                "name": "DoIPPowerModeDirect",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Direct callback function name. Without the name the DoIP module uses the R-Port CBGetPowerMode (SWS_DoIP_00261), and the generated configuration names the Rte client API of that port of the DoIP service component.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "DoIPTriggerGidSyncCallback",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "GID synchronization trigger (SWS_DoIP_00050/00076).",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "function-name",
+                "name": "DoIPTriggerGidSyncDirect",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Direct callback function name. Without the name the DoIP module uses the R-Port the description of the enclosing container names, and the generated configuration names the Rte client API of that port of the DoIP service component.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "param-def-container",
+            "name": "SecurityEventRefs",
+            "mult-min": 0,
+            "mult-max": 0,
+            "description": "DISABLED (upperMultiplicity 0): excluded(no-IdsM) - the DRAFT IdsM security event axis is not offered.",
+            "origin": "AUTOSAR_ECUC"
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the DoIP (Diagnostic over IP) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

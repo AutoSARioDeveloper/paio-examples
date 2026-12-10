@@ -1,0 +1,147 @@
+{
+  "$schema": "https://autosar.io/schemas/signal.schema.json",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "Signal Dictionary",
+    "description": "Imported from ARXML",
+    "created": "2026-11-12T09:03:51.506Z",
+    "modified": "2026-11-12T09:03:51.506Z"
+  },
+  "signals": {
+    "signals": [
+      {
+        "name": "CmdSetpoint",
+        "bit-length": 16,
+        "init-value": 0,
+        "value-type": {
+          "base-type": "unsigned"
+        },
+        "system-signal-name": "CmdSetpoint"
+      },
+      {
+        "name": "CmdAlive",
+        "bit-length": 8,
+        "init-value": 0,
+        "value-type": {
+          "base-type": "unsigned"
+        },
+        "system-signal-name": "CmdAlive"
+      },
+      {
+        "name": "StsActual",
+        "bit-length": 16,
+        "init-value": 0,
+        "value-type": {
+          "base-type": "unsigned"
+        },
+        "system-signal-name": "StsActual"
+      },
+      {
+        "name": "StsAlive",
+        "bit-length": 8,
+        "init-value": 0,
+        "value-type": {
+          "base-type": "unsigned"
+        },
+        "system-signal-name": "StsAlive"
+      }
+    ],
+    "signal-groups": [],
+    "text-tables": [],
+    "pdus": [
+      {
+        "name": "PduSenderCommand",
+        "length": 8,
+        "signals": [
+          {
+            "signal": "CmdSetpoint",
+            "start-bit-position": 0,
+            "byte-order": "little-endian"
+          },
+          {
+            "signal": "CmdAlive",
+            "start-bit-position": 16,
+            "byte-order": "little-endian"
+          }
+        ],
+        "unused-bit-pattern": 0,
+        "timing": {
+          "cycle-time": 100
+        }
+      },
+      {
+        "name": "PduReceiverStatus",
+        "length": 8,
+        "signals": [
+          {
+            "signal": "StsActual",
+            "start-bit-position": 0,
+            "byte-order": "little-endian"
+          },
+          {
+            "signal": "StsAlive",
+            "start-bit-position": 16,
+            "byte-order": "little-endian"
+          }
+        ],
+        "unused-bit-pattern": 0,
+        "timing": {
+          "cycle-time": 100
+        }
+      }
+    ],
+    "general-purpose-pdus": [],
+    "can-frames": [
+      {
+        "frame-type": "can-frame",
+        "name": "FrmSenderCommand",
+        "id": 256,
+        "dlc": 8,
+        "addressing-mode": "standard",
+        "pdu": "PduSenderCommand"
+      },
+      {
+        "frame-type": "can-frame",
+        "name": "FrmReceiverStatus",
+        "id": 512,
+        "dlc": 8,
+        "addressing-mode": "standard",
+        "pdu": "PduReceiverStatus"
+      }
+    ],
+    "ethernet-frames": [],
+    "lin-frames": [],
+    "flexray-frames": [],
+    "ipdu-groups": [
+      {
+        "name": "IpgSenderRx",
+        "direction": "in",
+        "pdus": [
+          "PduReceiverStatus"
+        ]
+      },
+      {
+        "name": "IpgSenderTx",
+        "direction": "out",
+        "pdus": [
+          "PduSenderCommand"
+        ]
+      },
+      {
+        "name": "IpgReceiverRx",
+        "direction": "in",
+        "pdus": [
+          "PduSenderCommand"
+        ]
+      },
+      {
+        "name": "IpgReceiverTx",
+        "direction": "out",
+        "pdus": [
+          "PduReceiverStatus"
+        ]
+      }
+    ],
+    "pdur-i-pdu-groups": []
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "$schema": "https://autosar.io/schemas/vfb.schema.json",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "VFB",
+    "created": "2026-11-12T09:03:53.696Z",
+    "modified": "2026-11-12T09:03:53.696Z"
+  },
+  "compositions": [
+    {
+      "name": "RECEIVER",
+      "prototypes": [
+        {
+          "name": "SwcReceiver",
+          "swc-ref": "Application/SwcReceiver"
+        },
+        {
+          "name": "PRTE",
+          "swc-ref": "Composition/PRTE_RECEIVER"
+        }
+      ],
+      "ports": [
+        {
+          "name": "RpCommand",
+          "direction": "required",
+          "port-interface": "IfCommand"
+        },
+        {
+          "name": "PpStatus",
+          "direction": "provided",
+          "port-interface": "IfStatus"
+        }
+      ]
+    },
+    {
+      "name": "PRTE_RECEIVER",
+      "prototypes": [
+        {
+          "name": "BswM",
+          "swc-ref": "Service/RECEIVER/BswM"
+        },
+        {
+          "name": "ComM",
+          "swc-ref": "Service/RECEIVER/ComM"
+        },
+        {
+          "name": "Det",
+          "swc-ref": "Service/RECEIVER/Det"
+        },
+        {
+          "name": "Dlt",
+          "swc-ref": "Service/RECEIVER/Dlt"
+        },
+        {
+          "name": "EcuM",
+          "swc-ref": "Service/RECEIVER/EcuM"
+        }
+      ],
+      "ports": [
+        {
+          "name": "UR_UsrBswM",
+          "direction": "provided",
+          "port-interface": "ComM_UserRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "UM_UsrBswM",
+          "direction": "provided",
+          "port-interface": "ComM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "SwcMessageService_SwcReceiver",
+          "direction": "provided",
+          "port-interface": "DltSwcMessageService",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "currentMode",
+          "direction": "provided",
+          "port-interface": "EcuM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "StateRequest_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_StateRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "ShutdownTarget_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_ShutdownTarget",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "BootTarget_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_BootTarget",
+          "port-interface-category": "client-server"
+        }
+      ]
+    },
+    {
+      "name": "SENDER",
+      "prototypes": [
+        {
+          "name": "SwcSender",
+          "swc-ref": "Application/SwcSender"
+        },
+        {
+          "name": "PRTE",
+          "swc-ref": "Composition/PRTE_SENDER"
+        }
+      ],
+      "ports": [
+        {
+          "name": "PpCommand",
+          "direction": "provided",
+          "port-interface": "IfCommand"
+        },
+        {
+          "name": "RpStatus",
+          "direction": "required",
+          "port-interface": "IfStatus"
+        }
+      ]
+    },
+    {
+      "name": "PRTE_SENDER",
+      "prototypes": [
+        {
+          "name": "BswM",
+          "swc-ref": "Service/SENDER/BswM"
+        },
+        {
+          "name": "ComM",
+          "swc-ref": "Service/SENDER/ComM"
+        },
+        {
+          "name": "Det",
+          "swc-ref": "Service/SENDER/Det"
+        },
+        {
+          "name": "Dlt",
+          "swc-ref": "Service/SENDER/Dlt"
+        },
+        {
+          "name": "EcuM",
+          "swc-ref": "Service/SENDER/EcuM"
+        }
+      ],
+      "ports": [
+        {
+          "name": "UR_UsrBswM",
+          "direction": "provided",
+          "port-interface": "ComM_UserRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "UM_UsrBswM",
+          "direction": "provided",
+          "port-interface": "ComM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "SwcMessageService_SwcSender",
+          "direction": "provided",
+          "port-interface": "DltSwcMessageService",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "currentMode",
+          "direction": "provided",
+          "port-interface": "EcuM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "StateRequest_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_StateRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "ShutdownTarget_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_ShutdownTarget",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "BootTarget_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_BootTarget",
+          "port-interface-category": "client-server"
+        }
+      ]
+    },
+    {
+      "name": "System",
+      "prototypes": [
+        {
+          "name": "SENDER",
+          "swc-ref": "Composition/SENDER"
+        },
+        {
+          "name": "RECEIVER",
+          "swc-ref": "Composition/RECEIVER"
+        }
+      ]
+    }
+  ]
+}

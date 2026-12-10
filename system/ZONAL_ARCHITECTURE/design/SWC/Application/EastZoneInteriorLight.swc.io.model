@@ -1,0 +1,461 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "EastZoneInteriorLight",
+  "type": "application",
+  "description": "CabinLight of the EastZone (right side of the vehicle (passenger side)): passenger side spotlights (rows 1-4) and ambient lights (rows 1-2), dome light, glove box light, interactive light bar, cabin light sensor.",
+  "ports": [
+    {
+      "name": "CabinLightStatus",
+      "direction": "provided",
+      "port-interface": "CabinLight_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "CabinLight_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "CabinLightCommand",
+      "direction": "provided",
+      "port-interface": "CabinLight_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetIsDomeOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetIsGloveBoxOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetInteractiveLightBarIsLightOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetInteractiveLightBarIntensity",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetInteractiveLightBarColor",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetInteractiveLightBarEffect",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetSpotlightIsLightOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetSpotlightIntensity",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetSpotlightColor",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetAmbientLightIsLightOn",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetAmbientLightIntensity",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinLight_CS/SetAmbientLightColor",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "AmbientLight",
+      "direction": "required",
+      "port-interface": "AmbientLight",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "AmbientLight/LightIntensity",
+          "init-value": {
+            "kind": "numerical",
+            "value": 80
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "EastZoneInteriorLight_Init",
+        "symbol": "EastZoneInteriorLight_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneInteriorLight_Main",
+        "symbol": "EastZoneInteriorLight_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_AmbientLight_LightIntensity",
+            "data-element": "LightIntensity",
+            "r-port-prototype": "AmbientLight"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_CabinLightStatus_Status",
+            "data-element": "Status",
+            "p-port-prototype": "CabinLightStatus"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneInteriorLight_CabinLight_SetIsDomeOn",
+        "symbol": "EastZoneInteriorLight_CabinLight_SetIsDomeOn",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneInteriorLight_CabinLight_SetIsGloveBoxOn",
+        "symbol": "EastZoneInteriorLight_CabinLight_SetIsGloveBoxOn",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneInteriorLight_CabinLight_SetInteractiveLightBarIsLightOn",
+        "symbol": "EastZoneInteriorLight_CabinLight_SetInteractiveLightBarIsLightOn",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneInteriorLight_CabinLight_SetInteractiveLightBarIntensity",
+        "symbol": "EastZoneInteriorLight_CabinLight_SetInteractiveLightBarIntensity",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneInteriorLight_CabinLight_SetInteractiveLightBarColor",
+        "symbol": "EastZoneInteriorLight_CabinLight_SetInteractiveLightBarColor",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneInteriorLight_CabinLight_SetInteractiveLightBarEffect",
+        "symbol": "EastZoneInteriorLight_CabinLight_SetInteractiveLightBarEffect",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneInteriorLight_CabinLight_SetSpotlightIsLightOn",
+        "symbol": "EastZoneInteriorLight_CabinLight_SetSpotlightIsLightOn",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneInteriorLight_CabinLight_SetSpotlightIntensity",
+        "symbol": "EastZoneInteriorLight_CabinLight_SetSpotlightIntensity",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneInteriorLight_CabinLight_SetSpotlightColor",
+        "symbol": "EastZoneInteriorLight_CabinLight_SetSpotlightColor",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneInteriorLight_CabinLight_SetAmbientLightIsLightOn",
+        "symbol": "EastZoneInteriorLight_CabinLight_SetAmbientLightIsLightOn",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneInteriorLight_CabinLight_SetAmbientLightIntensity",
+        "symbol": "EastZoneInteriorLight_CabinLight_SetAmbientLightIntensity",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "EastZoneInteriorLight_CabinLight_SetAmbientLightColor",
+        "symbol": "EastZoneInteriorLight_CabinLight_SetAmbientLightColor",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "EastZoneInteriorLightInitEvent",
+        "start-on-event": "EastZoneInteriorLight_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "EastZoneInteriorLightMainTiming",
+        "start-on-event": "EastZoneInteriorLight_Main",
+        "period": 0.01,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneInteriorLight_CabinLight_SetIsDomeOn",
+        "start-on-event": "EastZoneInteriorLight_CabinLight_SetIsDomeOn",
+        "p-port-prototype": "CabinLightCommand",
+        "data-element": "SetIsDomeOn"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneInteriorLight_CabinLight_SetIsGloveBoxOn",
+        "start-on-event": "EastZoneInteriorLight_CabinLight_SetIsGloveBoxOn",
+        "p-port-prototype": "CabinLightCommand",
+        "data-element": "SetIsGloveBoxOn"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneInteriorLight_CabinLight_SetInteractiveLightBarIsLightOn",
+        "start-on-event": "EastZoneInteriorLight_CabinLight_SetInteractiveLightBarIsLightOn",
+        "p-port-prototype": "CabinLightCommand",
+        "data-element": "SetInteractiveLightBarIsLightOn"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneInteriorLight_CabinLight_SetInteractiveLightBarIntensity",
+        "start-on-event": "EastZoneInteriorLight_CabinLight_SetInteractiveLightBarIntensity",
+        "p-port-prototype": "CabinLightCommand",
+        "data-element": "SetInteractiveLightBarIntensity"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneInteriorLight_CabinLight_SetInteractiveLightBarColor",
+        "start-on-event": "EastZoneInteriorLight_CabinLight_SetInteractiveLightBarColor",
+        "p-port-prototype": "CabinLightCommand",
+        "data-element": "SetInteractiveLightBarColor"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneInteriorLight_CabinLight_SetInteractiveLightBarEffect",
+        "start-on-event": "EastZoneInteriorLight_CabinLight_SetInteractiveLightBarEffect",
+        "p-port-prototype": "CabinLightCommand",
+        "data-element": "SetInteractiveLightBarEffect"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneInteriorLight_CabinLight_SetSpotlightIsLightOn",
+        "start-on-event": "EastZoneInteriorLight_CabinLight_SetSpotlightIsLightOn",
+        "p-port-prototype": "CabinLightCommand",
+        "data-element": "SetSpotlightIsLightOn"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneInteriorLight_CabinLight_SetSpotlightIntensity",
+        "start-on-event": "EastZoneInteriorLight_CabinLight_SetSpotlightIntensity",
+        "p-port-prototype": "CabinLightCommand",
+        "data-element": "SetSpotlightIntensity"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneInteriorLight_CabinLight_SetSpotlightColor",
+        "start-on-event": "EastZoneInteriorLight_CabinLight_SetSpotlightColor",
+        "p-port-prototype": "CabinLightCommand",
+        "data-element": "SetSpotlightColor"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneInteriorLight_CabinLight_SetAmbientLightIsLightOn",
+        "start-on-event": "EastZoneInteriorLight_CabinLight_SetAmbientLightIsLightOn",
+        "p-port-prototype": "CabinLightCommand",
+        "data-element": "SetAmbientLightIsLightOn"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneInteriorLight_CabinLight_SetAmbientLightIntensity",
+        "start-on-event": "EastZoneInteriorLight_CabinLight_SetAmbientLightIntensity",
+        "p-port-prototype": "CabinLightCommand",
+        "data-element": "SetAmbientLightIntensity"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_EastZoneInteriorLight_CabinLight_SetAmbientLightColor",
+        "start-on-event": "EastZoneInteriorLight_CabinLight_SetAmbientLightColor",
+        "p-port-prototype": "CabinLightCommand",
+        "data-element": "SetAmbientLightColor"
+      }
+    ]
+  }
+}

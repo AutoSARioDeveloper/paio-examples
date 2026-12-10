@@ -1,0 +1,126 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "PARA_VehicleComputer",
+  "type": "composition",
+  "description": "Software Cluster for PARA(PopcornSAR AUTOSAR Adaptive Platform).",
+  "ports": [
+    {
+      "name": "VehiclePackageManagement",
+      "direction": "provided",
+      "port-interface": "VehiclePackageManagement",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "VehicleDriverApplication",
+      "direction": "provided",
+      "port-interface": "VehicleDriverApplicationInterface",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "VehicleStateManager",
+      "direction": "provided",
+      "port-interface": "VehicleStateManagerInterface",
+      "port-interface-category": "service"
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "EM",
+      "swc-ref": "AdaptiveApplication/VehicleComputer/EM"
+    },
+    {
+      "name": "CM",
+      "swc-ref": "AdaptiveApplication/VehicleComputer/CM"
+    },
+    {
+      "name": "PHM",
+      "swc-ref": "AdaptiveApplication/VehicleComputer/PHM"
+    },
+    {
+      "name": "SM",
+      "swc-ref": "AdaptiveApplication/VehicleComputer/SM"
+    },
+    {
+      "name": "TBM",
+      "swc-ref": "AdaptiveApplication/VehicleComputer/TBM"
+    },
+    {
+      "name": "DM",
+      "swc-ref": "AdaptiveApplication/VehicleComputer/DM"
+    },
+    {
+      "name": "IDSM",
+      "swc-ref": "AdaptiveApplication/VehicleComputer/IDSM"
+    },
+    {
+      "name": "NM",
+      "swc-ref": "AdaptiveApplication/VehicleComputer/NM"
+    },
+    {
+      "name": "UCM",
+      "swc-ref": "AdaptiveApplication/VehicleComputer/UCM"
+    },
+    {
+      "name": "VUCM",
+      "swc-ref": "AdaptiveApplication/VehicleComputer/VUCM"
+    },
+    {
+      "name": "CSM",
+      "swc-ref": "AdaptiveApplication/VehicleComputer/CSM"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Assembly_SM_UCM",
+      "category": "assembly",
+      "provider": {
+        "prototype": "SM",
+        "port": "UpdateRequest"
+      },
+      "requester": {
+        "prototype": "UCM",
+        "port": "UpdateRequest"
+      }
+    },
+    {
+      "name": "Assembly_UCM_VUCM",
+      "category": "assembly",
+      "provider": {
+        "prototype": "UCM",
+        "port": "PackageManagement"
+      },
+      "requester": {
+        "prototype": "VUCM",
+        "port": "PackageManagement"
+      }
+    },
+    {
+      "name": "Delegation_VehiclePackageManagement_VUCM",
+      "category": "delegation",
+      "outer-port": "VehiclePackageManagement",
+      "inner": {
+        "prototype": "VUCM",
+        "port": "VehiclePackageManagement"
+      }
+    },
+    {
+      "name": "Delegation_VehicleDriverApplication_VUCM",
+      "category": "delegation",
+      "outer-port": "VehicleDriverApplication",
+      "inner": {
+        "prototype": "VUCM",
+        "port": "VehicleDriverApplication"
+      }
+    },
+    {
+      "name": "Delegation_VehicleStateManager_VUCM",
+      "category": "delegation",
+      "outer-port": "VehicleStateManager",
+      "inner": {
+        "prototype": "VUCM",
+        "port": "VehicleStateManager"
+      }
+    }
+  ]
+}

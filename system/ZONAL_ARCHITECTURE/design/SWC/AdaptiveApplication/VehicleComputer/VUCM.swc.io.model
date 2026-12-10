@@ -1,0 +1,79 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "VUCM",
+  "type": "adaptive-application",
+  "owner-node": "VehicleComputer",
+  "description": "PARA, Vehicle Update & Configuration Management Daemon (for ara::vucm)",
+  "ports": [
+    {
+      "name": "PackageManagement",
+      "direction": "required",
+      "port-interface": "PackageManagement",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "VehiclePackageManagement",
+      "direction": "provided",
+      "port-interface": "VehiclePackageManagement",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "VehicleDriverApplication",
+      "direction": "provided",
+      "port-interface": "VehicleDriverApplicationInterface",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "VehicleStateManager",
+      "direction": "provided",
+      "port-interface": "VehicleStateManagerInterface",
+      "port-interface-category": "service"
+    }
+  ],
+  "executable": {
+    "name": "VUCM",
+    "root-swc-prototype": "PARA",
+    "version": "1.0.0",
+    "category": "PLATFORM_LEVEL",
+    "reporting-behavior": "REPORTS-EXECUTION-STATE"
+  },
+  "processes": [
+    {
+      "name": "VUCM",
+      "startup-configs": [
+        {
+          "function-group-states": [
+            {
+              "function-group": "MachineFG",
+              "state": "Startup"
+            }
+          ],
+          "resource-group": {
+            "cpu-usage": 0,
+            "mem-usage": 0
+          },
+          "scheduling-policy": "SCHED_OTHER",
+          "scheduling-priority": 0,
+          "enter-timeout": 1,
+          "exit-timeout": 1,
+          "execution-dependencies": [
+            {
+              "process-ref": "CM",
+              "state": "Running"
+            },
+            {
+              "process-ref": "UCM",
+              "state": "Running"
+            }
+          ]
+        }
+      ],
+      "log-config": {
+        "application-id": "VUCM",
+        "default-log-level": "ERROR",
+        "log-mode": "CONSOLE"
+      }
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "PRTE_SouthZone",
+  "type": "composition",
+  "description": "PRTE service component composition of SouthZone (PRTE Base Set)",
+  "ports": [
+    {
+      "name": "UR_UsrBswM",
+      "direction": "provided",
+      "port-interface": "ComM_UserRequest",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "UM_UsrBswM",
+      "direction": "provided",
+      "port-interface": "ComM_CurrentMode",
+      "port-interface-category": "mode-switch"
+    },
+    {
+      "name": "SwcMessageService_SouthZoneConvertible",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "SwcMessageService_SouthZoneDriveMotor",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "SwcMessageService_SouthZoneExteriorLight",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "SwcMessageService_SouthZoneParkingBrake",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "SwcMessageService_SouthZonePowerManager",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "SwcMessageService_SouthZoneRearShade",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "SwcMessageService_SouthZoneRearSpoiler",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "SwcMessageService_SouthZoneTrunk",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "SwcMessageService_SouthZoneWindshield",
+      "direction": "provided",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "currentMode",
+      "direction": "provided",
+      "port-interface": "EcuM_CurrentMode",
+      "port-interface-category": "mode-switch"
+    },
+    {
+      "name": "StateRequest_VecuMaster",
+      "direction": "provided",
+      "port-interface": "EcuM_StateRequest",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "ShutdownTarget_VecuMaster",
+      "direction": "provided",
+      "port-interface": "EcuM_ShutdownTarget",
+      "port-interface-category": "client-server"
+    },
+    {
+      "name": "BootTarget_VecuMaster",
+      "direction": "provided",
+      "port-interface": "EcuM_BootTarget",
+      "port-interface-category": "client-server"
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "BswM",
+      "swc-ref": "Service/SouthZone/BswM"
+    },
+    {
+      "name": "ComM",
+      "swc-ref": "Service/SouthZone/ComM"
+    },
+    {
+      "name": "Det",
+      "swc-ref": "Service/SouthZone/Det"
+    },
+    {
+      "name": "Dlt",
+      "swc-ref": "Service/SouthZone/Dlt"
+    },
+    {
+      "name": "EcuM",
+      "swc-ref": "Service/SouthZone/EcuM"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Deleg_ComM_UR_UsrBswM",
+      "category": "delegation",
+      "outer-port": "UR_UsrBswM",
+      "inner": {
+        "prototype": "ComM",
+        "port": "UR_UsrBswM"
+      }
+    },
+    {
+      "name": "Deleg_ComM_UM_UsrBswM",
+      "category": "delegation",
+      "outer-port": "UM_UsrBswM",
+      "inner": {
+        "prototype": "ComM",
+        "port": "UM_UsrBswM"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_SouthZoneConvertible",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_SouthZoneConvertible",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_SouthZoneConvertible"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_SouthZoneDriveMotor",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_SouthZoneDriveMotor",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_SouthZoneDriveMotor"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_SouthZoneExteriorLight",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_SouthZoneExteriorLight",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_SouthZoneExteriorLight"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_SouthZoneParkingBrake",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_SouthZoneParkingBrake",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_SouthZoneParkingBrake"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_SouthZonePowerManager",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_SouthZonePowerManager",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_SouthZonePowerManager"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_SouthZoneRearShade",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_SouthZoneRearShade",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_SouthZoneRearShade"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_SouthZoneRearSpoiler",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_SouthZoneRearSpoiler",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_SouthZoneRearSpoiler"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_SouthZoneTrunk",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_SouthZoneTrunk",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_SouthZoneTrunk"
+      }
+    },
+    {
+      "name": "Deleg_Dlt_SwcMessageService_SouthZoneWindshield",
+      "category": "delegation",
+      "outer-port": "SwcMessageService_SouthZoneWindshield",
+      "inner": {
+        "prototype": "Dlt",
+        "port": "SwcMessageService_SouthZoneWindshield"
+      }
+    },
+    {
+      "name": "Deleg_EcuM_currentMode",
+      "category": "delegation",
+      "outer-port": "currentMode",
+      "inner": {
+        "prototype": "EcuM",
+        "port": "currentMode"
+      }
+    },
+    {
+      "name": "Deleg_EcuM_StateRequest_VecuMaster",
+      "category": "delegation",
+      "outer-port": "StateRequest_VecuMaster",
+      "inner": {
+        "prototype": "EcuM",
+        "port": "StateRequest_VecuMaster"
+      }
+    },
+    {
+      "name": "Deleg_EcuM_ShutdownTarget_VecuMaster",
+      "category": "delegation",
+      "outer-port": "ShutdownTarget_VecuMaster",
+      "inner": {
+        "prototype": "EcuM",
+        "port": "ShutdownTarget_VecuMaster"
+      }
+    },
+    {
+      "name": "Deleg_EcuM_BootTarget_VecuMaster",
+      "category": "delegation",
+      "outer-port": "BootTarget_VecuMaster",
+      "inner": {
+        "prototype": "EcuM",
+        "port": "BootTarget_VecuMaster"
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "module": {
+    "name": "WdgIf",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "WdgIfDevice",
+        "mult-min": 1,
+        "mult-max": 255,
+        "description": "It contains the information for the selection of a particular Watchdog device in case multiple Watchdog drivers are connected. Each device is a row of the generated dispatch table the Watchdog Interface library reads (SWS_WdgIf_00020).",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "integer",
+            "name": "WdgIfDeviceIndex",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Represents the watchdog interface ID so that it can be referenced by the watchdog manager.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": true,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 0,
+            "max": 255
+          }
+        ],
+        "refers": [
+          {
+            "type": "reference",
+            "name": "WdgIfDriverRef",
+            "destination": "Wdg/WdgGeneral",
+            "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Reference to the watchdog drivers that are controlled by the watchdog interface.",
+            "origin": "AUTOSAR_ECUC",
+            "requires-symbolic-name-value": true,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "WdgIfGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container collects all generic watchdog interface parameters.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "WdgIfDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "WdgIfVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Pre-processor switch to enable / disable the service returning the version information.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the WdgIf (Watchdog Interface) module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

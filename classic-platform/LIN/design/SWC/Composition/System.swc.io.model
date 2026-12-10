@@ -1,0 +1,130 @@
+{
+  "version": "1.0.0",
+  "name": "System",
+  "type": "composition",
+  "ports": [],
+  "prototypes": [
+    {
+      "name": "BCM",
+      "swc-ref": "Composition/BCM"
+    },
+    {
+      "name": "SWITCH",
+      "swc-ref": "Composition/SWITCH"
+    },
+    {
+      "name": "LAMP",
+      "swc-ref": "Composition/LAMP"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "SWITCH_SwitchPosition_BCM_SwitchPosition",
+      "category": "assembly",
+      "provider": {
+        "prototype": "SWITCH",
+        "port": "PpSwitchPosition"
+      },
+      "requester": {
+        "prototype": "BCM",
+        "port": "RpSwitchPosition"
+      }
+    },
+    {
+      "name": "LAMP_LampBrightness_BCM_LampBrightness",
+      "category": "assembly",
+      "provider": {
+        "prototype": "LAMP",
+        "port": "PpLampBrightness"
+      },
+      "requester": {
+        "prototype": "BCM",
+        "port": "RpLampBrightness"
+      }
+    },
+    {
+      "name": "SWITCH_ButtonEvent_BCM_ButtonEvent",
+      "category": "assembly",
+      "provider": {
+        "prototype": "SWITCH",
+        "port": "PpButtonEvent"
+      },
+      "requester": {
+        "prototype": "BCM",
+        "port": "RpButtonEvent"
+      }
+    },
+    {
+      "name": "LAMP_LampFault_BCM_LampFault",
+      "category": "assembly",
+      "provider": {
+        "prototype": "LAMP",
+        "port": "PpLampFault"
+      },
+      "requester": {
+        "prototype": "BCM",
+        "port": "RpLampFault"
+      }
+    },
+    {
+      "name": "BCM_LightCommand_SWITCH_LightCommand",
+      "category": "assembly",
+      "provider": {
+        "prototype": "BCM",
+        "port": "PpLightCommand"
+      },
+      "requester": {
+        "prototype": "SWITCH",
+        "port": "RpLightCommand"
+      }
+    },
+    {
+      "name": "BCM_BacklightRequest_SWITCH_BacklightRequest",
+      "category": "assembly",
+      "provider": {
+        "prototype": "BCM",
+        "port": "PpBacklightRequest"
+      },
+      "requester": {
+        "prototype": "SWITCH",
+        "port": "RpBacklightRequest"
+      }
+    },
+    {
+      "name": "BCM_LightCommand_LAMP_LightCommand",
+      "category": "assembly",
+      "provider": {
+        "prototype": "BCM",
+        "port": "PpLightCommand"
+      },
+      "requester": {
+        "prototype": "LAMP",
+        "port": "RpLightCommand"
+      }
+    },
+    {
+      "name": "SWITCH_DimRequest_LAMP_DimRequest",
+      "category": "assembly",
+      "provider": {
+        "prototype": "SWITCH",
+        "port": "PpDimRequest"
+      },
+      "requester": {
+        "prototype": "LAMP",
+        "port": "RpDimRequest"
+      }
+    },
+    {
+      "name": "BCM_SelfTestRequest_LAMP_SelfTestRequest",
+      "category": "assembly",
+      "provider": {
+        "prototype": "BCM",
+        "port": "PpSelfTestRequest"
+      },
+      "requester": {
+        "prototype": "LAMP",
+        "port": "RpSelfTestRequest"
+      }
+    }
+  ]
+}

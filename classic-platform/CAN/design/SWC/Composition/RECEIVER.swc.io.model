@@ -1,0 +1,62 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "RECEIVER",
+  "type": "composition",
+  "ports": [
+    {
+      "name": "RpCommand",
+      "direction": "required",
+      "port-interface": "IfCommand",
+      "port-interface-category": "sender-receiver"
+    },
+    {
+      "name": "PpStatus",
+      "direction": "provided",
+      "port-interface": "IfStatus",
+      "port-interface-category": "sender-receiver"
+    }
+  ],
+  "prototypes": [
+    {
+      "name": "SwcReceiver",
+      "swc-ref": "Application/SwcReceiver"
+    },
+    {
+      "name": "PRTE",
+      "swc-ref": "Composition/PRTE_RECEIVER"
+    }
+  ],
+  "connectors": [
+    {
+      "name": "Delegation_RpCommand_SwcReceiver",
+      "category": "delegation",
+      "outer-port": "RpCommand",
+      "inner": {
+        "prototype": "SwcReceiver",
+        "port": "RpCommand"
+      }
+    },
+    {
+      "name": "Delegation_PpStatus_SwcReceiver",
+      "category": "delegation",
+      "outer-port": "PpStatus",
+      "inner": {
+        "prototype": "SwcReceiver",
+        "port": "PpStatus"
+      }
+    },
+    {
+      "name": "Assembly_PRTE_SwcMessageService_SwcReceiver_SwcReceiver_RpDltLog",
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SwcReceiver"
+      },
+      "requester": {
+        "prototype": "SwcReceiver",
+        "port": "RpDltLog"
+      }
+    }
+  ]
+}

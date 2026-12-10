@@ -1,0 +1,123 @@
+{
+  "$schema": "https://autosar.io/schemas/vfb.schema.json",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "VFB",
+    "created": "2026-11-10T11:40:05.763Z",
+    "modified": "2026-11-11T04:56:45.000Z"
+  },
+  "compositions": [
+    {
+      "name": "System",
+      "prototypes": [
+        {
+          "name": "ECU",
+          "swc-ref": "Composition/ECU"
+        }
+      ]
+    },
+    {
+      "name": "ECU",
+      "prototypes": [
+        {
+          "name": "Sensor",
+          "swc-ref": "Application/Sensor"
+        },
+        {
+          "name": "Processor",
+          "swc-ref": "Application/Processor"
+        },
+        {
+          "name": "Actuator",
+          "swc-ref": "Application/Actuator"
+        },
+        {
+          "name": "PRTE",
+          "swc-ref": "Composition/PRTE_ECU"
+        }
+      ]
+    },
+    {
+      "name": "PRTE_ECU",
+      "description": "PRTE service component composition of ECU (PRTE Base Set)",
+      "ports": [
+        {
+          "name": "UR_UsrBswM",
+          "direction": "provided",
+          "port-interface": "ComM_UserRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "UM_UsrBswM",
+          "direction": "provided",
+          "port-interface": "ComM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "SwcMessageService_Actuator",
+          "direction": "provided",
+          "port-interface": "DltSwcMessageService",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "SwcMessageService_Processor",
+          "direction": "provided",
+          "port-interface": "DltSwcMessageService",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "SwcMessageService_Sensor",
+          "direction": "provided",
+          "port-interface": "DltSwcMessageService",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "currentMode",
+          "direction": "provided",
+          "port-interface": "EcuM_CurrentMode",
+          "port-interface-category": "mode-switch"
+        },
+        {
+          "name": "StateRequest_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_StateRequest",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "ShutdownTarget_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_ShutdownTarget",
+          "port-interface-category": "client-server"
+        },
+        {
+          "name": "BootTarget_VecuMaster",
+          "direction": "provided",
+          "port-interface": "EcuM_BootTarget",
+          "port-interface-category": "client-server"
+        }
+      ],
+      "prototypes": [
+        {
+          "name": "BswM",
+          "swc-ref": "Service/ECU/BswM"
+        },
+        {
+          "name": "ComM",
+          "swc-ref": "Service/ECU/ComM"
+        },
+        {
+          "name": "Det",
+          "swc-ref": "Service/ECU/Det"
+        },
+        {
+          "name": "Dlt",
+          "swc-ref": "Service/ECU/Dlt"
+        },
+        {
+          "name": "EcuM",
+          "swc-ref": "Service/ECU/EcuM"
+        }
+      ]
+    }
+  ]
+}

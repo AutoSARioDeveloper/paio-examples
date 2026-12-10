@@ -1,0 +1,107 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "SouthZoneConvertible",
+  "type": "application",
+  "description": "CabinConvertible of the SouthZone (rear of the vehicle): roof mechanism (none on the sedan: UNDEFINED).",
+  "ports": [
+    {
+      "name": "CabinConvertibleStatus",
+      "direction": "provided",
+      "port-interface": "CabinConvertible_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "CabinConvertible_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "SouthZoneConvertible_Init",
+        "symbol": "SouthZoneConvertible_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "SouthZoneConvertible_Main",
+        "symbol": "SouthZoneConvertible_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_CabinConvertibleStatus_Status",
+            "data-element": "Status",
+            "p-port-prototype": "CabinConvertibleStatus"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "SouthZoneConvertibleInitEvent",
+        "start-on-event": "SouthZoneConvertible_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "SouthZoneConvertibleMainTiming",
+        "start-on-event": "SouthZoneConvertible_Main",
+        "period": 0.01,
+        "offset": 0
+      }
+    ]
+  }
+}

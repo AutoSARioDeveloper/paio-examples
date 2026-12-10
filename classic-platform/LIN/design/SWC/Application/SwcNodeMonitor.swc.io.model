@@ -1,0 +1,202 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "SwcNodeMonitor",
+  "type": "application",
+  "ports": [
+    {
+      "name": "RpSwitchResponseError",
+      "direction": "required",
+      "port-interface": "IfResponseError",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfResponseError/error",
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "RpLampResponseError",
+      "direction": "required",
+      "port-interface": "IfResponseError",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfResponseError/error",
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "RpButtonEvent",
+      "direction": "required",
+      "port-interface": "IfCode",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfCode/code",
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "RpLampFault",
+      "direction": "required",
+      "port-interface": "IfCode",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfCode/code",
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "PpBacklightRequest",
+      "direction": "provided",
+      "port-interface": "IfLevel",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfLevel/level",
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "PpSelfTestRequest",
+      "direction": "provided",
+      "port-interface": "IfCode",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfCode/code",
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "name": "SwcNodeMonitorBehavior",
+    "runnable-entities": [
+      {
+        "name": "SwcNodeMonitor_Init",
+        "symbol": "SwcNodeMonitor_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "SwcNodeMonitor_Step",
+        "symbol": "SwcNodeMonitor_Step",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "DspBacklightRequestLevel",
+            "data-element": "level",
+            "p-port-prototype": "PpBacklightRequest"
+          },
+          {
+            "type": "data-send-point",
+            "name": "DspSelfTestRequestCode",
+            "data-element": "code",
+            "p-port-prototype": "PpSelfTestRequest"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "DrpSwitchResponseErrorError",
+            "data-element": "error",
+            "r-port-prototype": "RpSwitchResponseError"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "DrpLampResponseErrorError",
+            "data-element": "error",
+            "r-port-prototype": "RpLampResponseError"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "DrpButtonEventCode",
+            "data-element": "code",
+            "r-port-prototype": "RpButtonEvent"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "DrpLampFaultCode",
+            "data-element": "code",
+            "r-port-prototype": "RpLampFault"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "timing-event",
+        "name": "SwcNodeMonitorStepTiming",
+        "start-on-event": "SwcNodeMonitor_Step",
+        "period": 0.01
+      },
+      {
+        "type": "init-event",
+        "name": "SwcNodeMonitorInitEvent",
+        "start-on-event": "SwcNodeMonitor_Init"
+      }
+    ]
+  }
+}

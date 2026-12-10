@@ -1,0 +1,145 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "SwcSwitchInput",
+  "type": "application",
+  "ports": [
+    {
+      "name": "PpSwitchPosition",
+      "direction": "provided",
+      "port-interface": "IfSwitchPosition",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfSwitchPosition/position",
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "PpButtonEvent",
+      "direction": "provided",
+      "port-interface": "IfCode",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfCode/code",
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "PpDimRequest",
+      "direction": "provided",
+      "port-interface": "IfLevel",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfLevel/level",
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "name": "SwcSwitchInputBehavior",
+    "runnable-entities": [
+      {
+        "name": "SwcSwitchInput_Init",
+        "symbol": "SwcSwitchInput_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "SwcSwitchInput_Step",
+        "symbol": "SwcSwitchInput_Step",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "DspSwitchPositionPosition",
+            "data-element": "position",
+            "p-port-prototype": "PpSwitchPosition"
+          },
+          {
+            "type": "data-send-point",
+            "name": "DspButtonEventCode",
+            "data-element": "code",
+            "p-port-prototype": "PpButtonEvent"
+          },
+          {
+            "type": "data-send-point",
+            "name": "DspDimRequestLevel",
+            "data-element": "level",
+            "p-port-prototype": "PpDimRequest"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "timing-event",
+        "name": "SwcSwitchInputStepTiming",
+        "start-on-event": "SwcSwitchInput_Step",
+        "period": 0.01
+      },
+      {
+        "type": "init-event",
+        "name": "SwcSwitchInputInitEvent",
+        "start-on-event": "SwcSwitchInput_Init"
+      }
+    ]
+  }
+}

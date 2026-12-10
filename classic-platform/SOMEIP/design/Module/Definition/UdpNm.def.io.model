@@ -1,0 +1,985 @@
+{
+  "module": {
+    "name": "UdpNm",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "UdpNmGlobalConfig",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "This container contains all global configuration parameters of UDP NM. The parameters and the parameters of the sub containers shall be mapped to the C data type UdpNm_ConfigType (for parameters where it is possible) which is passed to the UdpNm_Init function.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "UdpNmBusSynchronizationEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Pre-processor switch for enabling bus synchronization support.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "UdpNmComControlEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Pre-processor switch for enabling the Communication Control support. The generator requires the value to equal NmComControlEnabled while UdpNmPassiveModeEnabled is false and rejects a passive UdpNm whose value is true while NmComControlEnabled is false, because the Nm dispatch of Nm_DisableCommunication calls UdpNm_DisableCommunication (ECUC_UdpNm_00013, SWS_Nm_00134).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "UdpNmComUserDataSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enable/disable the user data support. With true the generated configuration binds PduR_UdpNmTriggerTransmit and PduR_UdpNmTxConfirmation and includes PduR_UdpNm.h (SWS_UdpNm_00317, SWS_UdpNm_00316), every channel with a UdpNmUserDataTxPdu collects its user data from that NM user data I-PDU, and UdpNm_SetUserData is not available (SWS_UdpNm_00312).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "UdpNmCoordinatorSyncSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Enables/disables the coordinator synchronization support. The generator rejects a true value while NmCoordinatorSyncSupport is false, because UdpNm then calls Nm_CoordReadyToSleepIndication, which Nm provides only with its switch (ECUC_UdpNm_00059, SWS_Nm_00255); no formula ties the two values otherwise.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "UdpNmDevErrorDetect",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Switches the development error detection and notification on or off.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          },
+          {
+            "type": "boolean",
+            "name": "UdpNmDynamicPncToChannelMappingSupport",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Precompile time switch to enable the dynamic PNC-to-channel-mapping handling.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "UdpNmImmediateRestartEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Pre-processor switch for enabling the immediate transmission of a NM PACKET upon bus-communication request in Prepare-Bus-Sleep mode.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "integer",
+            "name": "UdpNmNumberOfChannels",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Number of NM channels allowed within one ECU.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "min": 1,
+            "max": 255
+          },
+          {
+            "type": "boolean",
+            "name": "UdpNmPassiveModeEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Pre-processor switch for enabling support of the Passive Mode.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "UdpNmPduRxIndicationEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Pre-processor switch for enabling the PDU Rx Indication. The generator requires the value to equal NmPduRxIndicationEnabled, because UdpNm calls Nm_PduRxIndication, which Nm provides only with its switch (ECUC_UdpNm_00011, SWS_Nm_00164).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "UdpNmRemoteSleepIndEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Pre-processor switch for enabling remote sleep indication support. The generator requires the value to equal NmRemoteSleepIndEnabled while UdpNmPassiveModeEnabled is false and rejects a passive UdpNm whose value is true while NmRemoteSleepIndEnabled is false, because the remote sleep indication services of Nm and UdpNm call each other (ECUC_UdpNm_00005, SWS_Nm_00150).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "UdpNmStateChangeIndEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Pre-processor switch for enabling the UDP NM state change notification.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "UdpNmUserDataEnabled",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Pre-processor switch for enabling user data support. The generator rejects true on a channel whose NM PDU leaves no user data byte and requires true when NmUserDataEnabled is true, because the Nm dispatch of Nm_GetUserData calls UdpNm_GetUserData (ECUC_UdpNm_00004, SWS_UdpNm_00218).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "boolean",
+            "name": "UdpNmVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Pre-processor switch for enabling version info API support.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ],
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "UdpNmChannelConfig",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "This container contains the channel-specific configuration parameters of the UdpNm.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "boolean",
+                "name": "UdpNmActiveWakeupBitEnabled",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Enables/Disables the handling of the Active Wakeup Bit in the UdpNm module.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "boolean",
+                "name": "UdpNmAllNmMessagesKeepAwake",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies if UdpNm drops irrelevant NM PDUs.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "integer",
+                "name": "UdpNmCarWakeUpBitPosition",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies the Bit position of the CWU within the NM PDU (SWS_UdpNm_00373). The generator requires UdpNmCarWakeUpRxEnabled TRUE on the channel (ECUC_UdpNm_00087 dependency).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 7
+              },
+              {
+                "type": "integer",
+                "name": "UdpNmCarWakeUpBytePosition",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies the Byte position of the CWU within the NM PDU (SWS_UdpNm_00373). The generator requires UdpNmCarWakeUpRxEnabled TRUE on the channel and a position at or after the enabled system bytes (ECUC_UdpNm_00086 dependency).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 7
+              },
+              {
+                "type": "boolean",
+                "name": "UdpNmCarWakeUpFilterEnabled",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "If CWU filtering is supported, only the CWU bit within the NM PDU with source node identifier UdpNmCarWakeUpFilterNodeId is considered as CWU request (SWS_UdpNm_00376); without the filter every NM-PDU carrying the bit is one (SWS_UdpNm_00374). The generator requires UdpNmCarWakeUpRxEnabled TRUE on the channel (ECUC_UdpNm_00077 dependency).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "integer",
+                "name": "UdpNmCarWakeUpFilterNodeId",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Source node identifier for CWU filtering. If CWU filtering is supported, only the CWU bit within the NM PDU with source node identifier UdpNmCarWakeUpFilterNodeId is considered as CWU request (SWS_UdpNm_00376). The generator requires UdpNmCarWakeUpFilterEnabled TRUE on the channel (ECUC_UdpNm_00078 dependency).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              },
+              {
+                "type": "boolean",
+                "name": "UdpNmCarWakeUpRxEnabled",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enables or disables support of CarWakeUp bit evaluation in received NM PDUs.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "boolean",
+                "name": "UdpNmDynamicPncToChannelMappingEnabled",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Channel-specific parameter to enable the dynamic PNC-to-channel-mapping feature: UdpNm_PnLearningRequest sets the Repeat Message Request and Partial Network Learning bits and re-enters the Repeat Message State (SWS_UdpNm_00468), a received PNL with RMR does the same (SWS_UdpNm_00469), the PNL bit is cleared on leaving the state (SWS_UdpNm_00470) and Nm_RepeatMessageIndication reports the learning bit (SWS_UdpNm_00014). The generator requires UdpNmDynamicPncToChannelMappingSupport TRUE and UdpNmRepeatMsgIndEnabled TRUE (ECUC_UdpNm_00095 and ECUC_UdpNm_00092 dependencies).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "float",
+                "name": "UdpNmImmediateNmCycleTime",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Defines the immediate NM PDU cycle time in seconds which is used for UdpNmImmediateNmTransmissions NM PDU transmissions. The generator requires this value when UdpNmImmediateNmTransmissions is greater than 0, the cycle of the immediate transmissions UdpNm guarantees (ECUC_UdpNm_00079, SWS_UdpNm_00330).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0.001,
+                "min-interval-type": "CLOSED",
+                "max": 65.535,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "integer",
+                "name": "UdpNmImmediateNmTransmissions",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Defines the number of immediate NM PDUs which shall be transmitted. If the value is zero no immediate NM PDUs are transmitted. The cycle time of immeditate NM PDUs is defined by UdpNmImmediateNmCycleTime.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              },
+              {
+                "type": "float",
+                "name": "UdpNmMainFunctionPeriod",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Call cycle of UdpNm_MainFunction_x for the respective instance in [s].",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "OPEN",
+                "max": 3600,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "float",
+                "name": "UdpNmMsgCycleOffset",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Time offset in the periodic transmission node. It determines the start delay of the transmission.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "CLOSED",
+                "max": 65.535,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "float",
+                "name": "UdpNmMsgCycleTime",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Period of a NM-message. It determines the periodic rate and is the basis for transmit scheduling.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0.001,
+                "min-interval-type": "CLOSED",
+                "max": 65.535,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "boolean",
+                "name": "UdpNmNodeDetectionEnabled",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Pre-processor switch for enabling the node detection support.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "integer",
+                "name": "UdpNmNodeId",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Node identifier of local node. The generator requires this value when UdpNmPduNidPosition is not off, the source node identifier written into the NM PDU (ECUC_UdpNm_00031, SWS_UdpNm_00013).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 255
+              },
+              {
+                "type": "boolean",
+                "name": "UdpNmNodeIdEnabled",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Pre-processor switch for enabling the source node identifier.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "enum",
+                "name": "UdpNmPduCbvPosition",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Defines the position of the control bit vector within the NM PACKET.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "UDPNM_PDU_BYTE_0",
+                  "UDPNM_PDU_BYTE_1",
+                  "UDPNM_PDU_OFF"
+                ],
+                "literals": [
+                  {
+                    "name": "UDPNM_PDU_BYTE_0",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "UDPNM_PDU_BYTE_1",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "UDPNM_PDU_OFF",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "enum",
+                "name": "UdpNmPduNidPosition",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Defines the position of the source node identifier within the NM PACKET.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "UDPNM_PDU_BYTE_0",
+                  "UDPNM_PDU_BYTE_1",
+                  "UDPNM_PDU_OFF"
+                ],
+                "literals": [
+                  {
+                    "name": "UDPNM_PDU_BYTE_0",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "UDPNM_PDU_BYTE_1",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "UDPNM_PDU_OFF",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "UdpNmPnEnabled",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Enables or disables support of partial networking. The generator requires, when this value is true, the NmChannelConfig of the same ComM channel and, when that Nm channel sets NmPnEnabled, the NmPncBitVectorOffset of the Nm module, the PNC bit vector layout UdpNm extracts (ECUC_UdpNm_00061, SWS_UdpNm_00486).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "boolean",
+                "name": "UdpNmPnHandleMultipleNetworkRequests",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "false: UdpNm_NetworkRequest is ignored in NO.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "float",
+                "name": "UdpNmRemoteSleepIndTime",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Timeout for Remote Sleep Indication.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0.001,
+                "min-interval-type": "CLOSED",
+                "max": 65.535,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "float",
+                "name": "UdpNmRepeatMessageTime",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Timeout for Repeat Message State.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "min-interval-type": "CLOSED",
+                "max": 65.535,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "boolean",
+                "name": "UdpNmRepeatMsgIndEnabled",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Enable/disable the notification that a RepeatMessageRequest bit has been received.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "UdpNmRetryFirstMessageRequest",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies if first message request in UdpNm is repeated until accepted by SoAd.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "boolean",
+                "name": "UdpNmStayInPbsEnabled",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "If this parameter is disabled Prepare Bus-Sleep Mode is left after UdpNmWaitBusSleepTime. If this parameter is enabled Prepare Bus-Sleep Mode can only be left if ECU is powered off or any restart reason applies.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "boolean",
+                "name": "UdpNmSynchronizedPncShutdownEnabled",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Specifies if UdpNm handle PN shutdown messages to support a synchronized PNC shutdown across a PN topology. This is only used for ECUs in the role of a top-level PNC coordinator or intermediate PNC coordinator. Thus, the PNC gateway functionality is enabled and therefore ERA calculation is used. With TRUE the channel evaluates the PNSR bit of received NM-PDUs (SWS_UdpNm_00486, SWS_UdpNm_00473, SWS_UdpNm_00488) and transmits PN shutdown messages on UdpNm_ActivateTxPnShutdownMsg (SWS_UdpNm_00504, SWS_UdpNm_00506). The generator requires UdpNmPnEnabled TRUE on the channel and NmPnEraCalcEnabled TRUE on the Nm channel of the same handle (ECUC_UdpNm_00097 dependency).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "default": false
+              },
+              {
+                "type": "float",
+                "name": "UdpNmTimeoutTime",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Network Timeout for NM packets.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0.002,
+                "min-interval-type": "CLOSED",
+                "max": 65.535,
+                "max-interval-type": "CLOSED"
+              },
+              {
+                "type": "float",
+                "name": "UdpNmWaitBusSleepTime",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Timeout for bus calm down phase. The generator requires this value when UdpNmStayInPbsEnabled is false (ECUC_UdpNm_00021).",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0.001,
+                "min-interval-type": "CLOSED",
+                "max": 65.535,
+                "max-interval-type": "CLOSED"
+              }
+            ],
+            "refers": [
+              {
+                "type": "reference",
+                "name": "UdpNmComMNetworkHandleRef",
+                "destination": "ComM/ComMConfigSet/ComMChannel",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "This reference points to the unique channel defined by the ComMChannel and provides access to the unique channel index value in ComMChannelId.",
+                "origin": "AUTOSAR_ECUC",
+                "requires-symbolic-name-value": true,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "UdpNmRxPdu",
+                "mult-min": 1,
+                "mult-max": 65535,
+                "description": "This container describes the UdpNm RX PDU's.",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "UdpNmRxPduId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "ID of the RxPdu that will be used by a RxIndication of the lower layer.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 4294967296
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "UdpNmRxPduRef",
+                    "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The reference to a PDU in the global PDU structure described in the AUTOSAR ECU Configuration Specification. This reference will be used by the UdpNm module to derive the PDU Id.",
+                    "origin": "AUTOSAR_ECUC",
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "UdpNmTxPdu",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "This container describes the UdpNm TX PDU's. The generator requires this container on every channel of a configuration with UdpNmPassiveModeEnabled false, because the transmission on the Message Cycle Timer expiry has no TX PDU without it (ECUC_UdpNm_00036, SWS_UdpNm_00497).",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "UdpNmTxConfirmationPduId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Id of the TxPdu that will be used by a TxConfirmation from the lower layer.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 4294967296
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "UdpNmTxPduRef",
+                    "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "The reference to a PDU in the global PDU structure described in the AUTOSAR ECU Configuration Specification. This reference will be used by the UdpNm module to derive the PDU Id.",
+                    "origin": "AUTOSAR_ECUC",
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "UdpNmUserDataTxPdu",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Preprocessor switch for enabling the Tx path of Com User Data. The generator emits the handle of the referenced NM user data I-PDU and the PduR handle of the SEND routing path whose destination is that I-PDU (ECUC_PduR_00322); UdpNm collects the user data through PduR_UdpNmTriggerTransmit before every transmit request, or inside UdpNm_SoAdIfTriggerTransmit when the UdpNm SoAdBswModules descriptor declares SoAdIfTriggerTransmit (SWS_UdpNm_00317, SWS_UdpNm_00495), and forwards the transmission result through PduR_UdpNmTxConfirmation (SWS_UdpNm_00316). The referenced I-PDU is as long as the user data range of the NM PDU (SWS_UdpNm_00314).",
+                "origin": "AUTOSAR_ECUC",
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "UdpNmTxUserDataPduId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "This parameter defines the Handle ID of the NM User Data I-PDU.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": true,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 65535
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "UdpNmTxUserDataPduRef",
+                    "destination": "EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Reference to the NM User Data I-PDU in the global PDU collection.",
+                    "origin": "AUTOSAR_ECUC",
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Configuration of the UdpNm module.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

@@ -1,0 +1,233 @@
+{
+  "$schema": "https://autosar.io/schemas/service.schema.json",
+  "version": "2.0.0",
+  "metadata": {
+    "name": "Service Model",
+    "created": "2026-12-09T05:33:35.667Z",
+    "modified": "2026-12-10T01:43:43.697Z"
+  },
+  "someip-service-interface-deployments": [
+    {
+      "name": "Door",
+      "interface": "Door",
+      "service-id": 101,
+      "major-version": 1,
+      "minor-version": 0,
+      "event-deployments": [
+        {
+          "event": "LockStatus",
+          "event-id": 1,
+          "transport": "udp"
+        }
+      ],
+      "method-deployments": [
+        {
+          "method": "Open",
+          "method-id": 1,
+          "transport": "udp"
+        },
+        {
+          "method": "Close",
+          "method-id": 2,
+          "transport": "udp"
+        }
+      ],
+      "field-deployments": [],
+      "event-groups": [
+        {
+          "id": 1,
+          "name": "EG_LockStatus",
+          "events": [
+            "LockStatus"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Steering",
+      "interface": "Steering",
+      "service-id": 102,
+      "major-version": 1,
+      "minor-version": 0,
+      "event-deployments": [
+        {
+          "event": "SteeringAngle",
+          "event-id": 1,
+          "transport": "udp"
+        },
+        {
+          "event": "EpsStatus",
+          "event-id": 2,
+          "transport": "udp"
+        }
+      ],
+      "method-deployments": [],
+      "field-deployments": [],
+      "event-groups": [
+        {
+          "id": 1,
+          "name": "EG_Steering",
+          "events": [
+            "SteeringAngle",
+            "EpsStatus"
+          ]
+        }
+      ]
+    }
+  ],
+  "dds-service-interface-deployments": [],
+  "service-providers": {
+    "someip": [
+      {
+        "name": "Provider_Door_FL",
+        "service": "Door",
+        "instance-id": 1,
+        "sd-server-config": {
+          "initial-delay-min": 0.01,
+          "initial-delay-max": 0.1,
+          "repetition-base-delay": 0.2,
+          "repetition-max": 3,
+          "offer-cyclic-delay": 0.5,
+          "request-response-delay-min": 0,
+          "request-response-delay-max": 0,
+          "ttl": 16777215
+        },
+        "provided-event-groups": [
+          {
+            "event-group": "EG_LockStatus",
+            "multicast-threshold": 0,
+            "ipv4-multicast-address": "",
+            "ipv6-multicast-address": "",
+            "multicast-udp-port": 0,
+            "request-response-delay-min": 0,
+            "request-response-delay-max": 0
+          }
+        ]
+      },
+      {
+        "name": "Provider_Door_FR",
+        "service": "Door",
+        "instance-id": 2,
+        "sd-server-config": {
+          "initial-delay-min": 0.01,
+          "initial-delay-max": 0.1,
+          "repetition-base-delay": 0.2,
+          "repetition-max": 3,
+          "offer-cyclic-delay": 0.5,
+          "request-response-delay-min": 0,
+          "request-response-delay-max": 0,
+          "ttl": 16777215
+        },
+        "provided-event-groups": [
+          {
+            "event-group": "EG_LockStatus",
+            "multicast-threshold": 0,
+            "ipv4-multicast-address": "",
+            "ipv6-multicast-address": "",
+            "multicast-udp-port": 0,
+            "request-response-delay-min": 0,
+            "request-response-delay-max": 0
+          }
+        ]
+      },
+      {
+        "name": "Provider_Steering",
+        "service": "Steering",
+        "instance-id": 1,
+        "sd-server-config": {
+          "initial-delay-min": 0.01,
+          "initial-delay-max": 0.1,
+          "repetition-base-delay": 0.2,
+          "repetition-max": 3,
+          "offer-cyclic-delay": 0.5,
+          "request-response-delay-min": 0,
+          "request-response-delay-max": 0,
+          "ttl": 16777215
+        },
+        "provided-event-groups": [
+          {
+            "event-group": "EG_Steering",
+            "multicast-threshold": 0,
+            "ipv4-multicast-address": "",
+            "ipv6-multicast-address": "",
+            "multicast-udp-port": 0,
+            "request-response-delay-min": 0,
+            "request-response-delay-max": 0
+          }
+        ]
+      }
+    ],
+    "dds": []
+  },
+  "service-consumers": {
+    "someip": [
+      {
+        "name": "Consumer_Door",
+        "service": "Door",
+        "required-instance-id": 1,
+        "sd-client-config": {
+          "initial-delay-min": 0.01,
+          "initial-delay-max": 0.1,
+          "repetition-base-delay": 0.2,
+          "repetition-max": 3,
+          "ttl": 16777215
+        },
+        "required-event-groups": [
+          {
+            "event-group": "EG_LockStatus",
+            "ttl": 16777215,
+            "request-response-delay-min": 0,
+            "request-response-delay-max": 0,
+            "retry-delay": 0.5,
+            "retry-max": 3
+          }
+        ]
+      },
+      {
+        "name": "Consumer_Steering",
+        "service": "Steering",
+        "required-instance-id": 1,
+        "sd-client-config": {
+          "initial-delay-min": 0.01,
+          "initial-delay-max": 0.1,
+          "repetition-base-delay": 0.2,
+          "repetition-max": 3,
+          "ttl": 16777215
+        },
+        "required-event-groups": [
+          {
+            "event-group": "EG_Steering",
+            "ttl": 16777215,
+            "request-response-delay-min": 0,
+            "request-response-delay-max": 0,
+            "retry-delay": 0.5,
+            "retry-max": 3
+          }
+        ]
+      },
+      {
+        "name": "Consumer_Door_FR",
+        "service": "Door",
+        "required-instance-id": 2,
+        "sd-client-config": {
+          "initial-delay-min": 0.01,
+          "initial-delay-max": 0.1,
+          "repetition-base-delay": 0.2,
+          "repetition-max": 3,
+          "ttl": 16777215
+        },
+        "required-event-groups": [
+          {
+            "event-group": "EG_LockStatus",
+            "ttl": 16777215,
+            "request-response-delay-min": 0,
+            "request-response-delay-max": 0,
+            "retry-delay": 0.5,
+            "retry-max": 3
+          }
+        ]
+      }
+    ],
+    "dds": []
+  }
+}

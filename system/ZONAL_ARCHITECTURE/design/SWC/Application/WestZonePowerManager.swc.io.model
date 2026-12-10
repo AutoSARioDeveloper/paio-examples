@@ -1,0 +1,227 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "WestZonePowerManager",
+  "type": "application",
+  "description": "ZonePowerOptimize of the WestZone (left side of the vehicle (driver side)): Body and Cabin loads of the West zone.",
+  "ports": [
+    {
+      "name": "ZonePowerOptimizeStatus",
+      "direction": "provided",
+      "port-interface": "ZonePowerOptimize_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "ZonePowerOptimize_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "ZonePowerOptimizeCommand",
+      "direction": "provided",
+      "port-interface": "ZonePowerOptimize_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "ZonePowerOptimize_CS/SetPowerOptimizeLevel",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "ZonePowerOptimize_CS/SetIsAutoPowerOptimize",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "ScenarioClock",
+      "direction": "provided",
+      "port-interface": "ScenarioClock",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "ScenarioClock/ElapsedMs",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "WzVehicleState",
+      "direction": "provided",
+      "port-interface": "IfVehicleState",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfVehicleState/ScenarioTimeMs",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        },
+        {
+          "type": "sender-non-queued",
+          "data-element": "IfVehicleState/PowerOptimizeLevel",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "WestZonePowerManager_Init",
+        "symbol": "WestZonePowerManager_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZonePowerManager_Main",
+        "symbol": "WestZonePowerManager_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_ZonePowerOptimizeStatus_Status",
+            "data-element": "Status",
+            "p-port-prototype": "ZonePowerOptimizeStatus"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_ScenarioClock_ElapsedMs",
+            "data-element": "ElapsedMs",
+            "p-port-prototype": "ScenarioClock"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_WzVehicleState_ScenarioTimeMs",
+            "data-element": "ScenarioTimeMs",
+            "p-port-prototype": "WzVehicleState"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_WzVehicleState_PowerOptimizeLevel",
+            "data-element": "PowerOptimizeLevel",
+            "p-port-prototype": "WzVehicleState"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZonePowerManager_ZonePowerOptimize_SetPowerOptimizeLevel",
+        "symbol": "WestZonePowerManager_ZonePowerOptimize_SetPowerOptimizeLevel",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZonePowerManager_ZonePowerOptimize_SetIsAutoPowerOptimize",
+        "symbol": "WestZonePowerManager_ZonePowerOptimize_SetIsAutoPowerOptimize",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "WestZonePowerManagerInitEvent",
+        "start-on-event": "WestZonePowerManager_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "WestZonePowerManagerMainTiming",
+        "start-on-event": "WestZonePowerManager_Main",
+        "period": 0.01,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZonePowerManager_ZonePowerOptimize_SetPowerOptimizeLevel",
+        "start-on-event": "WestZonePowerManager_ZonePowerOptimize_SetPowerOptimizeLevel",
+        "p-port-prototype": "ZonePowerOptimizeCommand",
+        "data-element": "SetPowerOptimizeLevel"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZonePowerManager_ZonePowerOptimize_SetIsAutoPowerOptimize",
+        "start-on-event": "WestZonePowerManager_ZonePowerOptimize_SetIsAutoPowerOptimize",
+        "p-port-prototype": "ZonePowerOptimizeCommand",
+        "data-element": "SetIsAutoPowerOptimize"
+      }
+    ]
+  }
+}

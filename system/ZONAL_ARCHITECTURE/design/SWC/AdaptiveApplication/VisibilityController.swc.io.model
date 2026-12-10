@@ -1,0 +1,163 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "VisibilityController",
+  "type": "adaptive-application",
+  "description": "Wipers (rain sensor and manual modes), rear wiper and mirror heating.",
+  "ports": [
+    {
+      "name": "BodyMirrorWestZone",
+      "direction": "required",
+      "port-interface": "BodyMirror",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyMirrorEastZone",
+      "direction": "required",
+      "port-interface": "BodyMirror",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyWindshieldEastZone",
+      "direction": "required",
+      "port-interface": "BodyWindshield",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "BodyWindshieldSouthZone",
+      "direction": "required",
+      "port-interface": "BodyWindshield",
+      "port-interface-category": "service"
+    },
+    {
+      "name": "RainLightSensorEastZone",
+      "direction": "required",
+      "port-interface": "RainLightSensor",
+      "port-interface-category": "service"
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [],
+    "rte-events": []
+  },
+  "executable": {
+    "name": "VisibilityController",
+    "root-swc-prototype": "AA",
+    "version": "1.0.0",
+    "category": "APPLICATION_LEVEL",
+    "reporting-behavior": "REPORTS-EXECUTION-STATE"
+  },
+  "processes": [
+    {
+      "name": "VisibilityController",
+      "startup-configs": [
+        {
+          "function-group-states": [
+            {
+              "function-group": "UserFG",
+              "state": "On"
+            }
+          ],
+          "resource-group": {
+            "cpu-usage": 0,
+            "mem-usage": 0
+          },
+          "scheduling-policy": "SCHED_OTHER",
+          "scheduling-priority": 0,
+          "enter-timeout": 1,
+          "exit-timeout": 1,
+          "execution-dependencies": []
+        }
+      ],
+      "log-config": {
+        "application-id": "VISB",
+        "default-log-level": "INFO",
+        "log-mode": "CONSOLE",
+        "dlt-contexts": [],
+        "application-description": "Wipers (rain sensor and manual modes), rear wiper and mirror heating."
+      }
+    }
+  ],
+  "service-instance-mappings": [
+    {
+      "name": "VisibilityController_AA_BodyMirrorWestZone",
+      "port-ref": "BodyMirrorWestZone",
+      "service-instance-ref": "BodyMirror_WestZone_Client",
+      "instance-type": "someip",
+      "client-id": 50,
+      "process-ref": "VisibilityController",
+      "position": {
+        "x": 60,
+        "y": 40
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "VisibilityController_AA_BodyMirrorEastZone",
+      "port-ref": "BodyMirrorEastZone",
+      "service-instance-ref": "BodyMirror_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 51,
+      "process-ref": "VisibilityController",
+      "position": {
+        "x": 60,
+        "y": 84
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "VisibilityController_AA_BodyWindshieldEastZone",
+      "port-ref": "BodyWindshieldEastZone",
+      "service-instance-ref": "BodyWindshield_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 52,
+      "process-ref": "VisibilityController",
+      "position": {
+        "x": 60,
+        "y": 128
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "VisibilityController_AA_BodyWindshieldSouthZone",
+      "port-ref": "BodyWindshieldSouthZone",
+      "service-instance-ref": "BodyWindshield_SouthZone_Client",
+      "instance-type": "someip",
+      "client-id": 53,
+      "process-ref": "VisibilityController",
+      "position": {
+        "x": 60,
+        "y": 172
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    },
+    {
+      "name": "VisibilityController_AA_RainLightSensorEastZone",
+      "port-ref": "RainLightSensorEastZone",
+      "service-instance-ref": "RainLightSensor_EastZone_Client",
+      "instance-type": "someip",
+      "client-id": 54,
+      "process-ref": "VisibilityController",
+      "position": {
+        "x": 60,
+        "y": 216
+      },
+      "size": {
+        "width": 200,
+        "height": 32
+      }
+    }
+  ]
+}

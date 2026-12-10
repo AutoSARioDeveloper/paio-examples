@@ -1,0 +1,164 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "WestZoneWindowChildLock",
+  "type": "application",
+  "description": "CabinWindowChildLock of the WestZone (left side of the vehicle (driver side)): driver door switch panel.",
+  "ports": [
+    {
+      "name": "CabinWindowChildLockStatus",
+      "direction": "provided",
+      "port-interface": "CabinWindowChildLock_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "CabinWindowChildLock_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "CabinWindowChildLockCommand",
+      "direction": "provided",
+      "port-interface": "CabinWindowChildLock_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "CabinWindowChildLock_CS/SetIsWindowChildLockEngaged",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "ScenarioClock",
+      "direction": "required",
+      "port-interface": "ScenarioClock",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "ScenarioClock/ElapsedMs",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "WestZoneWindowChildLock_Init",
+        "symbol": "WestZoneWindowChildLock_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneWindowChildLock_Main",
+        "symbol": "WestZoneWindowChildLock_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ScenarioClock_ElapsedMs",
+            "data-element": "ElapsedMs",
+            "r-port-prototype": "ScenarioClock"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_CabinWindowChildLockStatus_Status",
+            "data-element": "Status",
+            "p-port-prototype": "CabinWindowChildLockStatus"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneWindowChildLock_CabinWindowChildLock_SetIsWindowChildLockEngaged",
+        "symbol": "WestZoneWindowChildLock_CabinWindowChildLock_SetIsWindowChildLockEngaged",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "WestZoneWindowChildLockInitEvent",
+        "start-on-event": "WestZoneWindowChildLock_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "WestZoneWindowChildLockMainTiming",
+        "start-on-event": "WestZoneWindowChildLock_Main",
+        "period": 0.01,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneWindowChildLock_CabinWindowChildLock_SetIsWindowChildLockEngaged",
+        "start-on-event": "WestZoneWindowChildLock_CabinWindowChildLock_SetIsWindowChildLockEngaged",
+        "p-port-prototype": "CabinWindowChildLockCommand",
+        "data-element": "SetIsWindowChildLockEngaged"
+      }
+    ]
+  }
+}

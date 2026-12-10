@@ -1,0 +1,168 @@
+{
+  "module": {
+    "name": "Det",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "DetConfigSet",
+        "mult-min": 0,
+        "mult-max": 1,
+        "description": "Configuration set container for Det.",
+        "origin": "AUTOSAR_ECUC",
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "DetModule",
+            "mult-min": 0,
+            "mult-max": 65535,
+            "description": "This container describes a non BSW module that is using the Det via Service Interface.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "DetModuleId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Unique identifier of the error reporting component. When reporting errors to the DET, a symbolic name derived from the moduleID has to be used to identify the reporter.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": true,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 4096,
+                "max": 65535
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "DetModuleInstance",
+                "mult-min": 1,
+                "mult-max": 256,
+                "description": "Describes the Instance used for the according Service Port.",
+                "origin": "AUTOSAR_ECUC",
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "integer",
+                    "name": "DetInstanceId",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Describes the InstanceId used for the according Service Port.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 255,
+                    "default": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "DetGeneral",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "Generic configuration parameters of the Det module.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "boolean",
+            "name": "DetVersionInfoApi",
+            "mult-min": 1,
+            "mult-max": 1,
+            "description": "Pre-processor switch to enable / disable the API to read out the modules version information.\n\ntrue: Version info API enabled. false: Version info API disabled.",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "default": false
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "DetNotification",
+        "mult-min": 0,
+        "mult-max": 1,
+        "description": "Configuration of the notification functions.",
+        "origin": "AUTOSAR_ECUC",
+        "params": [
+          {
+            "type": "function-name",
+            "name": "DetErrorHook",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "Optional list of functions to be called by the Default Error Tracer in context of each call of Det_ReportError. The upper multiplicity is 255 in place of the unbounded StMD one: the list length is the uint8 count member of the implementation-specific Det_ConfigType (SWS_Det_00210), the real bound of the pre-compile storage.\n\nThe type of these functions shall be identical the type of Det_ReportError itself: Std_ReturnType (*f)(uint16, uint8, uint8, uint8).",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          },
+          {
+            "type": "function-name",
+            "name": "DetReportRuntimeErrorCallout",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "This parameter defines the existence and the names of callout functions for the corresponding runtime error handler. The upper multiplicity is 255 in place of the unbounded StMD one: the list length is the uint8 count member of the implementation-specific Det_ConfigType (SWS_Det_00210), the real bound of the pre-compile storage.\n\nThe type of these functions shall be identical the type of Det_ReportRuntimeError itself: Std_ReturnType (*f)(uint16, uint8, uint8, uint8)",
+            "origin": "AUTOSAR_ECUC",
+            "symbolic-name-value": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "description": "Det configuration includes the functions to be called at notification.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

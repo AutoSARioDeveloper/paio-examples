@@ -1,0 +1,407 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "WestZoneDoor",
+  "type": "application",
+  "description": "CabinDoor of the WestZone (left side of the vehicle (driver side)): Row1 and Row2 doors of the driver side (left).",
+  "ports": [
+    {
+      "name": "CabinDoorStatus",
+      "direction": "provided",
+      "port-interface": "CabinDoor_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "CabinDoor_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "CabinDoorCommand",
+      "direction": "provided",
+      "port-interface": "CabinDoor_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetIsOpen",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetIsLocked",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetPosition",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetSwitch",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetWindowIsOpen",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetWindowPosition",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetWindowSwitch",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetShadeIsOpen",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetShadePosition",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinDoor_CS/SetShadeSwitch",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "ScenarioClock",
+      "direction": "required",
+      "port-interface": "ScenarioClock",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "ScenarioClock/ElapsedMs",
+          "init-value": {
+            "kind": "numerical",
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "WestZoneDoor_Init",
+        "symbol": "WestZoneDoor_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneDoor_Main",
+        "symbol": "WestZoneDoor_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-receive-point",
+            "name": "Rte_Read_ScenarioClock_ElapsedMs",
+            "data-element": "ElapsedMs",
+            "r-port-prototype": "ScenarioClock"
+          },
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_CabinDoorStatus_Status",
+            "data-element": "Status",
+            "p-port-prototype": "CabinDoorStatus"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneDoor_CabinDoor_SetIsOpen",
+        "symbol": "WestZoneDoor_CabinDoor_SetIsOpen",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneDoor_CabinDoor_SetIsLocked",
+        "symbol": "WestZoneDoor_CabinDoor_SetIsLocked",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneDoor_CabinDoor_SetPosition",
+        "symbol": "WestZoneDoor_CabinDoor_SetPosition",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneDoor_CabinDoor_SetSwitch",
+        "symbol": "WestZoneDoor_CabinDoor_SetSwitch",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneDoor_CabinDoor_SetWindowIsOpen",
+        "symbol": "WestZoneDoor_CabinDoor_SetWindowIsOpen",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneDoor_CabinDoor_SetWindowPosition",
+        "symbol": "WestZoneDoor_CabinDoor_SetWindowPosition",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneDoor_CabinDoor_SetWindowSwitch",
+        "symbol": "WestZoneDoor_CabinDoor_SetWindowSwitch",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneDoor_CabinDoor_SetShadeIsOpen",
+        "symbol": "WestZoneDoor_CabinDoor_SetShadeIsOpen",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneDoor_CabinDoor_SetShadePosition",
+        "symbol": "WestZoneDoor_CabinDoor_SetShadePosition",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "WestZoneDoor_CabinDoor_SetShadeSwitch",
+        "symbol": "WestZoneDoor_CabinDoor_SetShadeSwitch",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "WestZoneDoorInitEvent",
+        "start-on-event": "WestZoneDoor_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "WestZoneDoorMainTiming",
+        "start-on-event": "WestZoneDoor_Main",
+        "period": 0.01,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneDoor_CabinDoor_SetIsOpen",
+        "start-on-event": "WestZoneDoor_CabinDoor_SetIsOpen",
+        "p-port-prototype": "CabinDoorCommand",
+        "data-element": "SetIsOpen"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneDoor_CabinDoor_SetIsLocked",
+        "start-on-event": "WestZoneDoor_CabinDoor_SetIsLocked",
+        "p-port-prototype": "CabinDoorCommand",
+        "data-element": "SetIsLocked"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneDoor_CabinDoor_SetPosition",
+        "start-on-event": "WestZoneDoor_CabinDoor_SetPosition",
+        "p-port-prototype": "CabinDoorCommand",
+        "data-element": "SetPosition"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneDoor_CabinDoor_SetSwitch",
+        "start-on-event": "WestZoneDoor_CabinDoor_SetSwitch",
+        "p-port-prototype": "CabinDoorCommand",
+        "data-element": "SetSwitch"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneDoor_CabinDoor_SetWindowIsOpen",
+        "start-on-event": "WestZoneDoor_CabinDoor_SetWindowIsOpen",
+        "p-port-prototype": "CabinDoorCommand",
+        "data-element": "SetWindowIsOpen"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneDoor_CabinDoor_SetWindowPosition",
+        "start-on-event": "WestZoneDoor_CabinDoor_SetWindowPosition",
+        "p-port-prototype": "CabinDoorCommand",
+        "data-element": "SetWindowPosition"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneDoor_CabinDoor_SetWindowSwitch",
+        "start-on-event": "WestZoneDoor_CabinDoor_SetWindowSwitch",
+        "p-port-prototype": "CabinDoorCommand",
+        "data-element": "SetWindowSwitch"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneDoor_CabinDoor_SetShadeIsOpen",
+        "start-on-event": "WestZoneDoor_CabinDoor_SetShadeIsOpen",
+        "p-port-prototype": "CabinDoorCommand",
+        "data-element": "SetShadeIsOpen"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneDoor_CabinDoor_SetShadePosition",
+        "start-on-event": "WestZoneDoor_CabinDoor_SetShadePosition",
+        "p-port-prototype": "CabinDoorCommand",
+        "data-element": "SetShadePosition"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_WestZoneDoor_CabinDoor_SetShadeSwitch",
+        "start-on-event": "WestZoneDoor_CabinDoor_SetShadeSwitch",
+        "p-port-prototype": "CabinDoorCommand",
+        "data-element": "SetShadeSwitch"
+      }
+    ]
+  }
+}

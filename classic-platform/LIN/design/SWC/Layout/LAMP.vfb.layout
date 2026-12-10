@@ -1,0 +1,275 @@
+{
+  "version": "1.0.0",
+  "composition-name": "LAMP",
+  "canvas-viewport": {
+    "x": 157.01482701812188,
+    "y": 3.3970345963756188,
+    "zoom": 1.456342668863262
+  },
+  "composition-layout": {
+    "position": {
+      "x": 60,
+      "y": 32
+    },
+    "size": {
+      "width": 774,
+      "height": 607
+    }
+  },
+  "boundary-port-positions": [
+    {
+      "port": "RpLightCommand",
+      "side": "left",
+      "offset": 461
+    },
+    {
+      "port": "RpDimRequest",
+      "side": "left",
+      "offset": 489
+    },
+    {
+      "port": "PpLampBrightness",
+      "side": "right",
+      "offset": 461
+    },
+    {
+      "port": "RpSelfTestRequest",
+      "side": "left",
+      "offset": 106
+    },
+    {
+      "port": "PpLampFault",
+      "side": "right",
+      "offset": 106
+    }
+  ],
+  "prototype-layouts": [
+    {
+      "name": "SwcLampDriver",
+      "position": {
+        "x": 586,
+        "y": 451
+      },
+      "size": {
+        "width": 160,
+        "height": 120
+      },
+      "port-positions": [
+        {
+          "port": "RpLightCommand",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "RpDimRequest",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "PpLampBrightness",
+          "x": 160,
+          "y": 42
+        },
+        {
+          "port": "RpDltLog",
+          "x": 160,
+          "y": 70
+        }
+      ]
+    },
+    {
+      "name": "SwcLampSupervisor",
+      "position": {
+        "x": 586,
+        "y": 96
+      },
+      "size": {
+        "width": 160,
+        "height": 120
+      },
+      "port-positions": [
+        {
+          "port": "RpSelfTestRequest",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "PpLampFault",
+          "x": 160,
+          "y": 42
+        },
+        {
+          "port": "RpDltLog",
+          "x": 160,
+          "y": 70
+        }
+      ]
+    },
+    {
+      "name": "PRTE",
+      "position": {
+        "x": 158,
+        "y": 191
+      },
+      "size": {
+        "width": 300,
+        "height": 212
+      },
+      "port-positions": [
+        {
+          "port": "UR_UsrBswM",
+          "x": 0,
+          "y": 42
+        },
+        {
+          "port": "UM_UsrBswM",
+          "x": 300,
+          "y": 42
+        },
+        {
+          "port": "SwcMessageService_SwcLampDriver",
+          "x": 0,
+          "y": 70
+        },
+        {
+          "port": "SwcMessageService_SwcLampSupervisor",
+          "x": 0,
+          "y": 98
+        },
+        {
+          "port": "currentMode",
+          "x": 300,
+          "y": 70
+        },
+        {
+          "port": "StateRequest_VecuMaster",
+          "x": 0,
+          "y": 126
+        },
+        {
+          "port": "ShutdownTarget_VecuMaster",
+          "x": 0,
+          "y": 154
+        },
+        {
+          "port": "BootTarget_VecuMaster",
+          "x": 0,
+          "y": 182
+        }
+      ]
+    }
+  ],
+  "interface-mapping-layouts": [],
+  "connector-layouts": [
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SwcLampDriver"
+      },
+      "requester": {
+        "prototype": "SwcLampDriver",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 114,
+          "y": 261
+        },
+        {
+          "x": 114,
+          "y": 595
+        },
+        {
+          "x": 780,
+          "y": 595
+        },
+        {
+          "x": 780,
+          "y": 521
+        }
+      ]
+    },
+    {
+      "category": "assembly",
+      "provider": {
+        "prototype": "PRTE",
+        "port": "SwcMessageService_SwcLampSupervisor"
+      },
+      "requester": {
+        "prototype": "SwcLampSupervisor",
+        "port": "RpDltLog"
+      },
+      "mode": "auto",
+      "waypoints": [
+        {
+          "x": 124,
+          "y": 289
+        },
+        {
+          "x": 124,
+          "y": 427
+        },
+        {
+          "x": 780,
+          "y": 427
+        },
+        {
+          "x": 780,
+          "y": 166
+        }
+      ]
+    },
+    {
+      "category": "delegation",
+      "outer-port": "PpLampBrightness",
+      "inner": {
+        "prototype": "SwcLampDriver",
+        "port": "PpLampBrightness"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "PpLampFault",
+      "inner": {
+        "prototype": "SwcLampSupervisor",
+        "port": "PpLampFault"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "RpDimRequest",
+      "inner": {
+        "prototype": "SwcLampDriver",
+        "port": "RpDimRequest"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "RpLightCommand",
+      "inner": {
+        "prototype": "SwcLampDriver",
+        "port": "RpLightCommand"
+      },
+      "mode": "auto",
+      "waypoints": []
+    },
+    {
+      "category": "delegation",
+      "outer-port": "RpSelfTestRequest",
+      "inner": {
+        "prototype": "SwcLampSupervisor",
+        "port": "RpSelfTestRequest"
+      },
+      "mode": "auto",
+      "waypoints": []
+    }
+  ]
+}

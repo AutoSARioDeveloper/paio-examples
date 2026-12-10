@@ -1,0 +1,196 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "SouthZoneRearShade",
+  "type": "application",
+  "description": "CabinRearShade of the SouthZone (rear of the vehicle): rear window shade.",
+  "ports": [
+    {
+      "name": "CabinRearShadeStatus",
+      "direction": "provided",
+      "port-interface": "CabinRearShade_SR",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "sender-non-queued",
+          "data-element": "CabinRearShade_SR/Status"
+        }
+      ]
+    },
+    {
+      "name": "CabinRearShadeCommand",
+      "direction": "provided",
+      "port-interface": "CabinRearShade_CS",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "server",
+          "operation": "CabinRearShade_CS/SetIsOpen",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinRearShade_CS/SetPosition",
+          "queue-length": 2
+        },
+        {
+          "type": "server",
+          "operation": "CabinRearShade_CS/SetSwitch",
+          "queue-length": 2
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "runnable-entities": [
+      {
+        "name": "SouthZoneRearShade_Init",
+        "symbol": "SouthZoneRearShade_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "SouthZoneRearShade_Main",
+        "symbol": "SouthZoneRearShade_Main",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-send-point",
+            "name": "Rte_Write_CabinRearShadeStatus_Status",
+            "data-element": "Status",
+            "p-port-prototype": "CabinRearShadeStatus"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "SouthZoneRearShade_CabinRearShade_SetIsOpen",
+        "symbol": "SouthZoneRearShade_CabinRearShade_SetIsOpen",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "SouthZoneRearShade_CabinRearShade_SetPosition",
+        "symbol": "SouthZoneRearShade_CabinRearShade_SetPosition",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "SouthZoneRearShade_CabinRearShade_SetSwitch",
+        "symbol": "SouthZoneRearShade_CabinRearShade_SetSwitch",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "init-event",
+        "name": "SouthZoneRearShadeInitEvent",
+        "start-on-event": "SouthZoneRearShade_Init"
+      },
+      {
+        "type": "timing-event",
+        "name": "SouthZoneRearShadeMainTiming",
+        "start-on-event": "SouthZoneRearShade_Main",
+        "period": 0.01,
+        "offset": 0
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_SouthZoneRearShade_CabinRearShade_SetIsOpen",
+        "start-on-event": "SouthZoneRearShade_CabinRearShade_SetIsOpen",
+        "p-port-prototype": "CabinRearShadeCommand",
+        "data-element": "SetIsOpen"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_SouthZoneRearShade_CabinRearShade_SetPosition",
+        "start-on-event": "SouthZoneRearShade_CabinRearShade_SetPosition",
+        "p-port-prototype": "CabinRearShadeCommand",
+        "data-element": "SetPosition"
+      },
+      {
+        "type": "operation-invoked-event",
+        "name": "OI_SouthZoneRearShade_CabinRearShade_SetSwitch",
+        "start-on-event": "SouthZoneRearShade_CabinRearShade_SetSwitch",
+        "p-port-prototype": "CabinRearShadeCommand",
+        "data-element": "SetSwitch"
+      }
+    ]
+  }
+}

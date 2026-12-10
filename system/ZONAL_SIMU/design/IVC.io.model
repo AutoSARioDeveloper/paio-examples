@@ -1,0 +1,459 @@
+{
+  "$schema": "https://autosar.io/schemas/ivc.schema.json",
+  "version": "1.0.0",
+  "metadata": {
+    "name": "IVC",
+    "created": "2026-12-09T03:43:42.941Z",
+    "modified": "2026-12-10T01:43:46.347Z",
+    "_viewport": {
+      "x": 89.06976669244835,
+      "y": -127.66057342466755,
+      "zoom": 0.976744167311209
+    }
+  },
+  "ivc": {
+    "hpcs": [
+      {
+        "name": "VehicleComputer",
+        "node-type": "hpc",
+        "comm-controllers": [
+          {
+            "name": "VehicleComputer_Ethernet_Controller",
+            "type": "ethernet",
+            "mac-address": "11:22:33:44:55:66",
+            "mac-layer-type": "XXG-MII",
+            "position": {
+              "x": 131.42125460226214,
+              "y": 142.08007853365814
+            }
+          }
+        ],
+        "connectors": [
+          {
+            "name": "VehicleComputer_Ethernet_Connector",
+            "controller": "VehicleComputer_Ethernet_Controller",
+            "position": {
+              "boundary": "bottom",
+              "offset": 144.2185818839424
+            },
+            "type": "ethernet",
+            "unicast-ipv4-address": "192.168.0.11",
+            "network-mask": "255.255.255.0",
+            "default-gateway": "192.168.0.1",
+            "ip-v4-address-source": "FIXED",
+            "multicast-ipv4-address": "224.0.0.1",
+            "multicast-port": 30490,
+            "tx-pdus": [
+              "Door_Open_Call_PDU",
+              "Door_Close_Call_PDU"
+            ],
+            "rx-pdus": [
+              "Door_LockStatus_PDU",
+              "Door_Open_Return_PDU",
+              "Door_Close_Return_PDU",
+              "Steering_SteeringAngle_PDU",
+              "Steering_EpsStatus_PDU"
+            ],
+            "application-endpoints": [
+              {
+                "type": "tcp",
+                "name": "Consumer_Door_TCP",
+                "port-number": 30001
+              },
+              {
+                "type": "tcp",
+                "name": "Consumer_Door_FR_TCP",
+                "port-number": 30003
+              },
+              {
+                "type": "udp",
+                "name": "Consumer_Door_UDP",
+                "port-number": 30001
+              },
+              {
+                "type": "udp",
+                "name": "Consumer_Steering_UDP",
+                "port-number": 30002
+              },
+              {
+                "type": "udp",
+                "name": "Consumer_Door_FR_UDP",
+                "port-number": 30003
+              }
+            ],
+            "service-instances": [
+              {
+                "instance-type": "someip",
+                "instance-ref": "Consumer_Door",
+                "role": "consumer",
+                "tcp-port": 30001,
+                "udp-port": 30001
+              },
+              {
+                "instance-type": "someip",
+                "instance-ref": "Consumer_Steering",
+                "role": "consumer",
+                "udp-port": 30002
+              },
+              {
+                "instance-type": "someip",
+                "instance-ref": "Consumer_Door_FR",
+                "role": "consumer",
+                "tcp-port": 30003,
+                "udp-port": 30003
+              }
+            ]
+          }
+        ],
+        "position": {
+          "x": 440,
+          "y": 200
+        },
+        "size": {
+          "width": 372.1336190268445,
+          "height": 196.03644155277578
+        }
+      }
+    ],
+    "ecus": [
+      {
+        "name": "EAST_ZONE",
+        "node-type": "ecu",
+        "sleep-mode-supported": false,
+        "wake-up-over-bus-supported": false,
+        "comm-controllers": [
+          {
+            "name": "ZONE_Ethernet_Controller",
+            "type": "ethernet",
+            "mac-address": "11:22:33:44:55:aa",
+            "mac-layer-type": "XXG-MII",
+            "position": {
+              "x": 159.00245719993507,
+              "y": 48.798724246417805
+            }
+          }
+        ],
+        "connectors": [
+          {
+            "name": "ZONE_Ethernet_Connector",
+            "controller": "ZONE_Ethernet_Controller",
+            "position": {
+              "boundary": "top",
+              "offset": 173.52079680540908
+            },
+            "type": "ethernet",
+            "unicast-ipv4-address": "192.168.0.12",
+            "network-mask": "255.255.255.0",
+            "default-gateway": "192.168.0.1",
+            "ip-v4-address-source": "FIXED",
+            "multicast-ipv4-address": "224.0.0.1",
+            "multicast-port": 30490,
+            "tx-pdus": [
+              "Door_LockStatus_PDU",
+              "Door_Open_Return_PDU",
+              "Door_Close_Return_PDU"
+            ],
+            "rx-pdus": [
+              "Door_Open_Call_PDU",
+              "Door_Close_Call_PDU"
+            ],
+            "application-endpoints": [
+              {
+                "type": "tcp",
+                "name": "Provider_Door_FR_TCP",
+                "port-number": 30001
+              },
+              {
+                "type": "udp",
+                "name": "Provider_Door_FR_UDP",
+                "port-number": 30001
+              }
+            ],
+            "service-instances": [
+              {
+                "instance-type": "someip",
+                "instance-ref": "Provider_Door_FR",
+                "role": "provider",
+                "tcp-port": 30001,
+                "udp-port": 30001
+              }
+            ]
+          }
+        ],
+        "position": {
+          "x": 780,
+          "y": 600
+        },
+        "size": {
+          "width": 240.66668701171875,
+          "height": 161.16668701171875
+        }
+      },
+      {
+        "name": "WEST_ZONE",
+        "node-type": "ecu",
+        "sleep-mode-supported": false,
+        "wake-up-over-bus-supported": false,
+        "comm-controllers": [
+          {
+            "name": "WEST_ZONE_Ethernet_Controller",
+            "type": "ethernet",
+            "mac-address": "11:22:33:44:55:bb",
+            "mac-layer-type": "XXG-MII",
+            "position": {
+              "x": 158.8237450742701,
+              "y": 49.53458874186333
+            }
+          },
+          {
+            "name": "WEST_ZONE_Can_Controller",
+            "type": "can",
+            "enable-can-fd": false,
+            "position": {
+              "x": 48.2659931338726,
+              "y": 93.71383442487877
+            }
+          }
+        ],
+        "connectors": [
+          {
+            "name": "WEST_ZONE_Ethernet_Connector",
+            "controller": "WEST_ZONE_Ethernet_Controller",
+            "position": {
+              "boundary": "top",
+              "offset": 184.46805156354037
+            },
+            "type": "ethernet",
+            "unicast-ipv4-address": "192.168.0.15",
+            "network-mask": "255.255.255.0",
+            "default-gateway": "192.168.0.1",
+            "ip-v4-address-source": "FIXED",
+            "multicast-ipv4-address": "224.0.0.1",
+            "multicast-port": 30490,
+            "tx-pdus": [
+              "Door_LockStatus_PDU",
+              "Door_Open_Return_PDU",
+              "Door_Close_Return_PDU",
+              "Steering_SteeringAngle_PDU",
+              "Steering_EpsStatus_PDU"
+            ],
+            "rx-pdus": [
+              "Door_Open_Call_PDU",
+              "Door_Close_Call_PDU"
+            ],
+            "application-endpoints": [
+              {
+                "type": "tcp",
+                "name": "Provider_Door_FL_TCP",
+                "port-number": 30001
+              },
+              {
+                "type": "udp",
+                "name": "Provider_Door_FL_UDP",
+                "port-number": 30001
+              },
+              {
+                "type": "udp",
+                "name": "Provider_Steering_UDP",
+                "port-number": 30002
+              }
+            ],
+            "service-instances": [
+              {
+                "instance-type": "someip",
+                "instance-ref": "Provider_Door_FL",
+                "role": "provider",
+                "tcp-port": 30001,
+                "udp-port": 30001
+              },
+              {
+                "instance-type": "someip",
+                "instance-ref": "Provider_Steering",
+                "role": "provider",
+                "udp-port": 30002
+              }
+            ]
+          },
+          {
+            "name": "WEST_ZONE_Can_Connector",
+            "controller": "WEST_ZONE_Can_Controller",
+            "position": {
+              "boundary": "bottom",
+              "offset": 64.58500688714543
+            },
+            "type": "can",
+            "rx-frames": [
+              "CanFrame_0x101"
+            ]
+          }
+        ],
+        "position": {
+          "x": 240,
+          "y": 600
+        },
+        "size": {
+          "width": 240,
+          "height": 160
+        }
+      },
+      {
+        "name": "EPS",
+        "node-type": "ecu",
+        "sleep-mode-supported": false,
+        "wake-up-over-bus-supported": false,
+        "comm-controllers": [
+          {
+            "name": "EPS_Can_Controller",
+            "type": "can",
+            "enable-can-fd": false,
+            "position": {
+              "x": 58.68475247340382,
+              "y": 40
+            }
+          }
+        ],
+        "connectors": [
+          {
+            "name": "EPS_Can_Connector",
+            "controller": "EPS_Can_Controller",
+            "position": {
+              "boundary": "top",
+              "offset": 71.02560601092296
+            },
+            "type": "can",
+            "tx-frames": [
+              "CanFrame_0x101"
+            ]
+          }
+        ],
+        "position": {
+          "x": 280,
+          "y": 940
+        },
+        "size": {
+          "width": 200,
+          "height": 128.82881754077994
+        }
+      },
+      {
+        "name": "EBU",
+        "node-type": "ecu",
+        "sleep-mode-supported": false,
+        "wake-up-over-bus-supported": false,
+        "comm-controllers": [
+          {
+            "name": "EBU_Can_Controller",
+            "type": "can",
+            "enable-can-fd": false,
+            "position": {
+              "x": 102.52519604903259,
+              "y": 45.392351433670456
+            }
+          }
+        ],
+        "connectors": [
+          {
+            "name": "ECU_0_Can_Connector",
+            "controller": "EBU_Can_Controller",
+            "position": {
+              "boundary": "right",
+              "offset": 68.58169306068153
+            },
+            "type": "can"
+          }
+        ],
+        "position": {
+          "x": -40,
+          "y": 760
+        },
+        "size": {
+          "width": 200,
+          "height": 124.15459997002495
+        }
+      }
+    ],
+    "communication-clusters": [
+      {
+        "name": "EthernetCluster_Backbone",
+        "physical-channels": [
+          {
+            "name": "PhysicalChannel",
+            "connected-connectors": [
+              {
+                "node": "VehicleComputer",
+                "connector": "VehicleComputer_Ethernet_Connector"
+              },
+              {
+                "node": "EAST_ZONE",
+                "connector": "ZONE_Ethernet_Connector"
+              },
+              {
+                "node": "WEST_ZONE",
+                "connector": "WEST_ZONE_Ethernet_Connector"
+              }
+            ]
+          }
+        ],
+        "position": {
+          "x": 600,
+          "y": 480
+        },
+        "type": "ethernet"
+      },
+      {
+        "name": "CanCluster_West",
+        "physical-channels": [
+          {
+            "name": "PhysicalChannel",
+            "connected-connectors": [
+              {
+                "node": "WEST_ZONE",
+                "connector": "WEST_ZONE_Can_Connector"
+              },
+              {
+                "node": "EPS",
+                "connector": "EPS_Can_Connector"
+              },
+              {
+                "node": "EBU",
+                "connector": "ECU_0_Can_Connector"
+              }
+            ]
+          }
+        ],
+        "position": {
+          "x": 260,
+          "y": 840
+        },
+        "type": "can",
+        "baudrate": 500000,
+        "bus-off-recovery": {
+          "bor-time-l1": 0.1,
+          "bor-time-l2": 0.2,
+          "bor-counter-l1-to-l2": 2,
+          "bor-time-tx-ensured": 0.1,
+          "main-function-period": 0.01
+        }
+      }
+    ]
+  },
+  "edge-routes": [
+    {
+      "category": "cluster-connection",
+      "node": "EBU",
+      "connector": "ECU_0_Can_Connector",
+      "cluster": "CanCluster_West",
+      "mode": "manual",
+      "waypoints": [
+        {
+          "x": 201,
+          "y": 822.3907627094826
+        },
+        {
+          "x": 216.21665634058144,
+          "y": 836.7833436594185
+        }
+      ]
+    }
+  ]
+}

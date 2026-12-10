@@ -1,0 +1,137 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "SwcBacklight",
+  "type": "application",
+  "ports": [
+    {
+      "name": "RpLightCommand",
+      "direction": "required",
+      "port-interface": "IfLightCommand",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfLightCommand/mode",
+          "init-value": "0"
+        },
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfLightCommand/counter",
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "RpBacklightRequest",
+      "direction": "required",
+      "port-interface": "IfLevel",
+      "port-interface-category": "sender-receiver",
+      "com-specs": [
+        {
+          "type": "receiver-non-queued",
+          "data-element": "IfLevel/level",
+          "init-value": "0"
+        }
+      ]
+    },
+    {
+      "name": "RpDltLog",
+      "direction": "required",
+      "port-interface": "DltSwcMessageService",
+      "port-interface-category": "client-server",
+      "com-specs": [
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/RegisterContext"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendLogMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessage"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/SendTraceMessageWithAttributes"
+        },
+        {
+          "type": "client",
+          "operation": "DltSwcMessageService/UnregisterContext"
+        }
+      ]
+    }
+  ],
+  "internal-behavior": {
+    "name": "SwcBacklightBehavior",
+    "runnable-entities": [
+      {
+        "name": "SwcBacklight_Init",
+        "symbol": "SwcBacklight_Init",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      },
+      {
+        "name": "SwcBacklight_Step",
+        "symbol": "SwcBacklight_Step",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "data-receive-point",
+            "name": "DrpLightCommandMode",
+            "data-element": "mode",
+            "r-port-prototype": "RpLightCommand"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "DrpLightCommandCounter",
+            "data-element": "counter",
+            "r-port-prototype": "RpLightCommand"
+          },
+          {
+            "type": "data-receive-point",
+            "name": "DrpBacklightRequestLevel",
+            "data-element": "level",
+            "r-port-prototype": "RpBacklightRequest"
+          },
+          {
+            "type": "sync-server-call-point",
+            "name": "Rte_Call_RpDltLog_SendLogMessage",
+            "data-element": "SendLogMessage",
+            "r-port-prototype": "RpDltLog",
+            "timeout": 0
+          }
+        ]
+      }
+    ],
+    "rte-events": [
+      {
+        "type": "timing-event",
+        "name": "SwcBacklightStepTiming",
+        "start-on-event": "SwcBacklight_Step",
+        "period": 0.01
+      },
+      {
+        "type": "init-event",
+        "name": "SwcBacklightInitEvent",
+        "start-on-event": "SwcBacklight_Init"
+      }
+    ]
+  }
+}

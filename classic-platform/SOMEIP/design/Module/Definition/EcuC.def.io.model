@@ -1,0 +1,1021 @@
+{
+  "module": {
+    "name": "EcuC",
+    "target": "autosar-classic-platform",
+    "containers": [
+      {
+        "type": "param-def-container",
+        "name": "EcucBusToPartitionMappingSet",
+        "mult-min": 0,
+        "mult-max": 0,
+        "description": "Collection of Bus to EcucPartition mappings",
+        "origin": "AUTOSAR_ECUC",
+        "post-build-variant-multiplicity": false,
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "EcucBusToPartitionMapping",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Map a communication bus to an EcucPartition",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "refers": [
+              {
+                "type": "reference",
+                "name": "EcucBusToPartitionMappingBusRef",
+                "destination": "ComM/ComMConfigSet/ComMChannel",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to ComMChannel that represents this communication bus, as it is part of the control path for that bus.\n\nNote that the EcucBusToPartitionMapping refers to the partition that the data path (e.g. bus driver, interface, etc.) is executed in. The control path, and specifically the ComM BSW module, does not have to be executed in the same partition as the data path. So it is possible that the EcucBusToPartitionMapping refers to a partition that is a different partition than the one which ComM runs in. Example: the ComM BSW module is executed in partition_3, while the EcucBusToPartitionMapping refers to partition_8.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false
+              },
+              {
+                "type": "reference",
+                "name": "EcucBusToPartitionMappingPartitionRef",
+                "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to the EcucPartition",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false
+              },
+              {
+                "type": "foreign-reference",
+                "name": "EcucBusToPartitionMappingPhysicalChannelRef",
+                "destination": "PHYSICAL-CHANNEL",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Optional reference to a PhysicalChannel. On the system level, this allows finding the relevant Pdus via PhysicalChannel.pduTriggering. The PduTriggerings can then be cross referenced to Ecuc Pdus.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "destination-type": "PHYSICAL-CHANNEL"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "EcucConfigSet",
+        "mult-min": 0,
+        "mult-max": 1,
+        "description": "This container contains the configuration parameters and sub containers of the global PduCollection.",
+        "origin": "AUTOSAR_ECUC",
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "EcucPduCollection",
+            "mult-min": 0,
+            "mult-max": 1,
+            "description": "Collection of all Pdu objects flowing through the Com-Stack.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "enum",
+                "name": "PduIdTypeEnum",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The PduIdType is used within the entire AUTOSAR Com Stack except for bus drivers. The size of this global type depends on the maximum number of PDUs used within one software module. If no software module deals with more PDUs that 256, this type can be set to uint8. If at least one software module handles more than 256 PDUs, this type shall be set to uint16. See AUTOSAR_SWS_CommunicationStackTypes for more details.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "UINT16",
+                  "UINT8"
+                ],
+                "literals": [
+                  {
+                    "name": "UINT16",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "UINT8",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              },
+              {
+                "type": "enum",
+                "name": "PduLengthTypeEnum",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "The PduLengthType is used within the entire AUTOSAR Com Stack except for bus drivers. The size of this global type depends on the maximum length of PDUs to be sent by an ECU. If no segmentation is used the length depends on the maximum payload size of a frame of the underlying communication system (for FlexRay maximum size is 255 bytes, therefore uint8). If segmentation is used it depends on the maximum length of a segmented N-SDU (in general uint16 is used). See AUTOSAR_SWS_CommunicationStackTypes for more details.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "literal": [
+                  "UINT16",
+                  "UINT32",
+                  "UINT8"
+                ],
+                "literals": [
+                  {
+                    "name": "UINT16",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "UINT32",
+                    "origin": "AUTOSAR_ECUC"
+                  },
+                  {
+                    "name": "UINT8",
+                    "origin": "AUTOSAR_ECUC"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "type": "param-def-container",
+                "name": "MetaDataType",
+                "mult-min": 0,
+                "mult-max": 255,
+                "description": "Meta data serves to transport information through the AUTOSAR layers. It is transported by the PduInfoType structure via a separate pointer to a byte array alongside the length of and a pointer to the payload of the PDU. This container defines the content of the meta data.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "MetaDataItem",
+                    "mult-min": 1,
+                    "mult-max": 255,
+                    "description": "The content of meta data in a Pdu consists of an ordered list of meta data items.\n\nThis container represents a meta data item that is contained in meta data of a Pdu.",
+                    "origin": "AUTOSAR_ECUC",
+                    "requires-index": true,
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "params": [
+                      {
+                        "type": "integer",
+                        "name": "MetaDataItemLength",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "This parameter defines the length of a meta data item in bytes.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "min": 1,
+                        "max": 64
+                      },
+                      {
+                        "type": "enum",
+                        "name": "MetaDataItemType",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "This parameter defines the type of a meta data item.",
+                        "origin": "AUTOSAR_ECUC",
+                        "symbolic-name-value": false,
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "literal": [
+                          "ACCEPTANCEFIELD_32",
+                          "ADDRESS_EXTENSION_8",
+                          "BROADCAST_8",
+                          "CAN_ID_32",
+                          "CAN_ID_PROPS_8",
+                          "ETHERNET_MAC_64",
+                          "FILTER_RULE_ID_16",
+                          "IEEE1722TP_COMMON_STREAM_HEADER_PTR",
+                          "IEEE1722TP_RX_AAF_AES3_PTR",
+                          "IEEE1722TP_RX_AAF_PCM_PTR",
+                          "IEEE1722TP_RX_CRF_PTR",
+                          "IEEE1722TP_RX_IEC61883_CIP_NO_SPH_PTR",
+                          "IEEE1722TP_RX_IEC61883_CIP_WITH_SPH_PTR",
+                          "IEEE1722TP_RX_IEC61883_IIDC_PTR",
+                          "IEEE1722TP_RX_IEC61883_PTR",
+                          "IEEE1722TP_RX_RVF_PTR",
+                          "IEEE1722TP_TX_AAF_AES3_PTR",
+                          "IEEE1722TP_TX_AAF_PCM_PTR",
+                          "IEEE1722TP_TX_CRF_PTR",
+                          "IEEE1722TP_TX_IEC61883_CIP_NO_SPH_PTR",
+                          "IEEE1722TP_TX_IEC61883_CIP_WITH_SPH_PTR",
+                          "IEEE1722TP_TX_IEC61883_IIDC_PTR",
+                          "IEEE1722TP_TX_IEC61883_PTR",
+                          "IEEE1722TP_TX_RVF_PTR",
+                          "LIN_NAD_8",
+                          "LISTELEM_PTR",
+                          "MESSAGE_TIMESTAMP_64",
+                          "MESSAGE_TIMESTAMP_VALID_8",
+                          "PRIORITY_16",
+                          "PRIORITY_8",
+                          "SDUTYPE_8",
+                          "SOCKET_CONNECTION_ID_16",
+                          "SOURCE_ADDRESS_16",
+                          "TARGET_ADDRESS_16",
+                          "TIMETUPLE_TYPE_PTR",
+                          "VLAN_16"
+                        ],
+                        "literals": [
+                          {
+                            "name": "ACCEPTANCEFIELD_32",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "ADDRESS_EXTENSION_8",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "BROADCAST_8",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "CAN_ID_32",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "CAN_ID_PROPS_8",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "ETHERNET_MAC_64",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "FILTER_RULE_ID_16",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "IEEE1722TP_COMMON_STREAM_HEADER_PTR",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "IEEE1722TP_RX_AAF_AES3_PTR",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "IEEE1722TP_RX_AAF_PCM_PTR",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "IEEE1722TP_RX_CRF_PTR",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "IEEE1722TP_RX_IEC61883_CIP_NO_SPH_PTR",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "IEEE1722TP_RX_IEC61883_CIP_WITH_SPH_PTR",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "IEEE1722TP_RX_IEC61883_IIDC_PTR",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "IEEE1722TP_RX_IEC61883_PTR",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "IEEE1722TP_RX_RVF_PTR",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "IEEE1722TP_TX_AAF_AES3_PTR",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "IEEE1722TP_TX_AAF_PCM_PTR",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "IEEE1722TP_TX_CRF_PTR",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "IEEE1722TP_TX_IEC61883_CIP_NO_SPH_PTR",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "IEEE1722TP_TX_IEC61883_CIP_WITH_SPH_PTR",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "IEEE1722TP_TX_IEC61883_IIDC_PTR",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "IEEE1722TP_TX_IEC61883_PTR",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "IEEE1722TP_TX_RVF_PTR",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "LIN_NAD_8",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "LISTELEM_PTR",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "MESSAGE_TIMESTAMP_64",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "MESSAGE_TIMESTAMP_VALID_8",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "PRIORITY_16",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "PRIORITY_8",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "SDUTYPE_8",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "SOCKET_CONNECTION_ID_16",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "SOURCE_ADDRESS_16",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "TARGET_ADDRESS_16",
+                            "origin": "AUTOSAR_ECUC"
+                          },
+                          {
+                            "name": "TIMETUPLE_TYPE_PTR",
+                            "origin": "AUTOSAR_ECUC",
+                            "description": "Tags: atp.Status=draft"
+                          },
+                          {
+                            "name": "VLAN_16",
+                            "origin": "AUTOSAR_ECUC"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "param-def-container",
+                "name": "Pdu",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "One Pdu flowing through the COM-Stack.\n\nThis Pdu is used by all Com-Stack modules to agree on referencing the same Pdu.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-multiplicity": false,
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "params": [
+                  {
+                    "type": "boolean",
+                    "name": "DynamicLength",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "This parameter defines whether the Pdu has dynamic length (true) or not (false). Please note that the usage of this attribute is restricted by [constr_3448].",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "J1939Requestable",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Pdu can be triggered by the J1939 request message.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "boolean",
+                    "name": "KeepLocalPduBuffer",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "This parameter defines whether a module that handles the PDU would keep a temporary local buffer\n\n* until a confirmation or release-rx-buffer function call arrives (KeepLocalPduBuffer = TRUE) or * if a temporary local buffer is released after transmission or rx indication return (KeepLocalPduBuffer = FALSE).",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "default": false
+                  },
+                  {
+                    "type": "integer",
+                    "name": "PduBufferAlignment",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "This parameter defines the byte alignment of temporary local buffers that is required by the hardware. Using this parameter, a configuration can ensure that an upper layer module is aware of the alignment requirements of a driver.\n\nUnit: Byte",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 1,
+                    "max": 8,
+                    "default": 2
+                  },
+                  {
+                    "type": "integer",
+                    "name": "PduLength",
+                    "mult-min": 1,
+                    "mult-max": 1,
+                    "description": "Length of the Pdu in bytes. It should be noted that in former AUTOSAR releases (Rel 2.1, Rel 3.0, Rel 3.1, Rel 4.0 Rev. 1) this parameter was defined in bits.",
+                    "origin": "AUTOSAR_ECUC",
+                    "symbolic-name-value": false,
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "min": 0,
+                    "max": 4294967295
+                  }
+                ],
+                "refers": [
+                  {
+                    "type": "reference",
+                    "name": "EcucPduDefaultPartitionRef",
+                    "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 0,
+                    "description": "Reference to EcucPartition, where the according Pdu is assigned to.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "reference",
+                    "name": "MetaDataTypeRef",
+                    "destination": "EcuC/EcucConfigSet/EcucPduCollection/MetaDataType",
+                    "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to meta data that is transported in the Pdu through the AUTOSAR layers.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "foreign-reference",
+                    "name": "SysTPduToFrameTriggeringRef",
+                    "destination": "FRAME-TRIGGERING",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the FrameTriggering from the SystemTemplate which this Pdu belongs to.\n\nSysTPduToFrameTriggeringRef shall be used for UserDefinedPdus, NmPdus and NPdus which are not going through the Pdu Router. This reference shall not be used if SysTPduToPduTriggeringRef exists.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "destination-type": "FRAME-TRIGGERING"
+                  },
+                  {
+                    "type": "foreign-reference",
+                    "name": "SysTPduToPduTriggeringRef",
+                    "destination": "PDU-TRIGGERING",
+                    "mult-min": 0,
+                    "mult-max": 1,
+                    "description": "Reference to the PduTriggering from the SystemTemplate which this Pdu represents.\n\nSysTPduToPduTriggeringRef shall be used for all Pdus except UserDefinedPdus, NmPdus and NPdus which are not going through the Pdu Router. For these Pdus, SysTPduToFrameTriggeringRef shall be used.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-value": false,
+                    "post-build-variant-multiplicity": false,
+                    "value-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "destination-type": "PDU-TRIGGERING"
+                  }
+                ],
+                "containers": [
+                  {
+                    "type": "param-def-container",
+                    "name": "EcucPduDedicatedPartition",
+                    "mult-min": 0,
+                    "mult-max": 0,
+                    "description": "Module specific container for Pdu to partition assignment.",
+                    "origin": "AUTOSAR_ECUC",
+                    "post-build-variant-multiplicity": false,
+                    "multiplicity-config-classes": [
+                      {
+                        "class": "PRE-COMPILE",
+                        "variant": "VARIANT-PRE-COMPILE"
+                      }
+                    ],
+                    "refers": [
+                      {
+                        "type": "foreign-reference",
+                        "name": "EcucPduDedicatedPartitionBswModuleRef",
+                        "destination": "ECUC-MODULE-CONFIGURATION-VALUES",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Reference to BSW module, for which the according dedicated Pdu assignment is valid.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ],
+                        "destination-type": "ECUC-MODULE-CONFIGURATION-VALUES"
+                      },
+                      {
+                        "type": "reference",
+                        "name": "EcucPduDedicatedPartitionRef",
+                        "destination": "EcuC/EcucPartitionCollection/EcucPartition",
+                        "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                        "mult-min": 1,
+                        "mult-max": 1,
+                        "description": "Module specific reference to EcucPartition, where the according Pdu is assigned to. The dedicated partition reference shall overrule the default partition reference for the respective module.",
+                        "origin": "AUTOSAR_ECUC",
+                        "post-build-variant-value": false,
+                        "value-config-classes": [
+                          {
+                            "class": "PRE-COMPILE",
+                            "variant": "VARIANT-PRE-COMPILE"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "EcucHardware",
+        "mult-min": 1,
+        "mult-max": 1,
+        "description": "Hardware definition of this Ecu.",
+        "origin": "AUTOSAR_ECUC",
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "EcucCoreDefinition",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "Definition of one Core on this Ecu.",
+            "origin": "AUTOSAR_ECUC",
+            "params": [
+              {
+                "type": "integer",
+                "name": "EcucCoreId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "ID of the core.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              }
+            ],
+            "refers": [
+              {
+                "type": "foreign-reference",
+                "name": "EcucCoreHwRef",
+                "destination": "HW-ELEMENT",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Optional reference to the HwElement of HwCategory ProcessingUnit that represents this Core in the ECU Resource Template.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "HW-ELEMENT"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "EcucPartitionCollection",
+        "mult-min": 0,
+        "mult-max": 1,
+        "description": "Collection of Partitions defined for this ECU.",
+        "origin": "AUTOSAR_ECUC",
+        "containers": [
+          {
+            "type": "param-def-container",
+            "name": "EcucPartition",
+            "mult-min": 0,
+            "mult-max": 255,
+            "description": "Definition of one Partition on this ECU.\n\nOne Partition will be implemented using one Os-Application.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-multiplicity": false,
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "params": [
+              {
+                "type": "integer",
+                "name": "EcucPartitionId",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "ID of the partition.",
+                "origin": "AUTOSAR_ECUC",
+                "symbolic-name-value": false,
+                "post-build-variant-value": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "min": 0,
+                "max": 65535
+              }
+            ],
+            "refers": [
+              {
+                "type": "foreign-reference",
+                "name": "EcucEcuPartitionRef",
+                "destination": "ECU-PARTITION",
+                "mult-min": 0,
+                "mult-max": 1,
+                "description": "Reference to the EcuPartition to define the link to the partition described in the System description.",
+                "origin": "AUTOSAR_ECUC",
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "ECU-PARTITION"
+              },
+              {
+                "type": "foreign-reference",
+                "name": "EcucPartitionBswModuleDistinguishedPartition",
+                "destination": "BSW-DISTINGUISHED-PARTITION",
+                "mult-min": 0,
+                "mult-max": 255,
+                "description": "This maps the abstract partition of the Bsw Module to a concrete Partition existing in the ECU.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "BSW-DISTINGUISHED-PARTITION"
+              },
+              {
+                "type": "reference",
+                "name": "EcucPartitionCoreRef",
+                "destination": "EcuC/EcucHardware/EcucCoreDefinition",
+                "dest": "ECUC-PARAM-CONF-CONTAINER-DEF",
+                "mult-min": 1,
+                "mult-max": 1,
+                "description": "Reference to the core definition. This reference is used to describe to which core the EcucPartition is bound.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ]
+              },
+              {
+                "type": "instance-reference",
+                "name": "EcucPartitionSoftwareComponentInstanceRef",
+                "destination": "SW-COMPONENT-PROTOTYPE",
+                "destination-context": "ROOT-SW-COMPOSITION-PROTOTYPE",
+                "mult-min": 0,
+                "mult-max": 65535,
+                "description": "References the SW Component instances from the Ecu Extract that shall be executed in this partition.",
+                "origin": "AUTOSAR_ECUC",
+                "post-build-variant-value": false,
+                "post-build-variant-multiplicity": false,
+                "value-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "multiplicity-config-classes": [
+                  {
+                    "class": "PRE-COMPILE",
+                    "variant": "VARIANT-PRE-COMPILE"
+                  }
+                ],
+                "destination-type": "SW-COMPONENT-PROTOTYPE"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "EcucPostBuildVariants",
+        "mult-min": 0,
+        "mult-max": 0,
+        "description": "Collection of toplevel PostBuildSelectable variants. The PredefinedVariants linked inside this container will determine how many PostBuildSelectableVariants exist. If this container exist the name pattern for initialization of BSW modules will be <Mip>_Config_<PredefinedVariant.shortName>. If this container does not exist the name pattern for initialization of BSW modlues will be <Mip>_Config.",
+        "origin": "AUTOSAR_ECUC",
+        "refers": [
+          {
+            "type": "foreign-reference",
+            "name": "EcucPostBuildVariantRef",
+            "destination": "PREDEFINED-VARIANT",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "Reference to a PredefinedVariant that defines one toplevel postBuild configuration set (covering all post-build capable BSW modules). PredefinedVariants that are referenced here shall contain only PostBuildVariantCriterionValueSets.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "destination-type": "PREDEFINED-VARIANT"
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "EcucUnitGroupAssignment",
+        "mult-min": 0,
+        "mult-max": 1,
+        "description": "Collection of UnitGroup references to support the generation of ASAM MCD file.",
+        "origin": "AUTOSAR_ECUC",
+        "refers": [
+          {
+            "type": "foreign-reference",
+            "name": "EcucUnitGroupRef",
+            "destination": "UNIT-GROUP",
+            "mult-min": 1,
+            "mult-max": 255,
+            "description": "Optional reference to the UnitGroup to support the generation of ASAM MCD file. These UnitGroups are selecting a set of units for a specific country.",
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "destination-type": "UNIT-GROUP"
+          }
+        ]
+      },
+      {
+        "type": "param-def-container",
+        "name": "EcucVariationResolver",
+        "mult-min": 0,
+        "mult-max": 0,
+        "description": "Collection of PredefinedVariant elements containing definition of values for SwSystemconst which shall be applied when resolving the variability during ECU Configuration.",
+        "origin": "AUTOSAR_ECUC",
+        "refers": [
+          {
+            "type": "foreign-reference",
+            "name": "PredefinedVariantRef",
+            "destination": "PREDEFINED-VARIANT",
+            "mult-min": 1,
+            "mult-max": 255,
+            "origin": "AUTOSAR_ECUC",
+            "post-build-variant-value": false,
+            "post-build-variant-multiplicity": false,
+            "value-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "multiplicity-config-classes": [
+              {
+                "class": "PRE-COMPILE",
+                "variant": "VARIANT-PRE-COMPILE"
+              }
+            ],
+            "destination-type": "PREDEFINED-VARIANT"
+          }
+        ]
+      }
+    ],
+    "description": "Virtual module to collect ECU Configuration specific / global configuration information.",
+    "supported-config-variants": [
+      "VARIANT-PRE-COMPILE"
+    ],
+    "post-build-variant-support": false,
+    "version": "0.1.0",
+    "autosar-version": "00054",
+    "mult-min": 0,
+    "mult-max": 1
+  },
+  "$schema": "https://autosar.io/schemas/ecuc-module-def.schema.json"
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://autosar.io/schemas/swc.schema.json",
+  "version": "1.0.0",
+  "name": "Dcm",
+  "type": "bsw-service",
+  "owner-node": "SWITCH",
+  "ports": [
+    {
+      "name": "DiagnosticSessionControlModeSwitchInterface",
+      "direction": "provided",
+      "port-interface": "Dcm_DiagnosticSessionControlModeSwitchInterface",
+      "port-interface-category": "mode-switch"
+    }
+  ],
+  "internal-behavior": {
+    "name": "DcmBehavior",
+    "runnable-entities": [
+      {
+        "name": "Dcm_MainFunction",
+        "symbol": "Dcm_MainFunction",
+        "can-be-invoked": false,
+        "minimum-start-interval": 0,
+        "access-points": [
+          {
+            "type": "mode-switch-point",
+            "name": "Switch_DiagnosticSessionControlModeSwitchInterface",
+            "p-port-prototype": "DiagnosticSessionControlModeSwitchInterface",
+            "mode-group": "DcmDiagnosticSessionControl"
+          }
+        ]
+      }
+    ],
+    "rte-events": []
+  },
+  "implementation": {
+    "sw-version": "1.0.0",
+    "vendor-id": 79
+  }
+}
